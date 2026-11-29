@@ -1,0 +1,257 @@
+{
+  "verified": true,
+  "checked_unix": 1795920368.387753,
+  "inputs": "31692535f1a81fb32dc36646a0398331a1dc76c5ad3746d67d480d1eb427c665",
+  "raw_report_sha256": "1c3b110ac14185345f459e77c00409b55a59bc3abe19a25df4ca300574dcef19",
+  "training_report_sha256": "b0904df80b3d0ebebae04a74e08066236c34f179420aac4c01d634aaee6ab50b",
+  "source_receipts": 154,
+  "question_records": 770,
+  "score_vectors": 3080,
+  "receipt_files_hash_checked": 924,
+  "independent_numeric_checks": 230,
+  "max_numeric_difference": 0.0,
+  "all_arms_differences_95_and_97_5_intervals_reproduced": true,
+  "byte_clusters": 73,
+  "worker_exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "training": {
+    "shared": {
+      "sources": 128,
+      "questions": 635,
+      "final_Adam_step": 96,
+      "query_adapter_sha256": "ca77ae8e6df12d3919f4587b23e00293ecf3d81d8c732c93f4937b2e5a5fd10d",
+      "peak_allocated_gib": 10.566988945007324,
+      "training_seconds": 3323.454359500669
+    },
+    "frozen": {
+      "sources": 128,
+      "questions": 635,
+      "final_Adam_step": 96,
+      "query_adapter_sha256": "2085823298f481644133e85619f7b3a7b24e960e42c54434a7f5e6b08a34a091",
+      "peak_allocated_gib": 19.138466835021973,
+      "training_seconds": 3423.740215210244
+    }
+  },
+  "first_update_query_digests_equal": true,
+  "final_query_digests_different": true,
+  "immutable_prefix_adapter_sha256": "d60a97dee0a669ae3887da530a581510aef09b24901e11fe2b4d71c48bd0fef4",
+  "eval_started_unix": 1795883789.5396955,
+  "eval_finished_unix": 1795892377.974828,
+  "eval_seconds": 8588.43513250351,
+  "eval_peak_allocated_gib_by_arm": {
+    "shared": 9.036811828613281,
+    "frozen": 17.657852172851562
+  },
+  "primary_300s_arms": {
+    "shared": {
+      "reservoir17": {
+        "nll": 0.6782574479388929,
+        "accuracy": 0.7142857142857143,
+        "correct": 55
+      },
+      "window40": {
+        "nll": 0.7721235002704446,
+        "accuracy": 0.6623376623376623,
+        "correct": 51
+      },
+      "recent_replay8": {
+        "nll": 0.9063422224714061,
+        "accuracy": 0.6103896103896104,
+        "correct": 47
+      },
+      "text_only": {
+        "nll": 0.9688377460465234,
+        "accuracy": 0.5714285714285714,
+        "correct": 44
+      }
+    },
+    "frozen": {
+      "reservoir17": {
+        "nll": 0.6789289166911688,
+        "accuracy": 0.7142857142857143,
+        "correct": 55
+      },
+      "window40": {
+        "nll": 0.772638431820524,
+        "accuracy": 0.6493506493506493,
+        "correct": 50
+      },
+      "recent_replay8": {
+        "nll": 0.9085865337766349,
+        "accuracy": 0.6233766233766234,
+        "correct": 48
+      },
+      "text_only": {
+        "nll": 0.9690891012078552,
+        "accuracy": 0.5974025974025974,
+        "correct": 46
+      }
+    }
+  },
+  "primary_300s_frozen_minus_shared": {
+    "nll": {
+      "mean": 0.0006714687522759,
+      "ci95": [
+        -0.0034594508907196874,
+        0.005215081059544131
+      ],
+      "ci97_5": [
+        -0.003916755262607155,
+        0.005884644030689265
+      ],
+      "sources": 77,
+      "byte_clusters": 73
+    },
+    "acc": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "ci97_5": [
+        0.0,
+        0.0
+      ],
+      "sources": 77,
+      "byte_clusters": 73
+    }
+  },
+  "paired_accuracy_counts": {
+    "0": {
+      "reservoir17": {
+        "shared_correct": 59,
+        "frozen_correct": 59,
+        "frozen_gains": 0,
+        "frozen_losses": 0
+      },
+      "window40": {
+        "shared_correct": 60,
+        "frozen_correct": 60,
+        "frozen_gains": 0,
+        "frozen_losses": 0
+      },
+      "recent_replay8": {
+        "shared_correct": 66,
+        "frozen_correct": 66,
+        "frozen_gains": 0,
+        "frozen_losses": 0
+      },
+      "text_only": {
+        "shared_correct": 44,
+        "frozen_correct": 46,
+        "frozen_gains": 2,
+        "frozen_losses": 0
+      }
+    },
+    "15": {
+      "reservoir17": {
+        "shared_correct": 59,
+        "frozen_correct": 59,
+        "frozen_gains": 0,
+        "frozen_losses": 0
+      },
+      "window40": {
+        "shared_correct": 66,
+        "frozen_correct": 66,
+        "frozen_gains": 0,
+        "frozen_losses": 0
+      },
+      "recent_replay8": {
+        "shared_correct": 57,
+        "frozen_correct": 57,
+        "frozen_gains": 0,
+        "frozen_losses": 0
+      },
+      "text_only": {
+        "shared_correct": 44,
+        "frozen_correct": 46,
+        "frozen_gains": 2,
+        "frozen_losses": 0
+      }
+    },
+    "60": {
+      "reservoir17": {
+        "shared_correct": 56,
+        "frozen_correct": 56,
+        "frozen_gains": 0,
+        "frozen_losses": 0
+      },
+      "window40": {
+        "shared_correct": 58,
+        "frozen_correct": 57,
+        "frozen_gains": 0,
+        "frozen_losses": 1
+      },
+      "recent_replay8": {
+        "shared_correct": 50,
+        "frozen_correct": 50,
+        "frozen_gains": 0,
+        "frozen_losses": 0
+      },
+      "text_only": {
+        "shared_correct": 44,
+        "frozen_correct": 46,
+        "frozen_gains": 2,
+        "frozen_losses": 0
+      }
+    },
+    "180": {
+      "reservoir17": {
+        "shared_correct": 58,
+        "frozen_correct": 57,
+        "frozen_gains": 0,
+        "frozen_losses": 1
+      },
+      "window40": {
+        "shared_correct": 54,
+        "frozen_correct": 54,
+        "frozen_gains": 0,
+        "frozen_losses": 0
+      },
+      "recent_replay8": {
+        "shared_correct": 50,
+        "frozen_correct": 49,
+        "frozen_gains": 0,
+        "frozen_losses": 1
+      },
+      "text_only": {
+        "shared_correct": 44,
+        "frozen_correct": 46,
+        "frozen_gains": 2,
+        "frozen_losses": 0
+      }
+    },
+    "300": {
+      "reservoir17": {
+        "shared_correct": 55,
+        "frozen_correct": 55,
+        "frozen_gains": 0,
+        "frozen_losses": 0
+      },
+      "window40": {
+        "shared_correct": 51,
+        "frozen_correct": 50,
+        "frozen_gains": 0,
+        "frozen_losses": 1
+      },
+      "recent_replay8": {
+        "shared_correct": 47,
+        "frozen_correct": 48,
+        "frozen_gains": 2,
+        "frozen_losses": 1
+      },
+      "text_only": {
+        "shared_correct": 44,
+        "frozen_correct": 46,
+        "frozen_gains": 2,
+        "frozen_losses": 0
+      }
+    }
+  },
+  "official_benchmark": false,
+  "scope": "Matched128-source shared/frozen mechanism pilot; reused development, one seed. No causal exclusion or equivalence claim."
+}
