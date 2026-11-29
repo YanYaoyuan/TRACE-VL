@@ -7,6 +7,8 @@ This is an English working manuscript, not a submission-ready paper. The user ha
 - `claims.json`: claim status and supporting artifacts.
 - `execution.md`: remaining model/data/evaluation work, in execution order.
 
-No paper template or venue deadline has been assumed. LaTeX has not been compiled on the authoring computer. The manuscript contains explicit pending fields rather than invented method results. Official benchmark evaluation, a successful method comparison, and replication remain outstanding.
+No paper template or venue deadline has been assumed. A six-page local PDF preview (`output/pdf/TRACE-VL_working_draft_20261129.pdf`) has been compiled from the LaTeX, rendered and visually checked. That preview predates the completed role and timed-supervision experiments; the current LaTeX includes both completed results. Generated previews are local artifacts rather than tracked repository files. The manuscript contains explicit pending fields for the learned writer and official results rather than invented successes. Official benchmark evaluation, a successful method comparison, and replication remain outstanding.
 
 The existing result records under `docs/complementary_memory/results/` are the source of completed numeric observations. Cross-role intervention launch and CPU/data audit receipts are retained separately under the workspace's `DOC/experiment-reviews/independent-model-20261129/`. No benchmark test labels are used to create training supervision.
+
+The latest two completed experiments and independent verification are recorded in [the results note](../docs/complementary_memory/completed_reader_experiments_20261129.md). Neither establishes a new memory-method improvement.

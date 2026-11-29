@@ -21,6 +21,18 @@
       "limit": "Timestamp validity and old-evidence availability do not certify grounding or memory necessity."
     },
     {
+      "claim": "Weak timed-activity auxiliary supervision improves the matched128 primary",
+      "status": "not_supported_in_completed_pilot",
+      "evidence": "docs/complementary_memory/completed_reader_experiments_20261129.md",
+      "limit": "Same55/77correct; NLL +0.005393,95%CI[+0.000154,+0.010506]; text-adjusted CI crosses zero; reused development cohort and one seed."
+    },
+    {
+      "claim": "Old ingestion repairs the full1024 historical-memory regression",
+      "status": "not_established_by_completed_cross_role_intervention",
+      "evidence": "docs/complementary_memory/completed_reader_experiments_20261129.md",
+      "limit": "Two300s correctness gains, paired p=.50; primary NLL CI crosses zero; no180s correctness recovery; untrained cross-role interfaces limit attribution."
+    },
+    {
       "claim": "A question-blind state-conditional utility writer improves video understanding",
       "status": "proposed_not_implemented_or_validated",
       "limit": "Requires label-oracle headroom, causal feature audit, state-agnostic/drift controls, matched training and external evaluation."

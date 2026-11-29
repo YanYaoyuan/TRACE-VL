@@ -2,10 +2,11 @@
 
 User direction on 29 November 2026: complete TRACE-VL independently; do not wait for or delegate dependencies to other developers. Existing authorization for A100 experiments and repository delivery remains in effect. No merges or third-party coordination are required.
 
-## Running now
+## Latest completed experiments
 
-1. Inference-only old64/final1024 role intervention, rooted at `/data/yyy/tracevl-runs/reader-role-intervention-3388f63-001`. CPU tests and the saved-result reducer are checked before full-source diagonal parity; only then are four A100 workers admitted for the two cross-role cells. Primary is 300s Reservoir NLL; no partial quality decisions. Original runs are immutable. Estimated full inference 2–3h after preparation, with a six-hour supervisor ceiling.
-2. Completed strict CPU audit, fixed eight-source visual inspection, revised speech-content filtering and preparation of1,395 weak activity-caption auxiliary QAs,6,477 total mixed QAs across the unchanged1,024 sources.658 A100 tests and full Ruff passed. See `docs/complementary_memory/timed_activity_supervision_20261129.md`. Visual grounding remains unverified; the matched128-source supervision pilot adds181 auxiliary QAs to635 native QAs with88 historically supervised sources. Bounded-memory concurrency with the owned role evaluation is permitted; native parameter/Adam/RNG reproduction precedes the mixed update and full continuation. Co-running timings are recorded separately.
+1. Full old64/final1024 role intervention completed all four cells and exact diagonal parity. Old ingestion/new query scores57/77 versus new/new55/77 at300s, but primary NLL difference−0.001866 [−0.009541,+0.006201] and paired p=.50 do not establish a gain. Ingestion swapping does not repair the180s correctness regression.
+2. Matched128-source timed-supervision training completed32updates and full77-source/385-query evaluation. Added181 weak activity QAs to635 native QAs; native parameter/Adam/RNG reproduction is exact. The same55/77 Reservoir answers are correct at300s, with NLL worsening by+0.005393 [+0.000154,+0.010506]. Text-adjusted uncertainty prevents a specific-memory-harm claim. Do not expand this recipe automatically.
+3. All eight evaluators exited0 and all four GPUs are released. Independent CPU verification checks2,772 receipt hashes and9,240 score vectors; all690 numeric checks agree exactly. Complete results and scope: `docs/complementary_memory/completed_reader_experiments_20261129.md`. These remain single-seed reused development diagnostics; the utility writer and official evaluation are outstanding.
 
 ## Mainline work
 

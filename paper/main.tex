@@ -1,6 +1,9 @@
 \documentclass[10pt]{article}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\setlength{\belowcaptionskip}{6pt}
 \newcommand{\pending}{\textit{Pending}}
 \newcommand{\method}{TRACE-VL}
 \title{TRACE-VL: Learning to Preserve Historical Evidence\\for Streaming Video Understanding}
@@ -95,17 +98,42 @@ Frozen ingestion & 55 & 0.678929 & 19.14 \\
 \end{tabular}
 \end{table}
 
-Frozen-minus-shared NLL is $+0.000671$, with 95\% interval $[-0.003459,+0.005215]$. The same 55 answers are correct in both arms; the degenerate empirical accuracy interval must not be interpreted as population equivalence. The frozen implementation adds approximately 81\% peak training allocation. Its shared arm scores 58/77 at 180 s and does not recreate the full-1,024 regime's regression. This small null pilot therefore does not exclude a later-stage ingestion effect.
+The NLL difference between frozen and shared ingestion is $+0.000671$. Its 95\% interval is $[-0.003459,+0.005215]$. The same 55 answers are correct in both arms; the degenerate empirical accuracy interval must not be interpreted as population equivalence. The frozen implementation adds approximately 81\% peak training allocation. Its shared arm scores 58/77 at 180 s and does not recreate the full-1,024 regime's regression. This small null pilot therefore does not exclude a later-stage ingestion effect.
 
-\subsection{Full-regime role intervention: running}
-Using saved 64-source and final 1,024-source weights, two new inference cells cross ingestion and query roles. Each source prefix is freshly encoded with the assigned ingestion weights. Role-identical dual-model parity is checked before reusing the two diagonal evaluations. The complete cohort, all delays and read controls are retained. Results are \pending. The cross-role systems were not jointly trained; coadaptation and interface distribution shift limit causal attribution even if a pattern appears.
+\subsection{Completed full-regime role intervention}
+Using saved 64-source and final 1,024-source weights, two new inference cells cross ingestion and query roles. Each source prefix is freshly encoded with the assigned ingestion weights. Exact dual-model parity passed before reusing both diagonal evaluations. All four cells cover the complete cohort, delays and read controls.
+
+\begin{table}[ht]
+\centering
+\caption{Reservoir role intervention at 300 s. Old/new refer to ingestion and query checkpoints, respectively.}
+\begin{tabular}{lrr}
+\toprule
+Ingestion / query & Correct / 77 & NLL \\
+\midrule
+Old / old & 56 & 0.684881 \\
+New / new & 55 & 0.693161 \\
+Old / new & 57 & 0.691295 \\
+New / old & 56 & 0.688984 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The primary old-versus-new ingestion difference with the new query checkpoint is $-0.001866$ NLL, 95\% interval $[-0.009541,+0.006201]$. Two correctness gains and no losses give exact paired $p=0.50$. At 180 s, both ingestion choices score 53/77 with the new query checkpoint and 58/77 with the old query checkpoint: swapping ingestion does not repair the correctness regression. The cross-role systems were not jointly trained; coadaptation and interface distribution shift prevent a causal exclusion of ingestion effects.
+
+\subsection{Completed timed-supervision pilot}
+The matched shared-model pilot retains the native128 control's 635 QAs and adds 181 weak timed-activity QAs on the same sources, including historical auxiliary labels for 88 groups. Initialization, Adam moments, source order and 32 updates are fixed; added answer tokens change compute and supervision weighting. A native first-update replay reproduces parameters, Adam and RNG exactly.
+
+At 300 s both readers answer the same 55/77 Reservoir questions correctly. Mixed-supervision NLL is 0.683650 versus 0.678257 for native supervision: difference $+0.005393$, 95\% interval $[+0.000154,+0.010506]$. There is no primary benefit; the 97.5\% interval crosses zero. The text-adjusted difference is $+0.000709$ with 95\% interval $[-0.006440,+0.008107]$, so specific historical-memory harm is not established. At 0/15/60/180/300 s, native correctness is 59/59/56/58/55 versus mixed 60/59/56/57/55, each out of 77. Neither this weak auxiliary recipe nor ingestion swapping justifies automatic training expansion. Independent CPU verification reproduces all 690 numeric checks across six cells exactly.
 
 \section{Main Results and Ablations}
-\noindent\textbf{Pending:} validated historical-supervision data; trained Reservoir baseline; learned writer; state-conditioning and utility-target ablations; current-scene retention; OVO/StreamingBench results; independent training seeds; latency and total-memory measurements. No existing diagnostic is substituted for these results.
+\noindent\textbf{Pending:} visually grounded historical-supervision validation; a successful learned-writer comparison against the trained Reservoir; state-conditioning and utility-target ablations; current-scene retention; OVO/StreamingBench results; independent training seeds; latency and total-memory measurements. The completed reader pilots above do not substitute for these results.
 
 \section{Limitations}
 The current cohort is reused, small and anchored to supplied target times. Its delayed-state questions do not establish broad event reasoning. Native endpoint QA is mixed weak supervision. The tested shared/frozen control covers only a short continuation; its lack of benefit does not settle all drift mechanisms. Training and inference use detached historical caches, so query-side QA gradients must not be described as full backpropagation through the complete video prefix. Official evaluation, common-origin contamination screening, and a validated novel method remain outstanding.
 
+\begingroup
+\raggedright
 \bibliographystyle{plain}
 \bibliography{references}
+\endgroup
 \end{document}
