@@ -87,3 +87,12 @@ def test_mixed_profile_preserves_original_source_schedule_and_keeps_native_parse
     bad[-1]['evidence_sampled_steps'] = []
     with pytest.raises(ValueError):
         mixed_training_sources(bad)
+
+
+def test_visual_review_speech_specific_captions_remain_quarantined():
+    source = record()
+    source['timed_annotations'][0]['annotation_text'] = 'The presenter continues his question about spending.'
+    source['timed_annotations'][1]['annotation_text'] = 'The person shows the room and mentions the cat door.'
+    rows, report = build_activity_aux([source], allow_weak_labels=True)
+    assert not rows
+    assert report['exclusions']['audio_meta_or_uncertainty_cue'] == 2

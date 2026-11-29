@@ -1,6 +1,6 @@
 # Matched historical-supervision pilot — protocol
 
-**Status: prepared, not launched or queued.** This is a reader-supervision experiment, not a test of the proposed learned utility writer.
+**Status at declaration: prepared.** The resource schedule was revised before any GPU stage: allow bounded-memory concurrency with the owned role evaluation. Learning, sources and evaluation comparisons remain fixed. This is a reader-supervision experiment, not a test of the proposed learned utility writer.
 
 ## Fixed comparison
 
@@ -15,7 +15,7 @@ The source objective remains the mean of per-question answer-token CE within eac
 1. Verify data/code/checkpoint hashes and source/QA identity. Inspect a fixed training-only caption/frame sample, retaining disagreements and weak provenance; do not relabel it as human-certified grounding.
 2. On A100, reproduce one original native-control four-source update through the new entry point, comparing query tensors, Adam state and RNG against the saved native control. No altered weight/cache identity is allowed to pass as reproduction.
 3. Validate one mixed-supervision update and checkpoint restore, finite answer CE/LoRA gradients, unchanged frozen parameters and state-fork isolation. Check native8-step packing parity with the actual free-text question path. No full-prefix-gradient claim.
-4. Wait until the owned role-intervention controller has completed and all four selected GPUs have adequate free memory. Do not stop unrelated jobs. A queued launcher must remain bounded, identify its own children and hold on non-resource failures.
+4. Permit concurrency with the known owned role evaluation only when all four selected GPUs have at least19GiB free in three snapshots. Bound each new training process's allocator to0.375 of its device (approximately15GiB). The previous measured two-backbone evaluation footprint is below19GiB/device and the existing single-backbone training allocation below12GiB; retain real first-update resource checks. Do not stop unrelated jobs. A launcher must remain bounded, identify its own children and hold on failures. Co-running times are not standalone throughput or a fair speed comparison with the earlier isolated control.
 
 ## Complete evaluation
 

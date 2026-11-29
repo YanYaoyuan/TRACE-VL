@@ -1,0 +1,32 @@
+{
+  "root": "/data/yyy/tracevl-runs/timed-supervision-pilot-20261129-002",
+  "pid": 3209933,
+  "launched_unix": 1795941636.7282948,
+  "config_id": "c5dbcb793fee75beafc0b272412b94b44646cff9be91a2ae3090146f94961293",
+  "training_started": false,
+  "stage": "concurrent_resource_admission_then_reproduction",
+  "new_train_sources": 128,
+  "native_QA": 635,
+  "mixed_QA": 816,
+  "sources_with_historical_aux": 88,
+  "gpu_ids": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "operational_code": {
+    "supervision_controller.py": "460f051828d6bfe7435f1972c0370cf31d694c6a0a7509245a0d3579a0b01ed2",
+    "supervision_eval_worker.py": "bc1df8b07252c0cfb40aafbdedaf4b119762ff607aea474897cda5eb72f12777",
+    "supervision_report.py": "8c40c4df5e796e6d4c32a70c7fd8d367b98a0b52d9364a5fc9d482a2c5885bfb",
+    "bounded_train.py": "c5244ac97941e40b649aaa6f5973678a070936121fb9091da4084d92ea75fd0e",
+    "paired_report.py": "5baead6d79b61b027a31314c70884c9ccdccbbc810a3914500bca20e1f95d7ae"
+  },
+  "source_code": {
+    "src/trace_vl/core_vlm/timed_supervision.py": "81e70dd2ed1ad6db31e1457e3eb12694b2c45c672bd1f35a14a4f4749382e804",
+    "src/trace_vl/core_vlm/train_endpoint_scale.py": "b868567847978081e2023c295a17389aed4b15295c0c45258d111d7157c9b4f7",
+    "scripts/prepare_timed_activity_aux.py": "b30123c26d39153d2748646c8fbe4a0c87a731c6a8d1b5e95a94367b770b4d10"
+  },
+  "scope": "Weak time-indexed activity-caption supervision pilot, no learned writer or verified grounding claim. Co-running timings are not standalone throughput.",
+  "outer_ceiling_seconds": 46800
+}

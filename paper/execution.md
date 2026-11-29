@@ -5,7 +5,7 @@ User direction on 29 November 2026: complete TRACE-VL independently; do not wait
 ## Running now
 
 1. Inference-only old64/final1024 role intervention, rooted at `/data/yyy/tracevl-runs/reader-role-intervention-3388f63-001`. CPU tests and the saved-result reducer are checked before full-source diagonal parity; only then are four A100 workers admitted for the two cross-role cells. Primary is 300s Reservoir NLL; no partial quality decisions. Original runs are immutable. Estimated full inference 2–3h after preparation, with a six-hour supervisor ceiling.
-2. Completed strict CPU audit and preparation of1,431 weak activity-caption auxiliary QAs,6,513 total mixed QAs across the unchanged1,024 sources.23 targeted A100 tests and Ruff passed. See `docs/complementary_memory/timed_activity_supervision_20261129.md`. Visual grounding remains unverified; the matched128-source supervision pilot is specified but not launched.
+2. Completed strict CPU audit, fixed eight-source visual inspection, revised speech-content filtering and preparation of1,395 weak activity-caption auxiliary QAs,6,477 total mixed QAs across the unchanged1,024 sources.658 A100 tests and full Ruff passed. See `docs/complementary_memory/timed_activity_supervision_20261129.md`. Visual grounding remains unverified; the matched128-source supervision pilot adds181 auxiliary QAs to635 native QAs with88 historically supervised sources. Bounded-memory concurrency with the owned role evaluation is permitted; native parameter/Adam/RNG reproduction precedes the mixed update and full continuation. Co-running timings are recorded separately.
 
 ## Mainline work
 

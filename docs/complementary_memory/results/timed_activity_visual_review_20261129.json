@@ -1,0 +1,11 @@
+{
+  "completed": true,
+  "reviewer": "Codex visual inspection of extracted training frames",
+  "sources": 8,
+  "image_sha256": "b57c8c1b6b85fff0b3dac8fa7fbd874064b7626b3d4232ce0b2d261581673492",
+  "broad_visual_support": 4,
+  "partial_or_mixed": 3,
+  "speech_specific_not_visually_supported": 1,
+  "action": "Expanded speech-content filtering in v2; retained uncertainty and all original artifacts.",
+  "corpus_grounding_verified": false
+}

@@ -1,0 +1,78 @@
+{
+  "completed": true,
+  "A100_tests_passed": 658,
+  "A100_tests_skipped": 3,
+  "all_Ruff_passed": true,
+  "checks": {
+    "status": "completed",
+    "workers": {
+      "tests": {
+        "pid": 3194924,
+        "gpu_ids": [],
+        "started_unix": 1795941120.5265536,
+        "exit_code": 0,
+        "completed_unix": 1795941242.0992386,
+        "wall_seconds": 121.57268500328064
+      },
+      "lint": {
+        "pid": 3194925,
+        "gpu_ids": [],
+        "started_unix": 1795941120.5273008,
+        "exit_code": 0,
+        "completed_unix": 1795941120.728001,
+        "wall_seconds": 0.2007002830505371
+      }
+    },
+    "started_unix": 1795941120.5260215,
+    "finished_unix": 1795941242.101333,
+    "elapsed_seconds": 121.57531200349331
+  },
+  "data_receipt": {
+    "completed": true,
+    "native_sources": 1024,
+    "native_QA": 5082,
+    "candidate_auxiliary_QA": 1395,
+    "accepted_auxiliary_QA": 1395,
+    "mixed_QA": 6477,
+    "rejected_auxiliary_QA": 0,
+    "candidate_summary": {
+      "input_sources": 1024,
+      "sources_with_aux": 690,
+      "sources_with_historical_aux": 663,
+      "derived_QA": 1395,
+      "by_age_bin": {
+        "history_60_180": 315,
+        "history_180_300": 338,
+        "history_ge300": 603,
+        "current_0_8": 139
+      },
+      "exclusions": {
+        "audio_meta_or_uncertainty_cue": 2420,
+        "duration_outside_2_30s": 4551,
+        "gap_outside_declared_bins": 397,
+        "caption_length_or_type": 2
+      },
+      "seed": "TRACEVL_TIMED_ACTIVITY_AUX_V1_20261129",
+      "filter_version": "v2_visual_review8",
+      "maximum_QA_per_source": 4,
+      "selection_uses_model_scores": false,
+      "memory_necessity_verified": false,
+      "visual_grounding_verified": false,
+      "scope": "Time-indexed weak caption auxiliary supervision; not official or verified historical QA."
+    },
+    "model_tokenizer": "/data/yyy/tracevl-data/core-pool-probe-2efc7cc/model",
+    "source_ids_and_native_control_unchanged": true,
+    "all_aux_has_sampled_evidence_block": true,
+    "manifest_sha256": "786ff307826b67b1a447c128150cb2d2b64105dff349f01f69b79257cdc6bef3",
+    "native_control_sha256": "4429de41c80f3f6579b9af34983db03300d73aab9395d3d1107473355027cddc",
+    "auxiliary_sha256": "dbad326287f6e230203499ac26e5c988abb947c6194570e98ee39faaf16e21f7",
+    "annotations_sha256": "c05bce8ae8f3129c641e3ab66b2678b06e834f614efb25abca9e9d01d5a0ea4a",
+    "module_sha256": "81e70dd2ed1ad6db31e1457e3eb12694b2c45c672bd1f35a14a4f4749382e804",
+    "script_sha256": "b30123c26d39153d2748646c8fbe4a0c87a731c6a8d1b5e95a94367b770b4d10",
+    "media_root": "/data/yyy/tracevl-runs/reader-scale1024-data-20261127-001/videos",
+    "training_started": false,
+    "official_benchmark": false,
+    "scope": "Weak time-indexed activity caption auxiliary; grounding and memory necessity are unverified."
+  },
+  "local_test_or_model_execution": false
+}

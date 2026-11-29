@@ -12,7 +12,9 @@ from collections import Counter
 
 AUDIO_OR_META = re.compile(
     r'\b(talk(?:s|ing)?|said|says?|speak(?:s|ing)?|explain(?:s|ing)?|discuss(?:es|ing)?|'
-    r'introduc\w*|narrat\w*|welcom\w*|topic|music|song|audio|voice|sound|'
+    r'introduc\w*|narrat\w*|welcom\w*|question(?:s|ing)?|answer(?:s|ing)?|'
+    r'mention(?:s|ing)?|advocat\w*|argu\w*|respond\w*|points? out|pointing out|'
+    r'topic|music|song|audio|voice|sound|'
     r'subscribe|credits|outro|intro|logo|title|apparently|possibly|probably)\b', re.I)
 BINS = (('current_0_8', 0., 8.), ('history_60_180', 60., 180.),
         ('history_180_300', 180., 300.), ('history_ge300', 300., math.inf))
@@ -117,7 +119,8 @@ def build_activity_aux(records, *, allow_weak_labels=False, seed='TRACEVL_TIMED_
     return rows, {'input_sources': len(source_ids), 'sources_with_aux': len(with_aux),
                   'sources_with_historical_aux': len(with_history), 'derived_QA': len(rows),
                   'by_age_bin': dict(Counter(row['age_bin'] for row in rows)), 'exclusions': dict(exclusions),
-                  'seed': seed, 'maximum_QA_per_source': len(BINS), 'selection_uses_model_scores': False,
+                  'seed': seed, 'filter_version': 'v2_visual_review8',
+                  'maximum_QA_per_source': len(BINS), 'selection_uses_model_scores': False,
                   'memory_necessity_verified': False, 'visual_grounding_verified': False,
                   'scope': 'Time-indexed weak caption auxiliary supervision; not official or verified historical QA.'}
 
