@@ -1,0 +1,41 @@
+{
+  "completed": true,
+  "scope": "Native four-source update validity, not mixed-supervision quality",
+  "proof": {
+    "passed": true,
+    "parameters_Adam_RNG_exact": true,
+    "checkpoint": {
+      "run": "4482aa2210569bc44f5687eb6d28f8e482b3dc9fc4c4617bf30ec7c3028cea10",
+      "update": 1,
+      "adapter_sha256": "252d4b4082a55e7d1d98b879944f667f86316a9aa5ab0a4bc533899f252bf2f4",
+      "files": {
+        "training.pt": "3ae6afcb58e84951cb4dadf10f4522e3ef8cc07fdd4ea8b6f2a2a5722a8e7c9d",
+        "adapter/adapter_config.json": "8f53504afdf85b14b3389c388db510a57a687ac985ffe84dd50723e28518b7ec",
+        "adapter/adapter_model.safetensors": "336582a808513c9563be2cbdd1aac158cb091ce3dd92202c5ab03c39279f4e76",
+        "adapter/README.md": "8602c3e9443ede4dafba595e0b9c7bbd6bcf97fba87d9489bca799d3b68d5b91"
+      }
+    }
+  },
+  "job": {
+    "status": "completed",
+    "workers": {
+      "native-reproduction": {
+        "pid": 3210081,
+        "gpu_ids": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "started_unix": 1795941648.2171974,
+        "exit_code": 0,
+        "completed_unix": 1795941833.0647922,
+        "wall_seconds": 184.8475947380066
+      }
+    },
+    "started_unix": 1795941648.2165914,
+    "finished_unix": 1795941833.0652814,
+    "elapsed_seconds": 184.84869096428156
+  },
+  "mixed_training_stage_at_capture": "mixed_first_update"
+}
