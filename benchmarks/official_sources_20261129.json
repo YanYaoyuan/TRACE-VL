@@ -1,7 +1,7 @@
 {
   "checked_on": "2026-11-29",
   "source_revisions_pinned": true,
-  "adapter_implementation_status": "pending",
+  "adapter_implementation_status": "OVO_prompt_result_CPU_verified_stream_generation_pending",
   "official_model_scores_produced": false,
   "annotation_revisions_pinned": false,
   "sources": {
@@ -10,10 +10,12 @@
       "commit": "c34093f9a072d93f9e1c6b923446dfba71f4528e",
       "files": {
         "utils/OVOBench.py": "958b5a60edf3af4b4bc709a312ef605faa85f2b3",
-        "constant.py": "b9a03ca03b7e94a93b6fc8173e5b20a9638dbfc1"
+        "constant.py": "b9a03ca03b7e94a93b6fc8173e5b20a9638dbfc1",
+        "utils/OVOBenchScore.py": "bc40620f343c27d7880c5831d4587b6c4c84c1ba"
       },
       "contract": "Use upstream task prompts and result/scoring layout. MC backward/realtime and forward REC/SSR/CRR require separate response handling. The current upstream online class is a placeholder; persistent causal-stream behavior remains our implementation responsibility.",
-      "official_overall_requires": "All required task categories under the declared pinned scoring protocol; MC-only scores are partial."
+      "official_overall_requires": "All required task categories under the declared pinned scoring protocol; MC-only scores are partial.",
+      "annotation_blob_metadata_only": "72a84caa67e077f381434bbc811fc96b445c51be"
     },
     "StreamingBench": {
       "repository": "THUNLP-MT/StreamingBench",
@@ -34,5 +36,14 @@
     "Implement model generation and context lifecycle adapters",
     "Validate causal input and output compatibility on permitted smoke inputs",
     "Run fixed baseline configurations and final frozen method under the selected protocol"
-  ]
+  ],
+  "development_population": {
+    "dataset": "OVO",
+    "questions": 674,
+    "videos": 260,
+    "tasks": 9,
+    "manifest_sha256": "5f196abfa6f1515f16924f96ce63434fca98009886bce63e25b60099a5ac6c54",
+    "scope": "previously filtered development subset; not official overall",
+    "all_media_available": true
+  }
 }

@@ -10,11 +10,14 @@ User direction on 29 November 2026: complete TRACE-VL independently; do not wait
 
 ## Mainline work
 
-1. Review representative activity intervals against actual sampled video frames. Derive causal historical QA only when the chosen question/answer is justified; otherwise retain a weak annotation status. Measure text/recent/evidence dependence on a source-separated development set fixed before model scoring.
-2. Pin official OVO/StreamingBench code, data, causal input and scoring contracts. Implement adapters and validate them on permitted development/synthetic inputs. Reuse the existing OVO development/final division. Evaluate fixed baselines without using the final partition for architecture tuning.
-3. Train a Reservoir reader with explicit historical supervision and current-scene QA. Isolate the supervision change from the memory mechanism. Use measured throughput to freeze the training budget before a larger run.
-4. Establish candidate teacher-utility headroom and a question-blind held-out ranking probe. Future answers may produce labels, but write-time features must be causal. Compare state-agnostic utility, recency and drift. Full-cache leave-one-out utility is contextual, not an additive optimal subset oracle.
-5. Test the actual learned memory change against the same trained Reservoir. Confirm that state conditioning adds value and that recent perception and total resource costs are acceptable. Only validated candidates proceed to replication, official results and paper claims.
+The immediate deliverable is a public-task baseline comparison, not another pass over the anchored77-source diagnostic. A model improvement and usable benchmark results remain missing; reproducibility work alone does not fill that gap.
+
+1. Finish the causal-stream generation adapter and evaluate original4B, Plain LoRA and the fixed64-source Reservoir checkpoint on the existing OVO development population. It has674 questions,260 available videos and all9 MC tasks; it is a previously filtered development subset, not the full official benchmark. Use identical prompts, observations and generation settings. Keep raw generated text, upstream scoring and strict scoring; never substitute constrained letter logits for official generation. Report context/resource differences explicitly. Final labels remain reserved.
+2. Extend the pinned protocol to full OVO task coverage and StreamingBench. Check annotation revisions, actual training/media overlap and benchmark context lifecycles before claiming official scores. Do not turn a nine-task MC subset into an overall OVO result.
+3. Implement one memory-method candidate after a bounded causal utility-label/ranking probe establishes usable headroom. Future answers may produce labels, but write-time features must be causal. Compare state-agnostic utility, recency and drift. Full-cache leave-one-out utility is contextual, not an additive optimal subset oracle. A modest reproducible gain under a fair budget is useful; no qualitative-breakthrough threshold is imposed.
+4. Train and test that actual memory change against the same trained Reservoir, with independent source separation and current-scene retention. Replication and wider training follow measured benefit. The failed weak-caption recipe is not scheduled for expansion.
+
+OVO prompt/result integration is implemented in `core_vlm/official_ovo.py`. Five A100 CPU tests and targeted Ruff passed, including exact pinned-template and actual upstream-scorer compatibility. The streaming generation bridge and baseline GPU runs are still pending; these integration checks are not model results.
 
 ## Manuscript delivery
 
