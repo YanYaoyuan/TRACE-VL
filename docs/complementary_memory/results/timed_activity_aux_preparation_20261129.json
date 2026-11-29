@@ -1,0 +1,46 @@
+{
+  "completed": true,
+  "native_sources": 1024,
+  "native_QA": 5082,
+  "candidate_auxiliary_QA": 1431,
+  "accepted_auxiliary_QA": 1431,
+  "mixed_QA": 6513,
+  "rejected_auxiliary_QA": 0,
+  "candidate_summary": {
+    "input_sources": 1024,
+    "sources_with_aux": 705,
+    "sources_with_historical_aux": 681,
+    "derived_QA": 1431,
+    "by_age_bin": {
+      "history_60_180": 322,
+      "history_180_300": 346,
+      "history_ge300": 619,
+      "current_0_8": 144
+    },
+    "exclusions": {
+      "audio_meta_or_uncertainty_cue": 2197,
+      "duration_outside_2_30s": 4551,
+      "gap_outside_declared_bins": 421,
+      "caption_length_or_type": 2
+    },
+    "seed": "TRACEVL_TIMED_ACTIVITY_AUX_V1_20261129",
+    "maximum_QA_per_source": 4,
+    "selection_uses_model_scores": false,
+    "memory_necessity_verified": false,
+    "visual_grounding_verified": false,
+    "scope": "Time-indexedweak caption auxiliary supervision; not official or verified historical QA."
+  },
+  "model_tokenizer": "/data/yyy/tracevl-data/core-pool-probe-2efc7cc/model",
+  "source_ids_and_native_control_unchanged": true,
+  "all_aux_has_sampled_evidence_block": true,
+  "manifest_sha256": "49821a8ddf1c022a692d5e521e414a6066b3261400c1872ecbb8f054c9122a22",
+  "native_control_sha256": "4429de41c80f3f6579b9af34983db03300d73aab9395d3d1107473355027cddc",
+  "auxiliary_sha256": "c468aa2ec23f9cf6bd1b3a7b31e95f885bb68d76edacfeb860b4d789cabfa62d",
+  "annotations_sha256": "c05bce8ae8f3129c641e3ab66b2678b06e834f614efb25abca9e9d01d5a0ea4a",
+  "module_sha256": "ef999e4387a10561ddc9a64b3c2705e60de94b14f2ce9628f68d55170160aed7",
+  "script_sha256": "b30123c26d39153d2748646c8fbe4a0c87a731c6a8d1b5e95a94367b770b4d10",
+  "media_root": "/data/yyy/tracevl-runs/reader-scale1024-data-20261127-001/videos",
+  "training_started": false,
+  "official_benchmark": false,
+  "scope": "Weak time-indexed activity caption auxiliary; grounding and memory necessity are unverified."
+}

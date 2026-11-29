@@ -21,6 +21,7 @@ from trace_vl.v3.run_io import atomic_text, ensure_run_manifest
 from .control import checkpoint_identity
 from .data import sha256
 from .endpoint_reader import EndpointReaderEpisode
+from .timed_supervision import mixed_training_sources
 from .train import checked_checkpoint, latest_checkpoint, restore_checkpoint, save_checkpoint, tensor_digest
 from .train_endpoint_reader import source_observations, training_sources
 
@@ -75,15 +76,33 @@ def run(args):
     if sha256(manifest) != args.manifest_sha256:
         raise ValueError('expanded training manifest changed')
     rows = [json.loads(line) for line in manifest.read_text().splitlines()]
-    sources = training_sources(rows)
+    profile = getattr(args, 'supervision_profile', 'native')
+    if profile not in ('native', 'timed_activity_aux'):
+        raise ValueError('unknown supervision profile')
+    sources = training_sources(rows) if profile == 'native' else mixed_training_sources(rows)
     if len(sources) != args.expected_sources:
         raise ValueError('declared training source count differs')
-    if args.expected_sources == 1024:
+    prepared = None
+    if args.expected_sources == 1024 or profile == 'timed_activity_aux':
         if any(r['split'] != 'candidate_train_scale' for r in rows):
             raise ValueError('expanded run accepts the new training partition only')
         prepared = json.loads((manifest.parent / 'report.json').read_text())
         if not prepared['completed'] or prepared['manifest_sha256'] != args.manifest_sha256:
             raise ValueError('expanded data qualification is incomplete')
+        if profile == 'timed_activity_aux' and (
+                prepared.get('native_sources') != len(sources)
+                or prepared.get('source_ids_and_native_control_unchanged') is not True
+                or prepared.get('all_aux_has_sampled_evidence_block') is not True
+                or prepared.get('native_control_sha256') !=
+                '4429de41c80f3f6579b9af34983db03300d73aab9395d3d1107473355027cddc'
+                or prepared.get('module_sha256') != sha256(Path(__file__).with_name('timed_supervision.py'))
+                or not prepared.get('accepted_auxiliary_QA')):
+            raise ValueError('mixed supervision qualification/provenance is incomplete')
+        if profile == 'timed_activity_aux':
+            native_control = manifest.parent / 'native-control.private.jsonl'
+            if (sha256(native_control) != prepared['native_control_sha256']
+                    or not manifest.read_bytes().startswith(native_control.read_bytes())):
+                raise ValueError('mixed data must preserve the exact original native control')
     batches = source_batches(sources, world)
     if args.stage_updates:
         if not 1 <= args.stage_updates <= len(batches):
@@ -103,7 +122,9 @@ def run(args):
             raise ValueError('local base model identity changed')
         for records in sources:
             record = records[0]
-            if (not Path(record['video']).resolve().is_relative_to(manifest.parent.resolve() / 'videos')
+            media_root = (Path(prepared['media_root']).resolve() if profile == 'timed_activity_aux'
+                          else manifest.parent.resolve() / 'videos')
+            if (not Path(record['video']).resolve().is_relative_to(media_root)
                     or sha256(record['video']) != record['video_sha256']):
                 raise ValueError('training video path or bytes changed')
             if 'metadata' in record and sha256(record['metadata']) != record['metadata_sha256']:
@@ -126,6 +147,11 @@ def run(args):
                          ('train_endpoint_scale.py', 'train_endpoint_reader.py', 'endpoint_reader.py',
                           'train.py', 'native.py', 'data.py')}, 'torch': str(torch.__version__),
                 'transformers': transformers.__version__}
+    if profile == 'timed_activity_aux':
+        identity.update(protocol='timed-activity-aux-scale-v1', supervision_profile=profile,
+                        weak_time_indexed_auxiliary=True, visual_grounding_verified=False,
+                        data_receipt_sha256=sha256(manifest.parent / 'report.json'))
+        identity['code']['timed_supervision.py'] = sha256(Path(__file__).with_name('timed_supervision.py'))
     identity['id'] = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
     ensure_run_manifest(out / 'run.json', identity)
     previous = latest_checkpoint(out, identity['id']) if rank == 0 else None
@@ -242,6 +268,8 @@ def main():
                    help='fixed first N updates of the full source schedule;0 means all')
     p.add_argument('--frozen-ingest', action='store_true',
                    help='separate frozen64-source ingestion backbone; train question/answer LoRA only')
+    p.add_argument('--supervision-profile', choices=('native', 'timed_activity_aux'), default='native',
+                   help='explicit mixed weak timed-activity auxiliary profile; native validation remains strict')
     run(p.parse_args())
 
 

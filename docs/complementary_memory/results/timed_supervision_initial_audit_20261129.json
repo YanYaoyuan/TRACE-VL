@@ -1,0 +1,35 @@
+{
+  "completed": true,
+  "training_sources": 1024,
+  "training_groups": 1024,
+  "shards_projected": 178,
+  "counts": {
+    "raw_activities": 13954,
+    "valid_activities": 11936,
+    "activities_gap_ge_8": 11353,
+    "activities_gap_ge_60": 10231,
+    "activities_gap_ge_180": 8209,
+    "activities_gap_ge_300": 5842,
+    "raw_props": 14292,
+    "valid_props": 11966,
+    "props_gap_ge_8": 11208,
+    "props_gap_ge_60": 10130,
+    "props_gap_ge_180": 8197,
+    "props_gap_ge_300": 5921
+  },
+  "invalid_annotations": 4344,
+  "sources_with_old_activities": {
+    "8": 940,
+    "60": 926,
+    "180": 919,
+    "300": 905
+  },
+  "artifact_sha256": "e40cffd5ebdb16994ae1439deab525da9b038c8f7f884a66c8cc2284a56589f9",
+  "seconds": 2.39793788921088,
+  "model_calls": 0,
+  "training_started": false,
+  "derived_QA_created": false,
+  "dev_or_test_rows_converted": false,
+  "scope": "Timed training annotations are candidate weak supervision, not verified evidence or memory-dependent QA.",
+  "qualification_note": "Initial scanner allowed up to1ms endpoint tolerance. A downstream strict check refused at least one activity interval; this report is superseded for candidate preparation by the strict no-future audit002."
+}

@@ -1,0 +1,34 @@
+{
+  "completed": true,
+  "training_sources": 1024,
+  "training_groups": 1024,
+  "shards_projected": 178,
+  "counts": {
+    "raw_activities": 13954,
+    "valid_activities": 11935,
+    "activities_gap_ge_8": 11353,
+    "activities_gap_ge_60": 10231,
+    "activities_gap_ge_180": 8209,
+    "activities_gap_ge_300": 5842,
+    "raw_props": 14292,
+    "valid_props": 11965,
+    "props_gap_ge_8": 11208,
+    "props_gap_ge_60": 10130,
+    "props_gap_ge_180": 8197,
+    "props_gap_ge_300": 5921
+  },
+  "invalid_annotations": 4346,
+  "sources_with_old_activities": {
+    "8": 940,
+    "60": 926,
+    "180": 919,
+    "300": 905
+  },
+  "artifact_sha256": "c05bce8ae8f3129c641e3ab66b2678b06e834f614efb25abca9e9d01d5a0ea4a",
+  "seconds": 2.380198437720537,
+  "model_calls": 0,
+  "training_started": false,
+  "derived_QA_created": false,
+  "dev_or_test_rows_converted": false,
+  "scope": "Timed training annotations are candidate weak supervision, not verified evidence or memory-dependent QA."
+}

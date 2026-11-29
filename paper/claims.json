@@ -1,0 +1,34 @@
+{
+  "as_of": "2026-11-29",
+  "manuscript_status": "working_draft_not_submission_ready",
+  "claims": [
+    {
+      "claim": "128-source frozen ingestion improves historical memory",
+      "status": "not_supported_in_tested_pilot",
+      "evidence": "docs/complementary_memory/frozen_ingest_results_20261129.md",
+      "limit": "The pilot does not reproduce the late full1024 regression or establish population equivalence."
+    },
+    {
+      "claim": "More native endpoint-QA training improves the 300s Reservoir primary",
+      "status": "not_established",
+      "evidence": "docs/complementary_memory/results/reader_scale1024_development_20261128.json",
+      "limit": "Same-policy NLL difference +0.008281; interval crosses zero; batch schedule also changed from initial pilot."
+    },
+    {
+      "claim": "Timed activity annotations provide verified historical QA",
+      "status": "weak_auxiliary_data_prepared_grounding_unverified",
+      "evidence": "docs/complementary_memory/timed_activity_supervision_20261129.md",
+      "limit": "Timestamp validity and old-evidence availability do not certify grounding or memory necessity."
+    },
+    {
+      "claim": "A question-blind state-conditional utility writer improves video understanding",
+      "status": "proposed_not_implemented_or_validated",
+      "limit": "Requires label-oracle headroom, causal feature audit, state-agnostic/drift controls, matched training and external evaluation."
+    },
+    {
+      "claim": "TRACE-VL improves official benchmark scores",
+      "status": "pending_official_evaluation",
+      "limit": "Reused 77-source development diagnostics are not official benchmark scores."
+    }
+  ]
+}

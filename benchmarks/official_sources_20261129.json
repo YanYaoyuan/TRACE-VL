@@ -1,0 +1,38 @@
+{
+  "checked_on": "2026-11-29",
+  "source_revisions_pinned": true,
+  "adapter_implementation_status": "pending",
+  "official_model_scores_produced": false,
+  "annotation_revisions_pinned": false,
+  "sources": {
+    "OVO-Bench": {
+      "repository": "JoeLeelyf/OVO-Bench",
+      "commit": "c34093f9a072d93f9e1c6b923446dfba71f4528e",
+      "files": {
+        "utils/OVOBench.py": "958b5a60edf3af4b4bc709a312ef605faa85f2b3",
+        "constant.py": "b9a03ca03b7e94a93b6fc8173e5b20a9638dbfc1"
+      },
+      "contract": "Use upstream task prompts and result/scoring layout. MC backward/realtime and forward REC/SSR/CRR require separate response handling. The current upstream online class is a placeholder; persistent causal-stream behavior remains our implementation responsibility.",
+      "official_overall_requires": "All required task categories under the declared pinned scoring protocol; MC-only scores are partial."
+    },
+    "StreamingBench": {
+      "repository": "THUNLP-MT/StreamingBench",
+      "commit": "89299232c4cc1cc3721951173c5f107b48cf6877",
+      "files": {
+        "README.md": "e0690ee0a89d557e73560f109c6f78854a98a4fb",
+        "docs/model_guide.md": "d9cc693c896c66c1b7c3272bd69bbb5a74ce48d8",
+        "src/eval.py": "05d6bccf1d47e52d4955aac83f4361cb521cba15",
+        "src/model/modelclass.py": "0311b1d66fa2e10790aa80258121eaaba85fcdda"
+      },
+      "contract": "Implement the upstream model wrapper and preserve benchmark-specific input/prompt/result handling. Main 60s context and full context are separate settings. Reset all carried state at the start of a bounded-context window.",
+      "official_overall_requires": "Declared coverage and modalities; visual-only partial results cannot stand in for omni/proactive overall scores."
+    }
+  },
+  "remaining": [
+    "Pin scoring/annotation files without reading final labels for development",
+    "Complete known-source and media overlap audit against actual training videos",
+    "Implement model generation and context lifecycle adapters",
+    "Validate causal input and output compatibility on permitted smoke inputs",
+    "Run fixed baseline configurations and final frozen method under the selected protocol"
+  ]
+}

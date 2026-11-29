@@ -1,0 +1,111 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref}
+\newcommand{\pending}{\textit{Pending}}
+\newcommand{\method}{TRACE-VL}
+\title{TRACE-VL: Learning to Preserve Historical Evidence\\for Streaming Video Understanding}
+\author{Anonymous working draft}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+
+\noindent\textbf{Draft status.} The title describes the research objective. The proposed learned writer is not yet validated. Completed development diagnostics are reported explicitly; method improvements and official benchmark results remain pending.
+
+\begin{abstract}
+Streaming video models must retain useful past observations while continuing to perceive the current scene under a fixed memory budget. Hybrid language backbones maintain both recurrent states and attention caches, making visual novelty an incomplete definition of what to preserve. We investigate whether memory can instead be trained to preserve answer-relevant evidence that complements the carried state. The candidate approach learns a question-blind write score from counterfactual answer-loss supervision and adapts the answer reader using explicitly timed historical evidence. Existing controlled experiments establish that retaining historical visual values can help delayed state recall, but increasing native endpoint-QA training or freezing the ingestion adapter has not established an additional historical-memory improvement. These observations motivate the supervision and matched comparisons specified here. The final method evaluation, external benchmark results, and replication are pending; this abstract will be rewritten around the completed model and results.
+\end{abstract}
+
+\section{Introduction}
+An online video model observes a stream incrementally and answers questions using only the available prefix. A small recent window provides clear current-scene information but can omit earlier evidence. Conversely, indiscriminate history may add irrelevant context and consume memory. The central design problem is which observations to retain before the future question is known, and how to train the model to use them.
+
+Hybrid backbones add a second source of history: recurrent linear-attention states coexist with growing full-attention key--value caches. The existence of both memories does not establish that an explicit cache adds information beyond the recurrent state, nor that a novelty score selects the most useful entries. We therefore separate three questions: whether history is useful, whether a retention signal predicts its answer value, and whether training the resulting model improves video understanding under a matched budget.
+
+The intended contribution is a trained evidence-preserving memory mechanism with a matched trained Reservoir control. It is not established by the current development results. We do not claim novelty for query-conditioned retrieval, keeping recent frames visible, or using recurrent-state drift. Those ingredients have close precedents. The final contribution list will depend on the learned writer, its state-conditioning ablation, and external evaluation.
+
+\section{Related Work}
+WAT separates query-independent visual memory construction from query-triggered retrieval and trains retrieval alignment~\cite{wat}. SelectStream coordinates writing, consolidation and query-conditioned latent evidence allocation~\cite{selectstream}. These methods make retrieval alone an insufficient contribution for this work.
+
+DeltaS uses normalized recurrent-state drift as a question-blind, training-free cache-retention signal~\cite{deltas}. Our candidate differs in its proposed supervision target: incremental answer value conditional on the carried state, rather than the size of its update. This is a proposed distinction, not proof that the target is new or learnable. Spool targets efficient bounded-window inference for hybrid models~\cite{spool}; its window-maintenance objective differs from retaining evidence beyond the recent window. A complete nearest-method and implementation comparison remains required before a novelty claim.
+
+\section{Problem and Candidate Method}
+\subsection{Causal streaming contract}
+Let $x_{1:t}$ be the video prefix available at query time $t$. The model maintains recurrent state $S_t$, a recent visual region $R_t$, and a bounded historical attention memory $M_t$. Future frames, questions and reference answers cannot affect online writes. Each answer uses a disposable fork of the streaming state; the question and generated response do not modify subsequent ingestion.
+
+The current implementation samples two frames per second and processes two-frame blocks. The main development control retains eight recent blocks and at most 32 historical blocks. We record actual KV tokens, recurrent/conv state bytes, model allocations and query-fork memory; a fixed number of visual blocks is not a claim of equal total resource usage.
+
+\subsection{Counterfactual utility target: proposed}
+For an available training question $q$ with answer $a$, consider an entry $v\in M_t$. Define its local, state-conditional utility as
+\begin{equation}
+U_t(v;q,a)=\ell(a\mid q,S_t,R_t,M_t\setminus\{v\})
+             -\ell(a\mid q,S_t,R_t,M_t).
+\end{equation}
+This is a read-time intervention with the other cached entries and recurrent state held fixed. It is not the effect of removing $v$ from the original stream. Entries may be redundant or complementary, so individual utilities need not be additive and ranking them does not yield a strict oracle subset.
+
+The proposed student predicts expected future utility from the candidate entry and state information available at the actual write/eviction boundary. Future questions and answers are teacher-only supervision. Features from a later query-time state must not be supplied to an earlier write decision. Separate questions and source groups are needed for label construction, validation and final scoring. Online rollout is required after a probe learns to rank labels; an offline ranking result alone is insufficient.
+
+\subsection{Historical-evidence supervision}
+Native FineVideo endpoint questions provide question--answer text without per-question evidence intervals. Their valid query point is the real video endpoint; moving these questions to earlier arbitrary cutoffs can invalidate their labels. The dataset also contains timed activity and object annotations. We are auditing these on the already selected training sources to build historical-supervision candidates with explicit evidence intervals and provenance. Timestamp validity alone does not establish visual grounding or memory necessity.
+
+The prepared training corpus preserves all 1,024 sources and 5,082 native QAs, adding 1,431 time-indexed activity-caption auxiliary questions. These include 144 recent, 322 60--180 s, 346 180--300 s and 619 at-least-300 s examples. All auxiliary intervals contain a complete actual sampled two-frame block; visual grounding and memory necessity remain unverified. Training distinguishes historical questions, current-scene questions, and native weak endpoint QA. Recent-only, text-only, privileged evidence and bounded-history controls will measure the supervision's dependence on old visual content. Evaluation cohorts will be fixed before scoring; model success will not be used to select their questions.
+
+\subsection{Training and matched controls}
+The next method comparison must use the same backbone, initialization, source order, training examples, update schedule, answer supervision and selected resource constraint. A trained Reservoir reader is the principal attribution control. A state-agnostic utility predictor and a drift-based writer are needed to determine whether state conditioning itself helps. Parameter count, tokens, compute and elapsed time will be reported separately when they cannot all be matched.
+
+\section{Experimental Protocol}
+\subsection{Development diagnostics}
+The existing reused cohort contains 77 source cases and five delays (0, 15, 60, 180 and 300 seconds), giving 385 questions. Questions describe a past target time. These diagnostics test anchored state recall and cannot establish unrestricted event retrieval or official benchmark performance. We use option-normalized gold-answer NLL and co-report accuracy. The newer paired analyses preserve a source-weighted estimator and bootstrap 73 exact-video-byte clusters with 10,000 draws and seed 7. Byte clustering does not certify common-origin independence.
+
+\subsection{External evaluation}
+OVO-Bench~\cite{ovo} and StreamingBench~\cite{streamingbench} are the planned public evaluations. Upstream annotation, input and scoring revisions must be pinned. OVO task categories and StreamingBench context settings will be reported separately; unsupported modalities or missing tasks will not be silently removed from an overall score. Original baseline weights, trained Reservoir and the final method must share the declared comparison protocol. Official final data will not serve as repeated training or architecture selection feedback.
+
+\section{Completed Observations}
+These observations constrain the next model design. They are not a successful learned-method result.
+
+\subsection{More native endpoint training}
+A 64-source Reservoir adapter was continued on 1,024 new FineVideo groups with 5,082 native endpoint QAs. The continuation used four-source synchronous updates; the initial pilot used a different source batch schedule. This is therefore not a pure sample-count ablation.
+
+\begin{table}[ht]
+\centering
+\caption{Same Reservoir read policy at 300 s on the reused development cohort. Lower NLL is better.}
+\begin{tabular}{lrr}
+\toprule
+Reader checkpoint & Correct / 77 & NLL \\
+\midrule
+64-source initialization & 56 & 0.684881 \\
+After 1,024 new sources & 55 & 0.693161 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The continued-minus-initial NLL difference is $+0.008281$, with 95\% interval $[-0.021008,+0.033832]$. This does not establish an improvement or a population-equivalence result. At 180 s, correctness drops from 58/77 to 53/77, an exploratory endpoint that motivated the role intervention below. Recent-window improvements must not be presented as evidence of better historical memory.
+
+\subsection{Matched frozen-ingestion control}
+The shared and frozen-ingestion arms each use 128 new training sources, 635 endpoint QAs, the same initial adapter and Adam moments, source order and 32 four-source updates. In the frozen arm, a separate immutable ingestion backbone constructs the visual prefix while the query adapter is trained. Evaluation uses that actual dual-backbone architecture.
+
+\begin{table}[ht]
+\centering
+\caption{Completed matched 128-source pilot at 300 s. Memory is observed peak allocated training memory per rank.}
+\begin{tabular}{lrrr}
+\toprule
+Architecture & Correct / 77 & NLL & Memory (GiB) \\
+\midrule
+Shared ingestion/query & 55 & 0.678257 & 10.57 \\
+Frozen ingestion & 55 & 0.678929 & 19.14 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Frozen-minus-shared NLL is $+0.000671$, with 95\% interval $[-0.003459,+0.005215]$. The same 55 answers are correct in both arms; the degenerate empirical accuracy interval must not be interpreted as population equivalence. The frozen implementation adds approximately 81\% peak training allocation. Its shared arm scores 58/77 at 180 s and does not recreate the full-1,024 regime's regression. This small null pilot therefore does not exclude a later-stage ingestion effect.
+
+\subsection{Full-regime role intervention: running}
+Using saved 64-source and final 1,024-source weights, two new inference cells cross ingestion and query roles. Each source prefix is freshly encoded with the assigned ingestion weights. Role-identical dual-model parity is checked before reusing the two diagonal evaluations. The complete cohort, all delays and read controls are retained. Results are \pending. The cross-role systems were not jointly trained; coadaptation and interface distribution shift limit causal attribution even if a pattern appears.
+
+\section{Main Results and Ablations}
+\noindent\textbf{Pending:} validated historical-supervision data; trained Reservoir baseline; learned writer; state-conditioning and utility-target ablations; current-scene retention; OVO/StreamingBench results; independent training seeds; latency and total-memory measurements. No existing diagnostic is substituted for these results.
+
+\section{Limitations}
+The current cohort is reused, small and anchored to supplied target times. Its delayed-state questions do not establish broad event reasoning. Native endpoint QA is mixed weak supervision. The tested shared/frozen control covers only a short continuation; its lack of benefit does not settle all drift mechanisms. Training and inference use detached historical caches, so query-side QA gradients must not be described as full backpropagation through the complete video prefix. Official evaluation, common-origin contamination screening, and a validated novel method remain outstanding.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
