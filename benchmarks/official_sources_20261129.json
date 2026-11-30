@@ -50,7 +50,7 @@
     "root": "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001",
     "CPU_tests_passed": 43,
     "CPU_Ruff_passed": true,
-    "stage": "four_GPU_smoke_running_before_automatic_full",
+    "stage": "four_GPU_full_evaluation_running",
     "models": [
       "original",
       "plain",
@@ -65,6 +65,9 @@
     "official_overall": false,
     "inputs": "ff96b870b056bd449e8a6aec724cf7ebd6849932ed892db4a2cc49be3d70089b",
     "reducer_tests_passed": 3,
-    "data_staged_bytes": 20189068342
+    "data_staged_bytes": 20189068342,
+    "full_started_unix": 1796001676.1838346,
+    "GPU_smoke_passed": true,
+    "planning_full_seconds": 11117.06933203452
   }
 }

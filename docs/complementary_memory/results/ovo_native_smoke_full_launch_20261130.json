@@ -1,0 +1,133 @@
+{
+  "smoke": {
+    "passed": true,
+    "inputs": "ff96b870b056bd449e8a6aec724cf7ebd6849932ed892db4a2cc49be3d70089b",
+    "sources_per_model": 4,
+    "questions_per_model": 7,
+    "models": [
+      "original",
+      "plain",
+      "reservoir64"
+    ],
+    "costs": {
+      "original": {
+        "source_seconds": 198.90070238523185,
+        "steps": 883,
+        "peak_allocated_gib": 8.89266300201416
+      },
+      "plain": {
+        "source_seconds": 231.65858939103782,
+        "steps": 883,
+        "peak_allocated_gib": 8.91573429107666
+      },
+      "reservoir64": {
+        "source_seconds": 231.66877697966993,
+        "steps": 883,
+        "peak_allocated_gib": 8.91573429107666
+      }
+    },
+    "planning_full_seconds": 11117.06933203452,
+    "planning_note": "Step-weighted smoke estimate; model startup, query density and stream-length differences may change elapsed time. Smoke includes extra parity.",
+    "score_summary_withheld": true,
+    "receipt_sha256": {
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/original/sources/4cb4b6043710cd3a1d3aa20d37b3acc9f20864965203e1ee557523256834951d.json": "5370345e5f32f45be1d7d136d7f1c010262f781ed4b2a1ac6b4e0260258a36c7",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/original/questions/554d5861246d48a939ab7315d7f18ad573bb79217489be9ec201758c1126fef4.json": "33f57052b520492e8b002317fdc2ce84fdb98ca849381ef52b4dbfea72f52ca0",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/original/sources/69c56962c74eec9e6c3354088e450f710c88f78dc3f12bbec5b0aa1ab2189b43.json": "52ea11d4162a30085c6b4038658fd48323b55f8f37a16d4ed19187c317813f48",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/original/questions/5cce891f79c558cec869680c58ab7f854da83188177486e73c943bbf08c886c6.json": "271529a5d6d6c0cbe458d09ad179ff8c32fb96ed260929d2d64b102ac8838459",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/original/questions/ced93ea1f86accc2d46db81bd7136f3682e5ea28b6cf70c26f28b95b26cf19c6.json": "8e46a784c1f56583609d1ceeb3c03f7abf8057ef1c8243e2e3c59011f5f1b868",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/original/sources/80217e5200fe39b85da29846e4cf52d838d0cffdb3d69e91e94ceb54765cb746.json": "a3333a424cfe6159da85609bc5278fea1ab446e4a121e59aad198905a7249472",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/original/questions/54043e10bc6093674f313609a7c8099e1d50c321197f4e6a3212ecfb3cbfacb4.json": "6a5444cd852dfa9a55ee9e4623e13f2e4fe769d0960dcef44382eec0cc015601",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/original/questions/e45e5627704d043dec8149694809d50cecf8f8c79218924907da29b70c619069.json": "96e95fe932a94219d381a99c407c9ca9a471f2a0741ea619c4ac2cf740642ace",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/original/questions/6c3dd32ccf26b59d0049ab5deac80d24c395e21694aa4729eb526234d69b3ef4.json": "f8883ac1bff87a247c28e8496fe38dc047fd795e6713168ab68e4f1ba63f1005",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/original/sources/b0913c6d6207f195fab48e2ae82af087667324f8c2aa34cbe203dbbd62b6fef9.json": "7494374ccfbf0f033b2c3d905875dbd8e5d898066bbcf95adc8166077fb353ab",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/original/questions/3382adc38e08d5cfe0e1483bd1c685ad90c8921b403429bca73312ddf1f695d2.json": "b9bb9ce884abf01e5b61f777d04a3882ec48481636e14d2dd07d4ec982ea3cc1",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/plain/sources/4cb4b6043710cd3a1d3aa20d37b3acc9f20864965203e1ee557523256834951d.json": "22365bf830e505b6d9f54f12b5e90dac5c3fde8f900f0a8f67cdcea7999a852b",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/plain/questions/554d5861246d48a939ab7315d7f18ad573bb79217489be9ec201758c1126fef4.json": "1decb9462762f47e496bb3d82df787ef35227fbdc93cf0b2cc319df0e10d43e8",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/plain/sources/69c56962c74eec9e6c3354088e450f710c88f78dc3f12bbec5b0aa1ab2189b43.json": "b816153353da4479a2a097a5d390368c3d78fe927f2037fb40003a56fb5edf43",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/plain/questions/5cce891f79c558cec869680c58ab7f854da83188177486e73c943bbf08c886c6.json": "c39ad5c3f241a2598fbc67d86639a0fe7914ca2a6b4b4dc8a4bee7b62a5d312d",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/plain/questions/ced93ea1f86accc2d46db81bd7136f3682e5ea28b6cf70c26f28b95b26cf19c6.json": "14eba32325b457953505b338bd23f5506c4730b59b198c094cb3ccd69e8aa33d",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/plain/sources/80217e5200fe39b85da29846e4cf52d838d0cffdb3d69e91e94ceb54765cb746.json": "5d5e93ccd123e85033ab69d42b40ceb949c96cdd042d3a069865c10dbf517f07",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/plain/questions/54043e10bc6093674f313609a7c8099e1d50c321197f4e6a3212ecfb3cbfacb4.json": "81524c968073e92efc4eeecbc943fc11ba55b7e09d1ad14d007c50cde18ed6d1",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/plain/questions/e45e5627704d043dec8149694809d50cecf8f8c79218924907da29b70c619069.json": "a3383b011754dcfceb4e5928295b670ec6c69b02007504d4f62f8cc00dca2abc",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/plain/questions/6c3dd32ccf26b59d0049ab5deac80d24c395e21694aa4729eb526234d69b3ef4.json": "96c01ad0951b9effd16e9e31b8396d34e1cf47e6b57df69d621584fa8b3769bd",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/plain/sources/b0913c6d6207f195fab48e2ae82af087667324f8c2aa34cbe203dbbd62b6fef9.json": "c7cfff5e64c1a6212580e50d52daac5b140c4c6bc108f350207b8f98236071d8",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/plain/questions/3382adc38e08d5cfe0e1483bd1c685ad90c8921b403429bca73312ddf1f695d2.json": "19e0311429fe2e22e58337e5d2004408e1eecd319f2b7996ffddba509598c724",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/reservoir64/sources/4cb4b6043710cd3a1d3aa20d37b3acc9f20864965203e1ee557523256834951d.json": "8be9b4e6aca48583b7c689c665e950a30f01ad87eb8f8f0a3d265ff2bd73160f",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/reservoir64/questions/554d5861246d48a939ab7315d7f18ad573bb79217489be9ec201758c1126fef4.json": "2561b69cf3393a5097b3647dc18920faa8f1e47d8a593a1771d9eec589a33b17",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/reservoir64/sources/69c56962c74eec9e6c3354088e450f710c88f78dc3f12bbec5b0aa1ab2189b43.json": "90f3e067d0271e194ddff2761fa8a2e5f3105170cc816d7a858bd7cdea3bcea3",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/reservoir64/questions/5cce891f79c558cec869680c58ab7f854da83188177486e73c943bbf08c886c6.json": "a63b100a2d82ebe6a6e96a171260ec8c8ff34923d1e2bc6b8ea5eaff1279205e",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/reservoir64/questions/ced93ea1f86accc2d46db81bd7136f3682e5ea28b6cf70c26f28b95b26cf19c6.json": "d3bd65e2b6424bcb23f36175a54267b2b0db69a35d1b2454a1ddc55904458559",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/reservoir64/sources/80217e5200fe39b85da29846e4cf52d838d0cffdb3d69e91e94ceb54765cb746.json": "4e88c1125a9b398d103b64742780fc1d27c411a2d5727f64d29514428c2bd551",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/reservoir64/questions/54043e10bc6093674f313609a7c8099e1d50c321197f4e6a3212ecfb3cbfacb4.json": "002605f548099b1114db8c9251a435cc83df787af37c3f640365e8d4c87b363e",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/reservoir64/questions/e45e5627704d043dec8149694809d50cecf8f8c79218924907da29b70c619069.json": "6dbc296f44a1fe3fbfef3b525980e00a1136300b925ba9134381641d0e816554",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/reservoir64/questions/6c3dd32ccf26b59d0049ab5deac80d24c395e21694aa4729eb526234d69b3ef4.json": "153ef3cd7f189a5a63c8abf43c3fbb25fa15049dc0042e21542a0748af17fd78",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/reservoir64/sources/b0913c6d6207f195fab48e2ae82af087667324f8c2aa34cbe203dbbd62b6fef9.json": "c99f812499ba30c2a1d10966deff01b2e9d2e0592a547658bef27f0ff98bc15b",
+      "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001/smoke/reservoir64/questions/3382adc38e08d5cfe0e1483bd1c685ad90c8921b403429bca73312ddf1f695d2.json": "f47de8f337f5c00e9bfaf7c73f21255d033def20c5aaa81883e5a2db008f6f11"
+    }
+  },
+  "full_status": {
+    "stage": "full_evaluation",
+    "started_unix": 1796001209.5711906,
+    "gpu_ids": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "training": false,
+    "scope": "OVO nine-task development subset, generative baselines, no official overall",
+    "inputs": "ff96b870b056bd449e8a6aec724cf7ebd6849932ed892db4a2cc49be3d70089b",
+    "gpus_before": "0, 40441\n1, 40441\n2, 40441\n3, 40441\n",
+    "full_started_unix": 1796001676.1838346,
+    "planning_full_seconds": 11117.06933203452
+  },
+  "full_jobs": {
+    "status": "running",
+    "workers": {
+      "gpu0": {
+        "pid": 3982721,
+        "gpu_ids": [
+          0
+        ],
+        "started_unix": 1796001676.2333522
+      },
+      "gpu1": {
+        "pid": 3982722,
+        "gpu_ids": [
+          1
+        ],
+        "started_unix": 1796001676.2341459
+      },
+      "gpu2": {
+        "pid": 3982723,
+        "gpu_ids": [
+          2
+        ],
+        "started_unix": 1796001676.2349002
+      },
+      "gpu3": {
+        "pid": 3982724,
+        "gpu_ids": [
+          3
+        ],
+        "started_unix": 1796001676.23567
+      }
+    },
+    "started_unix": 1796001676.232749
+  },
+  "observed_unix": 1796001692.8958578,
+  "data": {
+    "id": "8161c4e62d5dfddd4b661198b971e0db06396e526b00a5e462db4c5ec5e47105",
+    "questions": 674,
+    "total_steps": 59293,
+    "shard_steps": [
+      14821,
+      14826,
+      14825,
+      14821
+    ],
+    "preparation_seconds": 1103.2807776927948,
+    "staged_bytes": 20189068342
+  },
+  "gpus": "0, 9421, 1\n1, 9405, 18\n2, 9421, 1\n3, 9423, 10\n"
+}
