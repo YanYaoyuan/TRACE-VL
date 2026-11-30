@@ -1,0 +1,29 @@
+{
+  "jobs": {
+    "status": "completed",
+    "workers": {
+      "tests": {
+        "pid": 3976371,
+        "gpu_ids": [],
+        "started_unix": 1796001209.5722418,
+        "exit_code": 0,
+        "completed_unix": 1796001215.6071858,
+        "wall_seconds": 6.0349440574646
+      },
+      "lint": {
+        "pid": 3976372,
+        "gpu_ids": [],
+        "started_unix": 1796001209.5730555,
+        "exit_code": 0,
+        "completed_unix": 1796001209.7738125,
+        "wall_seconds": 0.20075702667236328
+      }
+    },
+    "started_unix": 1796001209.5716367,
+    "finished_unix": 1796001215.6078084,
+    "elapsed_seconds": 6.036171951331198
+  },
+  "tests": "...........................................                              [100%]\n43 passed in 3.48s\n",
+  "lint": "I001 [*] Import block is un-sortedor un-formatted\n  --> src/trace_vl/core_vlm/ovo_native_eval.py:6:1\n   |\n 4 |   previously filtered development results are not native-model leaderboard scores.\n 5 |   \"\"\"\n 6 | / from __future__ import annotations\n 7 | |\n 8 | | import argparse\n 9 | | import fcntl\n10 | | import gc\n11 | | import hashlib\n12 | | import json\n13 | | import time\n14 | | from collections import deque\n15 | | from fractions import Fraction\n16 | | from pathlib import Path\n17 | |\n18 | | import numpy as np\n19 | | import torch\n20 | |\n21 | | from trace_vl.complementary_memory import native_state as native\n22 | | from trace_vl.complementary_memory.state_stream import Block, NativeStream, block_inputs, replay, segment_layout\n23 | | from trace_vl.core_vlm import longstream\n24 | | from trace_vl.core_vlm.native import NativeVideoQALoss, prepare_native\n25 | | from trace_vl.core_vlm.native_generate import greedy_from_cache\n26 | | from trace_vl.core_vlm.official_ovo import OVOMCProtocol\n27 | | from trace_vl.core_vlm.prepare import digest, write_json\n28 | | from trace_vl.core_vlm.qa import VisualStep, grid_pool\n29 | | from trace_vl.v3.backbone import Backbone, frame_size\n30 | | from trace_vl.v3.config import BackboneConfig, StreamConfig\n31 | | from trace_vl.v3.positions import PositionCounter\n32 | |\n33 | |from .control import checkpoint_identity\n34 | | from .data import presentation_frames, sha256\n35 | | from .train import checked_checkpoint\n   | |_____________________________________^\n36 |\n37 |   VARIANTS = ('original', 'plain', 'reservoir64')\n   |\nhelp: Organize imports\n   |\n21 | from trace_vl.complementary_memory import native_state as native\n   - from trace_vl.complementary_memory.state_stream import Block, NativeStream, block_inputs, replay, segment_layout\n22 + from trace_vl.complementary_memory.state_stream import (\n23 +     Block,\n24 +     NativeStream,\n25 +     block_inputs,\n26 +     replay,\n27 +     segment_layout,\n28 + )\n29 | from trace_vl.core_vlm import longstream\n   |\n\nFound 1 error.\n[*] 1 fixable with `--fix`.\nAll checks passed!\n",
+  "source_hash": "7785eba9dc1181c1e92d38a3b88255aabfe847cc7ddf092f8bfe4436f4c16a9b"
+}

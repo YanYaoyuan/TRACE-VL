@@ -17,7 +17,7 @@ The immediate deliverable is a public-task baseline comparison, not another pass
 3. Implement one memory-method candidate after a bounded causal utility-label/ranking probe establishes usable headroom. Future answers may produce labels, but write-time features must be causal. Compare state-agnostic utility, recency and drift. Full-cache leave-one-out utility is contextual, not an additive optimal subset oracle. A modest reproducible gain under a fair budget is useful; no qualitative-breakthrough threshold is imposed.
 4. Train and test that actual memory change against the same trained Reservoir, with independent source separation and current-scene retention. Replication and wider training follow measured benefit. The failed weak-caption recipe is not scheduled for expansion.
 
-OVO prompt/result integration is implemented in `core_vlm/official_ovo.py`. Five A100 CPU tests and targeted Ruff passed, including exact pinned-template and actual upstream-scorer compatibility. The streaming generation bridge and baseline GPU runs are still pending; these integration checks are not model results.
+OVO streaming generation is implemented in `core_vlm/ovo_native_eval.py` and `native_generate.py`, with pinned prompts/results in `official_ovo.py`. All43 targeted A100 CPU tests and Ruff passed, including real tiny-hybrid cached/uncached generation, post-eviction query isolation and actual upstream-scorer compatibility. The automatic pipeline is running preparation before its four-GPU smoke/full stages. These checks are not model results. The fixed protocol and live run root are in `docs/complementary_memory/ovo_generative_baselines_20261130.md`.
 
 ## Manuscript delivery
 

@@ -1,7 +1,7 @@
 {
-  "checked_on": "2026-11-29",
+  "checked_on": "2026-11-30",
   "source_revisions_pinned": true,
-  "adapter_implementation_status": "OVO_prompt_result_CPU_verified_stream_generation_pending",
+  "adapter_implementation_status": "OVO_causal_generation_A100_CPU_verified_pipeline_launched",
   "official_model_scores_produced": false,
   "annotation_revisions_pinned": false,
   "sources": {
@@ -45,5 +45,26 @@
     "manifest_sha256": "5f196abfa6f1515f16924f96ce63434fca98009886bce63e25b60099a5ac6c54",
     "scope": "previously filtered development subset; not official overall",
     "all_media_available": true
+  },
+  "OVO_current_run": {
+    "root": "/data/yyy/tracevl-runs/ovo-native-baselines-20261130-001",
+    "CPU_tests_passed": 43,
+    "CPU_Ruff_passed": true,
+    "stage": "four_GPU_smoke_running_before_automatic_full",
+    "models": [
+      "original",
+      "plain",
+      "reservoir64"
+    ],
+    "policies": [
+      "reservoir40",
+      "recent8",
+      "native_recent2",
+      "text_only"
+    ],
+    "official_overall": false,
+    "inputs": "ff96b870b056bd449e8a6aec724cf7ebd6849932ed892db4a2cc49be3d70089b",
+    "reducer_tests_passed": 3,
+    "data_staged_bytes": 20189068342
   }
 }
