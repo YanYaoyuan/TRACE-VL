@@ -1,0 +1,19 @@
+{
+  "protocol": "TRACE-VL-T1-development-eval-20261130-v1",
+  "training_revision": "4c7d33195c067b430e34a6ca6f3547260a744d51",
+  "selection": "fixed final checkpoint128 in each arm; no score-based checkpoint choice",
+  "benchmarks": {
+    "nextqa": {"questions": 1744, "sha256": "6acb39f456bec3513b4b61d6d073f2f0f12de8056b86cf6b6b400a16a55f17ac"},
+    "ovo": {"questions": 674, "sha256": "5f196abfa6f1515f16924f96ce63434fca98009886bce63e25b60099a5ac6c54"}
+  },
+  "matrix": ["T1", "Plain", "T0", "Original-mixed", "Original-full32-extra-budget"],
+  "matched_input": "32 distinct causal frames;14 historical4x4 blocks plus2 unchanged dense blocks",
+  "generation": {"strategy": "greedy", "max_new_tokens": 8, "primary_scoring": "strict raw text MC parsing", "secondary_scoring": "first-token option scores"},
+  "primary": "NExTQA strict raw-greedy accuracy T1 minus Plain and T1 minus T0",
+  "secondary": "OVO available BT and RTVP task macro; RT preservation, costs, format error rate",
+  "interval": {"resampling_unit": "source-video", "samples": 4000, "seed": 23, "confidence": 0.95},
+  "progression": "exploratory pilot only: both primary point gains >=2 percentage points and both paired interval lower bounds >0; failure is not proof of equivalence",
+  "gates": ["all expected IDs retained", "every query supports32 distinct causal frames", "no known TRAIN source-alias or exact-byte overlap", "checkpoint integrity and fixed configuration verified"],
+  "qualification_scope": "gates apply independently to each complete frozen dataset; hold an entire failing cohort without dropping rows, while eligible independent cohorts may continue; no primary decision if NExTQA is held",
+  "scope": "reused public-development cohorts with internal native prompt/uniform sampling; not full official OVO or StreamingBench, not confirmatory paper evidence"
+}

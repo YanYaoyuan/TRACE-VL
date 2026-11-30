@@ -1,0 +1,9 @@
+{
+  "root": "/data/yyy/tracevl-runs/t1-mainline-20261130-001",
+  "pid": 261548,
+  "started_unix": 1796036228.0624998,
+  "queue_sha256": "c967c811f4579eda2d9f7fa47b2ebae01315759f0cd0fd3e839c64d213cb6301",
+  "protocol_sha256": "99cb194fc5224a5c5d52677496dd0d55d9237d4ac14333e6ff42235d7eda82bb",
+  "CPU_qualification_parallel": true,
+  "GPU_scoring_waits_for": "all three verified final128 checkpoints"
+}
