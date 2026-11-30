@@ -80,7 +80,9 @@ def run(args):
     if getattr(args, 'block_shuffle_seed', None) is not None and args.steps < 2:
         raise ValueError('block shuffle requires at least two temporal blocks')
     configuration = {k: v for k, v in vars(args).items() if k not in {"out", "shard", "report_only", "device"}}
-    identity = {"protocol": "core-native-qa-eval-v1", "config": configuration,
+    identity = {"protocol": ("core-native-qa-eval-max-even-prefix-v1"
+                             if getattr(args, "allow_short_prefix", False) else "core-native-qa-eval-v1"),
+                "config": configuration,
                 "torch": str(torch.__version__), "transformers": transformers.__version__, "peft": peft.__version__,
                 "manifest_sha256": sha256(args.manifest), "ids": [r["id"] for r in rows],
                 "model": original, "adapter": adapter_identity,
@@ -153,7 +155,9 @@ def run(args):
                 disable_temporal(net)
             net.eval()
             for index, row in enumerate(pending):
-                images, times, record, audit = decode_observation(row, steps=args.steps, pixels=args.pixels)
+                images, times, record, audit = decode_observation(
+                    row, steps=args.steps, pixels=args.pixels,
+                    allow_short_prefix=getattr(args, "allow_short_prefix", False))
                 layout = prepare_native(bb.processor, images, times, record, audit,
                                         allow_native_timestamp_approximation=args.timestamp_policy == "native-index-fps")
                 steps = encode_native(bb, layout)
@@ -201,6 +205,8 @@ def main():
     p.add_argument("--recent-dense-steps", type=int, default=0,
                    help="preserve this many final two-frame blocks at native visual density")
     p.add_argument("--steps", type=int, default=4)
+    p.add_argument("--allow-short-prefix", action="store_true",
+                   help="opt-in evaluation protocol: steps caps complete two-frame blocks; never repeat frames")
     p.add_argument("--pixels", type=int, default=256 * 256)
     p.add_argument("--timestamp-policy", choices=("strict", "native-index-fps"), default="strict")
     p.add_argument("--split", choices=("val", "dev"), default="val")

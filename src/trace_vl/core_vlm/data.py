@@ -124,9 +124,21 @@ def decode_frame_indices(video, chosen, height, width, timeout, *, stop_after_se
 
 
 def decode_observation(row: dict, *, steps: int, pixels: int, timeout: int = 180,
-                       recent_hz: float | None = None, media=None, drop_bad_pts: bool = False):
+                       recent_hz: float | None = None, media=None, drop_bad_pts: bool = False,
+                       allow_short_prefix: bool = False):
+    """Decode a fixed budget, or an explicitly opted-in maximum even prefix.
+
+    With allow_short_prefix, steps caps the number of two-frame blocks. Short
+    observations use the largest complete-pair budget that fits available frames;
+    no frame is repeated and the query/observation boundaries do not change.
+    This policy is separate from fixed-rate recent-window sampling.
+    """
     if type(steps) is not int or steps < 1 or type(pixels) is not int or pixels < 1024:
         raise ValueError("positive steps and at least 1024 pixels required")
+    if type(allow_short_prefix) is not bool:
+        raise ValueError("allow_short_prefix must be boolean")
+    if allow_short_prefix and recent_hz is not None:
+        raise ValueError("allow_short_prefix requires uniform sampling, not recent_hz")
     video = Path(row["video"])
     if media is None:
         metadata = probe_video(video, timeout)
@@ -150,9 +162,12 @@ def decode_observation(row: dict, *, steps: int, pixels: int, timeout: int = 180
         raise ValueError("invalid observation/query bounds")
     indices = np.flatnonzero(keep & (times >= start) & (times <= min(end, query)))
     if recent_hz is None:
-        if len(indices) < 2 * steps:
+        if len(indices) < 2 * steps and not allow_short_prefix:
             raise ValueError(f"need {2 * steps} distinct causal frames, found {len(indices)}")
-        chosen = indices[np.linspace(0, len(indices) - 1, 2 * steps).round().astype(int)]
+        count = 2 * min(steps, len(indices) // 2) if allow_short_prefix else 2 * steps
+        if count < 2:
+            raise ValueError(f"need two distinct causal frames, found {len(indices)}")
+        chosen = indices[np.linspace(0, len(indices) - 1, count).round().astype(int)]
     else:
         if not math.isfinite(recent_hz) or recent_hz <= 0:
             raise ValueError("recent_hz must be positive and finite")
@@ -175,6 +190,10 @@ def decode_observation(row: dict, *, steps: int, pixels: int, timeout: int = 180
              "decoded_rgb_sha256": hashlib.sha256(images.tobytes()).hexdigest(),
              "sampling": ("uniform-frame-index-within-observation-v1" if recent_hz is None
                           else {"policy": "latest-pts-at-fixed-recent-slots-v1", "hz": recent_hz})}
+    if allow_short_prefix:
+        audit["sampling"] = {"policy": "uniform-max-even-causal-prefix-v1", "allow_short_prefix": True,
+                             "maximum_frames": 2 * steps, "selected_frames": len(chosen),
+                             "available_causal_frames": len(indices)}
     if drop_bad_pts:
         audit["timestamp_filter"] = {"policy": "monotone-decoder-order-v1",
                                      "source_frames": len(pts), "dropped_frames": int((~keep).sum())}
