@@ -169,6 +169,29 @@ Pooling minus dense gives realtime $-8.10$ pp, 95\% interval $[-12.17,-4.48]$, a
 
 This control identifies a cost of the tested spatial compression under this setup. It does not prove generic memory harm or isolate information loss from token-count effects. It motivates protecting native recent detail before testing selectively enabled history; that architectural change and its utility supervision remain unvalidated.
 
+\subsection{Training-only protected-recent utility pilot}
+A frozen Original4B backbone maintains independent dense recent2 and carried pooled Reservoir8+32 prefixes. A query-time ridge gate reads gold-free prompt features from both branches; only the 128 training videos provide answer-CE utility targets. Feature normalization and coefficients are fixed before scoring 32 source-separated validation videos (160 native free-text QAs). This is a query-time gate prototype, not the proposed question-blind writer.
+
+\begin{table}[ht]
+\centering
+\caption{Training-pool source holdout: equal-video mean answer-token CE, including EOS. Lower is better; these values are not benchmark accuracy.}
+\begin{tabular}{lr}
+\toprule
+Branch policy & Validation CE \\
+\midrule
+Dense recent2 & 2.547124 \\
+Carried pooled history & 2.431300 \\
+Fixed learned utility gate & 2.409899 \\
+Entropy heuristic & 2.470597 \\
+Answer-aware CE oracle & 2.338383 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Gate minus recent is $-0.137225$, 95\% video-cluster interval $[-0.205802,-0.076528]$. Gate minus fixed history is $-0.021401$ $[-0.078223,+0.023051]$ and remains uncertain. The gate selects history for 98/160 questions. An answer-aware oracle is an upper bound only. Independent stored-feature verification reconstructs the ridge via augmented weighted SVD and the bootstrap via cluster multiplicities; 163,984 numeric entries agree within $2.23\times10^{-15}$, without new model forwards.
+
+Native endpoint QA grounding and historical necessity remain unverified, and 32 validation sources support only a bounded pilot. The explicitly amended v2 engineering contract retains exact packing and disabled-recent generation, but uses the existing 0.05 mean-answer-CE tolerance after the initial BF16 maximum-logit check failed before full extraction; no long-stream numerical equivalence is claimed. Public accuracy transfer is pending under the fixed gate and unchanged OVO branch baselines, with no OVO-label refitting.
+
 \section{Main Results and Ablations}
 \noindent\textbf{Pending:} visually grounded historical-supervision validation; a successful learned-writer comparison against the trained Reservoir; state-conditioning and utility-target ablations; current-scene retention; full official OVO/StreamingBench coverage; independent training seeds; latency and total-memory measurements. The completed development comparisons do not substitute for these results.
 

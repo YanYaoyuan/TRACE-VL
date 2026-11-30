@@ -1,0 +1,87 @@
+{
+  "root": "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001",
+  "pid": 123337,
+  "started_unix": 1796027494.9258163,
+  "gpu_ids": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "stages": "A100CPU checks -> fourGPU exact old dense/history generation reproduction smoke -> complete674OVOdev generation test",
+  "gate_id": "858d10938ea22bb4ba2118e2a1218fe385ec69869480a5bf7a98d5856aa9e0d8",
+  "gate_sha256": "5f787c4593b95e2162d02268651476ddf24ec458611766a6569b668d183f4bbd",
+  "questions": 674,
+  "source_videos": 260,
+  "LM_frozen": true,
+  "gate_frozen": true,
+  "authored_code": {
+    "ovo_gate_controller.py": "9785b27f2a706d245effeaea7c8d449a9521bded65258f06e1163c5d031abfc5",
+    "ovo_gate_report.py": "eb20c6478f9188c3408ed846b010868a7fb5519e4cf85651c28b4a2fa3066bd2",
+    "ovo_gate_worker.py": "191b4b3154a6b45555df831e096d6be79baee70e2e8001a2a5e75fac9d70aee1",
+    "source/src/trace_vl/core_vlm/protected_gate.py": "0350d13386f97b70e74f506168fbe9f6836118d92a3fd41e91264ca9d20cc3d5",
+    "source/tests/test_protected_gate.py": "8684664af09e07aa323c8478b0cdebe218663ab9f523debaf925a14c602e7607"
+  },
+  "deployed_code": {
+    "ovo_gate_controller.py": "df32286268d72e6094d9f72e8a1779887d7acbd1b7a0cf0a9f743bea5d330b1d",
+    "ovo_gate_report.py": "eb20c6478f9188c3408ed846b010868a7fb5519e4cf85651c28b4a2fa3066bd2",
+    "ovo_gate_worker.py": "ab3a04c17e94cc53fb37d92a878958f8c7d0ee88dcdc7fb66211a955d564bae8",
+    "source/src/trace_vl/core_vlm/protected_gate.py": "0350d13386f97b70e74f506168fbe9f6836118d92a3fd41e91264ca9d20cc3d5",
+    "source/tests/test_protected_gate.py": "3a17ddd562ef3a28643c97e0b45c485f802fd275f97917465954fbd5ef7d7ad2"
+  },
+  "status": {
+    "stage": "full_evaluation",
+    "started_unix": 1796027601.7471488,
+    "training": false,
+    "gpu_ids": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "inputs": "adcb54ee9451a3cabd08ad7b1fc23e1f5c8e2823feaa257c88963b2a670aa3fb",
+    "gpus_before": "0, 40441\n1, 40441\n2, 40441\n3, 40441\n",
+    "full_started_unix": 1796027711.3594158,
+    "planning_full_seconds": 4002.0279385846898
+  },
+  "CPU_tests_passed": 59,
+  "CPU_Ruff_passed": true,
+  "GPU_smoke_passed": true,
+  "exact_baseline_smoke_reproductions_per_branch": 7,
+  "smoke": {
+    "inputs": "adcb54ee9451a3cabd08ad7b1fc23e1f5c8e2823feaa257c88963b2a670aa3fb",
+    "questions": 7,
+    "sources": 4,
+    "exact_recent_reproductions": 7,
+    "exact_history_reproductions": 7,
+    "source_receipts": {
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/smoke/sources/4cb4b6043710cd3a1d3aa20d37b3acc9f20864965203e1ee557523256834951d.json": "aaae2a26218cdf3f66738113c068d959fbca30f09c2f900702e4060850aff83f",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/smoke/sources/69c56962c74eec9e6c3354088e450f710c88f78dc3f12bbec5b0aa1ab2189b43.json": "e774bcb43d56e21a3af05da908b99edd6a4ab7780d7a64ee3f449837e8e911ea",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/smoke/sources/80217e5200fe39b85da29846e4cf52d838d0cffdb3d69e91e94ceb54765cb746.json": "bd94010dc74cd69845a1bec8f59036c396a351aa951cd4225157a0c5bc322909",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/smoke/sources/b0913c6d6207f195fab48e2ae82af087667324f8c2aa34cbe203dbbd62b6fef9.json": "82b1fbb699af353c101e412dbc02b6811424ef37ff28f2d856f3b466f7104ea2"
+    },
+    "costs": {
+      "source_seconds": 189.72732417937368,
+      "steps": 883,
+      "peak_allocated_gib": 9.014025211334229
+    },
+    "passed": true,
+    "score_summary_withheld": true,
+    "planning_full_seconds": 4002.0279385846898
+  },
+  "full_worker_pids": [
+    126499,
+    126500,
+    126501,
+    126502
+  ],
+  "frozen_input": "adcb54ee9451a3cabd08ad7b1fc23e1f5c8e2823feaa257c88963b2a670aa3fb",
+  "gate_training_inputs": "b6899638963d436365417a071311fcc843b4b37d9a9f59d9505636914db6d3c9",
+  "gate_verification_sha256": "20866cb72fd9c281d4830148d1db9d0548937ee7bb558f9176203b7d6d445816",
+  "format_retry": {
+    "pid": 124898,
+    "started_unix": 1796027600.454108,
+    "repair": "Ruff import classification depends on cwd; sort controller imports fromactualrunroot beforefreeze.59CPUtests passed; noGPU started.",
+    "root": "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001"
+  }
+}

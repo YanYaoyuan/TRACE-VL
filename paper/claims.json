@@ -62,9 +62,9 @@
     },
     {
       "claim": "Protecting dense recent detail with separately enabled history improves the model",
-      "status": "primitive_implemented_training_only_utility_pilot_in_progress_no_gain_yet",
-      "evidence": "docs/complementary_memory/protected_recent_utility_20261130.md",
-      "limit": "Original4B frozen; query-time hard route with exact disabled-recent fallback.128train/32validation sources,800weak native endpoint QAs; no public-dev route training, no memory-necessity or novel-writer claim. V1 max-logit check failed; amended v2 CE contract is explicit. Heldout and public model improvements remain pending."
+      "status": "TRAIN_source_holdout_CE_gain_vs_recent_verified_gain_vs_fixed_history_uncertain_public_transfer_pending",
+      "evidence": "docs/complementary_memory/protected_recent_results_20261130.md",
+      "limit": "32 validation videos160QAs; gateCE2.409899vsrecent2.547124,delta−.13722595CI[−.205802,−.076528]. Vs fixedhistory2.431300,delta−.021401CI[−.078223,+.023051]. FrozenOriginal4B, query-time utility; no publicaccuracy/novelwriter claim. Explicitv2parityamendment retained."
     }
   ]
 }

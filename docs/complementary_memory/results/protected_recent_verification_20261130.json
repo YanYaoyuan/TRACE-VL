@@ -1,0 +1,57 @@
+{
+  "verified": true,
+  "inputs": "b6899638963d436365417a071311fcc843b4b37d9a9f59d9505636914db6d3c9",
+  "report_sha256": "6f67181b15eb300632d75bdf357f7a658fd4a959c647f8f2edb4599c1b3c5249",
+  "gate_sha256": "5f787c4593b95e2162d02268651476ddf24ec458611766a6569b668d183f4bbd",
+  "checked_unix": 1796027281.8558145,
+  "seconds": 12.501816336996853,
+  "source_records": 160,
+  "train_sources": 128,
+  "validation_sources": 32,
+  "question_records": 800,
+  "feature_receipt_hashes": 160,
+  "model_file_hashes": 12,
+  "source_code_hashes": 164,
+  "selected_media_hashes": 160,
+  "selected_metadata_hashes": 160,
+  "numeric_checks": 163984,
+  "maximum_numeric_difference": 2.220446049250313e-15,
+  "independent_ridge_solver": "augmented weighted SVD least squares",
+  "independent_bootstrap": "cluster multiplicities matrix multiplication",
+  "validation_gate_minus_history": {
+    "mean": -0.021400582045316703,
+    "CI95": [
+      -0.07822319953702357,
+      0.023051084801554714
+    ]
+  },
+  "validation_gate_minus_recent": {
+    "mean": -0.13722487762570387,
+    "CI95": [
+      -0.20580198268406047,
+      -0.0765281145460902
+    ]
+  },
+  "validation_oracle_minus_best_fixed": {
+    "mean": -0.09291684105992316,
+    "CI95": [
+      -0.14797035616822507,
+      -0.04623629133217037
+    ]
+  },
+  "posthoc_best_fixed": "history",
+  "best_fixed_definition": "constant arm with lower observed validation source-mean CE, held fixed in bootstrap; exploratory",
+  "validation_utility_counts": {
+    "questions": 160,
+    "history_lower_CE": 113,
+    "recent_lower_CE": 47,
+    "equal_CE": 0,
+    "gate_chose_history": 98,
+    "gate_chose_history_when_history_lower_CE": 78,
+    "gate_chose_history_when_recent_lower_CE": 20
+  },
+  "model_forwards": 0,
+  "project_imports": 0,
+  "official_overall": null,
+  "scope": "Independent stored-feature/lineage/fit/statistic verification only. No model re-forward, pixel regeneration, verified grounding, public accuracy or long-stream numerical-equivalence claim."
+}

@@ -101,5 +101,23 @@
     "independent_max_numeric_difference": 1.4210854715202004e-14,
     "scope": "Reused development spatial compression intervention; token count varies intrinsically; no training.",
     "official_overall": false
+  },
+  "OVO_protected_gate_run": {
+    "root": "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001",
+    "stage": "full_evaluation",
+    "inputs": "adcb54ee9451a3cabd08ad7b1fc23e1f5c8e2823feaa257c88963b2a670aa3fb",
+    "CPU_tests_passed": 59,
+    "CPU_Ruff_passed": true,
+    "GPU_smoke_sources": 4,
+    "exact_baseline_smoke_questions_per_branch": 7,
+    "gate_id": "858d10938ea22bb4ba2118e2a1218fe385ec69869480a5bf7a98d5856aa9e0d8",
+    "gate_sha256": "5f787c4593b95e2162d02268651476ddf24ec458611766a6569b668d183f4bbd",
+    "training": false,
+    "gate_refitting": false,
+    "full_started_unix": 1796027711.3594158,
+    "planning_full_seconds": 4002.0279385846898,
+    "questions": 674,
+    "videos": 260,
+    "official_overall": false
   }
 }
