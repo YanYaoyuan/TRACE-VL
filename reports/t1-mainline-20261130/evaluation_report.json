@@ -1,0 +1,177 @@
+{
+  "automatic_scale_up": false,
+  "completed": false,
+  "costs": [
+    {
+      "allocated_gpu_hours": 1.5504952982223281,
+      "completed": true,
+      "gpu_workers": 8,
+      "inference_process_wall_hours_upper_bound": 3.1009905964446562,
+      "job": "nextqa-parallel-wave0-t1-plain",
+      "physical_devices": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "physical_gpu_count": 4,
+      "scope": "reserved physical GPU wall time for this wave, including loading/hashing and cleanup; two process residences on one GPU are not counted as two GPUs; not kernel or deployment throughput",
+      "wall_seconds": 1395.4457684000954
+    },
+    {
+      "allocated_gpu_hours": 1.6705844216431593,
+      "completed": true,
+      "gpu_workers": 8,
+      "inference_process_wall_hours_upper_bound": 3.3411688432863187,
+      "job": "nextqa-parallel-wave1-t0-original_mixed",
+      "physical_devices": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "physical_gpu_count": 4,
+      "scope": "reserved physical GPU wall time for this wave, including loading/hashing and cleanup; two process residences on one GPU are not counted as two GPUs; not kernel or deployment throughput",
+      "wall_seconds": 1503.5259794788435
+    },
+    {
+      "allocated_gpu_hours": 1.8263053976309795,
+      "completed": true,
+      "gpu_workers": 4,
+      "inference_process_wall_hours_upper_bound": 1.8263053976309795,
+      "job": "nextqa-parallel-wave2-original_full32",
+      "physical_devices": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "physical_gpu_count": 4,
+      "scope": "reserved physical GPU wall time for this wave, including loading/hashing and cleanup; two process residences on one GPU are not counted as two GPUs; not kernel or deployment throughput",
+      "wall_seconds": 1643.6748578678817
+    },
+    {
+      "allocated_gpu_hours": 0.0,
+      "gpu_workers": 0,
+      "job": "nextqa-t1-report",
+      "scope": "whole-process wall time including hashing/loading; not kernel/deployment throughput",
+      "wall_seconds": 14.014858312904835
+    },
+    {
+      "allocated_gpu_hours": 0.0,
+      "gpu_workers": 0,
+      "job": "nextqa-plain-report",
+      "scope": "whole-process wall time including hashing/loading; not kernel/deployment throughput",
+      "wall_seconds": 14.015477322041988
+    },
+    {
+      "allocated_gpu_hours": 0.0,
+      "gpu_workers": 0,
+      "job": "nextqa-t0-report",
+      "scope": "whole-process wall time including hashing/loading; not kernel/deployment throughput",
+      "wall_seconds": 14.016404200345278
+    },
+    {
+      "allocated_gpu_hours": 0.0,
+      "gpu_workers": 0,
+      "job": "nextqa-original_mixed-report",
+      "scope": "whole-process wall time including hashing/loading; not kernel/deployment throughput",
+      "wall_seconds": 14.01604817993939
+    },
+    {
+      "allocated_gpu_hours": 0.0,
+      "gpu_workers": 0,
+      "job": "nextqa-original_full32-report",
+      "scope": "whole-process wall time including hashing/loading; not kernel/deployment throughput",
+      "wall_seconds": 14.015591097995639
+    }
+  ],
+  "evaluated_datasets": [
+    "nextqa"
+  ],
+  "exploratory_progression_criterion_met": false,
+  "extra_budget_reference": "original_full32",
+  "fixed_checkpoint_update": 128,
+  "held_populations": {
+    "ovo": {
+      "actual_questions": 674,
+      "expected_questions": 674,
+      "failure_count": 12,
+      "manifest_error": null,
+      "overlap_question_count": 0,
+      "qualified": false
+    }
+  },
+  "matched_token_arms": [
+    "t1",
+    "plain",
+    "t0",
+    "original_mixed"
+  ],
+  "primary_decision_available": true,
+  "primary_nextqa_strict_paired": {
+    "t1_minus_plain": {
+      "bootstrap_samples": 4000,
+      "ci95_pp": [
+        -0.6211884739098726,
+        0.8586147681740126
+      ],
+      "delta_pp": 0.11467889908256881,
+      "n": 1744,
+      "seed": 23,
+      "source_videos": 200,
+      "unit": "source_group when supplied, otherwise video"
+    },
+    "t1_minus_t0": {
+      "bootstrap_samples": 4000,
+      "ci95_pp": [
+        -0.9185108938068279,
+        0.11587485515643106
+      ],
+      "delta_pp": -0.4013761467889908,
+      "n": 1744,
+      "seed": 23,
+      "source_videos": 200,
+      "unit": "source_group when supplied, otherwise video"
+    }
+  },
+  "primary_unavailable_reason": null,
+  "protocol_sha256": "99cb194fc5224a5c5d52677496dd0d55d9237d4ac14333e6ff42235d7eda82bb",
+  "qualified_cohorts_completed": true,
+  "scope": "one seed; repeatedly used development subsets; raw greedy primary and option-logit diagnostic co-reported. Not official OVO/FAR/StreamingBench, a new scientific claim, or proof of continuous streaming memory.",
+  "scores": {
+    "nextqa": {
+      "original_full32": {
+        "choice_accuracy": 0.7930045871559633,
+        "format_valid_fraction": 0.6410550458715596,
+        "n": 1744,
+        "strict_accuracy": 0.5028669724770642
+      },
+      "original_mixed": {
+        "choice_accuracy": 0.7666284403669725,
+        "format_valid_fraction": 0.533256880733945,
+        "n": 1744,
+        "strict_accuracy": 0.39621559633027525
+      },
+      "plain": {
+        "choice_accuracy": 0.7746559633027523,
+        "format_valid_fraction": 1.0,
+        "n": 1744,
+        "strict_accuracy": 0.7746559633027523
+      },
+      "t0": {
+        "choice_accuracy": 0.7798165137614679,
+        "format_valid_fraction": 1.0,
+        "n": 1744,
+        "strict_accuracy": 0.7798165137614679
+      },
+      "t1": {
+        "choice_accuracy": 0.775802752293578,
+        "format_valid_fraction": 1.0,
+        "n": 1744,
+        "strict_accuracy": 0.775802752293578
+      }
+    }
+  },
+  "secondary_ovo_strict": {}
+}

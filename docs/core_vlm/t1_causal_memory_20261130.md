@@ -2,6 +2,8 @@
 
 Frozen on 2026-11-30. The deliverable is a video-QA checkpoint with **jointly trained LM LoRA and a causal visual compressor**. The qualification report and run controller record the exact input manifest, source exclusions, code hashes, model identity and output paths.
 
+Results addendum: the three final128 checkpoints and five complete NExT-QA development arms are now audited. T1 has not beaten the matched controls or passed the frozen progression rule. The recipe below remains the original frozen protocol; [final_results.md](../../reports/t1-mainline-20261130/final_results.md) records outcomes and the separately prepared OVO follow-up.
+
 ## Architecture
 
 Every question receives 32 distinct, chronological, causally observed frames: `--steps 16`, with two actual frames per visual block. The frozen Qwen vision tower produces dense spatial features. The first 14 blocks contribute **16 historical tokens each** through a 4×4 spatial pool. The final two blocks retain their **unchanged dense visual features and native M-RoPE coordinates**. Historical and recent tokens occupy one native prompt and one causal LM execution; text, timestamps and answer continuation retain their native coordinates.

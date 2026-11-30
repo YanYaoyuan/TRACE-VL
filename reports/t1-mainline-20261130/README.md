@@ -1,4 +1,6 @@
-# T1 core-model pilot: running on four A100s
+# T1 core-model pilot: completed matched comparison
+
+The final128 checkpoints and all five1,744-question NExT-QA evaluation arms are complete and independently audited. T1 is77.58%, Plain77.47%, T077.98%; both primary intervals cross zero and the frozen progression rule fails. See [final_results.md](final_results.md), [the result](evaluation_report.json) and [independent audit](final_evaluation_audit.json). The next prepared action is fixed-weight all674 OVO warm-up evaluation; no larger CCM training has been launched.
 
 The implemented candidate is CausalCorrespondenceMemoryPool (CCM). Video-QA answer loss trains its visual compressor and LM LoRA together. This experiment compares CCM against fixed pooling (Plain) and the ordinary causal temporal adapter (T0), with the same 32 sampled frames, 14 compressed historical blocks, two dense recent blocks, initialization and sample order. This is bounded causal-prefix training with fresh LM state per QA; it does not establish continuous full-source LM memory.
 
@@ -8,7 +10,7 @@ The source revision is `4c7d33195c067b430e34a6ca6f3547260a744d51`. The A100 run 
 
 [runtime-001.json](runtime-001.json) records the first six actual T1 pilot updates, independent LoRA/module gradients, optimizer movement, source/model identities, and flow checkpoint receipts. Transport query/key, predictor, recurrent and decay parameters all receive nonzero QA gradients after initialization. T1 flow peak allocation was 10.16 GiB per rank. Recent pilot updates took approximately 15–21 seconds each, including decoding and feature-cache creation; these observations are not a deployment-throughput result.
 
-The three final 128-update checkpoints and matched QA scores remain pending. No accuracy improvement or novelty claim follows from these engineering checks.
+The initial receipt above is retained as an historical snapshot. Final checkpoint and QA evidence supersedes its pending status; engineering checks alone do not establish accuracy improvement or novelty.
 
 ## Frozen data and recipe
 

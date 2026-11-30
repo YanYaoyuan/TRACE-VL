@@ -8,13 +8,36 @@ QA loss must update the language-model adapters. In an architecture comparison i
 
 ## Current work queue
 
-1. Run the newly selected candidate with matched controls while reconciling existing trained assets for reuse. The early 1,000-update full-visual C1 already exists; the later 40K models are pooled and do not constitute a matched expanded full-visual control. Check remote bytes, initialization, data and input/evaluation contracts before reuse. Do not recreate completed baselines or combine incompatible old/new scores into one common comparison.
-2. **Architecture and first recipe are locked and implemented:** T1 is `CausalCorrespondenceMemoryPool` (CCM), with fixed-pooling Plain and ordinary causal temporal T0 controls. Use the [frozen pilot contract](../docs/core_vlm/t1_causal_memory_20261130.md), not the archived utility writer. The implemented baseline is commit `4c7d331`. A100 lint and 85 contract tests passed; all three four-rank engineering flows saved and verified checkpoint 2 with matched LoRA initialization and QA order. The T1 pilot has completed six real updates; final comparisons and accuracy gain remain pending. See the [runtime receipt](../reports/t1-mainline-20261130/runtime-001.json).
-3. Qualify the exact 32-frame inputs, validate real LoRA/module gradients, resource use and checkpoint recovery, then complete the fixed 128-update joint-QA pilot on A100. Existing real MC/video-QA data trains the model directly. Preserve source separation and final evaluation data. A later 64-frame capacity run requires a new identified configuration; do not silently alter this pilot's input budget.
-4. Evaluate actual trained checkpoints on the pinned public interfaces. Retain the strong original dense-recent baseline and matched trained controls; complete OVO coverage and StreamingBench, then author-native and controlled-budget Mage/MOSS comparisons. Training, data and context differences must remain visible.
-5. Write the paper around the resulting trained architecture and matched results. The current LaTeX is an evidence draft; unselected memory hypotheses and diagnostics must not stand in for the main method or a submission-ready paper.
+1. **The matched pilot is complete:** Plain, ordinary temporal T0 and CCM T1 each reached the fixed four-GPU checkpoint 128, with 2,048 QA presentations per arm. All three training/checkpoint audits passed. The implemented baseline is commit `4c7d331`; the [frozen training contract](../docs/core_vlm/t1_causal_memory_20261130.md) remains unchanged.
+2. **All five NExT-QA development arms are complete:** T1, Plain, T0, Original-mixed and extra-budget Original-full32 each cover all 1,744 questions. Independent final evaluation verification passed. Read the [completed results](../reports/t1-mainline-20261130/final_results.md) and [independent audit](../reports/t1-mainline-20261130/final_evaluation_audit.json). T1's architecture gain remains unvalidated; the frozen exploratory progression criterion failed.
+3. **The entire fixed-32-frame OVO674 cohort remains held.** Twelve early queries lack 32 distinct causal frames. No questions were dropped, no query times were shifted, and no 662-question substitute score is reported. The separate maximum-32-frame warm-up adapter, commit `2173703`, passed 35 A100 tests but has not launched evaluation. Its audited input inventory is 662 questions at 32 frames and 12 at 18–28 frames. It reuses the final checkpoints and requires no retraining; it must use its own source/protocol/output identity rather than modify the frozen current cohort.
+4. Do not automatically expand to 2,500 updates, add training seeds or start a 64-frame run based on this pilot. The next planned inference step is the separately frozen all-674 OVO warm-up evaluation. Reassess the candidate after that bounded development readout; it does not amend the failed NExT primary or establish continuous streaming memory. Full official OVO/StreamingBench and author-native versus controlled-budget Mage/MOSS comparisons remain outstanding.
+5. Keep the paper aligned with the implemented model, actual checkpoints and matched results. Earlier trained assets remain available for reuse: the 1,000-update full-visual C1 exists, while later pooled 40K models are not a matched expanded full-visual control. Do not recreate completed training or combine incompatible old/new scores. The LaTeX remains an evidence draft, with novelty and a useful architectural improvement unvalidated.
 
-The next substantive delivery is the final 128 model checkpoints and matched QA evaluation. The six observed T1 updates show real parameter learning, not an accuracy improvement. Subsequent progress reports must cite the observed stage, checkpoint and metrics.
+The model/checkpoint deliverable now exists. The completed primary result is a small, uncertain T1–Plain difference and no established T1 advantage over T0. Progress reports must separate recoverable joint training, output-format adaptation, architectural gain and official benchmark coverage.
+
+## Completed NExT-QA pilot
+
+The fixed final checkpoints were evaluated on the reused official-validation subset of 1,744 questions from 200 source videos. Every arm uses the same 32 actual sampled frames, internal native MC prompt and raw full-vocabulary greedy decoding capped at eight tokens. T1/Plain/T0/Original-mixed share the historical 4×4 plus dense-recent token layout. Original-full32 retains full visual density over those same frames and is explicitly an extra-budget reference. Auxiliary first-token option scores do not constrain the generated text.
+
+| Arm | Strict correct / 1,744 | Strict accuracy | Auxiliary choice accuracy | Valid MC format |
+| --- | ---: | ---: | ---: | ---: |
+| Plain | 1,351 | 77.4656% | 77.4656% | 100.0000% |
+| T0 temporal | 1,360 | 77.9817% | 77.9817% | 100.0000% |
+| T1 CCM | 1,353 | 77.5803% | 77.5803% | 100.0000% |
+| Original-mixed | 691 | 39.6216% | 76.6628% | 53.3257% |
+| Original-full32, extra budget | 877 | 50.2867% | 79.3005% | 64.1055% |
+
+The frozen primary is strict raw-greedy accuracy. Paired source-cluster bootstrap intervals use all 200 source groups, 4,000 draws and seed 23:
+
+- T1 minus Plain: **+0.11468 pp**, 95% CI **[−0.62119, +0.85861]**.
+- T1 minus T0: **−0.40138 pp**, 95% CI **[−0.91851, +0.11587]**.
+
+Both intervals cross zero; neither contrast meets the predeclared requirement of at least +2 pp with a positive interval lower bound. This is an exploratory failed progression criterion, not evidence of population equivalence or a universal failure of memory modeling. It does not authorize automatic full-scale training.
+
+The large strict-output differences from Original must be interpreted alongside formatting: Original-mixed has 814 invalid-format responses and Original-full32 has 626, while each trained arm has zero. Original-full32 also has the highest auxiliary option accuracy, 79.30%, under its larger visual-token budget. Strict gains over unadapted weights therefore cannot be assigned wholesale to the proposed visual-memory architecture. The architecture comparison is T1 versus the identically trained Plain/T0 controls.
+
+Independent saved-artifact verification reproduces raw-token decodes, exact coverage and primary paired statistics, alongside audited training checkpoints. Choice accuracy is recomputed from saved option indices, without an independent option-logit model forward. These are one-seed, reused development results under bounded sampled observations—not full official OVO/StreamingBench scores, continuous LM memory evidence or a validated paper contribution.
 
 ## Selected T1 and frozen pilot
 
@@ -42,9 +65,9 @@ All arms start from the same original Qwen3.5-4B weights and identical fresh LoR
 | Optimizer | AdamW, LR 2e-5, zero weight decay; shared cosine schedule with 0.1 terminal multiplier; clip 1 |
 | Seed / objective | Seed 17; mean per-question answer-token CE including EOS; no auxiliary loss |
 
-The flow must verify finite, nonzero LoRA and module gradients and actual optimizer movement separately. For CCM, correspondence/query/key, predictor, recurrent and decay paths must activate after the first zero-projection update. At least three historical blocks are required. Checkpoints must include and reload both LoRA and `temporal.*` weights with optimizer/RNG state and identity checks. These are engineering conditions; only matched trained QA scores, uncertainty and cost can establish useful architecture behavior.
+The completed four-rank flows verified finite, nonzero LoRA/module gradients and actual optimizer movement separately. For CCM, correspondence/query/key, predictor, recurrent and decay paths activated after the first zero-projection update. At least three historical blocks are required. Final checkpoint audits verify both LoRA and `temporal.*` weights with optimizer/RNG state and identity checks, and the three runs preserve matched realized question/LR/token schedules. These are engineering conditions; the completed QA comparison above does not establish useful architectural gain.
 
-The paper currently contains the implemented method and this running pilot protocol. Runtime checks and initial parameter updates do not establish candidate accuracy gain, publication-level novelty or an official benchmark score.
+The paper now contains the implemented method, completed pilot and failed progression criterion. Real checkpoints and completed evaluation resolve the implementation gap; they do not establish candidate accuracy gain, publication-level novelty or an official benchmark score. The archived supporting ledger below is unchanged.
 
 ## Closed supporting work
 

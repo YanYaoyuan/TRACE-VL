@@ -1,0 +1,75 @@
+{
+  "questions": 674,
+  "frame_counts": {
+    "32": 662,
+    "22": 3,
+    "28": 1,
+    "24": 2,
+    "18": 2,
+    "26": 2,
+    "20": 2
+  },
+  "short_queries": [
+    {
+      "id": "ovo-204",
+      "available": 23,
+      "next_actual_frames": 22
+    },
+    {
+      "id": "ovo-259",
+      "available": 29,
+      "next_actual_frames": 28
+    },
+    {
+      "id": "ovo-296",
+      "available": 25,
+      "next_actual_frames": 24
+    },
+    {
+      "id": "ovo-435",
+      "available": 19,
+      "next_actual_frames": 18
+    },
+    {
+      "id": "ovo-446",
+      "available": 25,
+      "next_actual_frames": 24
+    },
+    {
+      "id": "ovo-450",
+      "available": 23,
+      "next_actual_frames": 22
+    },
+    {
+      "id": "ovo-459",
+      "available": 26,
+      "next_actual_frames": 26
+    },
+    {
+      "id": "ovo-460",
+      "available": 21,
+      "next_actual_frames": 20
+    },
+    {
+      "id": "ovo-464",
+      "available": 20,
+      "next_actual_frames": 20
+    },
+    {
+      "id": "ovo-465",
+      "available": 19,
+      "next_actual_frames": 18
+    },
+    {
+      "id": "ovo-470",
+      "available": 27,
+      "next_actual_frames": 26
+    },
+    {
+      "id": "ovo-478",
+      "available": 22,
+      "next_actual_frames": 22
+    }
+  ],
+  "all_fit_existing_CCM_guard": true
+}

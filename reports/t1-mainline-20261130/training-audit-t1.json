@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "arm": "t1",
+  "run_id": "a08c4735ec9b64068fb460b230b2faec83329a8ef86bb4772251bd005bb55d41",
+  "checkpoint": "/data/yyy/tracevl-runs/t1-mainline-20261130-001/train/t1/checkpoint-000128",
+  "checkpoint_parameter_digest": "9686046703ca6230280aca246e8ad20e0c2a8e0574fe14fab5b9817426355a35",
+  "actual_updates": 128,
+  "qa_presentations": 2048,
+  "distinct_QAs": 2048,
+  "matched_seed_schedule_verified": true,
+  "saved_parameter_tensors": 223,
+  "initial_parameter_groups": {
+    "lora": {
+      "sha256": "a171e9332a3405baf8bae12de05de47cc9b18bca746a5f742fccb6a313680d0b",
+      "parameters": 6193152
+    },
+    "temporal": {
+      "sha256": "9f8dfbb3d3616ee9736992e156d53c4982b0520046611ab49236892290bad947",
+      "parameters": 854240
+    }
+  },
+  "answer_ce_first8": 0.31064353753572505,
+  "answer_ce_last8": 0.179678411566897,
+  "sum_training_update_seconds": 2107.3785271309316,
+  "peak_allocated_gib": 10.158792495727539,
+  "last_inner_gradient_norms": {
+    "query.weight": 3.292104520369321e-05,
+    "key.weight": 2.7785486963693984e-05,
+    "predict.weight": 0.0042404672130942345,
+    "update.weight_hh": 0.0007669313345104456,
+    "log_decay": 1.7715428839437664e-05
+  },
+  "scope": "training integrity and real parameter updates; not held-out accuracy or architecture benefit",
+  "observed_unix": 1796038158.47197
+}

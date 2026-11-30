@@ -1,0 +1,58 @@
+{
+  "protocol": "TRACE-VL-OVO674-max32-warmup-20261130-v1",
+  "status": "prepared_not_launched",
+  "purpose": "complete the preplanned secondary evaluation with frozen final128 checkpoints; do not promote or retrain CCM based on the failed NExT-QA pilot",
+  "source_revision": "217370359b7809b70126d98bf45148b7566cf9c9",
+  "source_on_A100": "/data/yyy/tracevl-runs/t1-mainline-20261130-001/warmup-preparation/source",
+  "model": "/data/yyy/tracevl-data/core-pool-probe-2efc7cc/model",
+  "manifest": "/nas-data/vlm/yyy/tracevl-data/core-transfer-v1-f1c19a7/ovo.jsonl",
+  "manifest_sha256": "5f196abfa6f1515f16924f96ce63434fca98009886bce63e25b60099a5ac6c54",
+  "questions": 674,
+  "output_root": "/data/yyy/tracevl-runs/t1-ovo-max32-20261130-001",
+  "checkpoints": {
+    "t1": "/data/yyy/tracevl-runs/t1-mainline-20261130-001/train/t1/checkpoint-000128",
+    "plain": "/data/yyy/tracevl-runs/t1-mainline-20261130-001/train/plain/checkpoint-000128",
+    "t0": "/data/yyy/tracevl-runs/t1-mainline-20261130-001/train/t0/checkpoint-000128",
+    "original_mixed": null,
+    "original_full32": null
+  },
+  "observation": {
+    "maximum_frames": 32,
+    "actual_frames": "2 * min(16, floor(available_causal_frames/2))",
+    "expected_inventory": "662 questions use32frames;12 early questions use18-28frames",
+    "sampling": "uniform over actual causal frame indices; no repeated frames or query shifts",
+    "recent_dense_blocks": 2,
+    "history_grid": [
+      4,
+      4
+    ],
+    "pixels": 65536,
+    "timestamp_policy": "native-index-fps",
+    "same_observation_for_every_arm": true,
+    "verified_actual_frame_counts": {
+      "18": 2,
+      "20": 2,
+      "22": 3,
+      "24": 2,
+      "26": 2,
+      "28": 1,
+      "32": 662
+    }
+  },
+  "generation": {
+    "greedy": true,
+    "max_new_tokens": 8,
+    "mc_choice_score_auxiliary": true,
+    "shards": 4
+  },
+  "required_before_full_scoring": [
+    "verify all674 IDs, source bytes and knownTRAINnonoverlap with the frozen manifests",
+    "preserve the original fixed32 OVO-held12 and failed NExT-QA progression report",
+    "profile/cache metadata and frozen visual observations once with exact identity/parity checks to avoid repeated full-video work",
+    "freeze new source/protocol/actual-frame inventory and smoke-check real model load/generation"
+  ],
+  "A100_CPU_validation": "35 relevant tests and lint passed; no model scoring or retraining for this new protocol has started",
+  "report": "all674 complete coverage, BT/RT task macros, strict and option scores, format errors, frame inventory and warmup12 stratum; source-cluster paired intervals",
+  "scope": "separate custom/public-development bounded-prefix evaluation; not full official OVO/FAR/StreamingBench or continuousLM memory",
+  "training_scale_up": false
+}

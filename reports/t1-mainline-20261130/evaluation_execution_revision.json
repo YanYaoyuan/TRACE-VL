@@ -1,0 +1,43 @@
+{
+  "cost": "unique physical GPUs per wave; failed attempts included separately",
+  "cuda_visible_devices_per_arm": [
+    "0",
+    "1",
+    "2",
+    "3"
+  ],
+  "execution": "two-independent-inference-arms-per-wave-v1",
+  "fallback": "on worker failure cleanup only own children, journal event, retry the identical commands with one arm at a time once",
+  "minimum_free_mib_before_wave": 32768,
+  "original_queue_sha256": "c967c811f4579eda2d9f7fa47b2ebae01315759f0cd0fd3e839c64d213cb6301",
+  "original_runtime_sha256": "425580f0e400d64b13e522ac0a80bb9a8a7e11026bcb2cf2e873e4cf8940fbe7",
+  "protocol_sha256": "99cb194fc5224a5c5d52677496dd0d55d9237d4ac14333e6ff42235d7eda82bb",
+  "reporting": "original report commands serial after all five inference arms finish",
+  "source": "/data/yyy/tracevl-runs/t1-mainline-20261130-001/source",
+  "training_exit_stage": "training-completed-awaiting-fixed-development-evaluation",
+  "unchanged": [
+    "model/source",
+    "protocol",
+    "CLI arguments",
+    "final128 checkpoints",
+    "question populations",
+    "four shards/arm",
+    "raw generation/scoring",
+    "original runtime identity",
+    "result directories and final report"
+  ],
+  "waves": [
+    [
+      "t1",
+      "plain"
+    ],
+    [
+      "t0",
+      "original_mixed"
+    ],
+    [
+      "original_full32"
+    ]
+  ],
+  "wrapper_sha256": "42562fead354d05e6455e0e4790d68b2e7ea3739fc39dcfd3b03e57b9a220ecf"
+}

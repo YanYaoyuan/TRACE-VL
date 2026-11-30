@@ -1,0 +1,72 @@
+{
+  "status": "prepared alternatives; choose only after complete fixed-final128 evaluation",
+  "current_run": "/data/yyy/tracevl-runs/t1-mainline-20261130-001",
+  "common": {
+    "arms": {
+      "plain": "none",
+      "t0": "causal",
+      "t1": "causal-memory"
+    },
+    "initialization": "fresh original4B and identical fresh LoRA in each arm",
+    "sampled_frames": 32,
+    "recent_dense_blocks": 2,
+    "history_pool_grid": [
+      4,
+      4
+    ],
+    "effective_batch": 16,
+    "training_manifest_sha256": "0494dd154d813ebaea11124a3a605e585d05715dcfecb5c7ec527f1e670c3a21",
+    "objective": "answer CE including EOS; no auxiliary loss",
+    "lora_rank": 8,
+    "lr": 2e-05,
+    "seed": 17,
+    "automatic_launch": false
+  },
+  "capacity_preflight_before_any_longer_training": {
+    "candidate": "4ranks * microbatch4 * accumulation1, retaining16QA/update and the same global shuffled QA stream",
+    "required": "real4B four-rank forward/backward/checkpoint flow, separately verified LoRA+module updates, peakmemory/throughput and batched-versus-single QA loss/gradient behavior",
+    "discipline": "freeze the same accepted resource configuration for allarms before longer training; current128updatepilot remains microbatch1/accum4 and is not altered",
+    "cache": "reuse identity-checked frozen native vision cache under unchanged source/observation/model; keep learned module/LM outputs outside cache"
+  },
+  "if_T1_beats_both_matched_controls": {
+    "condition": "both frozen primary deltas >=2pp and both95%source-cluster CI lower bounds>0; acceptable perception and cost",
+    "proposal": "matched2500-update32-frame architecture experiment",
+    "updates": 2500,
+    "qa_presentations_each": 40000,
+    "schedule": "new fixed2500-update cosine schedule, fresh initialization; not resume of decayed128 schedule",
+    "before_scale": "check strict vs choice/format gains and cost; prepare state-reset and transport-off fixed-checkpoint sensitivity"
+  },
+  "if_uncertain_but_learning_is_plausible": {
+    "condition": "intervals remain inconclusive, meaningful inner-parameter movement and favorable matched training trajectory",
+    "first_distinguish": "evaluation precision versus undertraining; positive point estimates with wide intervals first motivate broader disjoint evaluation using the same checkpoints, not automatic new training",
+    "evaluation_first": "complete separateOVO674max32warmup; inventory additional public validation sources and knownTRAINalias/byte overlaps before any expanded scoring",
+    "proposal": "one bounded matched512-update follow-up at32frames",
+    "updates": 512,
+    "qa_presentations_each": 8192,
+    "schedule": "new fixed512-update schedule, fresh matched initialization",
+    "limit": "no claim that nonzero gradients or falling training CE alone justify scale"
+  },
+  "if_T1_matches_or_loses_to_T0": {
+    "proposal": "keep strongest matched control; inspect fixed-checkpoint state-reset and correspondence-off sensitivity before more CCM training",
+    "limit": "T1-over-Original alone is training evidence; T1-over-Plain alone does not establish CCM over ordinary temporal capacity"
+  },
+  "if_reliable_harm": {
+    "proposal": "stop scaling this recipe; localize harm with one targeted mechanism ablation",
+    "limit": "no router or unrelated writer branch"
+  },
+  "OVO674_max32_warmup_followup": {
+    "status": "separate future evaluation protocol, not a relaxation of current fixed32 results",
+    "population": "all674 original questions, original query times and split",
+    "actual_frames_per_query": "2 * min(16, floor(number_of_available_causal_frames/2))",
+    "expected_strata": "662questions retain32frames;12early questions use18-28 distinct actual frames",
+    "matching": "same actual selected frame indices/PTS/native prompt in every arm; recent2dense blocks retained",
+    "models": "same fixedfinal128 T1/Plain/T0 and Original references; no retraining",
+    "report": "all674 task macros, available-frame inventory, warmup12 stratum and explicit new protocol identity",
+    "scope": "bounded sampled causal-prefix evaluation; not continuousLM memory or full official OVO/FAR/StreamingBench"
+  },
+  "selected_after_final_audit": {
+    "action": "fixed-final128 OVO674 capped-prefix evaluation; no CCM training expansion",
+    "basis": "NExTQA T1-minus-Plain +0.1147pp95CI[-0.6212,0.8586]; T1-minus-T0 -0.4014[-0.9185,0.1159]; both upper bounds below frozen+2pp target",
+    "status": "protocol/source/35CPUtests/frameinventory prepared; GPU scoring not launched"
+  }
+}
