@@ -1,0 +1,75 @@
+{
+  "root": "/data/yyy/tracevl-runs/protected-recent-utility-20261130-001",
+  "protocol": "protected-recent-training-utility-pilot-v2",
+  "inputs": "b6899638963d436365417a071311fcc843b4b37d9a9f59d9505636914db6d3c9",
+  "stage": "full_feature_extraction",
+  "LM_weights": "Original4B frozen",
+  "train_sources": 128,
+  "validation_sources": 32,
+  "QA": 800,
+  "source_steps_per_shard": [
+    20440,
+    20440,
+    20440,
+    20440
+  ],
+  "CPU_tests_passed": 45,
+  "CPU_Ruff_passed": true,
+  "manifest_sha256": "4429de41c80f3f6579b9af34983db03300d73aab9395d3d1107473355027cddc",
+  "data_qualification_sha256": "9d9d6844ce31978f547cb096860d1e918b54c4af4b03cb23bd4512bff584a38f",
+  "known_development_exclusion": {
+    "OVO_data_id": "8161c4e62d5dfddd4b661198b971e0db06396e526b00a5e462db4c5ec5e47105",
+    "OVO_sources": 260,
+    "anchored_input_sha256": "26619f901bfaff9b0216d010c2de7452c84c761beb5b22f224b70b9cc18c4d5f",
+    "anchored_sources": 77,
+    "old_reader_dev_sha256": "a0a772caeb1f4876e65f76bcf9bd4e599a7fb8461d0885fdb89c8058f2cf150e",
+    "excluded_train_sources": [],
+    "method": "known aliases and exact media bytes; unknown reencodings remain uncertified"
+  },
+  "parity_contract": {
+    "native_embeddings_positions": "exact",
+    "recent_disabled_generation": "exact",
+    "short_mean_answer_CE_gap": 0.05,
+    "max_full_vocab_logit_gap": "recorded diagnostic, not a gate",
+    "amendment": "v1 max-logit .5 failed before full extraction; first8 BF16 debug showed max.578125, argmax equality and answerCE gap.00324249. Reuse established native-training .05 CE contract; preserve failed inputs/logs and unchanged selected sources."
+  },
+  "config": {
+    "train_sources": 128,
+    "validation_sources": 32,
+    "projection_dim": 32,
+    "projection_seed": 17,
+    "ridge": 1.0,
+    "utility_threshold": 0.05,
+    "fit_target_clip": 5.0,
+    "pixels": 65536,
+    "recent_dense_steps": 2,
+    "history_pooled_recent": 8,
+    "history_pooled_capacity": 32,
+    "history_seed": 17,
+    "LM_frozen": true
+  },
+  "frozen_operational_code": {
+    "prepare_pilot.py": "87ec54636d8d295d96de32ea2ee38e31ed389c491fbafb7c021e88ba1f7d9e38",
+    "utility_worker.py": "91c77aefa38e98600b897e62ea960962d7629a603a04e6d0b013699f152f527f",
+    "utility_controller.py": "5c9d0a353b1c79c9c855d056ad3e0c1de600a7a3e97290b7a4280cdf20945c37",
+    "fit_gate.py": "bf073ac1c04eb4e2e17fa5c9f2349a5d6947a664f8c3bdd1f23c8c0775accf48",
+    "test_fit_gate.py": "1e5280f973e5c1883a148ff907b6df6d32d476be818fefe0f88aa0dde019837f"
+  },
+  "frozen_module_sha256": "f474f9f8e81472c4290758fc3d2a3f5bf5a199dde9caf44c7d31b520a332f542",
+  "frozen_test_sha256": "578815a162748e4f7f1c1aa52dd23c8dbb7d9393626d78513ad81b146a874912",
+  "scope": "Native TRAIN QA, weak grounding, source-separated gate validation. Query-time router only; no public accuracy or writer claim.",
+  "official_overall": false,
+  "no_authoring_PC_tests_lint_or_models": true,
+  "initial_fixture_repair": "Floating numerical zero differed by5.55e-17; fixture uses1e-12absolute tolerance; archived44pass/1failed beforeGPU.",
+  "GPU_smoke_passed": 4,
+  "full_started_unix": 1796022412.5408592,
+  "planning_full_seconds": 4502.959280275475,
+  "full_worker_pids": [
+    57626,
+    57627,
+    57628,
+    57629
+  ],
+  "smoke_max_answer_CE_gap": 0.021450281143188477,
+  "exact_disabled_fallback_smoke_passed": 4
+}

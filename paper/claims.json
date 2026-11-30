@@ -62,9 +62,9 @@
     },
     {
       "claim": "Protecting dense recent detail with separately enabled history improves the model",
-      "status": "candidate_not_implemented_or_validated",
-      "evidence": "docs/complementary_memory/ovo_spatial_results_20261130.md",
-      "limit": "Requires an exact no-history fallback, source-separated training-only utility supervision, matched trained baselines and current-scene retention; OVO development labels cannot train the route."
+      "status": "primitive_implemented_training_only_utility_pilot_in_progress_no_gain_yet",
+      "evidence": "docs/complementary_memory/protected_recent_utility_20261130.md",
+      "limit": "Original4B frozen; query-time hard route with exact disabled-recent fallback.128train/32validation sources,800weak native endpoint QAs; no public-dev route training, no memory-necessity or novel-writer claim. V1 max-logit check failed; amended v2 CE contract is explicit. Heldout and public model improvements remain pending."
     }
   ]
 }
