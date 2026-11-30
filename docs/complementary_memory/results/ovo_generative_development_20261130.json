@@ -1,0 +1,1041 @@
+{
+  "completed": true,
+  "inputs": "ff96b870b056bd449e8a6aec724cf7ebd6849932ed892db4a2cc49be3d70089b",
+  "questions_per_model": 674,
+  "sources": 260,
+  "exact_byte_clusters": 260,
+  "scores": {
+    "original": {
+      "reservoir40": {
+        "questions": 674,
+        "per_task": {
+          "HLD": {
+            "n": 69,
+            "upstream_percent": 26.08695652173913,
+            "strict_percent": 26.08695652173913
+          },
+          "EPM": {
+            "n": 142,
+            "upstream_percent": 49.29577464788732,
+            "strict_percent": 47.183098591549296
+          },
+          "OCR": {
+            "n": 74,
+            "upstream_percent": 59.45945945945946,
+            "strict_percent": 59.45945945945946
+          },
+          "OJR": {
+            "n": 69,
+            "upstream_percent": 60.869565217391305,
+            "strict_percent": 57.971014492753625
+          },
+          "ATR": {
+            "n": 53,
+            "upstream_percent": 60.37735849056604,
+            "strict_percent": 52.83018867924528
+          },
+          "ASI": {
+            "n": 80,
+            "upstream_percent": 55.0,
+            "strict_percent": 53.75
+          },
+          "FPD": {
+            "n": 50,
+            "upstream_percent": 80.0,
+            "strict_percent": 72.0
+          },
+          "ACR": {
+            "n": 49,
+            "upstream_percent": 51.02040816326531,
+            "strict_percent": 42.857142857142854
+          },
+          "STU": {
+            "n": 88,
+            "upstream_percent": 40.90909090909091,
+            "strict_percent": 37.5
+          }
+        },
+        "category_macros": {
+          "backward": {
+            "upstream_percent": 43.46091038987549,
+            "strict_percent": 42.34001837109614
+          },
+          "realtime": {
+            "upstream_percent": 58.77264703996217,
+            "strict_percent": 53.7696342481002
+          }
+        },
+        "upstream_revision": "c34093f9a072d93f9e1c6b923446dfba71f4528e",
+        "official_overall": null,
+        "scope": "MC-only; data coverage/context must be declared separately."
+      },
+      "recent8": {
+        "questions": 674,
+        "per_task": {
+          "HLD": {
+            "n": 69,
+            "upstream_percent": 30.434782608695652,
+            "strict_percent": 30.434782608695652
+          },
+          "EPM": {
+            "n": 142,
+            "upstream_percent": 50.0,
+            "strict_percent": 50.0
+          },
+          "OCR": {
+            "n": 74,
+            "upstream_percent": 60.810810810810814,
+            "strict_percent": 60.810810810810814
+          },
+          "OJR": {
+            "n": 69,
+            "upstream_percent": 62.31884057971015,
+            "strict_percent": 62.31884057971015
+          },
+          "ATR": {
+            "n": 53,
+            "upstream_percent": 67.9245283018868,
+            "strict_percent": 64.15094339622641
+          },
+          "ASI": {
+            "n": 80,
+            "upstream_percent": 55.0,
+            "strict_percent": 55.0
+          },
+          "FPD": {
+            "n": 50,
+            "upstream_percent": 74.0,
+            "strict_percent": 74.0
+          },
+          "ACR": {
+            "n": 49,
+            "upstream_percent": 61.224489795918366,
+            "strict_percent": 61.224489795918366
+          },
+          "STU": {
+            "n": 88,
+            "upstream_percent": 48.86363636363637,
+            "strict_percent": 48.86363636363637
+          }
+        },
+        "category_macros": {
+          "backward": {
+            "upstream_percent": 45.14492753623188,
+            "strict_percent": 45.14492753623188
+          },
+          "realtime": {
+            "upstream_percent": 62.52371764199375,
+            "strict_percent": 61.89478682438369
+          }
+        },
+        "upstream_revision": "c34093f9a072d93f9e1c6b923446dfba71f4528e",
+        "official_overall": null,
+        "scope": "MC-only; data coverage/context must be declared separately."
+      },
+      "native_recent2": {
+        "questions": 674,
+        "per_task": {
+          "HLD": {
+            "n": 69,
+            "upstream_percent": 33.333333333333336,
+            "strict_percent": 33.333333333333336
+          },
+          "EPM": {
+            "n": 142,
+            "upstream_percent": 51.40845070422535,
+            "strict_percent": 51.40845070422535
+          },
+          "OCR": {
+            "n": 74,
+            "upstream_percent": 74.32432432432432,
+            "strict_percent": 74.32432432432432
+          },
+          "OJR": {
+            "n": 69,
+            "upstream_percent": 60.869565217391305,
+            "strict_percent": 60.869565217391305
+          },
+          "ATR": {
+            "n": 53,
+            "upstream_percent": 75.47169811320755,
+            "strict_percent": 71.69811320754717
+          },
+          "ASI": {
+            "n": 80,
+            "upstream_percent": 48.75,
+            "strict_percent": 48.75
+          },
+          "FPD": {
+            "n": 50,
+            "upstream_percent": 70.0,
+            "strict_percent": 70.0
+          },
+          "ACR": {
+            "n": 49,
+            "upstream_percent": 81.63265306122449,
+            "strict_percent": 81.63265306122449
+          },
+          "STU": {
+            "n": 88,
+            "upstream_percent": 57.95454545454545,
+            "strict_percent": 57.95454545454545
+          }
+        },
+        "category_macros": {
+          "backward": {
+            "upstream_percent": 44.4972613458529,
+            "strict_percent": 44.4972613458529
+          },
+          "realtime": {
+            "upstream_percent": 70.04213102844885,
+            "strict_percent": 69.41320021083878
+          }
+        },
+        "upstream_revision": "c34093f9a072d93f9e1c6b923446dfba71f4528e",
+        "official_overall": null,
+        "scope": "MC-only; data coverage/context must be declared separately."
+      },
+      "text_only": {
+        "questions": 674,
+        "per_task": {
+          "HLD": {
+            "n": 69,
+            "upstream_percent": 46.3768115942029,
+            "strict_percent": 46.3768115942029
+          },
+          "EPM": {
+            "n": 142,
+            "upstream_percent": 40.84507042253521,
+            "strict_percent": 40.84507042253521
+          },
+          "OCR": {
+            "n": 74,
+            "upstream_percent": 35.13513513513514,
+            "strict_percent": 35.13513513513514
+          },
+          "OJR": {
+            "n": 69,
+            "upstream_percent": 40.57971014492754,
+            "strict_percent": 40.57971014492754
+          },
+          "ATR": {
+            "n": 53,
+            "upstream_percent": 32.075471698113205,
+            "strict_percent": 32.075471698113205
+          },
+          "ASI": {
+            "n": 80,
+            "upstream_percent": 43.75,
+            "strict_percent": 43.75
+          },
+          "FPD": {
+            "n": 50,
+            "upstream_percent": 56.0,
+            "strict_percent": 56.0
+          },
+          "ACR": {
+            "n": 49,
+            "upstream_percent": 26.53061224489796,
+            "strict_percent": 26.53061224489796
+          },
+          "STU": {
+            "n": 88,
+            "upstream_percent": 35.22727272727273,
+            "strict_percent": 35.22727272727273
+          }
+        },
+        "category_macros": {
+          "backward": {
+            "upstream_percent": 43.65729400557937,
+            "strict_percent": 43.65729400557937
+          },
+          "realtime": {
+            "upstream_percent": 37.59136699172443,
+            "strict_percent": 37.59136699172443
+          }
+        },
+        "upstream_revision": "c34093f9a072d93f9e1c6b923446dfba71f4528e",
+        "official_overall": null,
+        "scope": "MC-only; data coverage/context must be declared separately."
+      }
+    },
+    "plain": {
+      "reservoir40": {
+        "questions": 674,
+        "per_task": {
+          "HLD": {
+            "n": 69,
+            "upstream_percent": 20.28985507246377,
+            "strict_percent": 20.28985507246377
+          },
+          "EPM": {
+            "n": 142,
+            "upstream_percent": 49.29577464788732,
+            "strict_percent": 49.29577464788732
+          },
+          "OCR": {
+            "n": 74,
+            "upstream_percent": 66.21621621621621,
+            "strict_percent": 66.21621621621621
+          },
+          "OJR": {
+            "n": 69,
+            "upstream_percent": 59.42028985507246,
+            "strict_percent": 59.42028985507246
+          },
+          "ATR": {
+            "n": 53,
+            "upstream_percent": 60.37735849056604,
+            "strict_percent": 56.60377358490566
+          },
+          "ASI": {
+            "n": 80,
+            "upstream_percent": 58.75,
+            "strict_percent": 58.75
+          },
+          "FPD": {
+            "n": 50,
+            "upstream_percent": 76.0,
+            "strict_percent": 76.0
+          },
+          "ACR": {
+            "n": 49,
+            "upstream_percent": 55.10204081632653,
+            "strict_percent": 55.10204081632653
+          },
+          "STU": {
+            "n": 88,
+            "upstream_percent": 36.36363636363637,
+            "strict_percent": 35.22727272727273
+          }
+        },
+        "category_macros": {
+          "backward": {
+            "upstream_percent": 42.77854324011704,
+            "strict_percent": 42.77854324011704
+          },
+          "realtime": {
+            "upstream_percent": 58.9132569569696,
+            "strict_percent": 58.0949321999656
+          }
+        },
+        "upstream_revision": "c34093f9a072d93f9e1c6b923446dfba71f4528e",
+        "official_overall": null,
+        "scope": "MC-only; data coverage/context must be declared separately."
+      },
+      "recent8": {
+        "questions": 674,
+        "per_task": {
+          "HLD": {
+            "n": 69,
+            "upstream_percent": 28.985507246376812,
+            "strict_percent": 28.985507246376812
+          },
+          "EPM": {
+            "n": 142,
+            "upstream_percent": 47.183098591549296,
+            "strict_percent": 47.183098591549296
+          },
+          "OCR": {
+            "n": 74,
+            "upstream_percent": 71.62162162162163,
+            "strict_percent": 71.62162162162163
+          },
+          "OJR": {
+            "n": 69,
+            "upstream_percent": 62.31884057971015,
+            "strict_percent": 62.31884057971015
+          },
+          "ATR": {
+            "n": 53,
+            "upstream_percent": 64.15094339622641,
+            "strict_percent": 64.15094339622641
+          },
+          "ASI": {
+            "n": 80,
+            "upstream_percent": 52.5,
+            "strict_percent": 52.5
+          },
+          "FPD": {
+            "n": 50,
+            "upstream_percent": 74.0,
+            "strict_percent": 74.0
+          },
+          "ACR": {
+            "n": 49,
+            "upstream_percent": 67.34693877551021,
+            "strict_percent": 67.34693877551021
+          },
+          "STU": {
+            "n": 88,
+            "upstream_percent": 46.59090909090909,
+            "strict_percent": 46.59090909090909
+          }
+        },
+        "category_macros": {
+          "backward": {
+            "upstream_percent": 42.88953527930871,
+            "strict_percent": 42.88953527930871
+          },
+          "realtime": {
+            "upstream_percent": 64.33820891066291,
+            "strict_percent": 64.33820891066291
+          }
+        },
+        "upstream_revision": "c34093f9a072d93f9e1c6b923446dfba71f4528e",
+        "official_overall": null,
+        "scope": "MC-only; data coverage/context must be declared separately."
+      },
+      "native_recent2": {
+        "questions": 674,
+        "per_task": {
+          "HLD": {
+            "n": 69,
+            "upstream_percent": 30.434782608695652,
+            "strict_percent": 30.434782608695652
+          },
+          "EPM": {
+            "n": 142,
+            "upstream_percent": 47.183098591549296,
+            "strict_percent": 47.183098591549296
+          },
+          "OCR": {
+            "n": 74,
+            "upstream_percent": 78.37837837837837,
+            "strict_percent": 78.37837837837837
+          },
+          "OJR": {
+            "n": 69,
+            "upstream_percent": 60.869565217391305,
+            "strict_percent": 60.869565217391305
+          },
+          "ATR": {
+            "n": 53,
+            "upstream_percent": 73.58490566037736,
+            "strict_percent": 73.58490566037736
+          },
+          "ASI": {
+            "n": 80,
+            "upstream_percent": 47.5,
+            "strict_percent": 47.5
+          },
+          "FPD": {
+            "n": 50,
+            "upstream_percent": 70.0,
+            "strict_percent": 70.0
+          },
+          "ACR": {
+            "n": 49,
+            "upstream_percent": 77.55102040816327,
+            "strict_percent": 77.55102040816327
+          },
+          "STU": {
+            "n": 88,
+            "upstream_percent": 52.27272727272727,
+            "strict_percent": 52.27272727272727
+          }
+        },
+        "category_macros": {
+          "backward": {
+            "upstream_percent": 41.70596040008165,
+            "strict_percent": 41.70596040008165
+          },
+          "realtime": {
+            "upstream_percent": 68.77609948950627,
+            "strict_percent": 68.77609948950627
+          }
+        },
+        "upstream_revision": "c34093f9a072d93f9e1c6b923446dfba71f4528e",
+        "official_overall": null,
+        "scope": "MC-only; data coverage/context must be declared separately."
+      },
+      "text_only": {
+        "questions": 674,
+        "per_task": {
+          "HLD": {
+            "n": 69,
+            "upstream_percent": 47.82608695652174,
+            "strict_percent": 47.82608695652174
+          },
+          "EPM": {
+            "n": 142,
+            "upstream_percent": 45.070422535211264,
+            "strict_percent": 45.070422535211264
+          },
+          "OCR": {
+            "n": 74,
+            "upstream_percent": 33.78378378378378,
+            "strict_percent": 33.78378378378378
+          },
+          "OJR": {
+            "n": 69,
+            "upstream_percent": 37.68115942028985,
+            "strict_percent": 37.68115942028985
+          },
+          "ATR": {
+            "n": 53,
+            "upstream_percent": 26.41509433962264,
+            "strict_percent": 26.41509433962264
+          },
+          "ASI": {
+            "n": 80,
+            "upstream_percent": 50.0,
+            "strict_percent": 50.0
+          },
+          "FPD": {
+            "n": 50,
+            "upstream_percent": 50.0,
+            "strict_percent": 50.0
+          },
+          "ACR": {
+            "n": 49,
+            "upstream_percent": 34.69387755102041,
+            "strict_percent": 34.69387755102041
+          },
+          "STU": {
+            "n": 88,
+            "upstream_percent": 34.09090909090909,
+            "strict_percent": 34.09090909090909
+          }
+        },
+        "category_macros": {
+          "backward": {
+            "upstream_percent": 47.63216983057767,
+            "strict_percent": 47.63216983057767
+          },
+          "realtime": {
+            "upstream_percent": 36.11080403093763,
+            "strict_percent": 36.11080403093763
+          }
+        },
+        "upstream_revision": "c34093f9a072d93f9e1c6b923446dfba71f4528e",
+        "official_overall": null,
+        "scope": "MC-only; data coverage/context must be declared separately."
+      }
+    },
+    "reservoir64": {
+      "reservoir40": {
+        "questions": 674,
+        "per_task": {
+          "HLD": {
+            "n": 69,
+            "upstream_percent": 18.840579710144926,
+            "strict_percent": 18.840579710144926
+          },
+          "EPM": {
+            "n": 142,
+            "upstream_percent": 50.70422535211268,
+            "strict_percent": 50.70422535211268
+          },
+          "OCR": {
+            "n": 74,
+            "upstream_percent": 63.513513513513516,
+            "strict_percent": 63.513513513513516
+          },
+          "OJR": {
+            "n": 69,
+            "upstream_percent": 57.971014492753625,
+            "strict_percent": 57.971014492753625
+          },
+          "ATR": {
+            "n": 53,
+            "upstream_percent": 58.490566037735846,
+            "strict_percent": 54.716981132075475
+          },
+          "ASI": {
+            "n": 80,
+            "upstream_percent": 58.75,
+            "strict_percent": 58.75
+          },
+          "FPD": {
+            "n": 50,
+            "upstream_percent": 78.0,
+            "strict_percent": 78.0
+          },
+          "ACR": {
+            "n": 49,
+            "upstream_percent": 55.10204081632653,
+            "strict_percent": 55.10204081632653
+          },
+          "STU": {
+            "n": 88,
+            "upstream_percent": 38.63636363636363,
+            "strict_percent": 37.5
+          }
+        },
+        "category_macros": {
+          "backward": {
+            "upstream_percent": 42.76493502075254,
+            "strict_percent": 42.76493502075254
+          },
+          "realtime": {
+            "upstream_percent": 58.618916416115525,
+            "strict_percent": 57.800591659111525
+          }
+        },
+        "upstream_revision": "c34093f9a072d93f9e1c6b923446dfba71f4528e",
+        "official_overall": null,
+        "scope": "MC-only; data coverage/context must be declared separately."
+      },
+      "recent8": {
+        "questions": 674,
+        "per_task": {
+          "HLD": {
+            "n": 69,
+            "upstream_percent": 27.536231884057973,
+            "strict_percent": 27.536231884057973
+          },
+          "EPM": {
+            "n": 142,
+            "upstream_percent": 47.183098591549296,
+            "strict_percent": 47.183098591549296
+          },
+          "OCR": {
+            "n": 74,
+            "upstream_percent": 72.97297297297297,
+            "strict_percent": 72.97297297297297
+          },
+          "OJR": {
+            "n": 69,
+            "upstream_percent": 63.768115942028984,
+            "strict_percent": 63.768115942028984
+          },
+          "ATR": {
+            "n": 53,
+            "upstream_percent": 64.15094339622641,
+            "strict_percent": 64.15094339622641
+          },
+          "ASI": {
+            "n": 80,
+            "upstream_percent": 52.5,
+            "strict_percent": 52.5
+          },
+          "FPD": {
+            "n": 50,
+            "upstream_percent": 74.0,
+            "strict_percent": 74.0
+          },
+          "ACR": {
+            "n": 49,
+            "upstream_percent": 67.34693877551021,
+            "strict_percent": 67.34693877551021
+          },
+          "STU": {
+            "n": 88,
+            "upstream_percent": 46.59090909090909,
+            "strict_percent": 46.59090909090909
+          }
+        },
+        "category_macros": {
+          "backward": {
+            "upstream_percent": 42.40644349186909,
+            "strict_percent": 42.40644349186909
+          },
+          "realtime": {
+            "upstream_percent": 64.80498002960795,
+            "strict_percent": 64.80498002960795
+          }
+        },
+        "upstream_revision": "c34093f9a072d93f9e1c6b923446dfba71f4528e",
+        "official_overall": null,
+        "scope": "MC-only; data coverage/context must be declared separately."
+      },
+      "native_recent2": {
+        "questions": 674,
+        "per_task": {
+          "HLD": {
+            "n": 69,
+            "upstream_percent": 28.985507246376812,
+            "strict_percent": 28.985507246376812
+          },
+          "EPM": {
+            "n": 142,
+            "upstream_percent": 48.59154929577465,
+            "strict_percent": 48.59154929577465
+          },
+          "OCR": {
+            "n": 74,
+            "upstream_percent": 78.37837837837837,
+            "strict_percent": 78.37837837837837
+          },
+          "OJR": {
+            "n": 69,
+            "upstream_percent": 62.31884057971015,
+            "strict_percent": 62.31884057971015
+          },
+          "ATR": {
+            "n": 53,
+            "upstream_percent": 75.47169811320755,
+            "strict_percent": 73.58490566037736
+          },
+          "ASI": {
+            "n": 80,
+            "upstream_percent": 47.5,
+            "strict_percent": 47.5
+          },
+          "FPD": {
+            "n": 50,
+            "upstream_percent": 66.0,
+            "strict_percent": 66.0
+          },
+          "ACR": {
+            "n": 49,
+            "upstream_percent": 77.55102040816327,
+            "strict_percent": 77.55102040816327
+          },
+          "STU": {
+            "n": 88,
+            "upstream_percent": 52.27272727272727,
+            "strict_percent": 52.27272727272727
+          }
+        },
+        "category_macros": {
+          "backward": {
+            "upstream_percent": 41.69235218071716,
+            "strict_percent": 41.69235218071716
+          },
+          "realtime": {
+            "upstream_percent": 68.66544412536443,
+            "strict_percent": 68.3509787165594
+          }
+        },
+        "upstream_revision": "c34093f9a072d93f9e1c6b923446dfba71f4528e",
+        "official_overall": null,
+        "scope": "MC-only;data coverage/context must be declared separately."
+      },
+      "text_only": {
+        "questions": 674,
+        "per_task": {
+          "HLD": {
+            "n": 69,
+            "upstream_percent": 43.47826086956522,
+            "strict_percent": 43.47826086956522
+          },
+          "EPM": {
+            "n": 142,
+            "upstream_percent": 46.478873239436616,
+            "strict_percent": 46.478873239436616
+          },
+          "OCR": {
+            "n": 74,
+            "upstream_percent": 31.08108108108108,
+            "strict_percent": 31.08108108108108
+          },
+          "OJR": {
+            "n": 69,
+            "upstream_percent": 39.130434782608695,
+            "strict_percent": 39.130434782608695
+          },
+          "ATR": {
+            "n": 53,
+            "upstream_percent": 26.41509433962264,
+            "strict_percent": 26.41509433962264
+          },
+          "ASI": {
+            "n": 80,
+            "upstream_percent": 46.25,
+            "strict_percent": 46.25
+          },
+          "FPD": {
+            "n": 50,
+            "upstream_percent": 52.0,
+            "strict_percent": 52.0
+          },
+          "ACR": {
+            "n": 49,
+            "upstream_percent": 34.69387755102041,
+            "strict_percent": 34.69387755102041
+          },
+          "STU": {
+            "n": 88,
+            "upstream_percent": 32.95454545454545,
+            "strict_percent": 32.95454545454545
+          }
+        },
+        "category_macros": {
+          "backward": {
+            "upstream_percent": 45.40237803633394,
+            "strict_percent": 45.40237803633394
+          },
+          "realtime": {
+            "upstream_percent": 36.045838868146376,
+            "strict_percent": 36.045838868146376
+          }
+        },
+        "upstream_revision": "c34093f9a072d93f9e1c6b923446dfba71f4528e",
+        "official_overall": null,
+        "scope": "MC-only; data coverage/context must be declared separately."
+      }
+    }
+  },
+  "exploratory_paired_comparisons": {
+    "reservoir64/reservoir40_minus_plain/reservoir40": {
+      "upstream": {
+        "backward": {
+          "delta_pp": -0.013608219364496152,
+          "ci95_pp": [
+            -1.4559014695372414,
+            1.2229257677283896
+          ]
+        },
+        "realtime": {
+          "delta_pp": -0.29434054085407646,
+          "ci95_pp": [
+            -1.5780589830314689,
+            1.014235009358384
+          ]
+        },
+        "MC_two_category_average": {
+          "delta_pp": -0.15397438010928632,
+          "ci95_pp": [
+            -1.079286207815341,
+            0.760091879170636
+          ]
+        }
+      },
+      "strict": {
+        "backward": {
+          "delta_pp": -0.013608219364496152,
+          "ci95_pp": [
+            -1.4559014695372414,
+            1.2229257677283896
+          ]
+        },
+        "realtime": {
+          "delta_pp": -0.29434054085407646,
+          "ci95_pp": [
+            -1.5780589830314689,
+            1.014235009358384
+          ]
+        },
+        "MC_two_category_average": {
+          "delta_pp": -0.15397438010928632,
+          "ci95_pp": [
+            -1.079286207815341,
+            0.760091879170636
+          ]
+        }
+      }
+    },
+    "plain/reservoir40_minus_original/reservoir40": {
+      "upstream": {
+        "backward": {
+          "delta_pp": -0.6823671497584543,
+          "ci95_pp": [
+            -5.364184513267375,
+            4.058564440778686
+          ]
+        },
+        "realtime": {
+          "delta_pp": 0.1406099170074324,
+          "ci95_pp": [
+            -3.4379689592353406,
+            3.6459319375101846
+          ]
+        },
+        "MC_two_category_average": {
+          "delta_pp": -0.2708786163755109,
+          "ci95_pp": [
+            -3.204117992078557,
+            2.7033381811229287
+          ]
+        }
+      },
+      "strict": {
+        "backward": {
+          "delta_pp": 0.4385248690208887,
+          "ci95_pp": [
+            -4.55686756054403,
+            5.420940854645543
+          ]
+        },
+        "realtime": {
+          "delta_pp": 4.325297951865395,
+          "ci95_pp": [
+            0.06588376064918737,
+            8.633213416607365
+          ]
+        },
+        "MC_two_category_average": {
+          "delta_pp": 2.3819114104431423,
+          "ci95_pp": [
+            -0.9118674502370036,
+            5.681923172907387
+          ]
+        }
+      }
+    },
+    "original/reservoir40_minus_original/native_recent2": {
+      "upstream": {
+        "backward": {
+          "delta_pp": -1.0363509559774104,
+          "ci95_pp": [
+            -6.8719571750037565,
+            4.888938442164248
+          ]
+        },
+        "realtime": {
+          "delta_pp": -11.269483988486684,
+          "ci95_pp": [
+            -16.143917200068756,
+            -6.530036612316775
+          ]
+        },
+        "MC_two_category_average": {
+          "delta_pp": -6.152917472232048,
+          "ci95_pp": [
+            -9.983405465434616,
+            -2.3520154601001453
+          ]
+        }
+      },
+      "strict": {
+        "backward": {
+          "delta_pp": -2.1572429747567528,
+          "ci95_pp": [
+            -8.09866820975477,
+            4.012143459169124
+          ]
+        },
+        "realtime": {
+          "delta_pp": -15.643565962738586,
+          "ci95_pp": [
+            -20.75910189414404,
+            -10.780760026178152
+          ]
+        },
+        "MC_two_category_average": {
+          "delta_pp": -8.90040446874767,
+          "ci95_pp": [
+            -12.87228835967689,
+            -4.983798451314437
+          ]
+        }
+      }
+    },
+    "plain/reservoir40_minus_plain/native_recent2": {
+      "upstream": {
+        "backward": {
+          "delta_pp": 1.0725828400353818,
+          "ci95_pp": [
+            -5.459676272281767,
+            7.573679615350547
+          ]
+        },
+        "realtime": {
+          "delta_pp": -9.862842532536659,
+          "ci95_pp": [
+            -15.007141807698869,
+            -4.799107547767479
+          ]
+        },
+        "MC_two_category_average": {
+          "delta_pp": -4.395129846250638,
+          "ci95_pp": [
+            -8.620275472306977,
+            -0.18098922487120392
+          ]
+        }
+      },
+      "strict": {
+        "backward": {
+          "delta_pp": 1.0725828400353818,
+          "ci95_pp": [
+            -5.459676272281767,
+            7.573679615350547
+          ]
+        },
+        "realtime": {
+          "delta_pp": -10.681167289540662,
+          "ci95_pp": [
+            -15.773446664488691,
+            -5.65643033542167
+          ]
+        },
+        "MC_two_category_average": {
+          "delta_pp": -4.804292224752641,
+          "ci95_pp": [
+            -8.998849153201572,
+            -0.6362755672154754
+          ]
+        }
+      }
+    },
+    "reservoir64/reservoir40_minus_reservoir64/native_recent2": {
+      "upstream": {
+        "backward": {
+          "delta_pp": 1.0725828400353818,
+          "ci95_pp": [
+            -5.585234300616816,
+            7.617126528451819
+          ]
+        },
+        "realtime": {
+          "delta_pp": -10.04652770924891,
+          "ci95_pp": [
+            -15.24074603493118,
+            -5.070411834761394
+          ]
+        },
+        "MC_two_category_average": {
+          "delta_pp": -4.486972434606764,
+          "ci95_pp": [
+            -8.790698822791025,
+            -0.3323633542338487
+          ]
+        }
+      },
+      "strict": {
+        "backward": {
+          "delta_pp": 1.0725828400353818,
+          "ci95_pp": [
+            -5.585234300616816,
+            7.617126528451819
+          ]
+        },
+        "realtime": {
+          "delta_pp": -10.55038705744788,
+          "ci95_pp": [
+            -15.714139980846927,
+            -5.5574570096284015
+          ]
+        },
+        "MC_two_category_average": {
+          "delta_pp": -4.738902108706249,
+          "ci95_pp": [
+            -9.043792542669918,
+            -0.6198679081331435
+          ]
+        }
+      }
+    }
+  },
+  "costs": {
+    "original": {
+      "source_seconds": 13367.546312904917,
+      "steps": 59293,
+      "peak_allocated_gib": 8.912399768829346
+    },
+    "plain": {
+      "source_seconds": 15935.382399210706,
+      "steps": 59293,
+      "peak_allocated_gib": 8.935471057891846
+    },
+    "reservoir64": {
+      "source_seconds": 15949.640414263122,
+      "steps": 59293,
+      "peak_allocated_gib": 8.935471057891846
+    }
+  },
+  "official_overall": null,
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 7,
+    "cluster": "exact video bytes",
+    "aggregation": "task-macro within categories; categories reported separately"
+  },
+  "scope": "Previously filtered OVO developmentsubset; nine MC tasks only; not official overall. Known aliases and exact bytes do not certify pretraining or perceptual independence.",
+  "completed_unix": 1796013325.7696095,
+  "report_sha256": "5853d39902de612408b1d48d2df09ed4cc2b62bb4881dc6c55cc714a7515030d",
+  "receipt_count": 2802
+}

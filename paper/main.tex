@@ -125,8 +125,32 @@ The matched shared-model pilot retains the native128 control's 635 QAs and adds 
 
 At 300 s both readers answer the same 55/77 Reservoir questions correctly. Mixed-supervision NLL is 0.683650 versus 0.678257 for native supervision: difference $+0.005393$, 95\% interval $[+0.000154,+0.010506]$. There is no primary benefit; the 97.5\% interval crosses zero. The text-adjusted difference is $+0.000709$ with 95\% interval $[-0.006440,+0.008107]$, so specific historical-memory harm is not established. At 0/15/60/180/300 s, native correctness is 59/59/56/58/55 versus mixed 60/59/56/57/55, each out of 77. Neither this weak auxiliary recipe nor ingestion swapping justifies automatic training expansion. Independent CPU verification reproduces all 690 numeric checks across six cells exactly.
 
+\subsection{Public-task generative development baselines}
+The pre-existing filtered OVO development subset contains 674 questions across 260 videos: 291 backward and 383 realtime questions, covering all nine MC tasks. Original 4B, Plain LoRA and the 64-source Reservoir continuation share official MC prompts and our declared causal generation interface. They produce 8,088 answers across four read policies. This is partial development evaluation, not full official OVO or a reproduction of a published native-model protocol.
+
+\begin{table}[ht]
+\centering
+\caption{OVO development task-macro accuracy (\%) using the pinned upstream scorer. Dense recent2 means four sampled frames without spatial pooling. Reservoir40 carries state and pooled history. Frame, token and state budgets differ across read policies.}
+\begin{tabular}{llrr}
+\toprule
+Weights & Read policy & Backward & Realtime \\
+\midrule
+Original 4B & Reservoir40 & 43.46 & 58.77 \\
+Original 4B & Dense recent2 & 44.50 & 70.04 \\
+Plain LoRA & Reservoir40 & 42.78 & 58.91 \\
+Plain LoRA & Dense recent2 & 41.71 & 68.78 \\
+Reservoir64 & Reservoir40 & 42.76 & 58.62 \\
+Reservoir64 & Dense recent2 & 41.69 & 68.67 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At the same Reservoir40 policy, continuation-minus-Plain changes backward by $-0.014$ percentage points (pp), 95\% interval $[-1.456,+1.223]$, and realtime by $-0.294$ pp $[-1.578,+1.014]$. There is no established gain. Dense recent2 exceeds Reservoir40 on realtime by 10.05 pp for Reservoir64; spatial detail, frame count, context and state lifecycle vary together, limiting attribution. A post-hoc comparison with fresh pooled recent8 retains per-block spatial pooling and still gives Reservoir40 a realtime difference of $-6.19$ pp $[-10.04,-2.05]$, with backward $+0.36$ pp $[-4.92,+5.89]$. Historical KV, recurrent carry and context length remain confounded.
+
+The two branches have complementary correctness: on 291 backward questions, Reservoir64 answers 44 correctly that dense recent2 misses, while dense recent2 answers 39 that Reservoir40 misses. Answer-aware oracle routing would add 14.53 backward macro points above dense recent2; this is an exploratory upper bound, not a learned selector or model gain. Raw generations, strict scoring and formatting failures are retained alongside upstream substring scoring. Independent verification reproduces 333 numeric checks within $1.43\times10^{-14}$.
+
 \section{Main Results and Ablations}
-\noindent\textbf{Pending:} visually grounded historical-supervision validation; a successful learned-writer comparison against the trained Reservoir; state-conditioning and utility-target ablations; current-scene retention; OVO/StreamingBench results; independent training seeds; latency and total-memory measurements. The completed reader pilots above do not substitute for these results.
+\noindent\textbf{Pending:} visually grounded historical-supervision validation; a successful learned-writer comparison against the trained Reservoir; state-conditioning and utility-target ablations; current-scene retention; full official OVO/StreamingBench coverage; independent training seeds; latency and total-memory measurements. The completed development comparisons do not substitute for these results.
 
 \section{Limitations}
 The current cohort is reused, small and anchored to supplied target times. Its delayed-state questions do not establish broad event reasoning. Native endpoint QA is mixed weak supervision. The tested shared/frozen control covers only a short continuation; its lack of benefit does not settle all drift mechanisms. Training and inference use detached historical caches, so query-side QA gradients must not be described as full backpropagation through the complete video prefix. Official evaluation, common-origin contamination screening, and a validated novel method remain outstanding.

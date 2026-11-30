@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-29",
+  "as_of": "2026-11-30",
   "manuscript_status": "working_draft_not_submission_ready",
   "claims": [
     {
@@ -38,9 +38,21 @@
       "limit": "Requires label-oracle headroom, causal feature audit, state-agnostic/drift controls, matched training and external evaluation."
     },
     {
+      "claim": "Reservoir64 continuation improves OVO development under the same Reservoir40 read policy",
+      "status": "not_supported_in_completed_generative_development_comparison",
+      "evidence": "docs/complementary_memory/ovo_generative_results_20261130.md",
+      "limit": "674 questions/260 videos; backward−0.014pp and realtime−0.294pp vsPlain, intervals cross0; one seed and partial reused development protocol."
+    },
+    {
+      "claim": "Answer-aware branch selection shows complementary successes",
+      "status": "posthoc_oracle_upper_bound_not_achieved_model_gain",
+      "evidence": "docs/complementary_memory/results/ovo_generative_verification_20261130.json",
+      "limit": "Reservoir-only44 vsdense-recent-only39 backward correct; +14.53pp backward macro oracle headroom is answer-aware and does not establish a learnable or novel route/writer."
+    },
+    {
       "claim": "TRACE-VL improves official benchmark scores",
-      "status": "pending_official_evaluation",
-      "limit": "Reused 77-source development diagnostics are not official benchmark scores."
+      "status": "partial_development_baselines_completed_full_official_results_pending",
+      "limit": "Complete674-question nine-MC-task OVO development results now available; full OVO/FAR, StreamingBench and untouched final protocols remain pending."
     }
   ]
 }
