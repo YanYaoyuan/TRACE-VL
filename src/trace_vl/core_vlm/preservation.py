@@ -24,7 +24,8 @@ def original_answer_logits(student, steps, record):
         bb.model.eval()
         with bb.peft.disable_adapter():
             teacher = NativeVideoQALoss(bb, mode=student.mode, pool_grid=student.pool_grid,
-                                       answer_end_token_id=student.answer_end_token_id)
+                                       answer_end_token_id=student.answer_end_token_id,
+                                       recent_dense_steps=student.recent_dense_steps)
             if isinstance(record, list):
                 logits, _, _ = teacher.answer_logits_batch(steps, record)
                 return [value.detach() for value in logits]

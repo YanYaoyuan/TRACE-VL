@@ -85,9 +85,12 @@ def report_experiment(manifest, out, limit):
 
 
 def shared_args(cfg, manifest):
-    return ["--model", cfg["model"], "--manifest", str(manifest), "--steps", str(cfg["steps"]),
+    result = ["--model", cfg["model"], "--manifest", str(manifest), "--steps", str(cfg["steps"]),
             "--pixels", str(cfg["pixels"]), "--pool-grid", *map(str, cfg["pool_grid"]),
             "--timestamp-policy", cfg["timestamp_policy"]]
+    if cfg.get("recent_dense_steps", 0):
+        result += ["--recent-dense-steps", str(cfg["recent_dense_steps"])]
+    return result
 
 
 def training_command(cfg, manifest, out, mode, *, flow=False):

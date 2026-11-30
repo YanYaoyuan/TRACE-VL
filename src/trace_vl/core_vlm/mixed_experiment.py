@@ -42,12 +42,16 @@ def audit_training(root, target, *, arms=None, config_differences=()):
         if any(not math.isfinite(x['loss']) or not math.isfinite(x['gradient_norm'])
                for x in logs[name]):
             raise ValueError('nonfinite training')
+        if any('lora_gradient_norm_after_clip' in x and (
+                not math.isfinite(x['lora_gradient_norm_after_clip']) or x['lora_gradient_norm_after_clip'] <= 0)
+                for x in logs[name]):
+            raise ValueError('LM LoRA QA gradients missing')
         state = torch.load(checkpoint / 'training.pt', map_location='cpu', weights_only=True)
         if tensor_digest({k: v for k, v in state['parameters'].items() if 'lora_' in k}) == initial[name]['lora_sha256']:
             raise ValueError('LoRA did not change')
         if arms[name] != 'none':
             parameter = {'causal': 'up.weight', 'causal-pool': 'score.weight',
-                         'static-pool': 'score.weight'}[arms[name]]
+                         'static-pool': 'score.weight', 'causal-memory': 'up.weight'}[arms[name]]
             scores = state['parameters'].get(f'temporal.{parameter}')
             if scores is None or not torch.isfinite(scores).all() or not scores.count_nonzero():
                 raise ValueError('temporal residual did not learn')
@@ -64,7 +68,9 @@ def audit_training(root, target, *, arms=None, config_differences=()):
     if any(config(name) != config('plain') or initial[name]['lora_sha256'] != initial['plain']['lora_sha256'] for name in arms):
         raise ValueError('unmatched schedule or LoRA initialization')
     def schedule(name):
-        return [(x['question_ids_by_rank'], x['lr'], x['answer_tokens'], x.get('teacher_questions', 0)) for x in logs[name]]
+        return [(x['question_ids_by_rank'], x['lr'], x['answer_tokens'], x.get('teacher_questions', 0),
+                 x.get('visual_tokens'), x.get('dense_visual_tokens'), x.get('historical_visual_tokens'))
+                for x in logs[name]]
     if any(schedule(name) != schedule('plain') for name in arms):
         raise ValueError('realized sample/LR/token budgets differ')
     return {'passed': True, 'updates': target, 'same_initial_lora': True,

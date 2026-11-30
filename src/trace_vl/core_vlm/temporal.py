@@ -10,6 +10,8 @@ import math
 import torch
 from torch import nn
 
+from .causal_memory import CausalCorrespondenceMemoryPool
+
 
 class CausalTemporalAdapter(nn.Module):
     def __init__(self, hidden: int, width: int = 128):
@@ -103,7 +105,7 @@ def attach_temporal(net, kind):
     if kind == "none":
         return
     variants = {"causal": CausalTemporalAdapter, "causal-pool": CausalPatchPool,
-                "static-pool": StaticPatchPool}
+                "static-pool": StaticPatchPool, "causal-memory": CausalCorrespondenceMemoryPool}
     if kind not in variants or net.mode != "grid":
         raise ValueError("temporal modules require grid compression and a declared architecture")
     net.temporal = variants[kind](net.bb.hidden).to(net.bb.device)

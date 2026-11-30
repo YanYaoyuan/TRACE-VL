@@ -115,10 +115,28 @@ class NativeVideoQALoss(VideoQALoss):
     Answer gradients can reach features and LM adapters as in VideoQALoss.
     """
 
+    def __init__(self, backbone, *, mode="full", pool_grid=(4, 5),
+                 answer_end_token_id=None, recent_dense_steps=0):
+        super().__init__(backbone, mode=mode, pool_grid=pool_grid,
+                         answer_end_token_id=answer_end_token_id)
+        if type(recent_dense_steps) is not int or recent_dense_steps < 0:
+            raise ValueError("recent_dense_steps must be a nonnegative integer")
+        if mode != "grid" and recent_dense_steps:
+            raise ValueError("dense recent blocks require grid mode")
+        self.recent_dense_steps = recent_dense_steps
+
     def prefix(self, steps, record):
         bb = self.bb
         layout = record["native_layout"]
         validate_steps(steps, record["query_time"], bb.hidden)
+        if self.recent_dense_steps > len(steps):
+            raise ValueError("dense recent block count exceeds observed blocks")
+        history_steps = len(steps) - self.recent_dense_steps
+        if hasattr(self, "temporal") and history_steps < 1:
+            raise ValueError("a trainable temporal module requires pooled historical blocks")
+        if (getattr(getattr(self, "temporal", None), "requires_times", False)
+                and history_steps < 3):
+            raise ValueError("causal memory requires at least three pooled historical blocks")
         question, answer = question_and_answer(record)
         if question != layout.question or [list(s.frame_times) for s in steps] != layout.frame_times:
             raise ValueError("question/observations do not match native layout")
@@ -153,7 +171,10 @@ class NativeVideoQALoss(VideoQALoss):
                 if any(s.grid != spatial for s in steps):
                     raise ValueError("causal patch pooling requires an identical spatial grid per clip")
                 dense = torch.stack(visual_inputs).reshape(len(steps), *spatial, bb.hidden)
-                temporal_tokens = self.temporal(dense, spatial, self.pool_grid, pooled)
+                arguments = (dense, spatial, self.pool_grid, pooled)
+                if getattr(self.temporal, "requires_times", False):
+                    arguments += ([s.end for s in steps],)
+                temporal_tokens = self.temporal(*arguments)
             else:
                 temporal_tokens = self.temporal(pooled, [s.end for s in steps])
         parts, pos, emitted, cursor = [], [], [], 0
@@ -167,7 +188,7 @@ class NativeVideoQALoss(VideoQALoss):
                 raise ValueError("native spatial grid mismatch")
             x = step.tokens.to(device=bb.device, dtype=bb.dtype)
             visual_pos = positions[:, lo:hi]
-            if self.mode == "grid":
+            if self.mode == "grid" and index < history_steps:
                 x, rr, cc = grid_pool(x, step.grid, self.pool_grid)
                 visual_pos = visual_pos[:, rr * w + cc]
                 if temporal_tokens is not None:
@@ -181,6 +202,11 @@ class NativeVideoQALoss(VideoQALoss):
         counter = PositionCounter(int(positions.max()) + 1)
         info = {"protocol": "qwen-hf-native-shared-observation-v1", "mode": self.mode,
                 "visual_tokens_per_step": emitted, "visual_tokens_total": sum(emitted),
+                "recent_dense_steps": self.recent_dense_steps,
+                "historical_pooled_steps": history_steps if self.mode == "grid" else 0,
+                "dense_visual_tokens": (sum(emitted[history_steps:]) if self.mode == "grid"
+                                        else sum(emitted)),
+                "historical_visual_tokens": sum(emitted[:history_steps]) if self.mode == "grid" else 0,
                 "frame_times": [t for s in steps for t in s.frame_times], "step_ends": [s.end for s in steps],
                 "native_input_ids_sha256": layout.audit.get("input_ids_sha256"),
                 "timestamp_text_seconds": layout.audit.get("timestamp_text_seconds")}

@@ -241,6 +241,9 @@ class VideoQALoss(nn.Module):
             "answer_ce": float(mean_ce.detach()), "preservation_kl": float(mean_kl.detach()),
             "teacher_questions": sum(x is not None for x in teachers),
             "answer_tokens": sum(m["answer_tokens"] for m in metadata),
+            "visual_tokens_total": sum(m["visual_tokens_total"] for m in metadata),
+            "dense_visual_tokens": sum(m.get("dense_visual_tokens", 0) for m in metadata),
+            "historical_visual_tokens": sum(m.get("historical_visual_tokens", 0) for m in metadata),
             "sequence_tokens": sum(m["sequence_tokens"] for m in metadata),
             "padded_sequence_tokens": len(records) * max(m["sequence_tokens"] for m in metadata)}
 

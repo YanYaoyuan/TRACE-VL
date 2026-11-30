@@ -51,6 +51,8 @@ def initial_checkpoint(args):
     for key in ("mode", "pool_grid", "rank", "steps", "pixels", "timestamp_policy"):
         if previous["config"][key] != getattr(args, key):
             raise ValueError(f"initial checkpoint configuration differs: {key}")
+    if previous["config"].get("recent_dense_steps", 0) != getattr(args, "recent_dense_steps", 0):
+        raise ValueError("initial checkpoint configuration differs: recent_dense_steps")
     if previous["config"].get("temporal", "none") != "none":
         raise ValueError("continuation pilot must start from the frozen plain-grid baseline")
     return record
@@ -83,6 +85,22 @@ def tensor_digest(parameters):
         digest.update(str((value.dtype, tuple(value.shape))).encode())
         digest.update(value.view(torch.uint8).numpy().tobytes())
     return digest.hexdigest()
+
+
+def parameter_groups(parameters):
+    """Keep the language adapter and visual module independently auditable."""
+    return {"lora": {n: p for n, p in parameters.items() if "lora_" in n},
+            "temporal": {n: p for n, p in parameters.items() if n.startswith("temporal.")}}
+
+
+def gradient_norm(parameters):
+    values = [p.grad.detach().float().square().sum() for p in parameters.values() if p.grad is not None]
+    return float(torch.stack(values).sum().sqrt()) if values else 0.
+
+
+def parameter_delta_norm(parameters, before):
+    values = [(p.detach().float() - before[n].float()).square().sum() for n, p in parameters.items()]
+    return float(torch.stack(values).sum().sqrt()) if values else 0.
 
 
 def collective_list(value, world):
@@ -238,6 +256,14 @@ def run(args):
         raise ValueError("decode_workers must be in [1, 16]")
     if min(args.updates, args.accumulation, args.rank, args.save_every, args.steps, microbatch) < 1 or args.updates >= 1_000_000:
         raise ValueError("positive training counts required")
+    recent_dense_steps = getattr(args, "recent_dense_steps", 0)
+    if (type(recent_dense_steps) is not int or not 0 <= recent_dense_steps <= args.steps
+            or (recent_dense_steps and args.mode != "grid")):
+        raise ValueError("recent_dense_steps must fit the observed blocks in grid mode")
+    temporal_kind = getattr(args, "temporal", "none")
+    minimum_history = 3 if temporal_kind == "causal-memory" else int(temporal_kind != "none")
+    if args.steps - recent_dense_steps < minimum_history:
+        raise ValueError("temporal training requires enough pooled historical blocks")
     if args.examples < 0 or args.cache_mb < 0 or not math.isfinite(args.lr) or args.lr <= 0:
         raise ValueError("invalid examples/cache/lr")
     if args.stop_after is not None and not 0 < args.stop_after <= args.updates:
@@ -295,7 +321,7 @@ def run(args):
                     "deterministic_algorithms": True, "cublas_workspace": os.environ["CUBLAS_WORKSPACE_CONFIG"],
                     "initial_checkpoint": initialization,
                     "code": {name: sha256(Path(__file__).parent / name)
-                             for name in ("train.py", "native.py", "qa.py", "data.py", "control.py", "temporal.py", "preservation.py",
+                             for name in ("train.py", "native.py", "qa.py", "data.py", "control.py", "temporal.py", "causal_memory.py", "preservation.py",
                                           "../v3/backbone.py", "../v3/positions.py", "../v3/run_io.py")}}
         if getattr(args, "feature_cache", None):
             identity["code"]["feature_cache.py"] = sha256(Path(__file__).with_name("feature_cache.py"))
@@ -320,20 +346,28 @@ def run(args):
     if bb.tokenizer.eos_token_id is None:
         raise ValueError("answer EOS required")
     net = NativeVideoQALoss(bb, mode=args.mode, pool_grid=tuple(args.pool_grid),
-                           answer_end_token_id=bb.tokenizer.eos_token_id)
+                           answer_end_token_id=bb.tokenizer.eos_token_id,
+                           recent_dense_steps=recent_dense_steps)
     attach_temporal(net, getattr(args, "temporal", "none"))
     params = {n: p for n, p in net.named_parameters() if p.requires_grad}
     if not params or any("lora_" not in n and not n.startswith("temporal.") for n in params):
         raise ValueError("only LM LoRA and the declared temporal adapter may train")
+    groups = parameter_groups(params)
+    if not groups["lora"]:
+        raise ValueError("trainable LM LoRA parameters are required")
     if rank == 0:
         # Recorded before restoring a resumed optimizer/checkpoint: both arms
         # must originate from identical base weights and identical LoRA tensors.
         initial = {"run": run_id, "lora_sha256": tensor_digest({
             n: p for n, p in params.items() if "lora_" in n}),
             "temporal": getattr(args, "temporal", "none"),
-            "trainable_parameters": sum(p.numel() for p in params.values())}
+            "trainable_parameters": sum(p.numel() for p in params.values()),
+            "parameter_groups": {name: {"sha256": tensor_digest(values),
+                "parameters": sum(p.numel() for p in values.values())}
+                for name, values in groups.items()}}
         if hasattr(getattr(net, "temporal", None), "history_enabled"):
             initial["temporal_history_enabled"] = net.temporal.history_enabled
+        if hasattr(getattr(getattr(net, "temporal", None), "predict", None), "weight"):
             initial["predictor_sha256"] = tensor_digest({"predict.weight": net.temporal.predict.weight})
         ensure_run_manifest(out / "initialization.json", {"id": run_id, **initial})
     # Temporal construction consumes random numbers; keep subsequent stochastic
@@ -366,6 +400,7 @@ def run(args):
             group["lr"] = lr
         selected = sample_indices(len(rows), update, world, args.accumulation * microbatch, rank, args.seed)
         local_loss, local_tokens, selected_ids = 0., 0, []
+        local_visual, local_dense_visual, local_historical_visual = 0, 0, 0
         local_ce, local_kl, local_anchors = 0., 0., 0
         sample_seconds = 0.
         for micro in range(args.accumulation):
@@ -401,16 +436,32 @@ def run(args):
             local_anchors += anchors
             del teacher
             local_tokens += meta["answer_tokens"]
+            local_visual += meta["visual_tokens_total"]
+            local_dense_visual += meta.get("dense_visual_tokens", 0)
+            local_historical_visual += meta.get("historical_visual_tokens", 0)
             selected_ids.extend(x[1]["id"] for x in batch)
         norm = float(torch.nn.utils.clip_grad_norm_(list(params.values()), 1., error_if_nonfinite=True))
-        temporal_norm = sum(float(p.grad.detach().float().square().sum()) for n, p in params.items()
-                            if n.startswith("temporal.") and p.grad is not None) ** .5
+        lora_norm = gradient_norm(groups["lora"])
+        temporal_norm = gradient_norm(groups["temporal"])
         if hasattr(net, "temporal") and (not math.isfinite(temporal_norm) or temporal_norm <= 0):
             raise RuntimeError("temporal adapter receives no finite QA gradient")
-        if norm <= 0:
-            raise RuntimeError("LM adapter receives no answer gradient")
+        if not math.isfinite(lora_norm) or lora_norm <= 0:
+            raise RuntimeError("LM LoRA receives no finite answer gradient")
+        inner_gradients = {}
+        if temporal_kind == "causal-memory":
+            for name in ("query.weight", "key.weight", "predict.weight", "update.weight_hh", "log_decay"):
+                parameter = params["temporal." + name]
+                inner_gradients[name] = (float(parameter.grad.detach().float().norm())
+                                         if parameter.grad is not None else 0.)
+        # Observe real optimizer movement separately from nonzero gradients.
+        # These are temporary device-side adapter copies, never cached features.
+        before = {n: p.detach().clone() for n, p in params.items()}
         optimizer.step()
-        totals = torch.tensor([local_loss, local_tokens, local_ce, local_kl, local_anchors], dtype=torch.float64, device=f"cuda:{local}")
+        deltas = {name: parameter_delta_norm(values, before) for name, values in groups.items()}
+        del before
+        totals = torch.tensor([local_loss, local_tokens, local_ce, local_kl, local_anchors,
+                               local_visual, local_dense_visual, local_historical_visual],
+                              dtype=torch.float64, device=f"cuda:{local}")
         if world > 1:
             dist.all_reduce(totals)
         memory = torch.tensor([torch.cuda.max_memory_allocated(), torch.cuda.max_memory_reserved()],
@@ -425,6 +476,9 @@ def run(args):
                  "preservation_kl_per_question": float(totals[3]) / batch_size,
                  "preservation_kl_per_anchor": float(totals[3]) / max(1., float(totals[4])),
                  "teacher_questions": int(totals[4]),
+                 "visual_tokens": int(totals[5]), "dense_visual_tokens": int(totals[6]),
+                 "historical_visual_tokens": int(totals[7]),
+                 "recent_dense_steps_per_question": recent_dense_steps,
                  "gradient_norm": norm, "wall_seconds_this_invocation": time.monotonic() - begin,
                  "microbatch_size": microbatch, "effective_batch_size": batch_size,
                  "seconds_per_update": time.monotonic() - update_begin,
@@ -432,9 +486,15 @@ def run(args):
                  "peak_allocated_gib_max": float(memory[0]) / 2**30,
                  "peak_reserved_gib_max": float(memory[1]) / 2**30,
                  "temporal_gradient_norm_after_clip": temporal_norm,
+                 "lora_gradient_norm_after_clip": lora_norm,
+                 "lora_grad_norm": lora_norm, "temporal_grad_norm": temporal_norm,
+                 "lora_parameter_update_l2": deltas["lora"],
+                 "temporal_parameter_update_l2": deltas["temporal"],
                  "peak_allocated_gib_rank0": torch.cuda.max_memory_allocated() / 2**30}
         if getattr(args, "feature_cache", None):
             entry.update(vision_cache_hits_rank0=samples.hits, vision_cache_writes_rank0=samples.writes)
+        if inner_gradients:
+            entry["temporal_inner_gradient_norms_after_clip"] = inner_gradients
         if hasattr(getattr(net, "temporal", None), "history_enabled"):
             entry["temporal_history_enabled"] = net.temporal.history_enabled
         metrics.append(entry)
@@ -473,12 +533,14 @@ def main():
     for name in ("model", "manifest", "out"):
         p.add_argument(f"--{name}", required=True)
     p.add_argument("--mode", choices=("full", "grid"), default="grid")
-    p.add_argument("--temporal", choices=("none", "causal", "causal-pool", "static-pool"), default="none")
+    p.add_argument("--temporal", choices=("none", "causal", "causal-pool", "static-pool", "causal-memory"), default="none")
     p.add_argument("--preservation-teacher", action="store_true")
     p.add_argument("--preservation-weight", type=float, default=0.)
     p.add_argument("--preservation-temperature", type=float, default=2.)
     p.add_argument("--init-checkpoint", help="new optimizer/schedule, initialized from a verified plain baseline")
     p.add_argument("--pool-grid", nargs=2, type=int, default=[4, 5])
+    p.add_argument("--recent-dense-steps", type=int, default=0,
+                   help="preserve this many final two-frame blocks at native visual density")
     p.add_argument("--steps", type=int, default=4)
     p.add_argument("--pixels", type=int, default=256 * 256)
     p.add_argument("--examples", type=int, default=0, help="zero uses all saved training rows")

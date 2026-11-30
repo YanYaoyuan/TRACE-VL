@@ -58,6 +58,10 @@ def run(args):
     import transformers
     if args.shards < 1 or not 0 <= args.shard < args.shards or args.max_new_tokens < 1:
         raise ValueError("invalid shard/generation configuration")
+    recent_dense_steps = getattr(args, "recent_dense_steps", 0)
+    if (type(recent_dense_steps) is not int or not 0 <= recent_dense_steps <= args.steps
+            or (recent_dense_steps and args.mode != "grid")):
+        raise ValueError("recent_dense_steps must fit the observed blocks in grid mode")
     rows = select_records(read_split(Path(args.manifest), args.split), args.limit)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -69,8 +73,7 @@ def run(args):
         if training["model"] != original:
             raise ValueError("evaluation base weights differ from training")
         adapter_identity = checked_checkpoint(checkpoint, training["id"])
-        if training["config"]["mode"] != args.mode or training["config"]["pool_grid"] != args.pool_grid:
-            raise ValueError("training/evaluation compression differs; declare a separate ablation protocol")
+        check_compression_config(training["config"], args)
     if getattr(args, 'temporal_off', False) and (
             not args.checkpoint or training['config'].get('temporal', 'none') == 'none'):
         raise ValueError('temporal-off requires a trained temporal checkpoint')
@@ -83,7 +86,7 @@ def run(args):
                 "model": original, "adapter": adapter_identity,
                 "videos": {p: sha256(p) for p in sorted({r["video"] for r in rows})},
                 "code": {name: sha256(Path(__file__).parent / name) for name in
-                         ("evaluate.py", "native.py", "qa.py", "data.py", "control.py", "train.py", "temporal.py", "interventions.py",
+                         ("evaluate.py", "native.py", "qa.py", "data.py", "control.py", "train.py", "temporal.py", "causal_memory.py", "interventions.py",
                           "../v3/backbone.py", "../v3/positions.py", "../v3/run_io.py")}}
     identity["id"] = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
     ensure_run_manifest(out / "run.json", identity)
@@ -140,7 +143,8 @@ def run(args):
             bb.model.eval()
             bb.model.requires_grad_(False)
             net = NativeVideoQALoss(bb, mode=args.mode, pool_grid=tuple(args.pool_grid),
-                                   answer_end_token_id=bb.tokenizer.eos_token_id)
+                                   answer_end_token_id=bb.tokenizer.eos_token_id,
+                                   recent_dense_steps=recent_dense_steps)
             temporal = training["config"].get("temporal", "none") if args.checkpoint else "none"
             attach_temporal(net, temporal)
             if temporal != "none":
@@ -178,6 +182,13 @@ def run(args):
                     "completed": True, "ids": [r["id"] for r in selected]}) + "\n")
 
 
+def check_compression_config(training_config, args):
+    """Old all-pooled checkpoints implicitly have zero dense recent blocks."""
+    if (training_config["mode"] != args.mode or training_config["pool_grid"] != args.pool_grid
+            or training_config.get("recent_dense_steps", 0) != getattr(args, "recent_dense_steps", 0)):
+        raise ValueError("training/evaluation compression differs; declare a separate ablation protocol")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("model", "manifest", "out"):
@@ -187,6 +198,8 @@ def main():
     p.add_argument('--block-shuffle-seed', type=int, help='diagnostic: shuffle encoded two-frame blocks at fixed timestamp slots')
     p.add_argument("--mode", choices=("full", "grid"), default="grid")
     p.add_argument("--pool-grid", nargs=2, type=int, default=[4, 5])
+    p.add_argument("--recent-dense-steps", type=int, default=0,
+                   help="preserve this many final two-frame blocks at native visual density")
     p.add_argument("--steps", type=int, default=4)
     p.add_argument("--pixels", type=int, default=256 * 256)
     p.add_argument("--timestamp-policy", choices=("strict", "native-index-fps"), default="strict")
