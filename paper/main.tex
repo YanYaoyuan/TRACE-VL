@@ -149,11 +149,31 @@ At the same Reservoir40 policy, continuation-minus-Plain changes backward by $-0
 
 The two branches have complementary correctness: on 291 backward questions, Reservoir64 answers 44 correctly that dense recent2 misses, while dense recent2 answers 39 that Reservoir40 misses. Answer-aware oracle routing would add 14.53 backward macro points above dense recent2; this is an exploratory upper bound, not a learned selector or model gain. Raw generations, strict scoring and formatting failures are retained alongside upstream substring scoring. Independent verification reproduces 333 numeric checks within $1.43\times10^{-14}$.
 
+\subsection{Same-frame spatial control}
+To separate spatial representation from the frame/state confounds above, the original 4B model answers all 674 questions using the exact same four recent sampled frames, prompt, fresh-state lifecycle and next M-RoPE positions. The two arms retain dense native tokens or use 4$\times$4 bin averaging. Every dense generation exactly reproduces the previous dense recent2 result. Visual-token count changes intrinsically with the compression intervention.
+
+\begin{table}[ht]
+\centering
+\caption{Matched-frame OVO development control. Upstream task-macro accuracy (\%); MC average excludes FAR.}
+\begin{tabular}{lrrr}
+\toprule
+Representation & Backward & Realtime & MC average \\
+\midrule
+Dense native & 44.50 & 70.04 & 57.27 \\
+4$\times$4 pooling & 40.00 & 61.94 & 50.97 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Pooling minus dense gives realtime $-8.10$ pp, 95\% interval $[-12.17,-4.48]$, and MC average $-6.30$ pp $[-9.40,-3.33]$. Strict realtime scoring agrees: $-7.48$ pp $[-11.67,-3.69]$. Backward changes $-4.49$ pp $[-9.34,+0.18]$, which remains uncertain. Dense reads average 130.29 visual tokens versus 32 for pooling. Thus the observed quality loss accompanies approximately 75.4\% fewer visual tokens; it is not a matched-token or total-model-memory claim. Independent verification reproduces all 59 numeric checks within $1.43\times10^{-14}$.
+
+This control identifies a cost of the tested spatial compression under this setup. It does not prove generic memory harm or isolate information loss from token-count effects. It motivates protecting native recent detail before testing selectively enabled history; that architectural change and its utility supervision remain unvalidated.
+
 \section{Main Results and Ablations}
 \noindent\textbf{Pending:} visually grounded historical-supervision validation; a successful learned-writer comparison against the trained Reservoir; state-conditioning and utility-target ablations; current-scene retention; full official OVO/StreamingBench coverage; independent training seeds; latency and total-memory measurements. The completed development comparisons do not substitute for these results.
 
 \section{Limitations}
-The current cohort is reused, small and anchored to supplied target times. Its delayed-state questions do not establish broad event reasoning. Native endpoint QA is mixed weak supervision. The tested shared/frozen control covers only a short continuation; its lack of benefit does not settle all drift mechanisms. Training and inference use detached historical caches, so query-side QA gradients must not be described as full backpropagation through the complete video prefix. Official evaluation, common-origin contamination screening, and a validated novel method remain outstanding.
+The anchored 77-source diagnostic cohort is reused, small and supplies target times; its delayed-state questions do not establish broad event reasoning. The separately reused OVO development subset covers nine MC tasks under a declared custom streaming/generation interface, excluding FAR and official overall. Its compression control changes visual-token count with representation. Native endpoint QA is mixed weak supervision. The tested shared/frozen control covers only a short continuation; its lack of benefit does not settle all drift mechanisms. Training and inference use detached historical caches, so query-side QA gradients must not be described as full backpropagation through the complete video prefix. Full official evaluation, common-origin contamination screening, and a validated novel method remain outstanding.
 
 \begingroup
 \raggedright

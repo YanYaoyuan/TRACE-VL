@@ -75,5 +75,31 @@
     "independent_max_numeric_difference": 1.4210854715202004e-14,
     "all_four_workers_exit_zero": true
   },
-  "public_task_development_scores_produced": true
+  "public_task_development_scores_produced": true,
+  "OVO_spatial_control": {
+    "root": "/data/yyy/tracevl-runs/ovo-spatial-control-20261130-001",
+    "stage": "completed_independently_verified",
+    "input": "aab05e0fbbf42b66deddf0f45e80b8762c0ed72a951aa5b1b5a09991a6cc632b",
+    "questions": 674,
+    "sources": 260,
+    "model": "original4B",
+    "arms": [
+      "dense2",
+      "pool2"
+    ],
+    "same_four_frames": true,
+    "generated_answers": 1348,
+    "exact_dense_reproduction": 674,
+    "all_four_workers_exit_zero": true,
+    "full_seconds": 1493.896916876547,
+    "CPU_tests_passed": 20,
+    "CPU_Ruff_passed": true,
+    "GPU_smoke_reproduced": 4,
+    "report_sha256": "38301b1777693a7404f730e74567d8e20324a27e2088e273b74fd0a731617b26",
+    "verification_sha256": "48b64db9a16fe7f743566b79abdd6c3ffa1c2b2fc95f471a63a4c1d313cf0aff",
+    "independent_numeric_checks": 59,
+    "independent_max_numeric_difference": 1.4210854715202004e-14,
+    "scope": "Reused development spatial compression intervention; token count varies intrinsically; no training.",
+    "official_overall": false
+  }
 }

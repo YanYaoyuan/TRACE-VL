@@ -1,0 +1,192 @@
+{
+  "inputs": "aab05e0fbbf42b66deddf0f45e80b8762c0ed72a951aa5b1b5a09991a6cc632b",
+  "questions": 674,
+  "sources": 260,
+  "dense_reproduced": 674,
+  "source_decode_seconds": 4535.790403029881,
+  "question_compute_seconds": 989.9683264633641,
+  "peak_allocated_gib": 8.796050548553467,
+  "completed": true,
+  "completed_unix": 1796019285.8075879,
+  "scores": {
+    "dense2": {
+      "questions": 674,
+      "per_task": {
+        "HLD": {
+          "n": 69,
+          "upstream_percent": 33.333333333333336,
+          "strict_percent": 33.333333333333336
+        },
+        "EPM": {
+          "n": 142,
+          "upstream_percent": 51.40845070422535,
+          "strict_percent": 51.40845070422535
+        },
+        "OCR": {
+          "n": 74,
+          "upstream_percent": 74.32432432432432,
+          "strict_percent": 74.32432432432432
+        },
+        "OJR": {
+          "n": 69,
+          "upstream_percent": 60.869565217391305,
+          "strict_percent": 60.869565217391305
+        },
+        "ATR": {
+          "n": 53,
+          "upstream_percent": 75.47169811320755,
+          "strict_percent": 71.69811320754717
+        },
+        "ASI": {
+          "n": 80,
+          "upstream_percent": 48.75,
+          "strict_percent": 48.75
+        },
+        "FPD": {
+          "n": 50,
+          "upstream_percent": 70.0,
+          "strict_percent": 70.0
+        },
+        "ACR": {
+          "n": 49,
+          "upstream_percent": 81.63265306122449,
+          "strict_percent": 81.63265306122449
+        },
+        "STU": {
+          "n": 88,
+          "upstream_percent": 57.95454545454545,
+          "strict_percent": 57.95454545454545
+        }
+      },
+      "category_macros": {
+        "backward": {
+          "upstream_percent": 44.4972613458529,
+          "strict_percent": 44.4972613458529
+        },
+        "realtime": {
+          "upstream_percent": 70.04213102844885,
+          "strict_percent": 69.41320021083878
+        }
+      },
+      "upstream_revision": "c34093f9a072d93f9e1c6b923446dfba71f4528e",
+      "official_overall": null,
+      "scope": "MC-only; data coverage/context must be declared separately."
+    },
+    "pool2": {
+      "questions": 674,
+      "per_task": {
+        "HLD": {
+          "n": 69,
+          "upstream_percent": 21.73913043478261,
+          "strict_percent": 21.73913043478261
+        },
+        "EPM": {
+          "n": 142,
+          "upstream_percent": 45.774647887323944,
+          "strict_percent": 45.774647887323944
+        },
+        "OCR": {
+          "n": 74,
+          "upstream_percent": 63.513513513513516,
+          "strict_percent": 63.513513513513516
+        },
+        "OJR": {
+          "n": 69,
+          "upstream_percent": 55.072463768115945,
+          "strict_percent": 55.072463768115945
+        },
+        "ATR": {
+          "n": 53,
+          "upstream_percent": 67.9245283018868,
+          "strict_percent": 67.9245283018868
+        },
+        "ASI": {
+          "n": 80,
+          "upstream_percent": 52.5,
+          "strict_percent": 52.5
+        },
+        "FPD": {
+          "n": 50,
+          "upstream_percent": 68.0,
+          "strict_percent": 68.0
+        },
+        "ACR": {
+          "n": 49,
+          "upstream_percent": 69.38775510204081,
+          "strict_percent": 69.38775510204081
+        },
+        "STU": {
+          "n": 88,
+          "upstream_percent": 47.72727272727273,
+          "strict_percent": 47.72727272727273
+        }
+      },
+      "category_macros": {
+        "backward": {
+          "upstream_percent": 40.004592774035515,
+          "strict_percent": 40.004592774035515
+        },
+        "realtime": {
+          "upstream_percent": 61.937588902138295,
+          "strict_percent": 61.937588902138295
+        }
+      },
+      "upstream_revision": "c34093f9a072d93f9e1c6b923446dfba71f4528e",
+      "official_overall": null,
+      "scope": "MC-only; data coverage/context must be declared separately."
+    }
+  },
+  "pool2_minus_dense2": {
+    "upstream": {
+      "backward": {
+        "delta_pp": -4.492668571817378,
+        "ci95_pp": [
+          -9.341403663286163,
+          0.17833051537493652
+        ]
+      },
+      "realtime": {
+        "delta_pp": -8.104542126310555,
+        "ci95_pp": [
+          -12.170326241522458,
+          -4.48445945042177
+        ]
+      },
+      "MC_two_category_average": {
+        "delta_pp": -6.298605349063966,
+        "ci95_pp": [
+          -9.401148906760882,
+          -3.33390333373564
+        ]
+      }
+    },
+    "strict": {
+      "backward": {
+        "delta_pp": -4.492668571817378,
+        "ci95_pp": [
+          -9.341403663286163,
+          0.17833051537493652
+        ]
+      },
+      "realtime": {
+        "delta_pp": -7.475611308700493,
+        "ci95_pp": [
+          -11.671168190931182,
+          -3.685463708258723
+        ]
+      },
+      "MC_two_category_average": {
+        "delta_pp": -5.9841399402589355,
+        "ci95_pp": [
+          -9.174024594600144,
+          -2.9617506835259526
+        ]
+      }
+    }
+  },
+  "exact_byte_clusters": 260,
+  "official_overall": null,
+  "scope": "Post-hoc spatial representation control on reused OVO dev; same frames/weights/prompt/fresh state/positions, different visual token counts; no training.",
+  "report_sha256": "38301b1777693a7404f730e74567d8e20324a27e2088e273b74fd0a731617b26",
+  "receipt_count": 674
+}

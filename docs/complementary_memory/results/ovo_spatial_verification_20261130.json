@@ -1,0 +1,33 @@
+{
+  "verified": true,
+  "inputs": "aab05e0fbbf42b66deddf0f45e80b8762c0ed72a951aa5b1b5a09991a6cc632b",
+  "report_sha256": "38301b1777693a7404f730e74567d8e20324a27e2088e273b74fd0a731617b26",
+  "checked_unix": 1796020006.0101182,
+  "seconds": 23.333346128463745,
+  "question_records": 674,
+  "generated_answers": 1348,
+  "exact_dense_reproduction": 674,
+  "new_receipt_hashes": 674,
+  "reference_prediction_hashes": 674,
+  "numeric_checks": 59,
+  "maximum_numeric_difference": 1.4210854715202004e-14,
+  "model_forwards": 0,
+  "project_scorer_imports": false,
+  "tokenizer_only": true,
+  "tokens": {
+    "dense2": {
+      "mean_visual_tokens": 130.2908011869436,
+      "min_visual_tokens": 120,
+      "max_visual_tokens": 140,
+      "mean_KV_tokens": 153.47626112759644
+    },
+    "pool2": {
+      "mean_visual_tokens": 32.0,
+      "min_visual_tokens": 32,
+      "max_visual_tokens": 32,
+      "mean_KV_tokens": 55.18545994065282
+    }
+  },
+  "scope": "Post-hoc spatial representation control on reused OVO dev; same frames/weights/prompt/fresh state/positions, different visual token counts; no training.",
+  "official_overall": null
+}
