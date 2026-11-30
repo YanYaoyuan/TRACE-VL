@@ -1,0 +1,205 @@
+{
+  "inputs": "adcb54ee9451a3cabd08ad7b1fc23e1f5c8e2823feaa257c88963b2a670aa3fb",
+  "gate_sha256": "5f787c4593b95e2162d02268651476ddf24ec458611766a6569b668d183f4bbd",
+  "gate_intercept": 0.06376230618916451,
+  "gate_threshold": 0.05,
+  "domains": {
+    "native_train": {
+      "questions": 640,
+      "predicted_utility_quantiles": {
+        "min": -0.3635949641797627,
+        "p05": -0.16088583398160736,
+        "p25": -0.02883474065831797,
+        "median": 0.06321910626367927,
+        "p75": 0.16085969941668274,
+        "p95": 0.3037508806283763,
+        "max": 0.42897557648298207
+      },
+      "history_chosen": 344,
+      "mean_absolute_standardized_feature": 0.7965767409330694,
+      "mean_largest_absolute_standardized_feature_per_question": 2.543181313771658,
+      "fraction_feature_entries_outside_three_TRAIN_std": 0.0031473214285714286,
+      "mean_entropy_history_minus_recent": -0.743720017344458,
+      "mean_utility_contribution_by_group": {
+        "recent_projection": 6.47051856539349e-17,
+        "history_projection": 5.819997261902187e-17,
+        "recent_entropy": -1.5872719805187786e-17,
+        "history_entropy": 7.155734338404329e-19,
+        "recent_top1": 1.283424321679716e-18,
+        "history_top1": 1.2576745200831851e-18,
+        "recent_gap": -4.076600168545497e-18,
+        "history_gap": -2.325613659981407e-18
+      }
+    },
+    "native_validation": {
+      "questions": 160,
+      "predicted_utility_quantiles": {
+        "min": -0.24761426277215304,
+        "p05": -0.14120749164481208,
+        "p25": -0.011380382654248823,
+        "median": 0.09456359147571092,
+        "p75": 0.18877278969193306,
+        "p95": 0.366765985647338,
+        "max": 0.49665511207381496
+      },
+      "history_chosen": 98,
+      "mean_absolute_standardized_feature": 0.8325078845724261,
+      "mean_largest_absolute_standardized_feature_per_question": 2.75496607464265,
+      "fraction_feature_entries_outside_three_TRAIN_std": 0.005982142857142857,
+      "mean_entropy_history_minus_recent": -0.6631854592065792,
+      "mean_utility_contribution_by_group": {
+        "recent_projection": 0.029871389896189027,
+        "history_projection": 0.0013933584212887386,
+        "recent_entropy": -0.0016034995318117457,
+        "history_entropy": 0.002420406464266742,
+        "recent_top1": 8.476714574624527e-05,
+        "history_top1": 0.004225227652879561,
+        "recent_gap": -0.0003917563671355324,
+        "history_gap": 0.0009139639731378489
+      }
+    },
+    "OVO_MC": {
+      "questions": 674,
+      "predicted_utility_quantiles": {
+        "min": 0.05584724360140224,
+        "p05": 0.13357391357576132,
+        "p25": 0.1818625528341974,
+        "median": 0.21712532955775865,
+        "p75": 0.25071695432318236,
+        "p95": 0.29691046840767327,
+        "max": 0.41209483368942446
+      },
+      "history_chosen": 674,
+      "mean_absolute_standardized_feature": 1.3599249101479642,
+      "mean_largest_absolute_standardized_feature_per_question": 4.574211435900865,
+      "fraction_feature_entries_outside_three_TRAIN_std": 0.08749470114455278,
+      "mean_entropy_history_minus_recent": 0.0753978679346291,
+      "mean_utility_contribution_by_group": {
+        "recent_projection": 0.1235075515859506,
+        "history_projection": -0.018472124268307435,
+        "recent_entropy": 0.011482923308266753,
+        "history_entropy": 0.007836394290733673,
+        "recent_top1": 0.00010506933138355347,
+        "history_top1": 0.024848997122323916,
+        "recent_gap": -0.0018733849481612382,
+        "history_gap": 0.004819379463322052
+      }
+    }
+  },
+  "largest_signed_mean_utility_shift_contributions": [
+    {
+      "feature": "recent.prompt_projection_25",
+      "coefficient": -0.029301521359379676,
+      "TRAIN_mean": -0.0415192077184429,
+      "TRAIN_std": 0.09324302451918737,
+      "OVO_mean": 0.16663901771498893,
+      "OVO_mean_z": 2.232426784811098,
+      "mean_utility_shift_contribution": -0.0654135011183937
+    },
+    {
+      "feature": "recent.prompt_projection_26",
+      "coefficient": 0.022977487802719784,
+      "TRAIN_mean": 0.025060793376246674,
+      "TRAIN_std": 0.10748393901597354,
+      "OVO_mean": 0.28579099894188986,
+      "OVO_mean_z": 2.4257596804941732,
+      "mean_utility_shift_contribution": 0.05573786347088429
+    },
+    {
+      "feature": "history.prompt_projection_6",
+      "coefficient": 0.015419238159146764,
+      "TRAIN_mean": -0.2719844846782507,
+      "TRAIN_std": 0.09304056281817673,
+      "OVO_mean": 0.020190949303882013,
+      "OVO_mean_z": 3.1403016612562054,
+      "mean_utility_shift_contribution": 0.048421059206473646
+    },
+    {
+      "feature": "recent.prompt_projection_29",
+      "coefficient": 0.017634639046656665,
+      "TRAIN_mean": -0.158195139788336,
+      "TRAIN_std": 0.12290848236237374,
+      "OVO_mean": 0.1235606665341308,
+      "OVO_mean_z": 2.2924032654781303,
+      "mean_utility_shift_contribution": 0.04042570413608383
+    },
+    {
+      "feature": "history.prompt_projection_27",
+      "coefficient": -0.008659199953880738,
+      "TRAIN_mean": 0.31776344514310034,
+      "TRAIN_std": 0.09650865799976939,
+      "OVO_mean": -0.11876664461446401,
+      "OVO_mean_z": -4.523222048726524,
+      "mean_utility_shift_contribution": 0.03916748415572504
+    },
+    {
+      "feature": "recent.prompt_projection_16",
+      "coefficient": -0.014708052027640368,
+      "TRAIN_mean": -0.1791670711529151,
+      "TRAIN_std": 0.09249741952766172,
+      "OVO_mean": 0.06496825410871927,
+      "OVO_mean_z": 2.639374444263548,
+      "mean_utility_shift_contribution": -0.03882005664665266
+    },
+    {
+      "feature": "recent.prompt_projection_18",
+      "coefficient": -0.026935754741133435,
+      "TRAIN_mean": -0.0971760586700839,
+      "TRAIN_std": 0.10479320120707243,
+      "OVO_mean": -0.24222561082518065,
+      "OVO_mean_z": -1.3841504075104771,
+      "mean_utility_shift_contribution": 0.037283135901542176
+    },
+    {
+      "feature": "recent.prompt_projection_21",
+      "coefficient": 0.018516585473695446,
+      "TRAIN_mean": -0.20318067587249963,
+      "TRAIN_std": 0.10004237540443833,
+      "OVO_mean": -0.014968581564059634,
+      "OVO_mean_z": 1.8813237245473289,
+      "mean_utility_shift_contribution": 0.03483569154927169
+    },
+    {
+      "feature": "history.prompt_projection_12",
+      "coefficient": -0.028134839371278864,
+      "TRAIN_mean": -0.06482646780809766,
+      "TRAIN_std": 0.089693041177863,
+      "OVO_mean": 0.04583546327712503,
+      "OVO_mean_z": 1.233785025370898,
+      "mean_utility_shift_contribution": -0.0347123435074995
+    },
+    {
+      "feature": "recent.prompt_projection_12",
+      "coefficient": 0.02738888893174025,
+      "TRAIN_mean": -0.059462305995566594,
+      "TRAIN_std": 0.10114729008436521,
+      "OVO_mean": 0.06340211932903632,
+      "OVO_mean_z": 1.2147080284812752,
+      "mean_utility_shift_contribution": 0.03326950327656679
+    },
+    {
+      "feature": "history.top1_logprob",
+      "coefficient": -0.013936729998247292,
+      "TRAIN_mean": -0.1745073474185119,
+      "TRAIN_std": 0.22303497047125562,
+      "OVO_mean": -0.5721756196828685,
+      "OVO_mean_z": -1.7829861901212818,
+      "mean_utility_shift_contribution": 0.02484899712232392
+    },
+    {
+      "feature": "history.prompt_projection_13",
+      "coefficient": 0.020596087995338876,
+      "TRAIN_mean": -0.2200855415743717,
+      "TRAIN_std": 0.09668986348053316,
+      "OVO_mean": -0.10910098752537493,
+      "OVO_mean_z": 1.1478406324499735,
+      "mean_utility_shift_contribution": 0.02364102667056509
+    }
+  ],
+  "OVO_entropy_history_choices": 288,
+  "OVO_learned_history_choices": 674,
+  "model_forwards": 0,
+  "gate_parameter_updates": 0,
+  "OVO_answer_labels_accessed": false,
+  "scope": "Post-hoc descriptive feature-shift decomposition, not a causal attribution or a tuned new routing result."
+}

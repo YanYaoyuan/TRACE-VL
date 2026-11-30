@@ -1,0 +1,918 @@
+{
+  "completed": true,
+  "completed_unix": 1796032475.0393744,
+  "gate_id": "d94c3a2690b03e3e84547fa4517aae735b72dc4bb1091a5545cd0d49fd3aabcd",
+  "gate_sha256": "dc9f1e52ef24a5972d5028e1c29be3d401024ce3288cbf593758eeac59487686",
+  "gate_frozen_before_OVO_features_and_labels": true,
+  "routing_artifact_sha256": "dc8c2c49a93eeff1516ee9a1d95e73feededf59932c35bf83a7d6d712653fd0d",
+  "native": {
+    "train": {
+      "sources": 128,
+      "questions": 640,
+      "source_mean_answer_token_CE": {
+        "recent": 2.6470660881139336,
+        "history": 2.5833037819247675,
+        "relative_gate": 2.5380880068987604,
+        "entropy": 2.600312441168352,
+        "answer_aware_CE_oracle": 2.456076019676402
+      },
+      "source_mean_history_fraction": 0.4546875
+    },
+    "validation": {
+      "sources": 32,
+      "questions": 160,
+      "source_mean_answer_token_CE": {
+        "recent": 2.54712392129004,
+        "history": 2.431299625709653,
+        "relative_gate": 2.414140595123172,
+        "entropy": 2.470597133412957,
+        "answer_aware_CE_oracle": 2.3383827846497303
+      },
+      "source_mean_history_fraction": 0.5062499999999999,
+      "relative_gate_minus": {
+        "recent": {
+          "mean": -0.1329833261668682,
+          "CI95": [
+            -0.19427244784310485,
+            -0.08111958152614443
+          ]
+        },
+        "history": {
+          "mean": -0.01715903058648105,
+          "CI95": [
+            -0.0747617492079728,
+            0.03143396782688784
+          ]
+        },
+        "entropy": {
+          "mean": -0.056456538289785335,
+          "CI95": [
+            -0.11543175124563233,
+            -0.003875290974974036
+          ]
+        }
+      },
+      "bootstrap": {
+        "clusters": 32,
+        "draws": 10000,
+        "seed": 7,
+        "unit": "exact video bytes; equal-source means"
+      }
+    },
+    "lineage": {
+      "inputs": "b6899638963d436365417a071311fcc843b4b37d9a9f59d9505636914db6d3c9",
+      "inputs_sha256": "89a6fb74c631ce1663ffa3101492f5c8ee2477de8778ec11bb6d627cea0960e5",
+      "report_sha256": "6f67181b15eb300632d75bdf357f7a658fd4a959c647f8f2edb4599c1b3c5249",
+      "independent_proof_sha256": "20866cb72fd9c281d4830148d1db9d0548937ee7bb558f9176203b7d6d445816",
+      "feature_receipts": {
+        "features/07c1bb0cb55bfe843ee07b5287702f7c483cfc7b64677d8a599201f65f16d22d.json": "42e9c44f9625c4bb1c39cb5338a1638b69431e3977475a1cee5aa429dd9f3078",
+        "features/07f90d89ec9d09e8d04960549fe46848ce092592e2ecaca72269a8462b140e46.json": "f9b35e67a30b810deed4c623748d89fca0669bf27c99aa79612e0eec1a9fa4f6",
+        "features/0848030636fa53212a18c9733d443b37a124c41ae32a0a45871b92f0d25d06e8.json": "499ae4a61f391aed0904ec72e937df50bc40b855124404b3520bb092072da471",
+        "features/0ce50a4f29b3ed8d6d7e5f694e143637eac96483a6bf871de734be53acf59b62.json": "1fb5a8b57c4c064090465ba34153d50b920aaf3ce887bd2741e0aed5062f20d5",
+        "features/0e5adddb53a55f0f0fc11c41f2dd70b7e30e947b8291b18ab80576982eaa865f.json": "82cfb6888e2846aefecbdf87c153f785174ac6f49b8bb9dac533ba53aef6249a",
+        "features/0e95edb7f4430ce526b5fb59b696d54f61d28d1dbd1ec011a8dae42f89a083d3.json": "07427b6697d0960d1664c94f66dcc778ba9c5e68d72398124fd22d2840ecef7c",
+        "features/0eda0d167c9bb30f1762d686f4e8e987621e1df9f131d12bb5468e9681238e10.json": "4ecacd72252b28e513fe2d10fa982e68222bb14d137f725d21a055713cc92945",
+        "features/13569e05d353fd96412a31b633e67189d8f51d694811306deca9c574800c8e78.json": "e21ba80c81c1e0e52041e7b42d3b336fda761994dc08627bf1fd07975e69b065",
+        "features/144993cdaef5e5b85bf8ac14c39fda4a42e98d63cf3bf948d411cd3e95e992fb.json": "19ed9238c47c4dc131f0ac79c7b1f109ab50551751dcf134e2c3c7dfaf389e76",
+        "features/15a78b337cfcc1d14560ea8d79f47db3cf6c51c91399e41cfba7cd8488b6ac3f.json": "4ad53676a3eea8c75dee348a15cde142e52faff1593fd2fba04274d00fb1b2fa",
+        "features/16a9f1afc8971e1db47d5b1a22033108bef787498b4178030f7bf3bac4bf0eb3.json": "b7429f40f41ef5f83a140e8edd64136c0fa9115e144392a779eea94629aa2df5",
+        "features/187de0c0c3166480d80ed0e373f30466663351086af8a0bdfcb0ca913df0a332.json": "d225ba35ef8223f624261f771ce99efc59560d6c56096d574b5524e96d3b9857",
+        "features/1a1fddc1761a051fd066a359ea0c4f21029545211682211e7a07a7b3fbfdafa7.json": "b75e2601cfaa038191c4b3e57aee03ecdc75dfd7b98023af4864d4c0e5059638",
+        "features/1a3fee2bc5fd9bd65feffe890acda03e9411250cfe7c7a92e40d1fa51cfba094.json": "f5070eea1793c4d26ba1c4b2f114fd079d40cd7bc6912b32120df058c5847d8e",
+        "features/1a8911f121ac6752be4b76b170d8e2508234f2be32d7e7a48ad941d27de6e670.json": "af3dce2099a3190a6665944922b3d919297c602d2514528faadc3d4308c2cfd9",
+        "features/1aa3dfdb74a912c0af80bb3c2dabd8f9a8f5a2832e38fa34d06aa2ee08148e4d.json": "40f698dde5fe4cf84929104035ce6dd44edcda815cbdb03eacce4458b41c4a0c",
+        "features/1abe73fc326f679a9045b60eb995ae0b16c6f9fb64f0cf846a48032b59285ccb.json": "84593fc97394cdcefd9a3397c748acc530fd6affe622200aac3e85a19014ced3",
+        "features/1d155b69ede363f4812088ea078c8e3dc45aa69aa0dab9e2d83be3c5f7773a6e.json": "be15b77358ee9bd578a50359fe55dd583c6b51384563de22245a567f20c1ab9d",
+        "features/1d73adbe955ebe8bbb1be500a28a3e3deb0970f335739b1ae7b7a200e53979c7.json": "f6e32b9f3c61ee430d7cac925e76ae8cdcbf24ce7642d9e0e7f8992b5c4cee92",
+        "features/1e70c7e681ae566950ca6060817ee2ca338b2fe53da846047e178a1735e1122e.json": "398c32429d7c1511f23abb8fc21daf74a8b75d03ec9449591273964c361102a9",
+        "features/1f1f2b34a344fa89240225e5efb0729b753f1a95a8ddbc46d2ace7e237af35a7.json": "2202f1f2e849bc4aa4291668ee1111d441f605b7a42fae6666425152efd16b4b",
+        "features/200fe82a94420ced33e9626f7b3374913a7e7cf1a844b416d581294c178aea8c.json": "53d131baab728bc3a4b0a360d6b4b75380d918b3ab0fcba6d5ec98244dc54ef7",
+        "features/20550677b19e44a6af5fda71389813aa8e6232dffe798d04a46a4b333a87f801.json": "cbd372d7ed91f8cbd05ab98f1aae31e2fc9b99b59ec89883cfd4821936f764d3",
+        "features/20d3e13cdb1a4bd7f16579fa0d9044f4986ee54428a0c738d5794ac56c854ede.json": "59895f87b0c41f1b7d4e4e5d559d8f8842209bd3312c94afb50e96cbc99ed202",
+        "features/2567f88a89d009c5d17336a6b3fd48d6307f4957cded888382f6009340907b4f.json": "ea65b800d093a3f0f87d73ac063ae89e0933df43c93486ae5d4ca9e66be43100",
+        "features/2ba6ba4d900bba7d1c7f14ff1aa6d15617d42020f81ecd661066cf9e15dfc8ca.json": "6f1bdb685f02c82b809a6fb25d6826079fdaaa9f0aba0004ddf4c58979790b78",
+        "features/2c76d6bf1d3524103e02f83553bb0e74a7364d07b35dfd5f085785b2375c62f5.json": "763f431dbc30151c275b12e2fc3eed189e8621cf4c2d681bc1e91eb7edba3159",
+        "features/2dba1391e01777b5bf2b731c937b7975a3fdebd092c10c0e7e55229c570a45dc.json": "ce076010b4b538a2dc301153a3ffbb025ae8e4f5a7e67e2c7e3262e54908906d",
+        "features/2e9e0cd2e7170a41a2a75dd1e9ecc582830cf4e12e52ea63a19c107574d05d8c.json": "fafe56643ba2e3aa46c788b6830ba1154ce3257b837db93bf231d4686d1c31d1",
+        "features/2ebc1027426cd3ec6b1e1e190e0d442ded04cf94a2fb68fb320c332784c2bd67.json": "3e5faea2b5b326ccf24c113d109f08ac2a6d83a223c87d1357bb3f50cf98342a",
+        "features/2f95de5be778e409f9ef5f18fae1ab1a6184cf2a01cda0d0c80437cb4b33311d.json": "338c59936c64db2587366bd23f391f7162ea4695772616095b2ee1355993fb16",
+        "features/3089359ceede01816aa0e16f4b44c6d2ad5ceb6950f15de6527413f36111bbd6.json": "11ec7f1f28259a25034504aac3e9e6f9532d9966e1c324d9bc354e763298be04",
+        "features/308d97a8ab9083e4fd436955405865ec30a2f4fc3d732b466769ed0f6216d3ed.json": "e1fe0fdf7992ac02490c47497bfe3984247f93c39b99ad0753f28ab40a5c0dc0",
+        "features/30ebaa33b1c308a9ee8d75c394b42d8a97a32e1f6fddc07b460dc0921d16a953.json": "4d0798fbe2d9d3f924e9b4175526046779acd04bc5e02a021bcc542f36ea5de8",
+        "features/32994a5de6685f6aede89b73b18e87e3cbe96e0df22248589b51eaf3680070e2.json": "40f90804212fafd6ff8b37a57a223dd67aa04908a48b413632e330f1012d7b23",
+        "features/32d23d605c2f8196cdac82ac4ef58a4b876df897562336c911c708611cdcc725.json": "0ca490eed29e3aa9001d7ae1acb9349b2aa87f87697b3c05c38ddde36c13202c",
+        "features/3335a757a0c8ca2425be0b6a19866606cd04241904293aad82802b1aa2061d85.json": "67c527f56b2abc77ea2ac2a458c3071d5197f5ead96972b0d906fb972b15fd9c",
+        "features/33f30bb302660cf10c56aa8462a7d283a40c456593cdcf33d92c8cf1776fda81.json": "4c65933b14517a0d28381bd8cb8488da41777099c4f0ec2e84277d71643a6343",
+        "features/3895daa2426e78c6af1c6b9c0f32210181951ba46f31b29e9e59ad35adc1b589.json": "02961b0b2f5f46a80bd7be2adc40dcf57bfa34ff08cbe4659170bb99a52c0e98",
+        "features/38f12e1461ed1fc1a44a5862c59b8481a85c84b0ad7b34966d3208b9aa5720a6.json": "3da185f29451b3b6f181b48e0871f6f01cedfb1a213639a0293cfaeb240f887c",
+        "features/39417a80b55f179a1825a02ae3c3ce157d9f32d0b570fae59d170bdd64fe9e5a.json": "9cbe939977afaecd7b257e32e65b2a03736b2cad3e3e8f45eca5acd2818e52af",
+        "features/3a5619a8a1585c053a6b337c7ae910fceb2df7f40d1690b3ddc61866eae21246.json": "55b94f381faabee69ab4f3f74146821a61147ecfd8f58ddd80032754959dea22",
+        "features/3bf3a47e57c8fa3fe23f7fa688e0bf399824c6fce6920716646269b85095157e.json": "07682786277e0d6fcc5cc7f42b2f6d7737e9f90357bc4e9d3487375f55febb7b",
+        "features/3db6e09225d606d932cfe068056f892b0d71d7d2cb173ba3f80a6b8970d89633.json": "74c61f1b4ccfb78837411abcf2e59bab962f2b2e257ba399c8dffe8c513137d7",
+        "features/3dde808c2eaca921f06549613e065976a6a2934414dbd5b6e41b32c7f75826a9.json": "1dd80d1541ea1bee2082060acf1b61f6c9a3ef1b3b877c2becc0c355a444019d",
+        "features/411dc7536563b2f6e338a3e32822d201a844bdd04d2d87678fde62fdd209a691.json": "ac61aca841b2b392168896a87658700f809384c51eb83b399d0118ab47bea2a3",
+        "features/4151c738aac3562ec0616e6d477bfbc90676bb83694274307cc2829b9494601b.json": "4d39400191ace5221487a33826ae1dacc901f46b3de1f377e23bdc2a42ea4196",
+        "features/4471ae5d8790b6b42dd4fe379d2a7444f331203a6dbc35a5cca613a9a7c4c871.json": "2abd833751fd641d359afa4ba8e066c8faa2025249a91f3a4100a81537c6558f",
+        "features/4507a63b357737e6788b8b1d69145c3a73b942b3b277dddc35ab24b52eedde72.json": "1b77f6488ceadf2961fa23ec81884bcddd1a8d15388a764fc125bf1b24b35957",
+        "features/474322411c66e0a72c1a196b1a3a793052411dd5a3fecca6af1aee067d832115.json": "6f2739fd7f7fc98b3d659de8425ebf801caae9146a950e370233bb05b2d0626d",
+        "features/4775713bd5b6de1ae97a7eef533f13b73e390d1785c950bd2d24f6db1f7fc94a.json": "12d826a749132c830f06724c94a343d64d5b4bd19f764a637a8a96bf60c47833",
+        "features/47fb6df53b228c2f10bf6bcc1addb7d9ce3bfeb73340be38ffa2fca1cd89bcb9.json": "217e778cd0034f4e848c0ff1b4ba7afa36546e9dc93354a2a32e28a2347efa1d",
+        "features/4a1b7ad79edddb0e16015305c4d1b575f1c7af7a2d51056399bfb00453f6d443.json": "16b2873a8f85d887224125e689018f0ecf5382b1812bbb1c4a5b991b424d43ad",
+        "features/4b152361d1eb074499a2cd3fe026bfa45ea21399970d0f21301a47c1b79bdf17.json": "df0cb516b41d1cb9c8bef494db006156d54731821d0834493b8d7c9dd456bc87",
+        "features/4b5c6e209bd9955b351dd7cd0313f926dad273afcbdcfb0e000c163dcf505fd7.json": "a56648024ca2bb22db36e666aa5a225faade5330f6bc325c4f3656eb6338482c",
+        "features/4b787d4058f6c5726f664ba701a4d59213b3c411a698d980f74ecf8dd7a18ccc.json": "48509c22669b4232b66257926225220c7b97e8d59ed1bb4b46463735883de823",
+        "features/52a6ae1af14ca2acad41c436fd1ff65ac51d05d96b240c77fcf8965c21625a07.json": "c1dc8c457573f3d215f087fe59b287e7c242fc4bec69e85c557a48466487594c",
+        "features/53deb0db05f5f30e46bec79ad9ec5ea9afe278dbb77b7c74797c4e3570ea872a.json": "d106c05ccb6fb57bbf57929d7d6bc4a293f5360e0b642a01369457bec8642c3a",
+        "features/5473e07ccc660d176a4106272ca2ea45951409e0ffa21122d9c0687a752e2ae5.json": "1c3398ac3496b336ca80dcffb1c20d391cb76ed6253c34d8a5b975756979101f",
+        "features/56bd10ea4dfb5e023f99ae67a007136da39e06d34e5216976e91616da473634d.json": "03b3c55f4832c9ae9a85ed25d23d2d0b4f6ce9073dcf1ca53726d7603b3686a2",
+        "features/593e94f26ac7004d5d01a266559daafeb0459f7c72a9868e0e1116573cc37425.json": "a2da184699158fd958e7c7d00967b8d554d2b44ef8e91e334ff50fe94598682e",
+        "features/59bc8bdd88b54c1ef4034f1d3a668fccb6bd330c0c1b97b21063383911afe82f.json": "838eeda120213328d22f19e4ef5eed457da0e2a863bad12d853768a0e12223db",
+        "features/5aa78bce63c388cc53587a3250737a1573c2d2ebd7cc98e0009b37c6bc4b1264.json": "20fa52a852d3eb6f4e1561445123616ee89a295dd73caacd875a6f7eec71970d",
+        "features/5ad383977ab08b6be03b38f8f3909b91e3e7617ea03768ec5cd769502effbb46.json": "2457f89b1f5eb24d2166bbf64b734bdf398478ba558e09a91ee3b9107d86742a",
+        "features/5aed55613ccc7127c072315709854d96d1cb535a5a0e882148beea1330c3fb4b.json": "09602d7e89032ad988320d895fb29e180c00d07a7c92683e7b8e3387449ee3cc",
+        "features/5c9e3874b6fa0016db92ce51ba321d04d446c64e35c826375e4c19ed398235a5.json": "0a33c485dd2670e0ac29b7f663cef9fd016070550c5823904ea0404ed5c2538c",
+        "features/5cc6b6147a703e12c2446ab8cc8fdd476f2a39c52275f901ed47f06b3fc8a4f3.json": "306acd78913eef61942f27856bedf3c710de9349ce0601e958ccf90b838b3437",
+        "features/5d5d0ed72582f7965f58711ab567c064fca5dcd248274eb903610ef15ed60a76.json": "3e94226641ac2402b6f9df512a97f52a122d4578c98c123aecbf290f8e55349b",
+        "features/5d664b14884a18d1beeba902821e427db1035baee23bd69a3f20962a1b4a5e15.json": "32e61de4c0da1d6106476ba634062f69c042b4bdc528770b07da9708097ce847",
+        "features/5eb7e8d0e009a7fb8ac6f70b402867e7c2fa3b9f5f7c7ea66ab3aba013d378bf.json": "8a5fe937542123cdf1ebbac8e68d8175ed32ab28b15b4807355b61a9eb4b1a66",
+        "features/64d58358f966fc15d44e0f916a80619eaccd47c06dc3c3f2028568545c423c93.json": "427fe9b1e4282881235d15e0801eaaad48d96814beb414783dbe6345dda56246",
+        "features/64d5d8f7b9ea671513a24974150cb62a026fa97c963eb1f1f8d7e075bcc52897.json": "b0994801185436fae7d512eda0820245c256d0f0c73b2d6973dd16eba905c3a8",
+        "features/64e7f54e0e7737d88c03ff07d3969cb95108880f568a060e22c16bd327b96e67.json": "81eb3418734848606f35fb545481a39b395c2569894659c5e199f2c17bf23d0d",
+        "features/66451a45d317756331af74ce6585ef4fecb22737535e265e422937399f2dd36e.json": "6e938712260e0b7661f67453fde38ba75e5212fc9cbb53322e3a7b3eba455ddd",
+        "features/6764b606fc4c2be316371ea94afd0fdc6b31b35a85aea71b60ed434b058712ef.json": "d384320bb17046f627c321407beba4205601ea7c9e0f1545cf70d84928d61188",
+        "features/6a1fb29f566ae7f238040b3dcd2b3305da42f7596c333c7a8e47925241499d5a.json": "9469cb7ace498508f27bfda379de24e8ea36599171774133a6d7b26900a78aa4",
+        "features/6ab9016ce47dc3135bb242fcdcd3e07c5494430f9774b0c5cc729e4cb1da231d.json": "d1599d895b7238442e08839be010af46cf02a2cf5126c0248d7ac01f88a03de8",
+        "features/708fc007139ee77cd6449d2063e78a1ff7a6e1003008f7fcf23f342447e7f369.json": "cfd9ae3a83dffd676f3adbc928cbb38aa4efd711ca55435414ab1a6b88ac7150",
+        "features/71290675bb41c4bfd9eb12c3d228ce71dceac330fea09380d3fe23548ab6761e.json": "3acdee48f61031b6ca7f6381e0ce2fc08345b28e504890deaddca685f69dbb87",
+        "features/7469a57882afb7cf429ad17cc51668d3d744c8f8e45da4bdb26d8afb9fbc991e.json": "53d9910cc3e26cf847aa84caeddb8000ef6f2c65c612d8d387911fc924289a43",
+        "features/777d955db5b2813b75e3e112dc01aa38ad73984bf7ed265135389f3f8f26c418.json": "217c8bb1d10c2abd6300ccc8afb60322a215f0779fcb208725144034ad3e45b6",
+        "features/77e1eca3bb12c11eba33ca95021e79887a0ca2df8b384293788c56f7f4d39a01.json": "5b579dae3c05105d251bdf80d03880bac53de15b7b11a387a82d74a6b16381b8",
+        "features/79ab82e14c5f97aae017fa561726df879e07de3889bc8f55e674832f8801d884.json": "15d9c39e861aa2cc0cb94790dd7a37f70e970ea97715b8ac2e489d10f09caad1",
+        "features/79c5a3a7e33c61db510ec663cc49a3c8c1fdc4ffce6e208ba95037612457ef41.json": "f12199292526111a56881821f528e4099b886ddde9304876d17e9deb17b5917c",
+        "features/7cb32b048512a25f94d23a476845877c7078e17984208c4ba82d24e894f79c9b.json": "29f9fa42027613079be402a61b719179514dadde420013a841e0e3cda369670e",
+        "features/83cdbf9b565451a100803ae474469c1afdfdc7881cd5d6420dda8175a260bd81.json": "f25c595bf3c460f11882cd23acc4bc7d30c06839633928153fd13f37bad49509",
+        "features/847dc860e5bf78308cb70594f2dd05667f0a74cdda3556676d8e5d648142d336.json": "4f48ae5809fe7518e4e47fee598e4e1ed6d61ff5779a017f835dc6669f8350d4",
+        "features/852eaba8b6d53fd2ff4ede3bcb2a623bdbadb6b3e399a905a9147cff0e8053b8.json": "42497a7a3e1915650e70e303a7980c42422c0361625e7a492f7cb781fcccc539",
+        "features/853ea8330eecdf220dda467249227613a4d0e554fb68ef437c268d5ec524a221.json": "e94ebae7785cdcf5d0c9e08ab44629c35a768bc119c51e153bdb050517acc532",
+        "features/856675bec5de42436020eab6270f0a3e18c655de1d2aea659342e53f3b60219e.json": "04fbd212b33f26fb4a589e4cb898b275bb3e5885a52b64df8adb93a6c05ce8f4",
+        "features/87055445bead22095aa3a65c76a90eaf2466b32ec09b3b205946ece0feb5ad68.json": "ed2e3ccea6953c51fb9a15b853f3f578b6d6d5505e8cbf2e6db5aeaeb61ba427",
+        "features/8ec4757ec9cd8bd4ff412f8fa2dca2770d5fa0554858bca6bad1d1008d7784fb.json": "5963e01457bbbc565a5067c27d05c8299ba0fc748388058db53c1c2ab0932a98",
+        "features/9083ef718f7433b47d7f075229a2afdd6669eb3764535de8e7c5a4b59d908834.json": "ba9d31394f564be2e39be24a4702a8124e77fb3d05862a98452a3d04fca5a331",
+        "features/9130b243ed10812cd64abbebe6333ebe2d0a3b602d9208f7203009d1329be36b.json": "60873292e364ff00a1af6a67db5a5fa2da60a94605d0b540588860e4babe957f",
+        "features/91c57b0e55972ab6a92bb945128f7474e4f0b3abf6a1061b0c382bda06d0d634.json": "6ccdd3aa57a739dba53d9146a10b041c1b987f108f3f27959d084a6a37e4162a",
+        "features/95ac5324f231395ef8a487165ee2ce4c87b712ca30cf2cab625d1c713449f318.json": "d33c074a63aae11977ac2c0ab96c8ac774d6b3cffe2dd89b07303fc912ac7cf8",
+        "features/95e2bc770f0e6b5a6ce163304dc71d4ef713b4579455669e0b8e2916842472c0.json": "fb198e82aece85225ff4d24ad9c4627c42f3baac0e94a0e090a8195d8113c1f3",
+        "features/969421f060cfaf477bc91a8dc6be8312a5fdf020311fa03d0d184666a4e33fb9.json": "f68833f24e3248e69990dc66acbc7548d5526507c338d7ac7817e6d5cd639047",
+        "features/9a581724709d2c401a469c4ad976031543a9dc08447ab3016ef8b5f539abf5a0.json": "e955e2f8cf4113f2488524d2fc9257f562d089a36950b75323864bcb3cfb574c",
+        "features/9f218a56da1db1e95238cad87925784293da906806aa8c256ebc6c2ef5b246db.json": "7c5fb2035e1fa33668a1f18378fc3ef1ec39ca7c6f39daf0e63ab577708aa692",
+        "features/9f2bbb07d276110d7dfd08b3d053db4ac32e86a05d4b913b859fc0e69a6fd244.json": "320183c688aeb2e4f3cc032f4ac2fe125ed1ea62bd266f76bdd74cd42c4532e9",
+        "features/9f462d7ec9c3ee7e8f8403b7ca6599212cf4f40c841264efaa92b857da5f3d83.json": "3eaf85b4d665d5a0080c14bdc3edcfabe012de40e216bb59e0a2150ae1f95ad5",
+        "features/a05a4381a670a15b0c34c7b93d6ff6a19cd748807d24b9d6c548fe5f227c9367.json": "229f3d8af814c173a4b28049250f7b11e0d346c3a5b6df66108c0e3efd404b5c",
+        "features/a11697d1e1b1931ce713ba3579dbd5374dfacf623b679427281db39a7aa5658f.json": "6b02bb0e934783bb47336c63bb2d97831978f44526c6ada85ffe1b3f38021401",
+        "features/a15220cfabb92d6ad3dfdbabf622868e5aec6cf1328c6c41e1170fb582c72bf1.json": "83993a6385e047c6fb053f5757c84c1c4ed443444e8709b00f36bd8293ed9d15",
+        "features/a32534b517ebba0e04fcf72ba4c233b41e2e95aa6faccf25405686fccbcce490.json": "ec22a4a0384cf1e4651f9152b76cd47d29f9a84ece817a26b6802f683ebbdcde",
+        "features/a37b28f50ccf1cc13ace6dfa1f400fd1d82045db7f34983868bf33b5568541b5.json": "5250f4d9f4f7a6816ac9d199e85ba903fc621a601aa579cd3769a82b81b9420d",
+        "features/a57e2c22363a892b1e400be4e33c4b8a46eebd2fea0c0c83d80f463e6803ac29.json": "1208a3e695e649586c47d08a0fc286f8eebc226b7163a9b026e9dafba4770309",
+        "features/a624ff56cc96192549774505e2667ab39cfe884b7bdffefebe1b14bd06c9eb09.json": "bbb69096c8b265a042ead1e1167f8fa69ddf706ae1bf5518ec7e09caef9a3286",
+        "features/a6b4b70e44bc09a2cda4960916f8d4adf0185f7b838956746e8c94d6dc8e5428.json": "70b20932cefc311d24d3f4da875e16c4a4f90f9a9f5390cfe4b3d5f348c2cc72",
+        "features/a90fd510c66e639bfddb3cc6fbbadf1a1ef7be9eb332f9b84bcf6899a13b089a.json": "f16742f4353a31972fe62460aa693b4cf6a6190decdc8d326c4725a2939e23e4",
+        "features/a98d60d29105fad2e13aff5e4303c137f8f5f3fbabbbba19c6bc37f751319f4b.json": "2693595876441638a5b12f2dbb51eec08045b7fa2563e304734ea367c014c2d5",
+        "features/a99535ac7c3b551a4b34d5780fac1a84915198821b9b413936e955d8ca7fd68e.json": "28e5d5f727525f9e40a0e6d01349f90ac36ed607e21b096e6907ed2f7b6d39a7",
+        "features/af5b1568efb9985ca3d0c3d102afce5149cfdc6554983943ab7ee77d9286d7d9.json": "77ac748ebced800c81cf564118499ad3c317b64d2fb9a8648f8fe390657e480a",
+        "features/b1350e761b4589d8a3cddd72516ed21b6a49bf8d186ad82426934b1860644f21.json": "ac5c2a01d3258aca1d19f27e1bb373f6b26d72fd9973fc6d09d34f78b8a11641",
+        "features/b3396881a45f50d9733939ecd6932dc54ce974661c6371d2c8eba8752747acf4.json": "2380a01ace79d971b00ad0d769dd64c9fe0d85bfbf54b29948365531c267c1b7",
+        "features/b71174b73b4154aabfdb48493648801f85767fdf6442cf506d4ac7f010317fb9.json": "52959588cd84a0acf5e5d34c5481030ec6b3edf45d12d6f4243960df77d57039",
+        "features/b82dcfd00a0b8b6aecf0e21374f7aa5275823025694716d56479de05564da4a5.json": "4d3f9f83576cf388666e193a9a0ce9353077f34daf53142a04806a2d292f704d",
+        "features/ba120c2c58dd5ff2f5035d84cd1006a923c2e718bdeade3b672291e7cbff21bc.json": "220c8eba4e47acec9ce279d9f047e369b6f9c39ecfd05ee65c61ceba1aeb7bf4",
+        "features/ba5b4c47df1a640d915612866d3024a3026cb997e53f89506d1e9f322edf029f.json": "9b3a6b01619ce9ef8285330c299bc3240efd7f464a506d589928cf6d4084ea3d",
+        "features/baec6743d760630985a8d8d309522e13a6d845b92161b6518e4a882e53ce24f6.json": "33e8cdb4225d6ac86fa9805a521adcf431e9b872d62e7daa2ab3c6f87d0ea52a",
+        "features/bb62e5cb441b3babe65df4769b8f69b3e106c0dcedc2022d74fb8ef2c7e12414.json": "da750391990c3ea3590d5eb88e8e53ec690d4ed9260ffb9ad7f9cbbeb9e21817",
+        "features/bb921cdc828293f4c81d82fc8f0acc423b110f5ace93bba8c288edec866ff1cd.json": "e08e8f137a5e0cbf36e12266dce28161af1c236fbf384ed2e8c51268d3208b59",
+        "features/bc6f01edec07301d3bf024ecc7734c4d90efdb5ca26aad0bfde794f78b244860.json": "18792461f69c640411dca9f7ec57a362f28471b4a4cd9366752195bf64880ec5",
+        "features/bf47133f132d823523cb7e2b793cdb96fb9e5c5ca9ed7bc5a46bf40f98a63668.json": "09ab1091fcffce8f9b8b40940cae8178150d47ab6a559e7411d642dcb2ead9bf",
+        "features/bf4a54ef80f29af0369877584fc62973e9aea193632d2e6cd8a0407201a4088a.json": "9bd88a0cbe45203fdea50f83d4fa575e4c0a26116a4a8598fcbc0a9cbfdcd142",
+        "features/c066181b685638881389935c6906ec5cbf4df8c3c5a0cae49a4b158f2bcdf0bc.json": "8af22c540511e80de1515f98b0653799fd5544760a3b22e40259a98e188dad2f",
+        "features/c149a1bd2e6b5190dd2d7ccb410345c18dc7f017c6dc33c7681997880e71ee97.json": "346cdcd8df75b45ee852e95cb679f4bc940a600528974b881e05f20cb48f76e2",
+        "features/c1b2b2ec09296fb984e7798f28a22491f1f3c4caf818c2307e1fb44a4354ea61.json": "4afed2a2f3819a49ba99180ba4fe1831ab198450ed4396269c61b3d0f7b9d7c5",
+        "features/c1e2a058726971daf71c8acc6691c1f4633e33fa6a021c4ba1ecd689439bf540.json": "d06b12075db2eaa5101cb3887a5fe46047b9227ba356dfc844af11ec63b85f4e",
+        "features/c468380acdc6fe7e209c79d2acf411a6a610bfdc8b9944363d66848a2a744c00.json": "377419431905f72636ca5ecc2f7cd12bdb71d7fedcb37cfd6547c117e3e8f263",
+        "features/c58d158f0f91f72e414972c79e3598c78d949d78fee0882004000208686c4e65.json": "2244f8ac4e1fcebb3737caeb925bfa5c74b932dc29b69fa687a17bef8ac01bd0",
+        "features/c6c229c64d7764a9642add6dfd941fd4f6bb3fe062da91a4c93a2cde8de02886.json": "561a9ed07debd036d1243cfd15dd51013af870807f0cee2d7aab63eff3c1d624",
+        "features/c8095781079a85b0c3e348dd43d031b7aabb07f70ea4be188bd051ca4d310dc9.json": "226c3d8d032c7a49b094a3f8fe3df76ede3676e836ba08f5a83fd3b1c0f0ff63",
+        "features/c8ea2b78b21753c373bd667c7bc2fd9b6ce4227c3bf0c0b72c1075a6d7d8bc0e.json": "ee238dd7f0fcdd6af6f80ea26a49e28656296e88e69b7db259348209d76cbd44",
+        "features/c96423f59c032a91ea4d0c06d25fb3cb5349c34b945504aaaaf1f7aae976f5fc.json": "2a8c2de9071ba0651111483f45756d44efdd1038a96a5d2d7b6095b66be4b665",
+        "features/ca68710000baa52d940b84fc622f869f6c6ae6fbae033ac1dc28cf358c9e74d2.json": "cbffde89efb8dda63799f2c886e8982edefcc888aacc7bb707b1e4b911490823",
+        "features/cd73fd914bb6381c964d8aed75198f1bf6319e8dcff0736179ab5d7876b8f1c7.json": "d2b2b0dc7791b61d3249bf01fc64bd7d05f75257e9007fd18064812a08c088a1",
+        "features/cf83a56b19ba287db7d791608eacfea80234a9459b86851d5d647d282297d53c.json": "84dedd0550ed7850e107fb72f3bd33c2e269046fc3d308fb9847de3de9907258",
+        "features/d1260f49d09dde97a6daf5aac7578eb49624ef0905cbdde6f31387ccaf201321.json": "cafacef67de88eeb3a0194ecb5261129bbc1c478bf9a66d6670fba2e3d93a10c",
+        "features/d40390e60d688b7d7c24cb8b3552153c5495b903163b126aa9a5007d8a186bfe.json": "7d465afaf3d3f614a7970322c9b592dcb3fa2b9f45988114051cae736d17a982",
+        "features/d41d912eacb5d2e141bfe09ddc3207660aafa1047215e079600bdd3f1564b506.json": "f1c9254008a1239bc6ea17be24ae9f9d2b7b79968cb5efbbc45264596a340417",
+        "features/da96dac163e2f29430f0f936ad71eab9417b893d7bdb5420c77665d3c32b45fe.json": "d768e66afc97ca80baf855234c5da91d011f0d075b6e2116eb139e118dcbe46f",
+        "features/daf023efc35c871032ff5fe6918be1d1bee94700fbb5e15bddf7e8ca1cd8f1c9.json": "afea6d1fb1ca155c224bfce25b5bafeb0c176f14ec56a1eb10978c53359c3bf3",
+        "features/e4bfd7dfa6c06581b1a04673d1737e3fd16cdcdf6a164136483a558c962adc7f.json": "06e2af6a999ef75c13944198fb8a50d84efe421fa263b4836b11a3d3564bf402",
+        "features/e51771dbb3c4fc63486e4024045e2042b54868d242a31c2f55e81b97f9ddf07e.json": "9f6cfaa18b0cbd7c26b225270f4edaa9c0c81936df66777ac5927ec1bb2bc45d",
+        "features/e5a1ec4a36273a8bad5a3e72aa33bf0004ee35f5ad2d6bf2663ef68a7c8b83c2.json": "c5d4c4df36abbef9eb09454267859e7fcb4c161e08f348e08084150c2fbabaea",
+        "features/e9e3568330d23da17ce0b7f8346ccb15be0196ceab7b2a99f89fa7f6a6887509.json": "7b6e913edd57d49e03b043ba2c8d9e200ec41f65bac86cdba515dc513dc53d05",
+        "features/ea1bfa71d8f568c071912d1e7116f92c33deaafd20255eebe7efd968a849add3.json": "22b2274ed1605502c0b299fbb585fb1b7f4c9cd18302dc83f54e38940db9854c",
+        "features/ea83e8e6b2add11a9fdecba110d87c7776612cd90a68444bfe0b4576a5fb4617.json": "e4f0b6d0e1bd733f7cca71a3d354b47d013a1748ba6848083f09bb9b4e446b46",
+        "features/eb43e6cf52976d500fdb8dd9e3990742a4d2e6fe6263e679cb5dec6e07525664.json": "3210808d9b15a6603d5d0ce06b6a86b826c77b69918a1711a0163f079004130d",
+        "features/ec04f44be0b5ef7bcc80cbb550e326c6581fb0a52c3defed2626a1b5ef6f3452.json": "ef0a84169c6f5e54293785b0b2fac9097e148bcd2b958d94ac1507fd4a644f1e",
+        "features/ec5682e4a21437c4b3402135e5cb628b9148b5c9e26b049b958685063fa7003a.json": "01830d71a0b54a2c204899fc69d7d921eeaa30ec854fb895a0c97e610876c4a5",
+        "features/effb02ccf888b0033e344644ab91313fa532d1eff9ad0d9dc1ff309fb04e1769.json": "ff78adfaa6463d9003270aa66e5491e0caa05d5d22be65a5c735b6564fe1f004",
+        "features/f6bcfa72fe308b3b7c7a69a659db98756143315c7d25090ed8c3b1a285fd2b8a.json": "7150086ade13a8afa2d04baf85288dc253503bdcddb04dd29df205dc13165f3c",
+        "features/fb1d5f19150e5da3c97434e82c769d33685c994549ee720c93e6de06cbb6b08e.json": "9c967fdcf9f0a0d1654df7d5b9fe14e40a9a3bd0bafa5ddfee20736dace69c15",
+        "features/fc8e3f38e9c4903413a0c8e31e381a6e942950950d037792169fedeb0529e9bf.json": "5dd08e2b2acc0ab90fab0d040915151ba1d0ccba7772f3226b99c3bb0f5efa9d",
+        "features/ff16097d9016620f0e9b4f2756c3349954ba58989479a2e8955133a977571960.json": "f3ca131ce874a6d5d61309b13ed30ebb14129677ef182bd7edefbf1c094ff59b",
+        "features/ff477c024559eb86b64a39dac2754012f4234298563fe34a455ee7dc3e000602.json": "cf755731ad3d8c0e48f00410de4ef0d2a1c223d2096655235274af0d8d80c25e",
+        "features/ff8b42de1c50526439830e8ec7b9d77a4285981dad6f0e2bc1ae631ccbf476ff.json": "e3e8f74c36898311d5959b21e932921d7adb7c74e0c64e660665d4f0656e27e5"
+      },
+      "source_records": 160,
+      "question_records": 800
+    },
+    "scope": "Reused native source holdout CE, adaptive development."
+  },
+  "OVO": {
+    "questions": 674,
+    "sources": 260,
+    "scores": {
+      "recent": {
+        "questions": 674,
+        "per_task": {
+          "EPM": {
+            "n": 142,
+            "upstream_percent": 51.40845070422535,
+            "strict_percent": 51.40845070422535
+          },
+          "ASI": {
+            "n": 80,
+            "upstream_percent": 48.75,
+            "strict_percent": 48.75
+          },
+          "HLD": {
+            "n": 69,
+            "upstream_percent": 33.33333333333333,
+            "strict_percent": 33.33333333333333
+          },
+          "OCR": {
+            "n": 74,
+            "upstream_percent": 74.32432432432432,
+            "strict_percent": 74.32432432432432
+          },
+          "ACR": {
+            "n": 49,
+            "upstream_percent": 81.63265306122449,
+            "strict_percent": 81.63265306122449
+          },
+          "ATR": {
+            "n": 53,
+            "upstream_percent": 75.47169811320755,
+            "strict_percent": 71.69811320754717
+          },
+          "STU": {
+            "n": 88,
+            "upstream_percent": 57.95454545454546,
+            "strict_percent": 57.95454545454546
+          },
+          "FPD": {
+            "n": 50,
+            "upstream_percent": 70.0,
+            "strict_percent": 70.0
+          },
+          "OJR": {
+            "n": 69,
+            "upstream_percent": 60.86956521739131,
+            "strict_percent": 60.86956521739131
+          }
+        },
+        "category_macros": {
+          "backward": {
+            "upstream_percent": 44.497261345852884,
+            "strict_percent": 44.497261345852884
+          },
+          "realtime": {
+            "upstream_percent": 70.04213102844885,
+            "strict_percent": 69.41320021083878
+          }
+        },
+        "official_overall": null
+      },
+      "history": {
+        "questions": 674,
+        "per_task": {
+          "EPM": {
+            "n": 142,
+            "upstream_percent": 49.29577464788733,
+            "strict_percent": 47.183098591549296
+          },
+          "ASI": {
+            "n": 80,
+            "upstream_percent": 55.00000000000001,
+            "strict_percent": 53.75
+          },
+          "HLD": {
+            "n": 69,
+            "upstream_percent": 26.08695652173913,
+            "strict_percent": 26.08695652173913
+          },
+          "OCR": {
+            "n": 74,
+            "upstream_percent": 59.45945945945946,
+            "strict_percent": 59.45945945945946
+          },
+          "ACR": {
+            "n": 49,
+            "upstream_percent": 51.02040816326531,
+            "strict_percent": 42.857142857142854
+          },
+          "ATR": {
+            "n": 53,
+            "upstream_percent": 60.37735849056604,
+            "strict_percent": 52.83018867924528
+          },
+          "STU": {
+            "n": 88,
+            "upstream_percent": 40.909090909090914,
+            "strict_percent": 37.5
+          },
+          "FPD": {
+            "n": 50,
+            "upstream_percent": 80.0,
+            "strict_percent": 72.0
+          },
+          "OJR": {
+            "n": 69,
+            "upstream_percent": 60.86956521739131,
+            "strict_percent": 57.971014492753625
+          }
+        },
+        "category_macros": {
+          "backward": {
+            "upstream_percent": 43.46091038987549,
+            "strict_percent": 42.34001837109614
+          },
+          "realtime": {
+            "upstream_percent": 58.77264703996217,
+            "strict_percent": 53.7696342481002
+          }
+        },
+        "official_overall": null
+      },
+      "relative_gate": {
+        "questions": 674,
+        "per_task": {
+          "EPM": {
+            "n": 142,
+            "upstream_percent": 52.112676056338024,
+            "strict_percent": 52.112676056338024
+          },
+          "ASI": {
+            "n": 80,
+            "upstream_percent": 46.25,
+            "strict_percent": 46.25
+          },
+          "HLD": {
+            "n": 69,
+            "upstream_percent": 33.33333333333333,
+            "strict_percent": 33.33333333333333
+          },
+          "OCR": {
+            "n": 74,
+            "upstream_percent": 68.91891891891892,
+            "strict_percent": 68.91891891891892
+          },
+          "ACR": {
+            "n": 49,
+            "upstream_percent": 81.63265306122449,
+            "strict_percent": 81.63265306122449
+          },
+          "ATR": {
+            "n": 53,
+            "upstream_percent": 75.47169811320755,
+            "strict_percent": 71.69811320754717
+          },
+          "STU": {
+            "n": 88,
+            "upstream_percent": 57.95454545454546,
+            "strict_percent": 56.81818181818182
+          },
+          "FPD": {
+            "n": 50,
+            "upstream_percent": 70.0,
+            "strict_percent": 70.0
+          },
+          "OJR": {
+            "n": 69,
+            "upstream_percent": 59.42028985507246,
+            "strict_percent": 57.971014492753625
+          }
+        },
+        "category_macros": {
+          "backward": {
+            "upstream_percent": 43.89866979655712,
+            "strict_percent": 43.89866979655712
+          },
+          "realtime": {
+            "upstream_percent": 68.89968423382814,
+            "strict_percent": 67.83981358310434
+          }
+        },
+        "official_overall": null
+      },
+      "entropy": {
+        "questions": 674,
+        "per_task": {
+          "EPM": {
+            "n": 142,
+            "upstream_percent": 54.22535211267606,
+            "strict_percent": 52.112676056338024
+          },
+          "ASI": {
+            "n": 80,
+            "upstream_percent": 61.25000000000001,
+            "strict_percent": 60.0
+          },
+          "HLD": {
+            "n": 69,
+            "upstream_percent": 33.33333333333333,
+            "strict_percent": 33.33333333333333
+          },
+          "OCR": {
+            "n": 74,
+            "upstream_percent": 77.02702702702703,
+            "strict_percent": 77.02702702702703
+          },
+          "ACR": {
+            "n": 49,
+            "upstream_percent": 71.42857142857143,
+            "strict_percent": 67.3469387755102
+          },
+          "ATR": {
+            "n": 53,
+            "upstream_percent": 73.58490566037736,
+            "strict_percent": 69.81132075471697
+          },
+          "STU": {
+            "n": 88,
+            "upstream_percent": 57.95454545454546,
+            "strict_percent": 56.81818181818182
+          },
+          "FPD": {
+            "n": 50,
+            "upstream_percent": 80.0,
+            "strict_percent": 74.0
+          },
+          "OJR": {
+            "n": 69,
+            "upstream_percent": 63.76811594202898,
+            "strict_percent": 62.31884057971014
+          }
+        },
+        "category_macros": {
+          "backward": {
+            "upstream_percent": 49.6028951486698,
+            "strict_percent": 48.48200312989045
+          },
+          "realtime": {
+            "upstream_percent": 70.62719425209171,
+            "strict_percent": 67.88705149252435
+          }
+        },
+        "official_overall": null
+      }
+    },
+    "contrasts": {
+      "relative_gate_minus_recent": {
+        "upstream": {
+          "backward": {
+            "delta_pp": -0.5985915492957746,
+            "ci95_pp": [
+              -1.9535520695215043,
+              0.46628254374733125
+            ],
+            "ci97_5_pp": [
+              -2.1787161801926285,
+              0.6006232135750221
+            ]
+          },
+          "realtime": {
+            "delta_pp": -1.1424467946207078,
+            "ci95_pp": [
+              -2.525610357478287,
+              0.09949776556465675
+            ],
+            "ci97_5_pp": [
+              -2.727935930573674,
+              0.27783662900188666
+            ]
+          },
+          "MC_two_category_average": {
+            "delta_pp": -0.8705191719582412,
+            "ci95_pp": [
+              -1.8265409769420224,
+              -0.017933392408370916
+            ]
+          }
+        },
+        "strict": {
+          "backward": {
+            "delta_pp": -0.5985915492957746,
+            "ci95_pp": [
+              -1.9535520695215043,
+              0.46628254374733125
+            ],
+            "ci97_5_pp": [
+              -2.1787161801926285,
+              0.6006232135750221
+            ]
+          },
+          "realtime": {
+            "delta_pp": -1.573386627734454,
+            "ci95_pp": [
+              -3.0746095258770505,
+              -0.22432529759293435
+            ],
+            "ci97_5_pp": [
+              -3.3016425969294825,
+              -0.021207727548549597
+            ]
+          },
+          "MC_two_category_average": {
+            "delta_pp": -1.0859890885151142,
+            "ci95_pp": [
+              -2.077725615293136,
+              -0.19590655274637075
+            ]
+          }
+        }
+      },
+      "relative_gate_minus_entropy": {
+        "upstream": {
+          "backward": {
+            "delta_pp": -5.704225352112676,
+            "ci95_pp": [
+              -10.224170105922923,
+              -1.3843097886164573
+            ],
+            "ci97_5_pp": [
+              -10.881400945545684,
+              -0.6740195409046512
+            ]
+          },
+          "realtime": {
+            "delta_pp": -1.7275100182635634,
+            "ci95_pp": [
+              -4.8693671138110375,
+              1.3552064001370554
+            ],
+            "ci97_5_pp": [
+              -5.300343849420659,
+              1.8291835655852968
+            ]
+          },
+          "MC_two_category_average": {
+            "delta_pp": -3.71586768518812,
+            "ci95_pp": [
+              -6.463231704871179,
+              -1.0273084216678583
+            ]
+          }
+        },
+        "strict": {
+          "backward": {
+            "delta_pp": -4.583333333333334,
+            "ci95_pp": [
+              -9.315152196473685,
+              -0.01908340155340863
+            ],
+            "ci97_5_pp": [
+              -10.08145928989967,
+              0.6179822256232184
+            ]
+          },
+          "realtime": {
+            "delta_pp": -0.047237909420026175,
+            "ci95_pp": [
+              -3.6078691983303925,
+              3.5255193820693567
+            ],
+            "ci97_5_pp": [
+              -4.189179256097076,
+              4.055630975196723
+            ]
+          },
+          "MC_two_category_average": {
+            "delta_pp": -2.3152856213766797,
+            "ci95_pp": [
+              -5.281127036278249,
+              0.5901512445891832
+            ]
+          }
+        }
+      }
+    },
+    "relative_history_questions": 63,
+    "relative_history_by_task": {
+      "EPM": 4,
+      "ASI": 2,
+      "HLD": 6,
+      "OCR": 20,
+      "ACR": 4,
+      "ATR": 8,
+      "STU": 11,
+      "FPD": 2,
+      "OJR": 6
+    },
+    "format_invalid_counts": {
+      "recent": 2,
+      "history": 48,
+      "relative_gate": 4,
+      "entropy": 27
+    },
+    "prelabel_freeze": {
+      "routes_fixed_without_OVO_label_data": true,
+      "questions": 674,
+      "routes_sha256": "fb6df31cc8106de925ff31d679326b69c6c13e48d60fea9345a2f9de4665cf68",
+      "label_data_opened_unix": 1796032474.4127307
+    },
+    "source_receipts": {
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/0016b23f7d22095c3afa7d6a485a523f6cb54ed0b7499af79b9797257afd03ff.json": "0867bf409f0b53a21ced3dd3f6e9f909564252c06100833ae5861f1cb7901966",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/021c2474920617af2c64cba7bc70936a838d5c446798b14bc83b6d00e979e0f0.json": "b8637e559121d6eeae22ab15b19116a38922b2de77cded0f862f4473a496a156",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/054e196df7ad28e5fd916a2183082f53e10e767a2c78fec70245f883d55eb229.json": "975cfd37720471f401e48bd2ee85b37d3e5faccec381f64c7b2729890e048fcf",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/06068026b524a1c81f42fbfccafab1ad21c9a23bfafca6b048fe4a9542e3f3a1.json": "b5d8f14632bb86f6cfd5020bf6e304a2e95b5c78201f49d638bdd97d6d6a46a8",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/06154528d8b82c48762932acbe626db60e0a9ac737e858bd3de9494e1604ab63.json": "4f18aaa92dbea9af8db68325464c222e44499e8634ea1d6a2d17df14450d13b0",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/0740377ac76112051bfd406986c6c7751633458a220b7ac9893ae92c3e9805d8.json": "650a83904e3967c0ab6e9b7a6c71c339cfa3927b6b1f9598b1760c059df58893",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/076e142f1deff717f5a00f395b73ed86e7e9f2f4aaff2a678b60055e48511319.json": "421feccfa0601e65b2cef230c1cd12feaf06fa64a2a78df9b7cc439f0dcccc63",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/0893530fced4edacfe151699515b2c3e93d5d498767982dfcc9798b5547c0914.json": "d0b13283a9fc2ffa48a66cbfcef5f03dd64af42b2a4023fc62c5734321c6a251",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/0bb0780c1b16402c2ef7c9c7caee33e29d1d4955f2779f8ff2fe8f26f59721f6.json": "14922a8168bffa386b14a5a25dc38eb5ea91ecd157139c6e1ab5de8976b9b430",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/0d51cf0f69c170afff3d5507f84f4d1dd84e6baefacf80abc5facc0e0de4f248.json": "97a14e73c9d31fc20496a3636c596c1c155c11fc358f78918f1cc8ffde21e4aa",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/10596d02528141195d93a77f9fd6b1698186a6ffedfde44d747455d9f1deb2f5.json": "346586d7c7d6aa919cee4bdc0513fc777bf1842bbfd275c16ac2d76a941ff70d",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/11250491ed0078b6b471db309d79e124b657b6446d94256ef96c8fb9c9821937.json": "3f4b6bc269e0ecec7a9b2c3ec4bfced781441f22627c0e1c53f6789abd6a9079",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/1127ce6d849bb596c5ef9e1c13e99c45574273039517c92c28491f6d66596b93.json": "1b343ec8fa47073a6ca970a37a1b5ed6c16bd48b01c1ca565de00b80bcb42f50",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/11b47261ebe8dc8c2f4a513e5fb403d702a4f0256eb7ce2123385b555ff4f2f7.json": "5159654f5338ede26b846af98163874e52297614cb63f3653f8c060910079d2d",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/14094be9c6d30b2b550663cda56493d72ce4246c007303073bc3b6bba37d411e.json": "4f3d8dee9dbbf27931c22b8475235b8785ec7e7eef7c392e829e63c1af87bf02",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/146ecb6b969a9b24e97500f0d2dedbd15630e6a836b977b5b9d80bb711f8f2be.json": "f56d7c6229025c8b26537771477cf1b4c141d80407993a7a6f45a1b766deef47",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/14e2a0bf352733346e59fe3321441130df93b44d614a1707d23edd1f0acc3093.json": "465739ac492c8f25f9df72fa9aa56d21d295caa36e680e2d4a8bbc3e3379f635",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/150474c5c0a6d67bb3846be8b8483289c0e8af0b4da3fce02266c88de35a9360.json": "fbb639d19c1f7e2a4143aa8656cccdadf24bfeaf6ecc79ace82acb915e20f9e7",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/1646703eaed7c3ebab795f8235c1b437ba6490b8a0f25afe56b928ba17a6bf60.json": "c6d61a2ee7ae07fc19e52aee6adc90c94f78672cab596646b876b32ce78ede0a",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/165b11a916056bdc7023095b1b2f6935c4146f6a139b970a219854fd1856c428.json": "2980b92aa867841d34c906a6bc89a3f7f45bbd8dead1917e99d2eb071271f6d9",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/16dcae9e06d1af1ef2c98c78c2b8d7e05c2dd0de492f09f552fc9e3cb1aa3114.json": "adac4aa84f3e9905884ecce3d6898203d82e447ca4dbf49d56620b96acee218c",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/17c715598442b273f12cb86ebb6de916d305264a34d7c3ca80de29fb36c8fe5e.json": "5f802b8b56da7e31f85ea7581fb0e92e75339364d0e4e293ead541fbeb4a718e",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/17d230d9c5ebedaa2ede33351b3eca1e8b1f3d9681bec19422f0af54876fc890.json": "41f47e0d3659a1961d1849d7cdff6208abcfc799b19d1ba0bcda6dd49d1bcc09",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/187ec4fa7244da830692855a2389640c6d3f0c2e5d283ed31430df21974c4ae5.json": "c69c4656bc0602e4810b96fb0ede0a886aa2a3ac827a1a0e5d5d12116e0c025d",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/1acc2685526b25dcc0127804656e56d3b87cc9b4ac1c3702ce0ce9a12ef09d73.json": "e021cf724e3df4f6116ffbe4b3af260941b8f5aade673b77cd00caf1734318b0",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/1b67cbad5e83cac1aeb0953369b6d8624d22802f6618e9ada8158c7df6213172.json": "608698f5d157bd7ee526151c52fdd367f33ebfdb83a53a84239aa1ad3b85489c",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/1d0fda5d061f5e6c793528869fee8f571b91833dd2efe8bfbdd8bbd1598aa63d.json": "d06227106a5c8684b1714a6c97aa6abedffb6b5f710fe40a646a63d2e92fe71d",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/1dddf576be7dc8b6f3f1e6394cc530540930cec6f4324e4f50aa31db3ddf3275.json": "88ae6aceac7c6d8be7bc22e3a9f5f61dc6e3828ee7f3875c407448ed7933c9aa",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/1e7657b6891a3d6e3998f8ef52a1523324fa3a08c822a270521f7a4646a20bce.json": "3215931786b5d7e1dcc6b6da85ed6b83226b0eca452e8391b888929511acb9f7",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/1eb832d99a2c54491cd1a24bc49a8d7a774d31666751412ec366f52f0d2065ee.json": "1919d0643593e6bd49d6cf1533d63873ebf22810edd8889ce9b95132ec010f5e",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/1f26860826c2d88429449f078f7999b57fd39eaf6920b5d7291db7412e37b542.json": "7ca4e6019d3c8c6e2c7e35b38ac7e1f8ded56e4484e02f81e0fbddc82e7a42ed",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/20a49f1133748a18c573db325c15fbe50fd448de649cec4e34a62aa4ec44ecce.json": "0856f4681dd151c5db3aa8f88e23a304de00a25370ea93e27200d19fa88a01fa",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/20bfdc9d63a396bed0b0bcd785fa4b5a2294133950f19660add3780478d65cad.json": "c2baede01d0ae3f0d18a66a49ac5578bf2be681f2685ac50268808403b390fd0",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/2481e22a42e39b5458e879aafb476f401e70a1ffc0f89b81adeff7a7785e83a1.json": "78cfbb00f4ad4914eba1b0f1f4766a790a959387059d6d61f3f7915c18816b6e",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/2487493acdd9b7422ea8d16cb913eea61c7196304d281dfc0f1f7f083f988195.json": "5a39c50f5e073293389d0f0c3d9f887d7abe3cf317badb28a8ef23a7bc87448c",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/24b8244c61aeabd68485e1cf6dcdd7b94946e7dffcc7bdad5e24d3cc595bbfc5.json": "c6e27ddeb9b1da53cffccd351e9b162975f082a9b9192943effd5239323df6b6",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/24f2fa7993129b6d0d7b2e8badd61037540b3e5304da455338a99b20f201d53f.json": "3450d42c1801015cf1fb9f1b2a436e028ddac43a91a41c1e6550b35744e07e69",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/253cf1666c170bd6619e4cf561067e94c35f192d67257a23d6fe7e9406ebca44.json": "513984674b89997582bd4a4b8ed32c29faa16458a916136f247ade282eb8d07c",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/258208b99594851beba88b0af6f2b5f96eda1aa085e0a2838dfb5a3c67275237.json": "4036af62cfc311d852aef36d797dc8552edfea6748e1b813f6f973c6080b66c0",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/26ae633bca39ede2c615d58cc0cb091013ca6e09ed37d26e56c41af3ae066127.json": "ba4b3493abfe35d4867723072f719817fb4f2e14740c1f6131feff87cb826eb5",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/282c1902c015e4dc18944dcd794a61f0f9e6675a8cc4a25ed9ef18bd5392fe01.json": "8989ef2c31cfb460bfe182fd703a1312f4a27112222ed8780137fab24abf4f00",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/283fd9d616fd51d295104ead7a87245b1cdd6ee8092f7af68e5d0cef7baa00d1.json": "205fd21051cc9e32f459dbf249930107ff0348e155f98081a832a1277679bf5a",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/295fd469c5068ae0e52ca6b74a5e9eaf621079bbd15c0da48d31e7d33cab0c11.json": "ca9e07cf6a4b6ef14ce8e73e6fa930c330d897ff9c958d2f88c2d50775e41463",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/2a7aea8398a95f5b0274c4adfe69e8e7e6d599fa6a47845a4fcb035a798aad5d.json": "e2a173998a5c968b80749a67a549805842ab56cadd3206c1cf2b24bfe974ad87",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/2ad881c18c512db33942ec5c8ddf6a232eeed5adfd01d6e01b24047df4383396.json": "1e208fc3ac11fea30eb3a3e8803069c4fbc50cb8f7970c977197df97abd31b72",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/2b83522f2427272a81c5d62eb74bd35e6445226a1c5b4101fa0fa5b989a9fa5f.json": "d23ff86c9cc813cffd6576984303c7652eaefb7d1d342f7e83ae637e122b2cb8",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/2bedfaef4df1effed1072dc27c44de1c99f3c29ed7dcfa77a8804f2697683975.json": "9e95fc7c80df430815ac26e568aabc4e49c3a7e8404609730f1bdbfee58b9fbd",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/2f6af45e84f20481ae12418ead636e91d62ade0daaec5d5984af11fec2120c45.json": "8eeae0c6d89779eadf3c2462ecada8ee9fd048a6469d66fe6da5c3ecc06b5eac",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/30211ef278417579310f3e98b219cf2d5d835215b24e4a4175d041ef6772ceaf.json": "b3b07853c1253cd01428c8fe6da59097f570ee10ee4c3b2d5fc9a3798f6d4f34",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/310d5d3328224553000f3776ad12025373ff83878d5019f1cdd99c9516d88d44.json": "b1a6262b90c2971694f95e213a4de8b9f0a1ac57e031bc7f67531a55838bd9bb",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/323988501de6dcb8b01dd86a1884a87287ad52e75b9a8e90cecd86867c50e91c.json": "bf38f6ab716ba83333633568125646ad915d47903b4cf41a5822b4e5cb6267e4",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/330dfa985c6bd247fabaef4a2e1e11faf2c762411f75bd62d898fbdc61e67c9c.json": "ae420174caaf2115a042f46ea1a8d29b659472f778adf7f7dbeeb0f8725aef9b",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/378e9034deaa42096d41485d7928d475e0b82fecb213360299604540de1a34c8.json": "6236bdf803057b41db7e1cced0a0a09a4b59e5b2beeb796bb6ab1b36332d9385",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/38e0cb1d335c17af6033742f470ea1e181b799f731b182ad0b14a128aec355d6.json": "a839fc5a8460fca1752d9d274d9ed6dd2b60e024e2d9b88f2d35ae71ef724c79",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/3b5db0a54e0596f274e835c558a6bb16a3874b57dd8ff31a18756e92aaba356a.json": "1746d10a07f0c06c0d678b1e62a700346bf78f12e4951b515f449723e5a21e8c",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/3d52df418b00c6ac59343ab840f2e1fe83e7b301e4d7c64b4ca630d748059424.json": "862cd2d37cd9b1d82a440040cddc966a1060a26c06c5483b482b5f5104e534d2",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/3f4e637f827849f4ab54b5037b19bdb3f5d0a1d075b2547d1059a06ffd3fe42a.json": "d84e747fa90a5ca27fef9cf8b1c2bd636108c1d1d396dc932c6e04e7bba1c13e",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/40172acfc88103684bf478a916ca0fbddebbdb06329bfe1c753ec0ebb88cc051.json": "c8be7bee6b192fa8459ea5016e5a5523684852016205054ae0624ad5bc19d6c1",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/4175d2cf1e90aef1db4b9ea0831229c997665b9209b9347a88848288a6893b00.json": "5165692807a56271269db45b1dd78c046c24dfac94004c694fe58f38effcd9c2",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/41a7f0e43ebb07fae89c3d4f9140eff3b162b4868cafc2aa050d6c4aded10752.json": "8966739e95ce0d421b03d73ed32f7eb74836844a9e60f85c0f23bab20a3403ee",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/433355a99680fad2942f9f920a32dd96cdf9807e144c5f0338103ac5be452f45.json": "785d5b264f8e8748498cf676ce46b4b6a570ae85fcbfcd2c2f6d2fa3e2af440b",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/44d5e54bd93be3fb004cc9e7dc8c98e017fda354c28d0ece549fdd7aecdaf363.json": "6c14f18d6e972f2dca6a261ef21a91ef4c940fdf6091bbd4a9fd2ed9b5b6f14c",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/45964bbf83ef8a6b860a8e647aa08112c87c5b9f91582db8bfcde8e503dbefb7.json": "7cf27cf05e001d16d68a96d9b73fc3e8772cdff7f58c338d95fb0bf3a07ceeee",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/45adac8bdf6ef0edd018da474395f144fbd850b9926853998f76baf974ec6997.json": "db713cf45d7c1ee636fbcc9a6c59992253fdcf849c96f3f8f0e6c135744c5db7",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/46be63e4c85a8a010b1afd0c44bb7a7b36609e0d06b3f0676289b60adfb4233a.json": "3dcc9a92af8efc757f6b906ea0f6e877e8832c8ca44a4fd9779d2570f3fd9981",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/492eaef765e0d2972f16de5c36c0f95aad332d938da50436c237bc41c81b5006.json": "14eee63a12950061d7c5f0ac8f40fa7c5c121892b14d13543175e5668faa38f2",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/4933b725692d8ccc7e17ddceb00b565dd8c4ae14c10fb5285a5892071138cab3.json": "a571976347cf7ebb6dd65d649bd4a85fd0126eb4dd480185c4dbbfcae30a4e4f",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/4bf1393a0c983cd1c93432520a6b76b423183f76d21f6dfe4f8d1627f473cbb1.json": "0f60c01c0cefefeb1650b86dfb5a7660109783ec205504288dd4a562c3a802d7",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/4cb4b6043710cd3a1d3aa20d37b3acc9f20864965203e1ee557523256834951d.json": "d256017959c4585d8a0c2816fd8048c5d63703aba65dd07fbc447755ead952da",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/4d73c8221fd00685fbd526a3ceb7c12e8a2d3c577c916bccd529c3f36eca75f5.json": "5928bf8b0c5c95a0a0e739d93a6a57a8fee36bf4c7cca0e8e8d62d6fe11de76f",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/4e39f0142932e987cc27985f6eb0b750290f339c7a22f42d86e924be1b140a1b.json": "4c78a81b0e5e4da678886739dbd282ddfbd19032f947c8e7f593bf804a086ea0",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/511f1282b48ca7170af4d96caba9f045872794b72f23ec04ec938d5d6c1ded89.json": "61857f1b6f8e47457ab9a34925d61e8c774e37849110b63c536799fed5580a5a",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/516d570c699da685e100471231c7ba597a95baa44ce2956585d7d6baf2e55fef.json": "6d4b9c9b1bb8d25594b190fa2a3a80f1ce4707cafebfbf9323ca01d151148bcb",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/5176216a4c1690f1d2b2fd76293af6330b7a23b77918def8512d56dcdab0462b.json": "12e653d0303ed8d8691c968ee6e09d2e9eba09cd04d4d764e92c3931bde467e1",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/523f69ef11f6fb64ebcec938591732aa4ea10f35adbb622f46b3a04c1341c25d.json": "7141d19092d661a08f67fe53f4abf7d49eef050c394c966a2da03a573c477685",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/529835ff22e85d895fedc179020495262218fc51cc72cfa9b3b7ec0d2439346f.json": "f966185fae6372e692ccb53f28f100e677838a740c181112b283fbdebff9a421",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/5372aced10ff8ff36a8913d421a007fe5d0d262793b05d8cbe546420da6fe14e.json": "9b799637593664baadd1ca16b625a9e180bc8323c4f65c1505b6e6226541bcd2",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/53d338b42e61f3d0a836f12ffa4571850eb2ee063420ea5f89a9baa9fa092596.json": "7e7c5859694c2afe819dcd64671afa901cd7669201f16bb290fab717f0437961",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/56d61bbba1dfdc403f74901d3687cdf48e373e953d7151ee476232cabb482223.json": "ab9c5e15800856af35502bdb19e13c678ee8af3d7fa94c560f4e9afabf5f2147",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/56e019a6eeaaf2bcf44ffdb323dcb6cde651788578e3fc5b295ddff684829d17.json": "135ad0c2d8f763726bc3848162c930ac1d089c3752fe85772a560e43a1af4103",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/572feb233cbed56233c1ee43c6cc9fa344acbd140d70ce89c5fbf02624d91717.json": "2c30176461b082b6502c9edbff6a0cfc2ed026e41968111cc36bcc274d21cf50",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/5746f3b8a4b837bf19e66ec96a9fe0faea0ad7b9279568b15cd798c5a18becb3.json": "e05a737acb6cd83de69d7951eede234461e328fdb39fa4f23bf5c0333d1df10a",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/58ffc655167a660155d3229ff61c481489309f8f7a20e05215bf89642bf2a22c.json": "06eec5110564c8762725dd7bc646d59be380eff0ca0dfda16fdbc7fac17da38d",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/598abc4908ada10b5127915c6648923e3b2c4b66b53fe5f00984587b4b1c7113.json": "fc2449de4b87267e4aaed1a125d1eec133098e01b32d4cd54a1d24d2943c452d",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/59b3e5a13b73e59d70b5ba4acd018a1574b50e99d8fb34e2c36daeff9cccb74c.json": "f7d6344eb84df9300da354b1e29fb45ab4be45209048f315c7e9c3be4154072b",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/5c66f1228e4c82c7f40ab70a2cb451e60d2916fe65dc94f57971bf41a1d58332.json": "7b8cfe77e5a1d5636b5a4cacbd675e5c46ac8bbfeec7b9e5d3adcc3ad508c473",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/5e340dd72d00fb649b6d2b840c19c59f5338972e4d05f2ef37fad3f7822bf416.json": "be2a09c7f6a3b4ed9ba5d8f701488531190472a614ba165209c2628da09633d7",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/5e823ea6121491a547a3eb31cd174e710c28f1666b056fdb3e57f6d7c4b27292.json": "f73eff6e95881d2ecfcfbc8eac562dc33dc1f5e4a371c227ea575b42ac51359e",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/5eaae279140cf38ce0076e75aa3ade52b663d98eb2379a91d0791b47d8d0b67b.json": "3b30d5901a5f28a7a908cd1f0b34fda91e3cec92731b1d231376b075026f2a02",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/5f2214da70bb799647f431074fba0804a003d8f87e615c3ecec7c38d3183eb33.json": "52abe734590b10cea27772c74f13b29f7bf625591aead09528683bab8c3b86a5",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/5fe26df8f78b20f01bde0de84e7edeeb9a44e580c62db493eae13cdb5b26bb21.json": "1cf063b55997c07063b772a5819c39bcaf7becf8140d6423a4a8ee0ca411eb68",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/610c3d7f0992400b01de7974fe9a8f0ec793f77c696034cb5d848cb80e634634.json": "413118923b56aa84f9ef035d2f39ea066d8d112bee1e60062050a301d37e2b97",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/61612ca32465140f16e93f26b8ad2f57063c8664eef5fd0b5da971392704e4e9.json": "16bea1d95036b28b3a25747a4313efd5c45c4e2f9bc831bafcf2e5502bda8a39",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/61c442c65f1951cf9c89167992a315ea65f055feb879b3cc5d53c62e1099f1d0.json": "e06e636b518e743bcfe4efda846ad677ecb642fed0e17314097b4e79d0706908",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/62606c61bc7cc7a5af05b78a674fd677469cf79960d25c612effef6ccecff517.json": "edc793758e857b6584d13549f4adfc415128df297c6e1aa4e05a2d14f0960b77",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/630b848b7ec78db5378e239b6b96c59d3d5c3b75bff7b473f60deabc06bada84.json": "4d2dbb4cc1cc6493b37c9ff69369527125ea99c0ad510adddd49c2715ade6e4c",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/6398d9f3fe04b8bcc24871c398d5cc6e7eabe315d993f8111c43e2e0afe37d5a.json": "f830fbe92ba2c5fe23353208fb9f42ec3ca0429990bd75d7d0b6f2b91d93775f",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/64346dd1f1cfd7e29953120a0cf3b2378546cb932cf1dcbeb8aa98f62f4d8cc0.json": "0d5b36c98cbca3c668ca35a6029205a9f2a66b5f9cabeec9df87ef4c4cb5e85b",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/643682ac2cf9b58a969e0e637fbb1a97f3d2dcf068870954f88d257ed0daac62.json": "96fd1f995e187b232ce535a8155556e207915d7cf87581a3d038d10a6e8d187a",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/652f961be42e0d1b15c345e1e640165b7afa0d5c7e3f5c92e66348a3bf3ed216.json": "b9663c7034b67da95f62466de1824e5b289970bacc6910093e2d90e6221b435d",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/6624f6952aad517c75e2f56df796c99316226b5304ec3bb83d425ad9d407e5b8.json": "273f688ecf29c837dc434ee8275bf52169ce1f47e4ae4d5290a3a27d10e91acf",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/66357ac345a4da0363b452fca4971a2e1a43a1a2258db6a9091ee0c1c7c33976.json": "56c6ade8295b67ca5afa1b79b8f46cf9b655f0d20417893e0faab1bdefc6db1f",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/67dd4ae0d9caa22a13a296ea8669b491ad6ff3c00e9c9f10a9e9da2352d17f51.json": "478b1df401e1327f74d661d5d8fd6ad4d5891278164dd08ce6793da357412821",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/67e037c6a2d3f69bb7d36a492b52f66a198de21e4a5905777cb3f82591766611.json": "66b6c5aecddde0f0ee032dedec5165b0a24e43f82203d47e396c725506601b5e",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/68578f0651e91e077196e5d6e0a328876f42eb7b7f216fb0ef54165576788775.json": "9c94104349b9f427e1517d5aea23d6ab22fd343b2d6ce570fc11ff6c416febd0",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/68ca36a31ee0aca7c47730adde3a3135acef2019d8e127d2933af3f3dbe85948.json": "710131b2d04ccbf3db2e86ff799442cdce1af5656bbe5f102280602949324f7a",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/69948fe63ad0615c9039316539a434b5371f13a59fdf0541730666f11927d73b.json": "0ca57f8e5714231370b23395ff3fe57916a659823fbb265df1e550ab03031b78",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/69c56962c74eec9e6c3354088e450f710c88f78dc3f12bbec5b0aa1ab2189b43.json": "bef4c795abae228bee2c8a7e66f6ebda48d4b430856ec78b9a3c6023315d3f25",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/6aa71947ffa81a43ec86b9470763d073f17577cdd86fd9b07f7dce71e04f3ac0.json": "e159c1c2fa3fbb5ac7f0fcd4d847f8e6dde63cd05f908a534815970a804846cf",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/6bc986692d0fd5b975aa0a3cd3b4e78ccf7689dc0a36deabd215b853bbf466f6.json": "6ef3f5dcbc006fa560c97dc2e59db725ddea724012d4eb2047989ac1dcbb1fa3",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/6c1b28b6006b8c98c032d7ef9980845e288e49676e65ea85302a5a0fd7c1ccc2.json": "8b6c10242380144431930fb940594b36d67209ac3a02b30d6c2b3e7895e71353",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/6cdeeda26f177ee3077c06a984394ff3d732a5f973a3a16caf4cdf0bc62e9163.json": "c696d3c50cacf8fd9521f6f4724a550f0e5bb2d270168b96981e8674f7b3fa87",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/6cf53a9ab76e8d7aa244217a87b6c8693c940107bbbca1bf4e90c9fb644a1db8.json": "f754e279b3ce6b3fef23926710a759c99b72fee809da6a056f99fb4de87164ab",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/6e376c1d0b9706c9502a322e05e9917e5eba608c62d19f3f1b37780f22d2347b.json": "6b5367107bc8866cc76b2beb6d481291f11b83dc6e029fd0478e1d359a260620",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/6f0f9ba1b7fd6fb26df4ef0bd51ead93864c8de56b8f55bd9a3db0688dc8b85c.json": "0e70087e7af3416bb9f08644b523b9f261e85cad2c0e6ec9e980f35ae53e1815",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/6fc05b5fc8995fc32225e8091153bbc0b89d9366052521f800cbda6e20feea89.json": "ebd82c730bf2fd4e578726b698b3d0be68fa942e2b8cf5d57ce69a37a6329635",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/71ec35b51c2a2d5489f26960e62a1e2647e9fc2f8f11a33a08e7562b344e0495.json": "7984a5e47649e7a1e33f4902ccd94912ee98c474303ce1e46a921f7137252524",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/73636c98dee70e4f04568237d2d4b1a93ded20a7efd554d7915090f2f546fcfa.json": "6fc7269d052970cf9490d033aca2c598d4c6341735fa397a319f83b802022edd",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/738a1736251cb39fb180ea28406abb198ed28f18be6006966f4fde1b4fe7645d.json": "8b0a6f9edc9e52f4cd1685e8f360610a313bc10fe180ec8834f789a6078b0fa3",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/7469736592280fe1d057642c579bde9f13f1f0f7936770593615af1ea6f2226c.json": "28a85c303a181bef3a2483bd519314931e2ea1bc4b1708bca72710ad3468af61",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/749a096effbe413989619a857ce2254e257af61eeddac6acb73102ff438238d8.json": "3417b247d269ee765e4b2c6ba38f4394b7d49667b681bc67c170b7bce075342f",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/75ec6a17e1a5ed8d0d9424bfc79d1d3276909ac1ee164a220d7c77a9d5e7c4d0.json": "d4e2d2ae6dcd94d284cbd2fb39a420af4e696f7eef179aa7ce85ae05b932f0c1",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/7615d8d05577c71bc0684d1eddc1944fb0caba5779d60cddcf52d472b9b87955.json": "93ae2ffad48c89696d628e6abf53da07c11f812ce923645c21315f71ac8f4e2c",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/761a573dd69ca8a84098a32de7fa109a4fa3c060c9b7c8dc17126f9a0c1530db.json": "e520ed47724416b16bb3f2d6a510e9aa2b5d5fd30c7455d856ce780af771f0aa",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/77f1171e1ef4601598787502020727a6b14d7744f93c638d2160ecb0074fbb57.json": "d69eddbe1b371b6b2e41498617fdf822584a452f243f1d9265d92fd40d64c77b",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/79136de1d9d12554da69b0309a787886099468a3d619bb66a1943b1492c3348a.json": "90c13f015b36419a97d377776f06cc2e500a1a05087f19accf13c31909ac1495",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/7afeb4d6bac6a51c76a1dac84933edd80db1a6de18d9df9c5bb9ec829218bc01.json": "bf211de7fee565b54ff2d1e6bf9d012bd8e095a30e0da65642445e408cc5a93e",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/7b7eb92d6e053ad5b9466b4ae99a0c6a4d6f26a40e8d3ec915409d0c8ebe4869.json": "33754bf85059f92353d6bcd7822cf29a1a23b35acf6bf634fa3dba64dd4a94f6",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/7c5253f96e4f33623be4ca64969a9a598ab271998308db068664c18e0d0c4b11.json": "6f99a5e35a9e7647217ab171c94cd56e5302738f5199644fc3c70337a403d704",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/7cd52ae65967318cfc00a9abdfa2634133bcada0b780615d05a3a7b5ec35a405.json": "8049341b8b3155c3b7d91be5d5b81f566c94a1c8894fe4179b3f662a3fcf79f3",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/7d521cb02c0d1f538a977bb81593938d8883e2a61d381d3f5cff7bf23451c9d1.json": "98e24235cc0a98e69ea95f997f5473e49f63ab856d71b44836d63dcb88ae0338",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/7da557b9ca76f4426b41afac3474be258a9aa84bf183e5e63c10196eb154952f.json": "0f91c615eb13b5c318d58d17e8368110c91b37eb38399795fe56b134a22ebd2c",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/80217e5200fe39b85da29846e4cf52d838d0cffdb3d69e91e94ceb54765cb746.json": "c1ff0c1d884e923d720267027601756bb066340083720bafca42f60fc4553702",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/8027a1ec6ba83e17464be3780fa29458bedef04a254b1487ce917c56dddd2926.json": "15528e14185fe15e182b457e52c4bad36ebe04ee35d88b72525becd1a0dae97a",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/80f1202f33b5e085f52f2382e9bfe7b76d9fb99258bdfa96096ac0b087269dc0.json": "b6fa1c78f356d4e22bf0a2546ec2400f49ee607af551be8b792d7b88c47fd61b",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/82859df1ea700e8297dd048a149ee67422669db8f98c9e29ae9c85a6643b499b.json": "cef79492aea8e3e9c85656a947614ecf3dee4bbfc0951e71d76f4fe06cd51801",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/82929d6a45eb09123d77493181263b8cce5e3b5dacbe86db2c98d1a1a2ed6094.json": "ca68984964230ecb68c71887420a4ad3d3fda112404520615349d9fd74e923f3",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/837766a3bd2dcff60ec7b0c8bac2b7160c15232842ee8ac5cdfcb64c142d49cd.json": "70b750f7704b0a661f361cb96ab19d79eab2081b619fdbc35094bf84d218274d",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/849af484867d7ef0c8542e756a81244a3f9cdc252c0dba809cd8f955ff77f556.json": "96410364749ad576e2e5566d2909b4460f6fb33d98630827b207f484333d9259",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/8578277928c05efcc1e947904325a6b7e3342e38f61f85377ab2befcfb64c0f5.json": "ed61e4588f1efa8ed988872c3e183c0d5c3bf4336979e0048b8d8b323e975b4c",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/859cda160dea02d50d285a887a63a38d489fea01555787de51df0ddb1a0065e1.json": "fd2cf7369fab2ac7fbf00b6db3d50231ee61c24388ed15c4c5dd1415a6b89e0b",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/8690aef579e8fc7ef77b461bab40775cc877e523d76d8a0d4039850d7a1678cf.json": "b1cfd647bcd171637c6b028b9c2708e973941a9969013cc9d31f403e3398e6e8",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/877cd486c1632742e87541cdf8c519730dc5d25f931e760c75878ac45fa2b754.json": "704c84cbd86659cf0c265f39e0bc6c5917ce85a3f0c5355443d28ef2eff1a48a",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/8810a72e689ec10de5b6cd018a647c4c4474e39f407b6898ff893f70a3454974.json": "ebcd008fdae297f5313d1918d255eb0c4d11202e245918a90968ff3937819a11",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/8adb72577c40cf3f4b5a3034029b99755ee24a4faad158c75423edabffda41b5.json": "5ade2299fe2989b8dbbaf1c7f51cb7e2c2b9c2aae536dfefd1f22097a8d45b90",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/8aed3a343f33f503b1551beee336b8210a4c59877c34c3cf51af5702fa3b31a1.json": "43405bdcaf5bd5c14140e82a3c647789a2b19a92f097bb5b1f97287f34066b09",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/8d5935dc3b0ae3bc6ae7b60073885d4fe2a79749ea11bd368b50d29b3394315e.json": "f40193511cdb5a5fc353c7522a513929910d28881cb75824186f90aa453efdbe",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/8db5349cd3930c8292907b4c42b92ec7803412cee86c1470326788491625d9e8.json": "e6da67fb0a3250b5732b7997f013d24396a80d1fe12aeddc79cd9f9176943513",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/8ed9e6ec20b635cc650a505475abc19134a497ca642e948eedb188159b6a2cae.json": "23a85f1890464b50717b1203e4960eb54b73e275dc19721138cb88943dfd04c2",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/8f3fbe3dbbc6eaf44e18494e6f586d2d8a9a58b1b1b82c0d075879532f08d933.json": "cea07dbde18bb65266f8f8fbccc2d69a100aacfe229d38b84ddaed1e5f4fe9cf",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/8f7b4482fa2ff0046d9def8cf05490a59447c43d7926347bda9ee34ce533e8d9.json": "2ab0c76a1c6e600724a1a7a65d47240a00458e0b099ddf513e1d3e4948d11b2c",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/8fcdc8806cc10d3bee397c0a19a010db7cb996fc3521045898601e1619c26a5a.json": "6c010c120bbba00eef3184513d8d9cb23f8e5c3ddfeff92c093e4d45b285e10b",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/90f4ff4f8dc3ce6b8de06b66e8fc34c035738809980eb7cbb30acc97e1dce6aa.json": "01077455bb5d7d0fae9d9be596ee2708c9ba9a70ad5bf339e0a289ccde56d828",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/941766d92bf219561666f15a9fe08f842a9a48f904b11a018779e4218ed22543.json": "0b579996b77fb74abe15253bbdc81a4ab9cd48576cafbdcd25a2e55de1dca0ca",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/94cb5b469013fc8a052ab4b21ce63c8fd99272a316fb15b895a3a0f70ef84d43.json": "1ec1d3848898cba09abf2c1195853b3b39c0d14631a048e44e83a575aa0ed425",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/9520e78ecadbfcdc72c23e394adc6804af7d34a5bb48bafb1d5ee18b322588ad.json": "87474db64fd624511dde9427035a5bf63dec677470bb1087649ec132b7957f7e",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/977e6164f4b058808d4c31b015fe42f768b6a4ffddf646fc20e124f6f9e99c85.json": "956c50ce4f7343d2778c1e6af9958b6922bd007f9219707e3732aaed7ad02a05",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/98609ce2750017ef1b2a6de0c7015408b8319d5062bd7823136e17b097de5575.json": "5549b3da687a8868deeebef8e02dd9b4e9adb22b2b2656d4a8ea5a7e104528ac",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/9863164231e657ca5b2691a57c4f3bfabe75ca3d16b22e830a8167cea61ea5aa.json": "24307e1e1a690e5ecca9ba352ae5054698912ce830df6a837df7346aa7a1add4",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/9b9400ab2d25860c237a54e01ea808135e5af3be31033dcca46536700d6d35ed.json": "ed455b03abd9e44eef8fdd1a82e19256ac697e4c05676e850b1163bf28fd7af5",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/9dae1c1755bb3912c838a7259857e7ee5d7c9e6c7145555293524970bf3fa24c.json": "3d6f35ffde30d0546320e6889cf65fc6ce4517b25173a10e465243f8a8ed7d0e",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/9e202584db3cc11f8fcd9a9024e10f4e92a58615b68ea625cce31be5a905322f.json": "55f17e7ebda2373868c4b1a3f96454152263d69754eb54a6caef5083d58ecdc6",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/9e2c2ea031754e4820a3b0ca1a2abce7aba59f661e469a6212fa42a8f3624e89.json": "b8e4a43e6a5721bc972e3a7e143501227ae6f02886d10f264493b4d483e70b16",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/9ebc7811c5c4f556001335c2f9b6a067ede66a2cfcc4c5510a96886705910e35.json": "b42f3054f75cf3d444b99ea51062dd0791e5996fcafdfdb9fc9c73cc72dadded",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/a1192204a5490928c00c5a618f3ee0f326e8960acc7254f7cb94cddd55ac2b2e.json": "b854118af6a1dc320e9430c41a0461ab02b034a9c4fb1518093171590a3309a4",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/a1a28b0ffed67577de99401ce73f93a86baa4d763dabc2b516a9708f6f2e28ed.json": "7f74084252f26884ed1e44529aed88dcb0636fd55477d0769d275f7d9d3affe0",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/a383a866f21c4255644c4ed116236df7e5afe0d66f6446a33e12f9c590c232eb.json": "1b5feaaee8e42fecffb66fbc8b0ad090c66cb7c0d489634d45219571f1a2bbfa",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/a3be380a72224661282056ef3a186c3ff6bc7671a7ac5f3f0902e7e0407030a6.json": "f84d728162690a3ad942c68bc59f2ae65f8d23e9d834e471833f082256b7444e",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/a403b40cd3c9fd7d4563252be5d7750221b5114db4a355881b36240b98242cdb.json": "fa9a33be41e6c3e96cf482b85388ca020e37193d9a1de0b39c2bbf6148881930",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/a4bfe276dff5cb18fa69dcc4fd0bb47f2bd2ad6b3d85e964db91fe5bb8068f39.json": "8a45af8d809b5571b936152b42976978ad61e0cfe27bca4f958b3ef5ada0a4bb",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/a6e7e116f8ed45db4785c0c3cad200ff47037d70621956362d22165822e687d8.json": "2b668a348555bd9693666eea6dae173110e6f884ec528e8363b56ab6ed5a2860",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/a73aee188d030b8d0b39f58a47ac3c8e66f999ed70e621010991c8490b26de05.json": "bba20d55ee90cd1d2bbde08406b88ebc36e1aab1ccd22bd749f77dc8ba62ed1a",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/a81bb89055cfcd02e592c204bab0f6adc73c475b38d7b045ac9eae345658c8e8.json": "f16e3850c772aafb5d5e878629fe11b0cf287bb1b735d2021b6fb3a86792506e",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/a8e8db091f44b5977fcff937d6b3fdfd49d63a58666ba41cbc27803b4e875d05.json": "212d366ede4359c39771e81016b38adeb219993e43a4b6682525a80220b5003b",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/a8eab4c957604973d8a02a0795814d6ef7c33ae54a9185a03e17b6f142189a84.json": "1a5d35b0a3469a326fa7c0f65c67c1ff72732985f37c16a6c0a98956d6249699",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/a90d8a662ac57bfae73d43bcd93627a52189b12eaf8da1b13a483bd92dc6e46b.json": "2f2f10e0d24bbecaa790f121fec2dda28cc8605ceb738f1b62721c5f8e1f3594",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/aa6baf859e5f80e6e1b65d476abe2cd4132488c0b71eaf722e19e802d78532aa.json": "7f38e839f98b2abea94170ec17677585103e36038d287a178a3fcab487b53c31",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/ab3e8273c3c14492d6969a672248d1a3577c6a5c866d2a44b91461e8f7925ec4.json": "2cc33d4df5c5a5be96a2e79da6cd56bc9c657f7abd0edc78790ea2f5945d9538",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/ac4d477ec01c0689a88a3d7765909c1eba9a0a04600fe1c5820f0f7ae6078618.json": "f49e3c0b9ebc8193dfe9b45546e0d6a3534b8fc9a509d73c9d40ea74bbf6ed2f",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/ac9d3cc2259712720b10c5712093c5ec26a5ebf31972d07882b50df9276259cd.json": "a09b29fb6e272429b19431575f877a6ba59024c04b3daa3e989cdb58dba84c33",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/ad2611efc0e7f1a27652fe4ce8179037950cadd5bde02cc13a6685c8cc505216.json": "b3a3e7677306bef415eb017fee3d10f32763787c065ea9ed85749c0d75f3aaca",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/ad4088ce734a4de6d7d1f20617add4390300d309fa7a65ab243e1a58aac20298.json": "2f6584d48001c78e249d3330fe9e4b54e279e7661dcfabbe96d8eb1d7a0a491f",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/ae0a9e56e58902a769e57f5fe6e414c33963c6b4aa0aca90d20c0c1f1376c33e.json": "9b5cc82438e65ab3bb2e5a00dce8d660a8f76e19626d18a3836ed9771f0d087f",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/ae29c414e90bc0f3f24e54cfd2a31b6676ff65d190c61fb83f415ee743e23ae2.json": "14f7cdc1affc070a0fb1851a14977c4c3191475f96bc51413c5a6f9d67273a3a",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/ae9d56609b69e4e7a643c40bbd525ba7f497865bd426d8fc416eaf3603fcaf8b.json": "38de6d242e39824dc5b3ed8e6b46a96a3f0f7731acb320b5f12ec71627875b72",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/af90d9c8e2f267a57eea3fc24434b64220f6fde93856d3d2bc4bcbecc33ddf88.json": "9c4e79b60c78fa496296c611810e32a490ad52a0fd101df3998de269b62f2acf",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/afd2db9ea95918fb4651b8c5c97e25390ec1649c9b2f4db2ac50e5f8fe9458d6.json": "b60674fa7f02d49d9f8bef7df68bcad8e69deb1865199fd9df2bdc3270a0a676",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/b0913c6d6207f195fab48e2ae82af087667324f8c2aa34cbe203dbbd62b6fef9.json": "e05f2d07640fcc7684db040e9fade7750957caace7207b8e4d5f749378c97d53",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/b0c285b7a6a37a81861aa1f609a7e475ca44508022ed87646b93bbee3c2bcc32.json": "4a6b847e350e9080d698c9ba7a06d967c9bac4d3bda238263e7e79802a5cc440",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/b869e78f41c863426ff602db34faaaf6ea3fd86a7f786722c70a4fd4b22258c2.json": "37e3a9a73910723623a51ca5469421af07c126ef8cc154f57e5649a528688ddb",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/b8dbc0f93dac61d4b6f86ad28737600dc2b36146e1fbfd2ec59eb91ffb3a924b.json": "facba567ff90cc7e6960a0964c5bffced7add960408f9dead7ed7aa308a6e072",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/b97e4a89caa433da23fe9a847e1c8f20ac29edd312a29a0f52759d683561c731.json": "1ee4b262ca68991768c751cf836a69c16be5a75b23638d55979ee8ad492e2141",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/ba29139288b87bbc82803f99debfbce818215df664cae01a8d634f6c3be6b40a.json": "c7fe92b213b894e8678d96161c87d2a344004e66e6b6ebf3431f9a566130185d",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/ba63b5097a716672b08e5fde6238fe5d8c1410f1ff56a9061e7bffd3ff133921.json": "34ef04235838744e9983fc475e1c1d08e971a289c500fec4b8c31e2fdf49bcfe",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/bc322430f445cdbb86145b06140115923e336ed7285e2ba47c40d060e5845300.json": "ccb20b4c8b48e343d2123165adf719415c6d47ee5c9138a5a7d5e29e8240be8e",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/bd22d751e269742f37aa905974097707f535afe7501e39f8a2eaec0b41717e9a.json": "34cb5f2323df8bbef4112d33b037d26afd9b7daa2e160ea98ac9eb7a8d313e7f",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/be68313a76992becd8fb6a07cd5f7cde8daa95854313fdce062f989a5d9993a8.json": "8501994a552a4060dfe08ab842b344c77bbc57149940c0e15a21447d7d33ee00",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/bf3475c2d11723cd9365edf77e6518ceb691add590c4cbfb5f9b55d6d537188a.json": "8fa6325db29c57b3fbabe0cd1376cf2237acfa443808b8960ef244e7da12d2e0",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/c250a03d3e7767bcc3e10cc0599c184432dc219259a75df7498a096b68eba972.json": "57fce18e5928858b9d7db665c4616b720430668de4e7a42bbdf6758fc071692f",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/c2810f45d3ded8479f008a1d4559cae4caec52d0735b1c7c48dafdf4e28a3a14.json": "a9b876eac7d8842503a50f881ae7ca9b471d9442333b71d3a9c8de1511c65c0e",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/c2f4b66e398be8e027a922e7506e1438ca3410d1b57e0d76461535ce8b5806dc.json": "6fad2d2bf99ff64d9a57a0f8d8aab77220c19cbca0e0f6ccfc0ce439a46cefa0",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/c3dee1dc5e8abf04811af05642d80c2153613fcaecaaee326f8803fbe1641237.json": "78b9aaa9bc72095a8d51e0257b9f143356b65d10d65ba38059680e890135a84a",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/c56f290452bb54b51357fb02111f6da6a859791cb9e49bb1363c352373964883.json": "bc443032240f63af821804324968ef8c170c8605616a9d4b8f22e787e8f5ce13",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/c6b2a561a14efb6d67a7b9c619978d70ae60dbaed5f9e0df75f5eef485ea6c02.json": "09f7c1b5089666f753c87dfe0432f865ddb00365588bd014337da19ad9d0a0ff",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/c75801aa795f0d3fc67d92896dfd629dc4e4d48a4e9566eb8afb86097ff127ee.json": "aa363807d9a84ceea24330c5573b4ab17acc79f9bb49aaac484fc2fc539ee5af",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/c83d5de4312b339693dda505851e4def4953d2e10f00d0eb41ffc30353ee4288.json": "4f5410a4b219b29db1940e77f9a24a789e05ce6bd8527b07a631ee30ae56710f",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/ca84c1dfe5f4160007e0a566c8664928aa8b873229e6840efd9fca3386ac30ca.json": "a3a6b0e4d75adf04d408f66eaca5a676366953e4723197374d4578e9859eb2ae",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/cabe98081abdcc8af5340ce34d5b2ab29c70d1ca062d3c22b698371dd11236d7.json": "2cd29e435232490e56704234f80cbda2c955b0076949d12f79dc2636cca6932b",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/cf399a1305e0d830f55d0fdc0b877addc8790195c1b04ceebca96c5368d2fccb.json": "59ae471c318adcbc879f1139e07a66405fdd1cf6594825a6180e2cce62e89fbc",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/cfbf31e268f1964979cfef7f6c2f2fd58a66db650e56b11044e4ff6228c17b42.json": "8cd428e434343c9b408d45b65bcc040f1d044959d8c7fabc831e39488ceaea86",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/d0d71ec5e702fa2843b24f708115b8d60df4b54fb38fb008199c3d14d3bb564c.json": "8c4a8aeb49afea2959f3cff4186462b8f4f7ac76e9258191381cfa4309739a17",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/d201186bbed168d412f6aa65db40bf7ed3a8d26966ebaf001c6ee7f05f423873.json": "f2369de9734a8ae9810363512f72a30f7476d77d49254872b1937f3198c173ca",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/d30af6f3dcce4fa95c6aa3dde1c1eff4a59c0f7ddfffb685de1052aa52b4b678.json": "3f26b2fe2b38f94e27759a1a23beb00f0988b2d2027643c08f2e3f269dc7a126",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/d4900947186ce8ed281ceb2b3376aa8c7774ab0188bff3b3adc5efb984d69456.json": "babf31a3f6392168a2484b7ad863bc9ecec500a4565be43d13f0a473d316033a",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/d53fb54642456d04e0a6d5060a97996e7d08ee395670bd87f0cf40fd80719a13.json": "034d2eec529e1bbf3d21f5d2376b1991af066464ead46df0657117a648f5d464",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/d5459a3af119f189510bba37e83dbe2b4df0be62db0ecd1e99428c1409229df8.json": "d96fdfedb7e8913b7b898c4747143a370ddfea8d563aae9972de72b7132cb9fa",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/d5a8aac0983a1923d0dbaa76843ddea02b04333fe687973f36595480dcac76e6.json": "37aa3737b04ad3c570ec2b02ee2d174c90e072dda93cc8264f28086a59b06e6c",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/d70e25b38f70572564b5c6efe51cd452258a071d4a599ea1259ed8eb6a85bd58.json": "b218fd5115f24846beb618706f5ac520d7f9a7cc9bcc75c00cb91545a1bbf68f",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/d807a9f00827f0005e130e4e863ab3556a3171e8cc27376012112d3f7a8c4506.json": "addb22aefdad87894f68a6db00e6e875578a8dba8fd1ce2d02d1522189757113",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/d83bceb0738a9d6b0b59e5e132493a19c96e0c80d365b4fdf9fda13dc3f3bd94.json": "5943d0406a439cdd114ff5c872e0dfc17c40c331faf15123ccf9e0050cfcda3b",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/d8ea94790e90999318d08c7d1b9d8c27ac6511bb110a8475ce0685f9e9f04b74.json": "640e9bb3c64e36d66cc6fc875a53abdc1f42f994648611fb7b57d285bc464d5a",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/da3553e06198fe075ec2cd9ee1487361f1ecd45da51c48e1355278669a959de0.json": "7eb4e317527ec4f283f32aeebe891d2ea1ea94604a901d8e81b9ea104e2ab573",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/da85db2bc4b6579faacdd334184bf020f9ce6738782248ba10e908743c6af386.json": "d4e77b0c8fd72ecdf5239db1f9c8462f38eac42a4837d4098f52da743009a8ab",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/dbde709d9884b2c2501191e54b6304e920477be81801364eaf0377d98773f739.json": "1293f5d66e36bb4a494bd20ccfa7bdfce5a30afcf37d50da684e5b5e752915e6",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/dd4da38797b35bd7e37d5e2af95e37d407cc0fd4bbbf1fa5a99349832f714de6.json": "5f38cada3977082e16f6edd9d549d2e8e702432b4702323fd96c3220b89e0d7e",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/dd6a1a603135abd2d93b29192b8ee430cd5af3b1c4d42823037615be9170776d.json": "35b4d7e1afc1ec2722cb7259226067525aab6eeae1ebce9fddb6519f1b7edd8e",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/ddb19051bea478731771329d809425103b131f2b57df11f0b228a1e5c02229a9.json": "7caef9ecb37a7b89c35c7ea5840519857aa4e821951daef4c44b30e180c952ac",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/df5eca1f8e23e802f43b4bac011041ce675544fba24baf37ef659f1a7431be2f.json": "3b5ae411e586199296d105aa62364df9929da2bca45e1c682725dbcf5e059b0a",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/e23cda6232b804fa89eb33b12985e706d5eb4535a728b32d8608193e514fd140.json": "975bddaf0fdb24cd58c7e722b81681f21ead4c338b3ed5bf2fabe8c76b335e9a",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/e2c3a59dd3411ac931b9cd49c134a007f317738fcde01148498eed90d9971404.json": "f2380042e05773a58b64172a4fd5b6be8022c35c0de57cef67b13eee21c4b148",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/e2efbadb30e78d185f177fe74fffa8c2c18367c53afffbaf4950c2cbd7e1fc99.json": "5ae92c5f12b359f6f392b4279943d380a5b74fc4b69a83895edfb3f6628f4769",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/e2f0531715fa382ab028508550a1ff471ab11357e6edafa5092fcfa5c8618832.json": "6a609425eaa9066fc540da6a8166488127cb854571d8f71683a631314778f8d4",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/e3d1a27a49ee36e5db91fc3fb988d8acbdae6fb46cdb0e23e4a8ebb122b35d25.json": "8ada23b1848424c95f78a2e7c0663bc0390164b42437afe592908200bc214602",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/e3eac79761acfc288692f8eec698b75247f67aaddc31bf497c72ce0ae339ed8d.json": "15ff7207980d49785e7e99755435ebb819597d929a9d840823cbddf882b92e5e",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/e597e4c56480bac6185f1d31c0cb82539680ed24c1d2f22fcd65d080a12514dc.json": "b021d1eefd1b653e412419df685f6028bdbc88686c2a8f16eecd66a46c494f66",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/e69597a27a4e5c478cc48c5b3e8a2ea99fe2863287725578f62f9b20c2db689d.json": "3b698442a82d48ba41bdeabf4a096042b038f816590934caad09127a3285973e",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/e7694fc6b9e1d0d7461ca73526aa9a907d472685be8949f382c79b7646be4ffb.json": "555c5e8dbb2ec4e5c70b47a002f5dfd96209fef22691c3010bf5444b46ab455c",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/e770b8b6affb44a8f2558389f18483c4c30d8d99e0615c8390eafb1c2db08032.json": "5159820f2ba3b74fc9848f4c9b4001310388fc973df8fbf456526c157c48b78b",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/e889069724e95369b06d61a60aa91dc02a4fbe6b361bdd069aa90bcea9e59209.json": "8e61d373a0184cf387565c6335b08c0a3b1d73a17712e26eac6c91cab3b14950",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/ea3a7d11715c57a2ab90ce5a2dde9ac7a607cc61aa0d298ee0068ce69d1c12c5.json": "9ab62b4a5793c8b86354b1d816052ce499916ce6e4bae6269dfa56de7b4ba23b",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/eb01a8697cbcb1437f30fe741a7840af18ecb5f96b59f06833e0d89d0a83a951.json": "831ffea7bee112d1f1f2de3402117adcd7a80fd11c4c2e09296c16bfe6974d88",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/eb789d87a5658c60569a456fe95a4f23fb5f867de993991709607431bc2a10c2.json": "cfb94da34c9e395ba0a3ff75e55bd8fd1b86e2955b4b7ffcf43b4f6d3a1df342",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/eb88f2122ad86193ac601c37f6dfed1c4fe48334d1d98815db00689f19b07ddd.json": "661226ec2dcfdcf12d26e9c15a6f386567402a8779b59a04cf46a5748f0d73ed",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/ebf2194a0dd466e8900e02cf2b27689eb18dde9f71c581d7f0ba0ce0581fbfd6.json": "cb6abd404afa1b4789fb20a490107b7110e19b5a7d79ded82909ec204e8dcea3",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/ece802bab8df5ec3503d5d5fcdd8fde4cd65c63cbc8f558ae6df6e0c84df08d6.json": "c6201f28605677f1cab2c46b585110b7bb88e53ae1bfdbe8993ea647fabea900",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/ed90d8eb54552a972717fabe0a0b13346777e08479702f0fcea7f017bbca9a26.json": "cdde67ba29b52a91c2256162c15b15115ee45cb8a92d557f50c388f6d8c80686",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/ef2eb10cecabe9ecf32435aafe60e70c995c1c27fbd213dfe354186b172a0b6d.json": "35c3e404f8b9ac7c0de751cc635ed7a48223861476dbbbcd8e3588a2ce7939f2",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/ef63563b75d41cf351801adfdda19a965319a51c555038e9d82b80b0e7c0bcbb.json": "087ebf3986ad9754692f7b65758b290e843f6e1149bf1a0ea176dab1e210f155",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/f00e3b498fb28bb89ed5121dfdaa024646e3feee64312639b37a92b36e1b17ca.json": "2c341a8adc6454848761307e534e6a3add28475cde8c93868add3d54f366e204",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/f1e9e9534073760a188c552c4acc2e592644421fef537d551d8bd1687dedad50.json": "8644a8024c304e1397c57d135909d85686ea61a67d4c6f3ff6b9423bfcbfdef7",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/f3772f1bde79dcad6492b7ad36328173c74918b8aa66280d2bd83f0555fa9fac.json": "f900c6d44891093f611efb6f9541124455afe8a2ad6736093111c19b1a260192",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/f54648cef54b1e51617e427a40622e4d3d4778e695f8343a62baf99a22a11a69.json": "a166123aeefec7048e34de816187bbce1efd74078b9a2c86bb7764f63ee38fe0",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/f5c08811716a5f0a902b7c4ba5bbc57fdac9ace4df4469ae92dd9f469954db5b.json": "160bea58ae1f46f49084b4163fe697d83929bc2c3701926535d539e1dab7da48",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/f68e5279b340a3d8370361c45acedec6daf266fecd728e283953ec4627ebaf5d.json": "a3bf1807ab7a0c834e29a4031e86ddb3eba21f927249e588e7af529d6b9400e8",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/f6997e5ac7f354427c9f73effc32e6a93753c15eec290765a270f3e40cf2bf5d.json": "52221995eab030a889216b8176d8eaca7ef2e451df2946c131e01a53186a09de",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/f823f7a330bf18e10aa56e850f7edbe4df2f16992884030977f5f92c5d8a1328.json": "d3305effca08b295ea2d0337a96a8f6e2b0b93b23cc55497810e21a49de6ee39",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/f981a3723d26e87f9093d1f406d2fc1c61ce4671a85fe987e98e27a93879adfd.json": "ae752274ebca63d8f37e339765c5555c19042fe878e5a07f96d913e030b7eb9d",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/fb148692a2cb697d9cbb85bed2856f70ab21cc7e78d42e45022b92428c2cd53d.json": "11e5a19dab3019ea0612330e4501ab0e7bbf8c9755d0925b53abcb217f163103",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/fed1f21baffdade6c44762f751aa9e8ebaa3f88319b1c8d06ffdbb2ffcc35f05.json": "1f03ae5790f5c75dad71f78d937ae98f2eb632c41351513995070126f971cde5",
+      "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001/full/sources/ffa39724e8882e7d4180f76c85df902435a361610909bd9d7686da513c226bea.json": "18e40f38595fe30b3c53da397c0f91fe27d712e58f011435b0b218e495df6084"
+    },
+    "parent_inputs": "adcb54ee9451a3cabd08ad7b1fc23e1f5c8e2823feaa257c88963b2a670aa3fb",
+    "parent_report_sha256": "d15d9ea6dbba442b48fed810ab26a83f871237055b27842e03d82aafc5eecb8a",
+    "parent_independent_proof_sha256": "57e6c3df0630320748ef77a471f61500f0824ffa68a02b0887786bb640209735",
+    "bootstrap": {
+      "draws": 10000,
+      "seed": 7,
+      "clusters": 260,
+      "unit": "exact video bytes; task macros"
+    },
+    "new_model_forwards": 0,
+    "reused_verified_unique_branch_generations": 1348,
+    "official_overall": null,
+    "scope": "ADAPTIVE_DEVELOPMENT_ABLATION: one fixed paired-difference variant motivated by the observed failed frozen transfer. Native TRAIN-only fit; existing branch features/generations replayed. No independent confirmatory, full benchmark, verified grounding, or novel method-gain claim."
+  },
+  "code_sha256": "8226d772c7f0a19fc86e6ace2e9dc3716f98d6e6ada0ce9a1e70629bcde70fa0",
+  "new_model_forwards": 0,
+  "parameter_variants": 1,
+  "hyperparameter_search": false,
+  "scope": "ADAPTIVE_DEVELOPMENT_ABLATION: one fixed paired-difference variant motivated by the observed failed frozen transfer. Native TRAIN-only fit; existing branch features/generations replayed. No independent confirmatory, full benchmark, verified grounding, or novel method-gain claim."
+}

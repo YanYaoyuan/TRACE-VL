@@ -104,7 +104,7 @@
   },
   "OVO_protected_gate_run": {
     "root": "/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001",
-    "stage": "full_evaluation",
+    "stage": "completed_independently_verified",
     "inputs": "adcb54ee9451a3cabd08ad7b1fc23e1f5c8e2823feaa257c88963b2a670aa3fb",
     "CPU_tests_passed": 59,
     "CPU_Ruff_passed": true,
@@ -118,6 +118,15 @@
     "planning_full_seconds": 4002.0279385846898,
     "questions": 674,
     "videos": 260,
-    "official_overall": false
+    "official_overall": false,
+    "completed_unix": 1796030929.9584482,
+    "full_seconds": 3217.6370176607743,
+    "all_workers_exit_zero": true,
+    "report_sha256": "d15d9ea6dbba442b48fed810ab26a83f871237055b27842e03d82aafc5eecb8a",
+    "independent_numeric_entries": 119429,
+    "independent_max_numeric_difference": 1.4210854715202004e-14,
+    "gate_history_questions": 674,
+    "learned_gain": false,
+    "strict_entropy_gain_uncertain": true
   }
 }

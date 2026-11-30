@@ -33,3 +33,5 @@ The experiment regenerates both branches for exact controls and shared feature e
 Run root: `/data/yyy/tracevl-runs/ovo-protected-gate-20261130-001`. [Verified training-only result](protected_recent_results_20261130.md).
 
 The launch passed 59 targeted A100 CPU tests and lint. All four real-model smoke sources passed the unchanged OVO contract, reproducing both branches on all seven smoke questions and the old RGB lineage. Full evaluation then started on four A100s; the measured planning estimate is 4,002 seconds (about67 minutes), not a completion guarantee. Launch/input/code receipts are in `results/ovo_protected_gate_launch_20261130.json`.
+
+This fixed run is now completed and independently verified. The learned gate collapsed to history on all674 questions; the native CE improvement did not transfer. [Complete results](ovo_protected_gate_results_20261130.md).

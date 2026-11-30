@@ -1,0 +1,15 @@
+{
+  "status": {
+    "stage": "completed",
+    "started_unix": 1796032473.6266625,
+    "GPU_used": false,
+    "variants": 1,
+    "completed_unix": 1796032475.0893006,
+    "updated_unix": 1796032475.0893028
+  },
+  "report_sha256": "e977cab561a2f3158568bb6d9f36758054656b41119de2472a6e6486584b8956",
+  "tests": "................                                                         [100%]\n16 passed in 0.09s\n",
+  "lint": "All checks passed!\n",
+  "scope": "ADAPTIVE_DEVELOPMENT_ABLATION: one fixed paired-difference variant motivated by the observed failed frozen transfer. Native TRAIN-only fit; existing branch features/generations replayed. No independent confirmatory, full benchmark, verified grounding, or novel method-gain claim.",
+  "parent_ovoverification": "Parent features/generations independentlyverified; newfit/replaysourcecheckedand16fixturespassed; no separateindependentnew-replaynumeric verifier."
+}

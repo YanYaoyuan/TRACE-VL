@@ -42,3 +42,5 @@ Freeze this gate, its TRAIN feature normalization, projection and 0.05 threshold
 TRAIN used constant memory seed17; this transfer preserves the prior OVO source-hashed seed17 rule to keep its existing baseline fixed. Native free-text prompts and official OVO MC prompts also differ. Neither the transfer nor a public accuracy gain is established by this training-only pilot.
 
 [Frozen gate](results/protected_recent_gate_20261130.json) · [Scores](results/protected_recent_development_20261130.json) · [Independent audit](results/protected_recent_verification_20261130.json) · [Fixed pilot protocol](protected_recent_utility_20261130.md)
+
+The fixed OVO transfer subsequently completed and failed: the learned gate chose history on all674 questions and reduced realtime accuracy. [Complete transfer result and diagnosis](ovo_protected_gate_results_20261130.md).

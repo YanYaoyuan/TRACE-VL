@@ -1,0 +1,94 @@
+{
+  "verified": true,
+  "inputs": "adcb54ee9451a3cabd08ad7b1fc23e1f5c8e2823feaa257c88963b2a670aa3fb",
+  "report_sha256": "d15d9ea6dbba442b48fed810ab26a83f871237055b27842e03d82aafc5eecb8a",
+  "gate_sha256": "5f787c4593b95e2162d02268651476ddf24ec458611766a6569b668d183f4bbd",
+  "checked_unix": 1796032047.4037857,
+  "seconds": 27.828379516489804,
+  "source_records": 260,
+  "question_records": 674,
+  "unique_branch_generations_token_decoded": 1348,
+  "exact_recent_reproductions": 674,
+  "exact_history_reproductions": 674,
+  "new_source_receipt_hashes": 260,
+  "old_source_receipt_hashes": 260,
+  "old_question_receipt_hashes": 674,
+  "model_file_hashes": 12,
+  "new_source_code_hashes": 163,
+  "media_file_hashes": 260,
+  "metadata_file_hashes": 260,
+  "numeric_entries_checked": 119429,
+  "maximum_numeric_difference": 1.4210854715202004e-14,
+  "independent_gate_sum": "stdlib math.fsum over saved TRAIN normalization and coefficients",
+  "independent_bootstrap": "first-occurrence byte clusters with multiplicity matrix products",
+  "format_invalid_counts": {
+    "recent": 2,
+    "history": 48,
+    "gate": 48,
+    "entropy": 27
+  },
+  "gate_history_questions": 674,
+  "smoke_full_feature_max_difference": 0.0,
+  "posthoc_branch_success_decomposition": {
+    "backward": {
+      "upstream": {
+        "questions": 291,
+        "gate_history_choices": 291,
+        "history_selected_gain_over_recent": 38,
+        "history_selected_loss_vs_recent": 41,
+        "missed_history_rescues": 0,
+        "avoided_history_losses": 0
+      },
+      "strict": {
+        "questions": 291,
+        "gate_history_choices": 291,
+        "history_selected_gain_over_recent": 37,
+        "history_selected_loss_vs_recent": 44,
+        "missed_history_rescues": 0,
+        "avoided_history_losses": 0
+      }
+    },
+    "realtime": {
+      "upstream": {
+        "questions": 383,
+        "gate_history_choices": 383,
+        "history_selected_gain_over_recent": 30,
+        "history_selected_loss_vs_recent": 74,
+        "missed_history_rescues": 0,
+        "avoided_history_losses": 0
+      },
+      "strict": {
+        "questions": 383,
+        "gate_history_choices": 383,
+        "history_selected_gain_over_recent": 29,
+        "history_selected_loss_vs_recent": 88,
+        "missed_history_rescues": 0,
+        "avoided_history_losses": 0
+      }
+    },
+    "all": {
+      "upstream": {
+        "questions": 674,
+        "gate_history_choices": 674,
+        "history_selected_gain_over_recent": 68,
+        "history_selected_loss_vs_recent": 115,
+        "missed_history_rescues": 0,
+        "avoided_history_losses": 0
+      },
+      "strict": {
+        "questions": 674,
+        "gate_history_choices": 674,
+        "history_selected_gain_over_recent": 66,
+        "history_selected_loss_vs_recent": 132,
+        "missed_history_rescues": 0,
+        "avoided_history_losses": 0
+      }
+    }
+  },
+  "posthoc_scope": "Descriptive correctness/branch-choice counts, not causal historical-necessity or a tuned model.",
+  "model_forwards": 0,
+  "project_imports": 0,
+  "tokenizer_only": true,
+  "official_overall": null,
+  "scope": "Independent stored-artifact/lineage/token/decision/scoring/statistics verification. No pixel or model regeneration, grounding certification or official overall claim."
+}

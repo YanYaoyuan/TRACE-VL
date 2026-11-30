@@ -62,9 +62,15 @@
     },
     {
       "claim": "Protecting dense recent detail with separately enabled history improves the model",
-      "status": "TRAIN_source_holdout_CE_gain_vs_recent_verified_gain_vs_fixed_history_uncertain_public_transfer_pending",
-      "evidence": "docs/complementary_memory/protected_recent_results_20261130.md",
-      "limit": "32 validation videos160QAs; gateCE2.409899vsrecent2.547124,delta−.13722595CI[−.205802,−.076528]. Vs fixedhistory2.431300,delta−.021401CI[−.078223,+.023051]. FrozenOriginal4B, query-time utility; no publicaccuracy/novelwriter claim. Explicitv2parityamendment retained."
+      "status": "native_CE_gain_did_not_transfer_to_OVO_learned_gate_collapsed_to_history",
+      "evidence": "docs/complementary_memory/ovo_protected_gate_results_20261130.md",
+      "limit": "674/674historychoices. Upstream RT58.7726vsdense70.0421,delta−11.2695pp97.5CI[−16.9882,−5.9235]. Backward43.4609vs44.4973uncertain. FixedOriginal4B; no publicaccuracygain. Closefailedgate, no blindscaling."
+    },
+    {
+      "claim": "The predeclared entropy rule improves OVO backward development accuracy",
+      "status": "upstream_backward_gain_observed_strict_scoring_uncertain_not_a_learned_method",
+      "evidence": "docs/complementary_memory/ovo_protected_gate_results_20261130.md",
+      "limit": "Upstreamback+5.1056pp95CI[+.8663,+9.5313],RT+.5851CIcross0. Strictback+3.9847CIcross0,RT−1.5261CIcross0; reusedMC-onlydev,27malformedresponsesvsrecent2, no officialoverall/current-perceptionnoninferiorityclaim."
     }
   ]
 }

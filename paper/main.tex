@@ -190,7 +190,31 @@ Answer-aware CE oracle & 2.338383 \\
 
 Gate minus recent is $-0.137225$, 95\% video-cluster interval $[-0.205802,-0.076528]$. Gate minus fixed history is $-0.021401$ $[-0.078223,+0.023051]$ and remains uncertain. The gate selects history for 98/160 questions. An answer-aware oracle is an upper bound only. Independent stored-feature verification reconstructs the ridge via augmented weighted SVD and the bootstrap via cluster multiplicities; 163,984 numeric entries agree within $2.23\times10^{-15}$, without new model forwards.
 
-Native endpoint QA grounding and historical necessity remain unverified, and 32 validation sources support only a bounded pilot. The explicitly amended v2 engineering contract retains exact packing and disabled-recent generation, but uses the existing 0.05 mean-answer-CE tolerance after the initial BF16 maximum-logit check failed before full extraction; no long-stream numerical equivalence is claimed. Public accuracy transfer is pending under the fixed gate and unchanged OVO branch baselines, with no OVO-label refitting.
+Native endpoint QA grounding and historical necessity remain unverified, and 32 validation sources support only a bounded pilot. The explicitly amended v2 engineering contract retains exact packing and disabled-recent generation, but uses the existing 0.05 mean-answer-CE tolerance after the initial BF16 maximum-logit check failed before full extraction; no long-stream numerical equivalence is claimed. The fixed OVO transfer below tests public-task development accuracy without OVO-label refitting.
+
+\subsection{Frozen-gate OVO transfer}
+The complete 674-question transfer selects history on every question, exactly reproducing the fixed-history arm. Both baseline branches and all source RGB lineages match their sealed references. Thus the native holdout CE gain does not establish public-task accuracy improvement.
+
+\begin{table}[ht]
+\centering
+\caption{Completed reused OVO MC development transfer, task-macro accuracy (\%). U: pinned upstream scoring; S: strict single-letter scoring.}
+\begin{tabular}{lrrrr}
+\toprule
+Policy & Backward U & Realtime U & Backward S & Realtime S \\
+\midrule
+Dense recent2 & 44.50 & 70.04 & 44.50 & 69.41 \\
+Fixed history & 43.46 & 58.77 & 42.34 & 53.77 \\
+Learned gate & 43.46 & 58.77 & 42.34 & 53.77 \\
+Entropy control & 49.60 & 70.63 & 48.48 & 67.89 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Gate minus recent gives backward $-1.04$ pp, 97.5\% interval $[-7.75,+5.83]$, and realtime $-11.27$ pp $[-16.99,-5.92]$. Strict realtime also declines $-15.64$ pp $[-21.47,-10.13]$. This frozen transfer candidate is unsuccessful. A gold-free diagnostic finds all utilities above 0.05 and a shift in absolute prompt features; this is descriptive evidence and does not isolate the effect of prompt format from task/endpoint/seed differences.
+
+The predeclared entropy control chooses history on 288/674 questions. Upstream backward gains $+5.11$ pp, 95\% interval $[+0.87,+9.53]$, and realtime changes $+0.59$ pp $[-2.32,+3.50]$. Strict backward changes $+3.98$ pp $[-0.44,+8.71]$ and realtime $-1.53$ pp $[-4.93,+1.84]$; its robustness remains uncertain. Malformed responses number 2 for recent, 48 for history/gate and 27 for entropy. The control is not a learned-method result. Independent stored-artifact verification reproduces 119,429 numeric entries within $1.43\times10^{-14}$, including both baseline generations, frozen gate utilities, token decodes and paired intervals.
+
+An explicitly adaptive CPU ablation then fits raw history-minus-recent features with TRAIN RMS scaling, zero intercept, fixed ridge1 and threshold0.05. Weights are sealed before that script reads OVO features/labels, but the design follows the observed transfer failure and is not confirmatory. It chooses history on63/674 questions and gives43.90\% backward /68.90\% realtime upstream (strict43.90\% /67.84\%), still below recent. Native heldout CE2.41414 again improves over recent; removing the routing collapse does not establish accuracy gain. No new model forwards or parameter sweep are used.
 
 \section{Main Results and Ablations}
 \noindent\textbf{Pending:} visually grounded historical-supervision validation; a successful learned-writer comparison against the trained Reservoir; state-conditioning and utility-target ablations; current-scene retention; full official OVO/StreamingBench coverage; independent training seeds; latency and total-memory measurements. The completed development comparisons do not substitute for these results.

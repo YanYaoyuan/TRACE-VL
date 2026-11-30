@@ -1,0 +1,485 @@
+{
+  "inputs": "adcb54ee9451a3cabd08ad7b1fc23e1f5c8e2823feaa257c88963b2a670aa3fb",
+  "questions": 674,
+  "sources": 260,
+  "exact_recent_reproductions": 674,
+  "exact_history_reproductions": 674,
+  "costs": {
+    "source_seconds": 12561.181271788664,
+    "steps": 59293,
+    "peak_allocated_gib": 9.033270835876465
+  },
+  "completed": true,
+  "completed_unix": 1796030929.942683,
+  "scores": {
+    "recent": {
+      "questions": 674,
+      "per_task": {
+        "HLD": {
+          "n": 69,
+          "upstream_percent": 33.333333333333336,
+          "strict_percent": 33.333333333333336
+        },
+        "EPM": {
+          "n": 142,
+          "upstream_percent": 51.40845070422535,
+          "strict_percent": 51.40845070422535
+        },
+        "OCR": {
+          "n": 74,
+          "upstream_percent": 74.32432432432432,
+          "strict_percent": 74.32432432432432
+        },
+        "OJR": {
+          "n": 69,
+          "upstream_percent": 60.869565217391305,
+          "strict_percent": 60.869565217391305
+        },
+        "ATR": {
+          "n": 53,
+          "upstream_percent": 75.47169811320755,
+          "strict_percent": 71.69811320754717
+        },
+        "ASI": {
+          "n": 80,
+          "upstream_percent": 48.75,
+          "strict_percent": 48.75
+        },
+        "FPD": {
+          "n": 50,
+          "upstream_percent": 70.0,
+          "strict_percent": 70.0
+        },
+        "ACR": {
+          "n": 49,
+          "upstream_percent": 81.63265306122449,
+          "strict_percent": 81.63265306122449
+        },
+        "STU": {
+          "n": 88,
+          "upstream_percent": 57.95454545454545,
+          "strict_percent": 57.95454545454545
+        }
+      },
+      "category_macros": {
+        "backward": {
+          "upstream_percent": 44.4972613458529,
+          "strict_percent": 44.4972613458529
+        },
+        "realtime": {
+          "upstream_percent": 70.04213102844885,
+          "strict_percent": 69.41320021083878
+        }
+      },
+      "upstream_revision": "c34093f9a072d93f9e1c6b923446dfba71f4528e",
+      "official_overall": null,
+      "scope": "MC-only; data coverage/context must be declared separately."
+    },
+    "history": {
+      "questions": 674,
+      "per_task": {
+        "HLD": {
+          "n": 69,
+          "upstream_percent": 26.08695652173913,
+          "strict_percent": 26.08695652173913
+        },
+        "EPM": {
+          "n": 142,
+          "upstream_percent": 49.29577464788732,
+          "strict_percent": 47.183098591549296
+        },
+        "OCR": {
+          "n": 74,
+          "upstream_percent": 59.45945945945946,
+          "strict_percent": 59.45945945945946
+        },
+        "OJR": {
+          "n": 69,
+          "upstream_percent": 60.869565217391305,
+          "strict_percent": 57.971014492753625
+        },
+        "ATR": {
+          "n": 53,
+          "upstream_percent": 60.37735849056604,
+          "strict_percent": 52.83018867924528
+        },
+        "ASI": {
+          "n": 80,
+          "upstream_percent": 55.0,
+          "strict_percent": 53.75
+        },
+        "FPD": {
+          "n": 50,
+          "upstream_percent": 80.0,
+          "strict_percent": 72.0
+        },
+        "ACR": {
+          "n": 49,
+          "upstream_percent": 51.02040816326531,
+          "strict_percent": 42.857142857142854
+        },
+        "STU": {
+          "n": 88,
+          "upstream_percent": 40.90909090909091,
+          "strict_percent": 37.5
+        }
+      },
+      "category_macros": {
+        "backward": {
+          "upstream_percent": 43.46091038987549,
+          "strict_percent": 42.34001837109614
+        },
+        "realtime": {
+          "upstream_percent": 58.77264703996217,
+          "strict_percent": 53.7696342481002
+        }
+      },
+      "upstream_revision": "c34093f9a072d93f9e1c6b923446dfba71f4528e",
+      "official_overall": null,
+      "scope": "MC-only; data coverage/context must be declared separately."
+    },
+    "gate": {
+      "questions": 674,
+      "per_task": {
+        "HLD": {
+          "n": 69,
+          "upstream_percent": 26.08695652173913,
+          "strict_percent": 26.08695652173913
+        },
+        "EPM": {
+          "n": 142,
+          "upstream_percent": 49.29577464788732,
+          "strict_percent": 47.183098591549296
+        },
+        "OCR": {
+          "n": 74,
+          "upstream_percent": 59.45945945945946,
+          "strict_percent": 59.45945945945946
+        },
+        "OJR": {
+          "n": 69,
+          "upstream_percent": 60.869565217391305,
+          "strict_percent": 57.971014492753625
+        },
+        "ATR": {
+          "n": 53,
+          "upstream_percent": 60.37735849056604,
+          "strict_percent": 52.83018867924528
+        },
+        "ASI": {
+          "n": 80,
+          "upstream_percent": 55.0,
+          "strict_percent": 53.75
+        },
+        "FPD": {
+          "n": 50,
+          "upstream_percent": 80.0,
+          "strict_percent": 72.0
+        },
+        "ACR": {
+          "n": 49,
+          "upstream_percent": 51.02040816326531,
+          "strict_percent": 42.857142857142854
+        },
+        "STU": {
+          "n": 88,
+          "upstream_percent": 40.90909090909091,
+          "strict_percent": 37.5
+        }
+      },
+      "category_macros": {
+        "backward": {
+          "upstream_percent": 43.46091038987549,
+          "strict_percent": 42.34001837109614
+        },
+        "realtime": {
+          "upstream_percent": 58.77264703996217,
+          "strict_percent": 53.7696342481002
+        }
+      },
+      "upstream_revision": "c34093f9a072d93f9e1c6b923446dfba71f4528e",
+      "official_overall": null,
+      "scope": "MC-only; data coverage/context must be declared separately."
+    },
+    "entropy": {
+      "questions": 674,
+      "per_task": {
+        "HLD": {
+          "n": 69,
+          "upstream_percent": 33.333333333333336,
+          "strict_percent": 33.333333333333336
+        },
+        "EPM": {
+          "n": 142,
+          "upstream_percent": 54.225352112676056,
+          "strict_percent": 52.11267605633803
+        },
+        "OCR": {
+          "n": 74,
+          "upstream_percent": 77.02702702702703,
+          "strict_percent": 77.02702702702703
+        },
+        "OJR": {
+          "n": 69,
+          "upstream_percent": 63.768115942028984,
+          "strict_percent": 62.31884057971015
+        },
+        "ATR": {
+          "n": 53,
+          "upstream_percent": 73.58490566037736,
+          "strict_percent": 69.81132075471699
+        },
+        "ASI": {
+          "n": 80,
+          "upstream_percent": 61.25,
+          "strict_percent": 60.0
+        },
+        "FPD": {
+          "n": 50,
+          "upstream_percent": 80.0,
+          "strict_percent": 74.0
+        },
+        "ACR": {
+          "n": 49,
+          "upstream_percent": 71.42857142857143,
+          "strict_percent": 67.34693877551021
+        },
+        "STU": {
+          "n": 88,
+          "upstream_percent": 57.95454545454545,
+          "strict_percent": 56.81818181818182
+        }
+      },
+      "category_macros": {
+        "backward": {
+          "upstream_percent": 49.6028951486698,
+          "strict_percent": 48.48200312989045
+        },
+        "realtime": {
+          "upstream_percent": 70.62719425209171,
+          "strict_percent": 67.88705149252436
+        }
+      },
+      "upstream_revision": "c34093f9a072d93f9e1c6b923446dfba71f4528e",
+      "official_overall": null,
+      "scope": "MC-only; data coverage/context must be declared separately."
+    }
+  },
+  "contrasts": {
+    "gate_minus_recent": {
+      "upstream": {
+        "backward": {
+          "delta_pp": -1.0363509559774104,
+          "ci95_pp": [
+            -6.8719571750037565,
+            4.888938442164248
+          ],
+          "ci97_5_pp": [
+            -7.746902776972848,
+            5.82572724933244
+          ]
+        },
+        "realtime": {
+          "delta_pp": -11.269483988486684,
+          "ci95_pp": [
+            -16.143917200068756,
+            -6.530036612316775
+          ],
+          "ci97_5_pp": [
+            -16.988170287788428,
+            -5.923507585499277
+          ]
+        },
+        "MC_two_category_average": {
+          "delta_pp": -6.152917472232048,
+          "ci95_pp": [
+            -9.983405465434616,
+            -2.3520154601001453
+          ]
+        }
+      },
+      "strict": {
+        "backward": {
+          "delta_pp": -2.1572429747567528,
+          "ci95_pp": [
+            -8.09866820975477,
+            4.012143459169124
+          ],
+          "ci97_5_pp": [
+            -8.978871261266786,
+            4.870340256198996
+          ]
+        },
+        "realtime": {
+          "delta_pp": -15.643565962738586,
+          "ci95_pp": [
+            -20.75910189414404,
+            -10.780760026178152
+          ],
+          "ci97_5_pp": [
+            -21.468631526167478,
+            -10.126432938167351
+          ]
+        },
+        "MC_two_category_average": {
+          "delta_pp": -8.90040446874767,
+          "ci95_pp": [
+            -12.87228835967689,
+            -4.983798451314437
+          ]
+        }
+      }
+    },
+    "gate_minus_history": {
+      "upstream": {
+        "backward": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ci97_5_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "realtime": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ci97_5_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "MC_two_category_average": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "strict": {
+        "backward": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ci97_5_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "realtime": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "ci97_5_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "MC_two_category_average": {
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "entropy_minus_recent": {
+      "upstream": {
+        "backward": {
+          "delta_pp": 5.105633802816901,
+          "ci95_pp": [
+            0.8662573439374937,
+            9.531255884133184
+          ],
+          "ci97_5_pp": [
+            0.30792761984549416,
+            10.172001183514343
+          ]
+        },
+        "realtime": {
+          "delta_pp": 0.5850632236428559,
+          "ci95_pp": [
+            -2.318734858188265,
+            3.5035939079308442
+          ],
+          "ci97_5_pp": [
+            -2.7197344223259323,
+            3.934424496512544
+          ]
+        },
+        "MC_two_category_average": {
+          "delta_pp": 2.8453485132298786,
+          "ci95_pp": [
+            0.2723123844931122,
+            5.495652000181631
+          ]
+        }
+      },
+      "strict": {
+        "backward": {
+          "delta_pp": 3.984741784037559,
+          "ci95_pp": [
+            -0.4405314113085467,
+            8.70560634181053
+          ],
+          "ci97_5_pp": [
+            -1.0649904184580097,
+            9.356596256822165
+          ]
+        },
+        "realtime": {
+          "delta_pp": -1.5261487183144276,
+          "ci95_pp": [
+            -4.926417385820469,
+            1.8383882300254546
+          ],
+          "ci97_5_pp": [
+            -5.468958633341935,
+            2.3383449438051906
+          ]
+        },
+        "MC_two_category_average": {
+          "delta_pp": 1.229296532861566,
+          "ci95_pp": [
+            -1.531571643274953,
+            4.106529870319923
+          ]
+        }
+      }
+    }
+  },
+  "gate_history_questions": 674,
+  "gate_history_by_task": {
+    "EPM": 142,
+    "ASI": 80,
+    "HLD": 69,
+    "OCR": 74,
+    "ACR": 49,
+    "ATR": 53,
+    "STU": 88,
+    "FPD": 50,
+    "OJR": 69
+  },
+  "exact_byte_clusters": 260,
+  "official_overall": null,
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 7,
+    "clusters": "exact video bytes"
+  },
+  "primary": "Gate-minus-dense recent backward and realtime task macros, co-reported with97.5% pointwise intervals; no validation/public-data gate refitting.",
+  "scope": "Frozen TRAIN-only utility gate transfer to reused674-question nine-MC-task OVO development subset. No FAR or official overall. Raw full-vocabulary generation, original4B frozen; history source-hashed memoryseed differs fromconstant TRAIN17.",
+  "source_receipt_count": 260,
+  "report_sha256": "d15d9ea6dbba442b48fed810ab26a83f871237055b27842e03d82aafc5eecb8a"
+}
