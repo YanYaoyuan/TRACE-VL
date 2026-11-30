@@ -6,16 +6,16 @@
 \setlength{\belowcaptionskip}{6pt}
 \newcommand{\pending}{\textit{Pending}}
 \newcommand{\method}{TRACE-VL}
-\title{TRACE-VL: Learning to Preserve Historical Evidence\\for Streaming Video Understanding}
+\title{TRACE-VL: Trainable Streaming Video Understanding\\Working Research Draft}
 \author{Anonymous working draft}
-\date{29 November 2026}
+\date{30 November 2026}
 \begin{document}
 \maketitle
 
-\noindent\textbf{Draft status.} The title describes the research objective. The proposed learned writer is not yet validated. Completed development diagnostics are reported explicitly; method improvements and official benchmark results remain pending.
+\noindent\textbf{Draft status.} The mainline is joint video-QA training of a VLM and its core visual/temporal/memory architecture. T1 is not yet selected. The counterfactual writer below is an archived hypothesis, not the chosen method, and frozen-backbone routers are supporting diagnostics. This evidence draft is not a completed method paper.
 
 \begin{abstract}
-Streaming video models must retain useful past observations while continuing to perceive the current scene under a fixed memory budget. Hybrid language backbones maintain both recurrent states and attention caches, making visual novelty an incomplete definition of what to preserve. We investigate whether memory can instead be trained to preserve answer-relevant evidence that complements the carried state. The candidate approach learns a question-blind write score from counterfactual answer-loss supervision and adapts the answer reader using explicitly timed historical evidence. Existing controlled experiments establish that retaining historical visual values can help delayed state recall, but increasing native endpoint-QA training or freezing the ingestion adapter has not established an additional historical-memory improvement. These observations motivate the supervision and matched comparisons specified here. The final method evaluation, external benchmark results, and replication are pending; this abstract will be rewritten around the completed model and results.
+We study trainable streaming video understanding under bounded visual and memory budgets. The intended model uses video-QA supervision to adapt the language model and the added visual, temporal or memory component while retaining pretrained perception. Existing full-visual, pooled and temporal-trained checkpoints provide development references. Completed diagnostics constrain the design but do not establish a successful core architecture: recent spatial detail is important, historical values can help some delayed questions, and a frozen free-text utility router fails to transfer to multiple-choice video QA. The core architecture, matched joint training and complete public evaluation remain outstanding. This abstract will be rewritten around the actual trained model and results.
 \end{abstract}
 
 \section{Introduction}
@@ -23,20 +23,20 @@ An online video model observes a stream incrementally and answers questions usin
 
 Hybrid backbones add a second source of history: recurrent linear-attention states coexist with growing full-attention key--value caches. The existence of both memories does not establish that an explicit cache adds information beyond the recurrent state, nor that a novelty score selects the most useful entries. We therefore separate three questions: whether history is useful, whether a retention signal predicts its answer value, and whether training the resulting model improves video understanding under a matched budget.
 
-The intended contribution is a trained evidence-preserving memory mechanism with a matched trained Reservoir control. It is not established by the current development results. We do not claim novelty for query-conditioned retrieval, keeping recent frames visible, or using recurrent-state drift. Those ingredients have close precedents. The final contribution list will depend on the learned writer, its state-conditioning ablation, and external evaluation.
+The intended contribution must be a QA-trained video-understanding architecture with matched trained controls and public evaluation. It is not established by the current diagnostics. Query-time utility routing, entropy selection and the unimplemented counterfactual writer are not selected as the main method. The core T1 structure remains unresolved; the final contribution list must follow an actual joint-trained model.
 
 \section{Related Work}
 WAT separates query-independent visual memory construction from query-triggered retrieval and trains retrieval alignment~\cite{wat}. SelectStream coordinates writing, consolidation and query-conditioned latent evidence allocation~\cite{selectstream}. These methods make retrieval alone an insufficient contribution for this work.
 
-DeltaS uses normalized recurrent-state drift as a question-blind, training-free cache-retention signal~\cite{deltas}. Our candidate differs in its proposed supervision target: incremental answer value conditional on the carried state, rather than the size of its update. This is a proposed distinction, not proof that the target is new or learnable. Spool targets efficient bounded-window inference for hybrid models~\cite{spool}; its window-maintenance objective differs from retaining evidence beyond the recent window. A complete nearest-method and implementation comparison remains required before a novelty claim.
+DeltaS uses normalized recurrent-state drift as a question-blind, training-free cache-retention signal~\cite{deltas}. An archived hypothesis considers incremental answer value conditional on the carried state rather than update size. It is not the selected mainline architecture or proof of a new, learnable target. Spool targets efficient bounded-window inference for hybrid models~\cite{spool}; its window-maintenance objective differs from retaining evidence beyond the recent window. A complete nearest-method and implementation comparison remains required before a novelty claim.
 
-\section{Problem and Candidate Method}
+\section{Streaming Problem and Archived Memory Hypothesis}
 \subsection{Causal streaming contract}
 Let $x_{1:t}$ be the video prefix available at query time $t$. The model maintains recurrent state $S_t$, a recent visual region $R_t$, and a bounded historical attention memory $M_t$. Future frames, questions and reference answers cannot affect online writes. Each answer uses a disposable fork of the streaming state; the question and generated response do not modify subsequent ingestion.
 
 The current implementation samples two frames per second and processes two-frame blocks. The main development control retains eight recent blocks and at most 32 historical blocks. We record actual KV tokens, recurrent/conv state bytes, model allocations and query-fork memory; a fixed number of visual blocks is not a claim of equal total resource usage.
 
-\subsection{Counterfactual utility target: proposed}
+\subsection{Counterfactual utility target: unselected hypothesis}
 For an available training question $q$ with answer $a$, consider an entry $v\in M_t$. Define its local, state-conditional utility as
 \begin{equation}
 U_t(v;q,a)=\ell(a\mid q,S_t,R_t,M_t\setminus\{v\})

@@ -72,5 +72,17 @@
       "evidence": "docs/complementary_memory/ovo_protected_gate_results_20261130.md",
       "limit": "Upstreamback+5.1056pp95CI[+.8663,+9.5313],RT+.5851CIcross0. Strictback+3.9847CIcross0,RT−1.5261CIcross0; reusedMC-onlydev,27malformedresponsesvsrecent2, no officialoverall/current-perceptionnoninferiorityclaim."
     }
-  ]
+  ],
+  "execution_alignment": {
+    "as_of": "2026-11-30",
+    "goal": "Train the video-understanding VLM and its core architecture, then matched public evaluation and paper",
+    "QA_updates_LM_adapters": true,
+    "architecture_QA_updates_added_module_required": true,
+    "main_T1_selected": false,
+    "counterfactual_writer_selected_as_main_method": false,
+    "frozen_router_mainline": false,
+    "MC_router_calibration_scheduled": false,
+    "training_launched_by_correction": false,
+    "contract": "docs/core_vlm/mainline_reset_20261130.md"
+  }
 }
