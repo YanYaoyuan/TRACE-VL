@@ -1,0 +1,137 @@
+{
+  "protocol": "TRACE-VL-native-path-controls-20261201-v1",
+  "status": "Prepared; A100 qualification, training and complete evaluation pending",
+  "run_root": "/data/yyy/tracevl-runs/native-path-20261201-001",
+  "parent_t2_root": "/data/yyy/tracevl-runs/t2-quick-20261130-002",
+  "shared_cache_root": "/data/yyy/tracevl-runs/t2-quick-20261130-001",
+  "model": "/data/yyy/tracevl-data/core-pool-probe-2efc7cc/model",
+  "scope": "Native-path baseline control after T2. Offline128-actual-frame uniform full-prefix development protocol; no new module, continuous-stream or isolated-causality claim.",
+  "common_initialization": {
+    "checkpoint": "/data/yyy/tracevl-runs/t1-mainline-20261130-001/train/plain/checkpoint-000128",
+    "receipt": {
+      "run": "cedc6dd9248d381c6fc11fa8556f7f31b021f9cc3421593c2a235329738f4863",
+      "update": 128,
+      "adapter_sha256": "b33ceb5aea83e5386c8cab17adec144f865e560a3c646242be2ead222152a9df",
+      "files": {
+        "training.pt": "18e1f3b586c66e877a16f4fafe47f04a6242352fa8333f5f924558d62a308574",
+        "adapter/adapter_config.json": "da662b4e70865dec4af717796ba896f0e8726858b255aebda6cbfe0573f124bf",
+        "adapter/adapter_model.safetensors": "110ed07b844a7e102480ba43cceb9786727710d27d8e0155584f5a8af9dcee3e",
+        "adapter/README.md": "8602c3e9443ede4dafba595e0b9c7bbd6bcf97fba87d9489bca799d3b68d5b91"
+      }
+    },
+    "policy": "Same authenticated Plain128 LoRA for recent/full; fresh optimizer; explicit16-to64-block observation migration. Initial_recent is read-only evaluation of this same checkpoint under the new128-sampled recent-only observation."
+  },
+  "data": {
+    "questions": 2418,
+    "sources": 833,
+    "presentations_per_arm": 4096,
+    "distinct_presentations_per_arm": 2418,
+    "repeated_presentations_per_arm": 1678,
+    "manifest_sha256": "ea6c3dfd112704992e43f5e1b1ac14c637c1cf896c8b31ed43dfa873e31781a2",
+    "schedule_sha256": "a1970ee7f3a3b0fade7b7685498e3cc2232ec51dcc2cc70ac2933f45fbe1bf16",
+    "parent_qualification_sha256": "03141211c54d0393cf3b5e4aaa808e49fbe37cdad3442270a0a2a84ff9040a6c",
+    "inherit_files": [
+      "train.jsonl",
+      "schedule.json",
+      "qualification.json",
+      "flow.jsonl",
+      "eval-media-index.json",
+      "eval-metadata-status.json"
+    ],
+    "visual_producer_hashes": {
+      "native.py": "8e0fae18c857387f37a0dec2f56da347840e9153fe87e8d058bdce61b45bd953",
+      "data.py": "59d467a3badcde8db24510b5b06e21500ebf81c0ba5954f4c4d21932f64df1bf",
+      "../v3/backbone.py": "c8a569a009a8eeac922b634f645fa2d0f72d17b9a85a1cc2daedacc15e449aeb",
+      "feature_cache.py": "9fee6034b91c06deb6d1616f0416bbb661aac1549b07fa2f231369e521d14799"
+    }
+  },
+  "training": {
+    "arms": {
+      "recent": {
+        "native_prefix": "recent",
+        "description": "R: two unchanged native dense recent blocks; no historical branch"
+      },
+      "full": {
+        "native_prefix": "all",
+        "description": "F: original native grid path,62historical4x4blocks plus2dense recent blocks; no extra adapter"
+      }
+    },
+    "world_size": 4,
+    "microbatch_size": 1,
+    "accumulation": 4,
+    "updates": 256,
+    "save_every": 16,
+    "decode_workers": 4,
+    "prefetch_accumulation": true,
+    "rank": 8,
+    "learning_rate": 0.00002,
+    "seed": 17,
+    "pool_grid": [
+      4,
+      4
+    ],
+    "recent_dense_steps": 2,
+    "observed_steps": 64,
+    "pixels": 65536,
+    "timestamp_policy": "native-index-fps",
+    "temporal": "none",
+    "side_attention": "none",
+    "objective": "Mean per-question answer-token CE including EOS; no KL or auxiliary loss",
+    "selection": "Fixed final256 in both arms; no score-based checkpoint selection"
+  },
+  "evaluation": {
+    "subjects": [
+      "initial_recent",
+      "recent",
+      "full"
+    ],
+    "nextqa": {
+      "manifest": "/nas-data/vlm/yyy/tracevl-data/core-transfer-v1-f1c19a7/nextqa.jsonl",
+      "questions": 1744,
+      "sha256": "6acb39f456bec3513b4b61d6d073f2f0f12de8056b86cf6b6b400a16a55f17ac"
+    },
+    "ovo": {
+      "manifest": "/nas-data/vlm/yyy/tracevl-data/core-transfer-v1-f1c19a7/ovo.jsonl",
+      "questions": 674,
+      "sha256": "5f196abfa6f1515f16924f96ce63434fca98009886bce63e25b60099a5ac6c54"
+    },
+    "shared_eval_root": "/data/yyy/tracevl-runs/t2-quick-20261130-002",
+    "max_new_tokens": 8,
+    "shards": 4,
+    "steps": 64,
+    "observation": "Same complete causal prefix, up to128distinct uniform frames with even warmup cap; no crop/repeat/drop or shifted query",
+    "primary_contrasts": {
+      "training_recent_vs_initial": "GoldNLL(initial_recent)-GoldNLL(recent), accuracyrecent-minusinitial",
+      "history_full_vs_recent": "GoldNLL(recent)-GoldNLL(full), accuracyfull-minusrecent"
+    },
+    "paired_interval": {
+      "draws": 4000,
+      "seed": 23,
+      "confidence": 0.95,
+      "unit": "source-video",
+      "weighting": "per-question for NExT-QA; equal task macros for OVO categories"
+    },
+    "optional_secondary": "Existing T2 unary S versus R only after all new evals complete and exact observed-input/producer identity checks; extra reader parameters differ, so this is contextual rather than isolated architecture attribution",
+    "quality_gate": "Do not inspect quality until both final256 checkpoints and all six complete cohort evaluations exist. Reporting does not require either contrast to be positive.",
+    "not_claimed": [
+      "old Plain32 as a matched native128 reference",
+      "continuous carried LM memory",
+      "same token/evidence budget for R versus F",
+      "new module or model innovation",
+      "official benchmark overall score"
+    ],
+    "engineering_smoke": {
+      "subject": "initial_recent",
+      "datasets": [
+        "nextqa",
+        "ovo"
+      ],
+      "when": "After real four-GPU R/F flows, before either256-update training arm",
+      "question_limit_per_shard": 1,
+      "shards": 4,
+      "namespace": "smoke/{dataset}/initial_recent",
+      "receipt": "Exactly4question files, metadata/run hash and no quality report; do not run report-only or inspect accuracy/NLL",
+      "resume": "Use only run identity and hashed first-shard question filenames to skip already completed engineering units; never read answer or score fields"
+    }
+  }
+}

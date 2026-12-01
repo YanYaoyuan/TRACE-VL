@@ -1,0 +1,366 @@
+{
+  "root": "/data/yyy/tracevl-runs/native-path-20261201-001",
+  "release_id": "44d1d4e78a2d697b7807d2a78d84b041e34481593cb831a9219dbc8be974b882",
+  "source_hash_count": 270,
+  "flows": {
+    "recent": {
+      "updates": 2,
+      "last_update_seconds": 0.9837214360013604,
+      "peak_allocated_gib": 10.155486583709717,
+      "lora_parameters": 6193152,
+      "extra_parameters": 0,
+      "initial_lora_sha256": "b33ceb5aea83e5386c8cab17adec144f865e560a3c646242be2ead222152a9df",
+      "lora_gradient_norm": 0.9999997615814209,
+      "lora_parameter_update_l2": 0.03581489250063896,
+      "parity": [
+        {
+          "passed": true,
+          "protocol": "native-prefix-matched-parity-v1",
+          "native_prefix": "recent",
+          "dtype": "torch.bfloat16",
+          "tolerance": 0.05,
+          "teacher_forced_max_all_vocab_logit_gap": 0.0,
+          "cached_max_all_vocab_logit_gap": 0.0,
+          "target_ids": [
+            36,
+            248046
+          ],
+          "cached_generation": {
+            "token_ids": [
+              36
+            ],
+            "response": "E",
+            "eos": false,
+            "truncated": true,
+            "stop_reason": "max_new_tokens",
+            "stop_token_id": null,
+            "predicted_tokens": 1,
+            "max_new_tokens": 1
+          },
+          "observed_blocks": 64,
+          "prefix_tokens": 217,
+          "prefix_visual_tokens": 126,
+          "added_parameters": 0,
+          "side_readers": false,
+          "carried_lm_state": false
+        },
+        {
+          "passed": true,
+          "protocol": "native-prefix-matched-parity-v1",
+          "native_prefix": "recent",
+          "dtype": "torch.bfloat16",
+          "tolerance": 0.05,
+          "teacher_forced_max_all_vocab_logit_gap": 0.0,
+          "cached_max_all_vocab_logit_gap": 0.0,
+          "target_ids": [
+            34,
+            248046
+          ],
+          "cached_generation": {
+            "token_ids": [
+              34
+            ],
+            "response": "C",
+            "eos": false,
+            "truncated": true,
+            "stop_reason": "max_new_tokens",
+            "stop_token_id": null,
+            "predicted_tokens": 1,
+            "max_new_tokens": 1
+          },
+          "observed_blocks": 64,
+          "prefix_tokens": 216,
+          "prefix_visual_tokens": 132,
+          "added_parameters": 0,
+          "side_readers": false,
+          "carried_lm_state": false
+        },
+        {
+          "passed": true,
+          "protocol": "native-prefix-matched-parity-v1",
+          "native_prefix": "recent",
+          "dtype": "torch.bfloat16",
+          "tolerance": 0.05,
+          "teacher_forced_max_all_vocab_logit_gap": 0.0,
+          "cached_max_all_vocab_logit_gap": 0.0,
+          "target_ids": [
+            33,
+            248046
+          ],
+          "cached_generation": {
+            "token_ids": [
+              34
+            ],
+            "response": "C",
+            "eos": false,
+            "truncated": true,
+            "stop_reason": "max_new_tokens",
+            "stop_token_id": null,
+            "predicted_tokens": 1,
+            "max_new_tokens": 1
+          },
+          "observed_blocks": 64,
+          "prefix_tokens": 201,
+          "prefix_visual_tokens": 126,
+          "added_parameters": 0,
+          "side_readers": false,
+          "carried_lm_state": false
+        },
+        {
+          "passed": true,
+          "protocol": "native-prefix-matched-parity-v1",
+          "native_prefix": "recent",
+          "dtype": "torch.bfloat16",
+          "tolerance": 0.05,
+          "teacher_forced_max_all_vocab_logit_gap": 0.0,
+          "cached_max_all_vocab_logit_gap": 0.0,
+          "target_ids": [
+            35,
+            248046
+          ],
+          "cached_generation": {
+            "token_ids": [
+              34
+            ],
+            "response": "C",
+            "eos": false,
+            "truncated": true,
+            "stop_reason": "max_new_tokens",
+            "stop_token_id": null,
+            "predicted_tokens": 1,
+            "max_new_tokens": 1
+          },
+          "observed_blocks": 64,
+          "prefix_tokens": 217,
+          "prefix_visual_tokens": 126,
+          "added_parameters": 0,
+          "side_readers": false,
+          "carried_lm_state": false
+        }
+      ]
+    },
+    "full": {
+      "updates": 2,
+      "last_update_seconds": 3.104282906278968,
+      "peak_allocated_gib": 10.155486583709717,
+      "lora_parameters": 6193152,
+      "extra_parameters": 0,
+      "initial_lora_sha256": "b33ceb5aea83e5386c8cab17adec144f865e560a3c646242be2ead222152a9df",
+      "lora_gradient_norm": 0.9999995827674866,
+      "lora_parameter_update_l2": 0.034618400037288666,
+      "parity": [
+        {
+          "passed": true,
+          "protocol": "native-prefix-matched-parity-v1",
+          "native_prefix": "all",
+          "dtype": "torch.bfloat16",
+          "tolerance": 0.05,
+          "teacher_forced_max_all_vocab_logit_gap": 0.0,
+          "cached_max_all_vocab_logit_gap": 0.0,
+          "target_ids": [
+            36,
+            248046
+          ],
+          "cached_generation": {
+            "token_ids": [
+              36
+            ],
+            "response": "E",
+            "eos": false,
+            "truncated": true,
+            "stop_reason": "max_new_tokens",
+            "stop_token_id": null,
+            "predicted_tokens": 1,
+            "max_new_tokens": 1
+          },
+          "observed_blocks": 64,
+          "prefix_tokens": 1760,
+          "prefix_visual_tokens": 1118,
+          "added_parameters": 0,
+          "side_readers": false,
+          "carried_lm_state": false
+        },
+        {
+          "passed": true,
+          "protocol": "native-prefix-matched-parity-v1",
+          "native_prefix": "all",
+          "dtype": "torch.bfloat16",
+          "tolerance": 0.05,
+          "teacher_forced_max_all_vocab_logit_gap": 0.0,
+          "cached_max_all_vocab_logit_gap": 0.0,
+          "target_ids": [
+            34,
+            248046
+          ],
+          "cached_generation": {
+            "token_ids": [
+              34
+            ],
+            "response": "C",
+            "eos": false,
+            "truncated": true,
+            "stop_reason": "max_new_tokens",
+            "stop_token_id": null,
+            "predicted_tokens": 1,
+            "max_new_tokens": 1
+          },
+          "observed_blocks": 64,
+          "prefix_tokens": 1758,
+          "prefix_visual_tokens": 1124,
+          "added_parameters": 0,
+          "side_readers": false,
+          "carried_lm_state": false
+        },
+        {
+          "passed": true,
+          "protocol": "native-prefix-matched-parity-v1",
+          "native_prefix": "all",
+          "dtype": "torch.bfloat16",
+          "tolerance": 0.05,
+          "teacher_forced_max_all_vocab_logit_gap": 0.0,
+          "cached_max_all_vocab_logit_gap": 0.0,
+          "target_ids": [
+            33,
+            248046
+          ],
+          "cached_generation": {
+            "token_ids": [
+              33
+            ],
+            "response": "B",
+            "eos": false,
+            "truncated": true,
+            "stop_reason": "max_new_tokens",
+            "stop_token_id": null,
+            "predicted_tokens": 1,
+            "max_new_tokens": 1
+          },
+          "observed_blocks": 64,
+          "prefix_tokens": 1744,
+          "prefix_visual_tokens": 1118,
+          "added_parameters": 0,
+          "side_readers": false,
+          "carried_lm_state": false
+        },
+        {
+          "passed": true,
+          "protocol": "native-prefix-matched-parity-v1",
+          "native_prefix": "all",
+          "dtype": "torch.bfloat16",
+          "tolerance": 0.05,
+          "teacher_forced_max_all_vocab_logit_gap": 0.0,
+          "cached_max_all_vocab_logit_gap": 0.0,
+          "target_ids": [
+            35,
+            248046
+          ],
+          "cached_generation": {
+            "token_ids": [
+              34
+            ],
+            "response": "C",
+            "eos": false,
+            "truncated": true,
+            "stop_reason": "max_new_tokens",
+            "stop_token_id": null,
+            "predicted_tokens": 1,
+            "max_new_tokens": 1
+          },
+          "observed_blocks": 64,
+          "prefix_tokens": 1759,
+          "prefix_visual_tokens": 1118,
+          "added_parameters": 0,
+          "side_readers": false,
+          "carried_lm_state": false
+        }
+      ]
+    }
+  },
+  "smokes": {
+    "smoke/ovo/initial_recent/smoke-receipt.json": {
+      "complete": true,
+      "dataset": "ovo",
+      "subject": "initial_recent",
+      "question_files": 4,
+      "quality_inspected": false,
+      "scope": "four-shard engineering load/cache/generation check; no accuracy or NLL summary",
+      "run_sha256": "eb275ff8ede69ed00b6d1c9fb470c69bad20825fbc45f305ab7de088e0dc528b"
+    },
+    "smoke/nextqa/initial_recent/smoke-receipt.json": {
+      "complete": true,
+      "dataset": "nextqa",
+      "subject": "initial_recent",
+      "question_files": 4,
+      "quality_inspected": false,
+      "scope": "four-shard engineering load/cache/generation check; no accuracy or NLL summary",
+      "run_sha256": "8ac46913a586cf2ecc0ef524efa207c5e67f51287aa7b48b2c9b0ccdfa2d207e"
+    }
+  },
+  "contracts_log_tail": "........................................................................ [ 63%]\n.........................................                 [100%]\n113 passed in 4.25s\n",
+  "lint_log_tail": " T2NativeVideoQALoss, recent_native_record\n14 | | from test_t2_native import example\n   | |__________________________________^\nhelp: Organize imports\n   |\n3  | import torch\n4  + from test_t2_native import example\n5  |\n--------------------------------------------------------------------------------\n14 | from trace_vl.core_vlm.t2_native import T2NativeVideoQALoss, recent_native_record\n   - from test_t2_native import example\n15 |\n   |\n\nFound 2 errors.\n[*] 2 fixable with `--fix`.\nAll checks passed!\n",
+  "status": {
+    "stage": "train-recent",
+    "observed_unix": 1796097565.1102786,
+    "pid": 1102835,
+    "command": [
+      "/data/yyy/TRACE-VL/.venv/bin/python",
+      "-m",
+      "torch.distributed.run",
+      "--standalone",
+      "--nnodes=1",
+      "--nproc_per_node=4",
+      "-m",
+      "trace_vl.core_vlm.train",
+      "--model",
+      "/data/yyy/tracevl-data/core-pool-probe-2efc7cc/model",
+      "--manifest",
+      "/data/yyy/tracevl-runs/native-path-20261201-001/train.jsonl",
+      "--out",
+      "/data/yyy/tracevl-runs/native-path-20261201-001/train/recent",
+      "--mode",
+      "grid",
+      "--temporal",
+      "none",
+      "--side-attention",
+      "none",
+      "--native-prefix",
+      "recent",
+      "--allow-native-observation-migration",
+      "--pool-grid",
+      "4",
+      "4",
+      "--recent-dense-steps",
+      "2",
+      "--steps",
+      "64",
+      "--pixels",
+      "65536",
+      "--updates",
+      "256",
+      "--accumulation",
+      "4",
+      "--microbatch-size",
+      "1",
+      "--decode-workers",
+      "4",
+      "--prefetch-accumulation",
+      "--rank",
+      "8",
+      "--lr",
+      "0.00002",
+      "--seed",
+      "17",
+      "--save-every",
+      "16",
+      "--cache-mb",
+      "1024",
+      "--timestamp-policy",
+      "native-index-fps",
+      "--feature-cache",
+      "/data/yyy/tracevl-runs/t2-quick-20261130-001/train-features",
+      "--init-checkpoint",
+      "/data/yyy/tracevl-runs/t1-mainline-20261130-001/train/plain/checkpoint-000128",
+      "--native-check"
+    ]
+  }
+}

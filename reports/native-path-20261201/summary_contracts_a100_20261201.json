@@ -1,0 +1,36 @@
+{
+  "complete": true,
+  "passed": true,
+  "test_sha256": "36d197289a4ef3dabbb11bff4b0212f1f6d6892a4d1aa5bca3980a76295b2dbd",
+  "summary_sha256": "3d7397a563f496f53c734db8f8aa36cc88d7d8ead366c31cc478fc3d2237f335",
+  "checks": [
+    {
+      "command": [
+        "/data/yyy/TRACE-VL/.venv/bin/ruff",
+        "check",
+        "--no-cache",
+        "/data/yyy/tracevl-runs/native-path-20261201-001/extra-validation/native-summary-contracts-1796097947922156907/test_native_path_summary.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.025338172912597656,
+      "log": "/data/yyy/tracevl-runs/native-path-20261201-001/extra-validation/native-summary-contracts-1796097947922156907/check-0.log",
+      "output": "All checks passed!\n"
+    },
+    {
+      "command": [
+        "/data/yyy/TRACE-VL/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "/data/yyy/tracevl-runs/native-path-20261201-001/extra-validation/native-summary-contracts-1796097947922156907/test_native_path_summary.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.3848121166229248,
+      "log": "/data/yyy/tracevl-runs/native-path-20261201-001/extra-validation/native-summary-contracts-1796097947922156907/check-1.log",
+      "output": ".........                                                                [100%]\n9 passed in 0.13s\n"
+    }
+  ],
+  "frozen_release_edited": false
+}

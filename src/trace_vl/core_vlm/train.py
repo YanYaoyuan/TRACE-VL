@@ -42,6 +42,8 @@ from .temporal import attach_temporal
 def initial_checkpoint(args):
     path = getattr(args, "init_checkpoint", None)
     if not path:
+        if getattr(args, "allow_native_observation_migration", False):
+            raise ValueError("native observation migration requires an authenticated initial checkpoint")
         return None
     path = Path(path)
     previous = json.loads((path.parent / "run.json").read_text())
@@ -49,10 +51,19 @@ def initial_checkpoint(args):
     if previous["model"] != checkpoint_identity(args.model):
         raise ValueError("initial checkpoint base weights differ")
     side = getattr(args, "side_attention", "none")
+    native_prefix = getattr(args, "native_prefix", "all")
+    migrate_native = getattr(args, "allow_native_observation_migration", False)
+    if native_prefix not in ("all", "recent"):
+        raise ValueError("native_prefix must be all or recent")
+    if (migrate_native or native_prefix == "recent") and (
+            side != "none" or getattr(args, "temporal", "none") != "none"
+            or getattr(args, "preservation_teacher", False)):
+        raise ValueError("native-prefix migration requires plain LM LoRA and answer CE only")
     # This explicit new architecture starts every arm from the SAME audited
     # plain LoRA but deliberately changes its observation/read interface. It
     # never resumes that run's optimizer or silently migrates a temporal model.
     keys = (("rank", "pixels", "timestamp_policy") if side != "none" else
+            ("mode", "pool_grid", "rank", "pixels", "timestamp_policy") if migrate_native else
             ("mode", "pool_grid", "rank", "steps", "pixels", "timestamp_policy"))
     for key in keys:
         if previous["config"][key] != getattr(args, key):
@@ -62,6 +73,22 @@ def initial_checkpoint(args):
     if (previous["config"].get("temporal", "none") != "none"
             or previous["config"].get("side_attention", "none") != "none"):
         raise ValueError("continuation pilot must start from the frozen plain-grid baseline")
+    parent_prefix = previous["config"].get("native_prefix", "all")
+    if migrate_native:
+        if (record["update"] != 128 or previous["config"]["steps"] != 16 or args.steps != 64
+                or args.mode != "grid" or parent_prefix != "all"
+                or getattr(args, "recent_dense_steps", 0) != 2):
+            raise ValueError("native observation migration is only Plain128/all/16 to grid/64/recent2")
+        record = {**record, "interface_migration": (
+            f"plain LM LoRA: observations16-to64, native-prefix all-to-{native_prefix}; fresh optimizer"),
+            "parent_run": previous["id"], "parent_configuration": previous["config"],
+            "native_observation_migration": {
+                "authorized": True, "from_steps": 16, "to_steps": 64,
+                "from_native_prefix": parent_prefix, "to_native_prefix": native_prefix,
+                "parent_update": record["update"], "optimizer_reused": False,
+                "trainable_scope": "LM LoRA only"}}
+    elif side == "none" and native_prefix != parent_prefix:
+        raise ValueError("native prefix change requires --allow-native-observation-migration")
     if side != "none":
         record = {**record, "interface_migration": "common plain LoRA to T2 native recent-only prefix; fresh side readers/optimizer",
                   "parent_run": previous["id"], "parent_configuration": previous["config"]}
@@ -264,6 +291,17 @@ def run(args):
                           for k, default in (("WORLD_SIZE", 1), ("RANK", 0), ("LOCAL_RANK", 0)))
     microbatch = getattr(args, "microbatch_size", 1)
     side = getattr(args, "side_attention", "none")
+    native_prefix = getattr(args, "native_prefix", "all")
+    migrate_native = getattr(args, "allow_native_observation_migration", False)
+    native_control = migrate_native or native_prefix == "recent"
+    if native_prefix not in ("all", "recent"):
+        raise ValueError("native_prefix must be all or recent")
+    if (migrate_native or native_prefix == "recent") and (
+            side != "none" or getattr(args, "temporal", "none") != "none"
+            or getattr(args, "preservation_teacher", False)):
+        raise ValueError("native-prefix control requires plain LM LoRA and answer CE only")
+    if migrate_native and not getattr(args, "init_checkpoint", None):
+        raise ValueError("native observation migration requires an authenticated initial checkpoint")
     side_lr_factor = getattr(args, "side_lr_factor", 10.)
     if (side not in ("none", "unary", "marginal", "pair")
             or not math.isfinite(side_lr_factor) or side_lr_factor <= 0):
@@ -349,6 +387,11 @@ def run(args):
             identity["side_module_scope"] = "two decoder side readers + LM LoRA; timestamped visual side bank, fresh recent-only LM prefill"
             for name in ("t2_native.py", "temporal_relation.py", "t2_validation.py"):
                 identity["code"][name] = sha256(Path(__file__).with_name(name))
+        elif native_control:
+            for name in ("native_recent.py", "t2_native.py", "native_generate.py"):
+                identity["code"][name] = sha256(Path(__file__).with_name(name))
+            identity["protocol"] = "native-prefix-control-qa-train-v1"
+            identity["native_prefix_scope"] = native_prefix
         identity["id"] = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
         ensure_run_manifest(out / "run.json", identity)
     if world > 1:
@@ -376,9 +419,15 @@ def run(args):
             pool_grid=tuple(args.pool_grid), recent_dense_steps=recent_dense_steps,
             answer_end_token_id=bb.tokenizer.eos_token_id)
     else:
-        net = NativeVideoQALoss(bb, mode=args.mode, pool_grid=tuple(args.pool_grid),
-                               answer_end_token_id=bb.tokenizer.eos_token_id,
-                               recent_dense_steps=recent_dense_steps)
+        if native_control:
+            from .native_recent import make_native_qa
+            net = make_native_qa(bb, native_prefix=native_prefix, mode=args.mode,
+                pool_grid=tuple(args.pool_grid), answer_end_token_id=bb.tokenizer.eos_token_id,
+                recent_dense_steps=recent_dense_steps)
+        else:
+            net = NativeVideoQALoss(bb, mode=args.mode, pool_grid=tuple(args.pool_grid),
+                                   answer_end_token_id=bb.tokenizer.eos_token_id,
+                                   recent_dense_steps=recent_dense_steps)
         attach_temporal(net, getattr(args, "temporal", "none"))
     params = {n: p for n, p in net.named_parameters() if p.requires_grad}
     if not params or any("lora_" not in n and not n.startswith(("temporal.", "side_adapters.")) for n in params):
@@ -402,6 +451,8 @@ def run(args):
             initial["predictor_sha256"] = tensor_digest({"predict.weight": net.temporal.predict.weight})
         if side != "none":
             initial["side_architecture"] = net.architecture_config()
+        elif native_control:
+            initial["native_path"] = net.architecture_config()
         ensure_run_manifest(out / "initialization.json", {"id": run_id, **initial})
     # Temporal construction consumes random numbers; keep subsequent stochastic
     # LM operations on the same stream in the two fresh-base arms.
@@ -464,6 +515,10 @@ def run(args):
                 if side != "none" and args.native_check and update == 0 and micro == 0:
                     from .t2_validation import validate_initial_native
                     parity = validate_initial_native(net, steps, record)
+                    atomic_text(out / f"native-parity-rank{rank}.json", json.dumps(parity, indent=2) + "\n")
+                elif (migrate_native or native_prefix == "recent") and args.native_check and update == 0 and micro == 0:
+                    from .native_recent import validate_native_path
+                    parity = validate_native_path(net, steps, record)
                     atomic_text(out / f"native-parity-rank{rank}.json", json.dumps(parity, indent=2) + "\n")
                 anchors = int(preserve and record.get('mixture_family') == 'general')
                 teacher = original_answer_logits(net, steps, record) if anchors else None
@@ -605,6 +660,10 @@ def main():
     p.add_argument("--side-width", type=int, default=256)
     p.add_argument("--history-blocks", type=int, default=64)
     p.add_argument("--side-lr-factor", type=float, default=10.)
+    p.add_argument("--native-prefix", choices=("all", "recent"), default="all",
+                   help="plain LM LoRA control: all native visual blocks or dense recent2 only")
+    p.add_argument("--allow-native-observation-migration", action="store_true",
+                   help="explicitly initialize grid64 all/recent controls from authenticated Plain128 grid16 LoRA")
     p.add_argument("--preservation-teacher", action="store_true")
     p.add_argument("--preservation-weight", type=float, default=0.)
     p.add_argument("--preservation-temperature", type=float, default=2.)
