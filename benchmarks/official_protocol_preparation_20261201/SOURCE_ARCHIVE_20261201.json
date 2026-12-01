@@ -1,0 +1,33 @@
+{
+  "python_source_sha256": {
+    "streaming/test_protocol_adapter.py": "36d9b4241d9813e292547e7f714848070ab0ae029a4feee676204519879c6992",
+    "streaming/protocol_adapter.py": "68ca1acf7daccab3c9444f639cf57efc6ab2da4751c1f6d00181feb5b373046b",
+    "streaming/upstream/src/eval.py": "235e1ef06b72af3faec8eb622470cf31dce04357ed75254eb1c59a2ca8e14615",
+    "streaming/upstream/src/model/MiniCPMo.py": "380c3cdadb3add9983c57d12664283284b571e4caafc18831ec28aecdde81507",
+    "streaming/upstream/src/model/MiniCPMV.py": "f4a05b6ba1b606e664886cec660107531d571815974e6b356f067a9189efb79f",
+    "streaming/upstream/src/model/modelclass.py": "1ea74ce330f92ee1ea844f6dd39104a70181e55a5137e450e9621c8c64eb130f",
+    "streaming/upstream/src/benchmark/StreamingBenchProactive.py": "623943050d564e094c7fc38dd24ff55357404fbf5a3ad0fd746308732bb8462d",
+    "streaming/upstream/src/benchmark/StreamingBenchSQA.py": "d1b09fc4156b06d7f7b2f1b21ef3ccb429e8e8b1ea2bc75cf19aee47fb3a8a34",
+    "streaming/upstream/src/benchmark/StreamingOpenStreamText.py": "c0365665f2712b6a1086ae1247d666f55d3e0fd1e5ea5b3cbb2bb584c22e04d0",
+    "streaming/upstream/src/benchmark/StreamingBench.py": "a970d1222f0b70977e1895a6588e97146e7b18dadf8fac74cf8b59e63b8b1b92",
+    "streaming/upstream/src/data/count.py": "d1884b6bf86b4bae846b6d834d467300ba30f9b86a06ee649f79a5194f3487b9",
+    "streaming/upstream/src/utils/data_execution.py": "0e9e6a358454a310f3ed5a969daee92353f17eea56968c4cbffe25b4cbc4ac44",
+    "streaming/upstream/src/utils/video_execution.py": "53dee2db580e4df581a94f842a391704768afb6535d0aa8e9d62f08b5cf66839",
+    "ovo/test_protocol.py": "ba5577f06d6998876398f19ce3be3f733418fd5de5dcc9da4d37673e4152fefb",
+    "ovo/prepare_plan.py": "2e1085ab82b56715e141a73e6168987388c12b5b661b3889e35de927948c04e3",
+    "ovo/protocol.py": "3a5d0d6a3ec3a74a054873a3983bb94531fe2bc726e7ea27735cc43d1bae266f",
+    "ovo/upstream/constant.py": "00f73a1a3c9875cf59e61ff1c77b4251e8526283f2b4b880d54060412c5e6459",
+    "ovo/upstream/utils/chunk_videos.py": "ee5461fdc37f4b19d6a1e36f0e2c6eddb1f889baff4d2c758c1ca9041b4792c4",
+    "ovo/upstream/utils/OVOBenchScore.py": "2a03be7992ba0871f9eb7db8cf7f326591635ffb7ed0e435e468f30dfefb18dc",
+    "ovo/upstream/utils/OVOBench.py": "405fbea5cef94f7cd331a0b6cf7a7e2b019ea074e0b1017bdc64c15b1b97cdbb"
+  },
+  "A100_cpu_proof_sha256": "91f2aa1fea97c11d036acac0971d0b20c947e88dbd95b4fdb8843dc0631132ef",
+  "models_run": false,
+  "official_ready": false,
+  "README_inventory_links_relocated": true,
+  "license_notice_additions_after_CPU_checks": [
+    "ovo/upstream/LICENSE",
+    "ovo/LICENSE-NOTE.md"
+  ],
+  "no_executable_changes_after_CPU_checks": true
+}

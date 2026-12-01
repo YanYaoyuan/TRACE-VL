@@ -1,0 +1,32 @@
+{
+  "status": "source-only; no tests/models/media qualification executed",
+  "official_ready": false,
+  "repository": "JoeLeelyf/OVO-Bench",
+  "commit": "c34093f9a072d93f9e1c6b923446dfba71f4528e",
+  "annotation_git_blob": "72a84caa67e077f381434bbc811fc96b445c51be",
+  "annotation_sha256": "dc4a90daf26764dc8ab8b228ea4af864ba2ea50c2833ead8c9af6573f78ccf97",
+  "files": {
+    "constant.py": "b9a03ca03b7e94a93b6fc8173e5b20a9638dbfc1",
+    "utils/OVOBench.py": "958b5a60edf3af4b4bc709a312ef605faa85f2b3",
+    "utils/OVOBenchScore.py": "bc40620f343c27d7880c5831d4587b6c4c84c1ba",
+    "utils/chunk_videos.py": "afbded63f016b8aa63c3cc550f27594e27837cda"
+  },
+  "released_population": {
+    "parents": 1640,
+    "source_videos": 644,
+    "mc_decisions": 1468,
+    "far_parents": 172,
+    "far_poll_decisions": 1567,
+    "expanded_scored_decisions": 3035
+  },
+  "readme_3100_discrepancy": "65 decisions; cause unresolved; do not synthesize or silently drop rows",
+  "recorded_inventory_sha256": "bf4ab6374fae4a74fbd12db712020381e56a262beca038fa173c674fa2d94b64",
+  "recorded_assets": {
+    "source_media_stat_present": 644,
+    "source_media_stat_bytes": 46331346958,
+    "official_named_clips_stat_present": 0,
+    "media_sha_duration_pts_decode_qualified": false
+  },
+  "input_policy_decision_required": "official ceil/reencoded clips and exact-PTS development are distinct; preserve both annotation target and qualified observation clocks",
+  "no_training_or_evaluation_launch": true
+}

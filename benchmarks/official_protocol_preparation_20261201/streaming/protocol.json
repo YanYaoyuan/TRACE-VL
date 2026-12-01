@@ -1,0 +1,65 @@
+{
+  "protocol": "streamingbench-pinned-adapter-preparation-v1",
+  "status": "not_deployed_not_official_ready",
+  "code_commit": "89299232c4cc1cc3721951173c5f107b48cf6877",
+  "dataset_revision_reference": "48872fa707124474ce4c5172ddc58efb8bc88058",
+  "dataset_revision_locally_authenticated": false,
+  "current_counts_authority": "Measured default CSV metadata4500/900, not paper-v1 contextual800/4300 arithmetic",
+  "primary_candidate": "Full2500 Real-Time Visual Understanding questions; main60 setting; raw greedy video-only model adapter",
+  "secondary_candidate": "Separate full-prefix setting, same checkpoint/prompts/decoding/frame budget; no selection by benchmark scores",
+  "context": {
+    "main60": "[max(0,q-60),q), fresh LM/cache per bounded window",
+    "full": "[0,q), fresh independent replay per question",
+    "proactive": "Pinned start-to-poll clip; context_time ignored by upstream proactive evaluator",
+    "online_session": "Separate optional Run_Text_Stream track; outside initial offline-plus-text scope"
+  },
+  "model_interface": {
+    "upstream": "Model.Run(file,inp)->raw string; name()->str",
+    "new_model_runner_implemented": false,
+    "forced_option_choice": false,
+    "frame_budget_candidate": "Declare max128 actual distinct frames and warmup behavior before any official scoring; not an upstream universal frame rule",
+    "decoding_candidate": "Deterministic raw greedy; freeze MC and PO budgets separately after engineering-only sufficiency check"
+  },
+  "SQA": {
+    "canonical_order": true,
+    "context": "Only previous official gold QA entries, reconstructed for every request including resume",
+    "current_or_future_gold": "Forbidden; never copied to public request",
+    "model_predictions_as_previous_gold": false,
+    "skip_bug": "Pinned upstream continue skips context reconstruction; wrapper must rebuild identical prior-gold text instead of inheriting this bug"
+  },
+  "PO": {
+    "default_questions": 250,
+    "alternate50": "Held unresolved; never add to default4500",
+    "poll_seconds": "start+1 through ground_truth_time+4 inclusive, step1",
+    "condition_input": "Official target-output text is supplied in yes/no condition; this is a task input, not hidden from the model",
+    "target_time": "Controller horizon/scorer only; never model prompt/context",
+    "trigger": "Case-insensitive substring yes in raw poll response, exactly pinned behavior",
+    "emit": "On first yes, free-answer call on SAME clip; break",
+    "scoring": "Last assistant history entry; time within inclusive +/-2 seconds AND case-sensitive target-output substring for answer score",
+    "claims": "Conditional polling task, not unconstrained proactive generation"
+  },
+  "scoring": {
+    "MC": "Raw response[0] vs gold; no trimming/regex/option-logit substitution",
+    "empty_or_missing": "Exact full-cohort coverage first. Empty real/omni response[0] raises upstream; SQA skips empties. mc_scoring_gate holds a full-count official invocation unless every raw response is nonempty. Any all-row failure-inclusive metric is separately named.",
+    "PO": "Report time and joint time-plus-answer metrics separately",
+    "overall": "Do not invent one weighted or task-macro combination across MC and PO; pin published reporting aggregation and exact annotation variant first"
+  },
+  "modalities": {
+    "real": "Visual category primary2500 confirmed by inventory/paper taxonomy",
+    "omni": "Native audio-video support unimplemented; video-only setting must be named explicitly",
+    "context_SQA_PO": "Individual modality and source-annotation mapping must be qualified; no assumed3500 purevisual denominator",
+    "container_audio": "0 separate audio files does not imply absence of embedded audio; inventory did not probe streams/synchronization"
+  },
+  "held_steps": [
+    "Pin/stage canonical JSON annotations on A100 with exact byte/Git-blob identity; reconcile all4500 CSV question identities and task routing",
+    "Qualify21ZIP payload CRC and extract all900 source videos into private fresh paths; preserve raw names/aliases",
+    "Hash/probe full900 media: PTS, decode, duration, clip boundaries, embedded audio and sync; current250 staged sources are insufficient",
+    "Audit train/source/byte overlap with entire official population before final scoring",
+    "Implement native prompt/generation/media-time model wrapper, short-window support, fresh cache reset and PO free-answer decoding",
+    "A100 CPU source-contract checks plus permitted engineering-only video/prompt/cache tests; no quality-based tuning",
+    "Freeze checkpoints/modality/frame/decoding/window settings and reporting aggregation; then run complete coverage with raw outputs and independent scorer"
+  ],
+  "no_GPU_jobs_launched": true,
+  "no_models_loaded": true,
+  "no_heldout_quality_inspected": true
+}

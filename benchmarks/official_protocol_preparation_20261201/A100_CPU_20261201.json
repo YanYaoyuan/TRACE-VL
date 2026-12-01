@@ -1,0 +1,91 @@
+{
+  "root": "/data/yyy/tracevl-official-protocol-prep-20261201-001",
+  "complete": true,
+  "CPU_contracts": {
+    "ovo": {
+      "exit_code": 0,
+      "wall_seconds": 0.2311947261914611,
+      "output": "........................    [100%]\n24 passed in 0.06s\n",
+      "source_files": 9
+    },
+    "streaming": {
+      "exit_code": 0,
+      "wall_seconds": 0.090009362436831,
+      "output": "----------------------------------------------------------------------\nRan 10 tests in 0.013s\n\nOK\n",
+      "source_files": 24
+    }
+  },
+  "ovo_metadata_plan": {
+    "complete": true,
+    "metadata_only": true,
+    "anonymous": true,
+    "upstream_revision": "c34093f9a072d93f9e1c6b923446dfba71f4528e",
+    "upstream_git_blobs": {
+      "constant.py": "b9a03ca03b7e94a93b6fc8173e5b20a9638dbfc1",
+      "utils/OVOBench.py": "958b5a60edf3af4b4bc709a312ef605faa85f2b3",
+      "utils/OVOBenchScore.py": "bc40620f343c27d7880c5831d4587b6c4c84c1ba",
+      "utils/chunk_videos.py": "afbded63f016b8aa63c3cc550f27594e27837cda"
+    },
+    "annotation_git_blob": "72a84caa67e077f381434bbc811fc96b445c51be",
+    "annotation_sha256": "dc4a90daf26764dc8ab8b228ea4af864ba2ea50c2833ead8c9af6573f78ccf97",
+    "statistics": {
+      "counts": {
+        "parents": 1640,
+        "sources": 644,
+        "mc_decisions": 1468,
+        "far_parents": 172,
+        "far_decisions": 1567,
+        "decisions": 3035
+      },
+      "parents_per_task": {
+        "ACR": 109,
+        "ASI": 148,
+        "ATR": 116,
+        "CRR": 48,
+        "EPM": 297,
+        "FPD": 101,
+        "HLD": 186,
+        "OCR": 149,
+        "OJR": 184,
+        "REC": 82,
+        "SSR": 42,
+        "STU": 178
+      },
+      "decisions_per_task": {
+        "ACR": 109,
+        "ASI": 148,
+        "ATR": 116,
+        "CRR": 240,
+        "EPM": 297,
+        "FPD": 101,
+        "HLD": 186,
+        "OCR": 149,
+        "OJR": 184,
+        "REC": 698,
+        "SSR": 629,
+        "STU": 178
+      },
+      "ordered_decision_ids_sha256": "2654f00392935198e30cf81837abc0e220251e766840b463f71d823d3defeece",
+      "zero_requested_clip_ends": 0
+    },
+    "private_plan_sha256": "01e566d7c09c882dcd4023df78a538af877602bb883c94aba384fde68f5697c9",
+    "script_sha256": "2e1085ab82b56715e141a73e6168987388c12b5b661b3889e35de927948c04e3",
+    "protocol_source_sha256": "3a5d0d6a3ec3a74a054873a3983bb94531fe2bc726e7ea27735cc43d1bae266f",
+    "media_read_or_hashed": false,
+    "clips_created": false,
+    "models_run": false,
+    "official_ready": false,
+    "readme_3100_is_not_this_pinned_expanded_population": true,
+    "remaining": [
+      "all-media integrity/duration/PTS qualification",
+      "all 3035 admitted clips",
+      "fixed native prompt/generation/sampling adapter and early-prefix coverage",
+      "actual training/source overlap audit",
+      "complete raw-generation protocol admission"
+    ]
+  },
+  "model_source_unchanged": true,
+  "GPU_jobs_started": false,
+  "quality_scored": false,
+  "raw_annotation_or_plan_exported": false
+}

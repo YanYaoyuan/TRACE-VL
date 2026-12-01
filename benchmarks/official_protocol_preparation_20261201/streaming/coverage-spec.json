@@ -1,0 +1,88 @@
+{
+  "status": "source_preparation_only_not_official_ready",
+  "inventory_sha256": "bf4ab6374fae4a74fbd12db712020381e56a262beca038fa173c674fa2d94b64",
+  "inventory_scope": "Anonymous measured metadata/ZIP central-directory presence; no payload CRC/hash/decode/audio qualification",
+  "default_rows": 4500,
+  "default_sources": 900,
+  "default_families": {
+    "real": {
+      "rows": 2500,
+      "source_keys": 500,
+      "sha256": "0121417a71e1dcf367222ae97e9512e3e99725d72e60d50760a050816ccd58da",
+      "recognized_source_rows": 2500,
+      "unresolved_source_rows": 0,
+      "archive_sources_present": 500
+    },
+    "omni": {
+      "rows": 1000,
+      "source_keys": 200,
+      "sha256": "1edeb827b118b3d696efaa13cf324fecd9fe17c7abfc060b22a51c7030b107ac",
+      "recognized_source_rows": 1000,
+      "unresolved_source_rows": 0,
+      "archive_sources_present": 200
+    },
+    "contextual": {
+      "rows": 500,
+      "source_keys": 100,
+      "sha256": "c668659a1dc1a6145c8a43695753511639176d44f88a5b7bca8b86efd963a3e8",
+      "recognized_source_rows": 500,
+      "unresolved_source_rows": 0,
+      "archive_sources_present": 100
+    },
+    "sqa": {
+      "rows": 250,
+      "source_keys": 50,
+      "sha256": "1966ccb2eb5143e3a621d9b49aa40749e67791b8d6d0432a9e9424cd1a839a72",
+      "recognized_source_rows": 250,
+      "unresolved_source_rows": 0,
+      "archive_sources_present": 50
+    },
+    "proactive": {
+      "rows": 250,
+      "source_keys": 50,
+      "sha256": "12c984e2ef693e08e5904cb21c956844c4dbf110dd02a810ab5386470db6adf0",
+      "recognized_source_rows": 250,
+      "unresolved_source_rows": 0,
+      "archive_sources_present": 50
+    }
+  },
+  "alternate_PO50": {
+    "rows": 50,
+    "source_keys": 0,
+    "sha256": "62f2b2662bd4222de6ed8f392d01fbe75dd9e632919c7f5b4c04d731424b258f",
+    "recognized_source_rows": 0,
+    "unresolved_source_rows": 50
+  },
+  "alternate_PO50_status": "Excluded from default4500; unresolved source identifiers; not assumed equivalent subset or replacement",
+  "archives": {
+    "files": 21,
+    "bytes": 202547769721,
+    "failed_central_directories": 0,
+    "video_members": 900,
+    "uncompressed_video_bytes": 203068361258,
+    "resolved_source_keys": 900,
+    "unresolved_video_members": 0,
+    "ambiguous_source_keys": 0,
+    "payloads_read": false,
+    "payload_crc_checked": false,
+    "media_hashes_computed": false
+  },
+  "canonical_json_present": false,
+  "old_development": {
+    "exists": true,
+    "bytes": 151030,
+    "mtime_ns": 1795335960269513546,
+    "sha256": "33457ec0ea3319fa97d2a9b289b2feadde5c19ed0574afb5ce87dbd94497a757",
+    "questions": 250,
+    "distinct_question_ids": 250,
+    "distinct_media_paths": 250
+  },
+  "old_development_staged_source_files": 250,
+  "audio_status": "unverified; separate audio file counts do not establish embedded audio support",
+  "pure_visual_official_subset_count_certified": false,
+  "real_time_visual_category_measured_rows": 2500,
+  "potential_context_plus_sqa_plus_po_rows": 1000,
+  "potential_context_plus_sqa_plus_po_visual_sufficiency": "not certified; a task name or source-file category is insufficient to establish that audio is unnecessary",
+  "all4500_video_only_evaluation": "Possible declared model modality setting after all coverage/protocol gates; not an audio-fusion result and no overall formula is inferred",
+  "canonical_csv_family_routing": "Pending exact canonicalJSON-toCSV identity/task/count reconciliation; five CSV families cannot be silently mapped to four evaluator JSON names"
+}
