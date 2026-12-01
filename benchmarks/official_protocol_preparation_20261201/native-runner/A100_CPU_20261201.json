@@ -1,0 +1,23 @@
+{
+  "root": "/data/yyy/tracevl-official-protocol-prep-20261201-001/native-runner",
+  "source_sha256": {
+    "source-only-check.json": "eaa4e57d74aaf057d7ca40c969f5138385e68b389541730bd7046c31673faaec",
+    "test_native_runner.py": "ec5a3736567359afc3e956ac28a8eb0135825b2fdd10a4df8a473b2bde969dd8",
+    "run_one.py": "579eee3f1edf63e34b536192877ea1568ac0e5b9e14747265d3bc73a20f476c7",
+    "README.md": "0286e80c5565b4bc6107d6662902faf75cdce4ec52a4877fc7844eaf5132b839",
+    "source-pins.json": "e15107e221a724c79d71fef47549e3c65b684fdacd86b8847d26386c9f917262",
+    "native_runner.py": "001865e639ae3416b64784465ac0765462906f8c28c2981f25b0f107b41acc81",
+    "executed_runtime.py": "900d55622bdb437272641fbdc77051556de2f30a6815cc77340009425347ac1d"
+  },
+  "executed_source_pins_verified": 175,
+  "CPU_exit_code": 0,
+  "CPU_output": "----------------------------------------------------------------------\nRan 10 tests in 0.015s\n\nOK\n",
+  "CPU_seconds": 0.07249429449439049,
+  "GPU_used": false,
+  "model_loaded": false,
+  "media_decoded": false,
+  "quality_read": false,
+  "actual_model_runner_GPU_admitted": false,
+  "official_ready": false,
+  "model_source_changed": false
+}

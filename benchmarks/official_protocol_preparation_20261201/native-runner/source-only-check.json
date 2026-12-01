@@ -1,0 +1,20 @@
+{
+  "source_preparation_complete": true,
+  "AST_only": true,
+  "local_tests_executed": false,
+  "local_lint_executed": false,
+  "models_loaded": false,
+  "GPU_jobs_started": false,
+  "media_decoded": false,
+  "actual_runner_GPU_admitted": false,
+  "official_ready": false,
+  "pinned_executed_source_files": 175,
+  "files": {
+    "README.md": "0286e80c5565b4bc6107d6662902faf75cdce4ec52a4877fc7844eaf5132b839",
+    "executed_runtime.py": "900d55622bdb437272641fbdc77051556de2f30a6815cc77340009425347ac1d",
+    "native_runner.py": "001865e639ae3416b64784465ac0765462906f8c28c2981f25b0f107b41acc81",
+    "run_one.py": "579eee3f1edf63e34b536192877ea1568ac0e5b9e14747265d3bc73a20f476c7",
+    "source-pins.json": "e15107e221a724c79d71fef47549e3c65b684fdacd86b8847d26386c9f917262",
+    "test_native_runner.py": "ec5a3736567359afc3e956ac28a8eb0135825b2fdd10a4df8a473b2bde969dd8"
+  }
+}
