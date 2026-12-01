@@ -1,0 +1,27 @@
+{
+  "tools_root": "/data/yyy/tracevl-audit-tools/native-calibration-20261201-001",
+  "CPU_tests_exit_code": 0,
+  "CPU_tests_output": "......                                                                   [100%]\n6 passed in 0.20s\n",
+  "CPU_wall_seconds": 0.38929399754852057,
+  "source_manifest_sha256": "295f36470ae9dab919369eb7bc539b1dba9edf1a5fcb1e75afd703266a9892f9",
+  "runtime_files": {
+    "audit_contract.json": "55466652f9287641aed88a9331f440e97df251dc336a0d1436a79cb7087e6469",
+    "independent_final_audit.py": "e17dc26b4e405eca34f7ddc53c60395a0f6680162eeac39c8f0da56819951b56",
+    "build_anonymous_bundle.py": "7b34e541e12c055d384ae6b8bf257eafc1e86d4fc29eff85b76b4d6ffb876f35",
+    "wait_and_audit.py": "10bac9d3295b47af21c51db33400d097c678e68dca914e6bb4133ca7209ea90e"
+  },
+  "GPU_used": false,
+  "model_source_changed": false,
+  "partial_quality_read": false,
+  "sidecar_pid": 1253997,
+  "sidecar_release_id": "086bab8b00748cac82520d78d4d066b6845b41988d693c75959113d68d2e9022",
+  "sidecar_output": "/data/yyy/tracevl-runs/native-calibration-20261201-001/delivery/independent-final-audit-001",
+  "sidecar_status": {
+    "stage": "waiting-controller-completion",
+    "partial_quality_inspected": false,
+    "elapsed_seconds": 7.091183215379715e-05,
+    "GPU_used": false,
+    "observed_unix": 1796107475.6441607
+  },
+  "controller_stage": "train-none"
+}

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "verification": "AST/JSON inspection only on authoring PC; no tests, lint, model or remote execution",
+  "required_runtime_files": [
+    "audit_contract.json",
+    "independent_final_audit.py",
+    "build_anonymous_bundle.py",
+    "wait_and_audit.py"
+  ],
+  "qualification_test": "test_independent_audit.py",
+  "optional_unqualified_excluded": [
+    "tensor_zip.py"
+  ],
+  "files": {
+    "audit_contract.json": "55466652f9287641aed88a9331f440e97df251dc336a0d1436a79cb7087e6469",
+    "independent_final_audit.py": "e17dc26b4e405eca34f7ddc53c60395a0f6680162eeac39c8f0da56819951b56",
+    "build_anonymous_bundle.py": "7b34e541e12c055d384ae6b8bf257eafc1e86d4fc29eff85b76b4d6ffb876f35",
+    "wait_and_audit.py": "10bac9d3295b47af21c51db33400d097c678e68dca914e6bb4133ca7209ea90e",
+    "test_independent_audit.py": "bbf1dcf788451172863414718f464134ae01a10887d90f0f499cd11e275b2543",
+    "README.md": "4e7e0ed799d9bf1e67fb70cf944d85784741c0af2c3837cd2a681d61e925d77b"
+  },
+  "root_hardening_before_A100_qualification": [
+    "metadata-only incomplete gate contract",
+    "sanitized sidecar failure status",
+    "stop on controller held-or-failed"
+  ]
+}
