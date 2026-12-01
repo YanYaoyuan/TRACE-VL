@@ -1,5 +1,14 @@
 # TRACE-VL
 
+> **Current model experiment (2026-12-01):** the completed native-history control
+> reached 82.05% versus 71.79% on the reused NExT-QA development cohort, with an
+> OVO perception trade-off. The new matched three-arm joint-QA pilot is running
+> on four A100s: continued native F, ordinary temporal bias, and conserved
+> historical calibration. See the [complete baseline](reports/native-path-20261201/COMPLETED_20261201.md)
+> and [current execution record](reports/native-calibration-20261201/STARTED_20261201.md).
+> These are development experiments; no official benchmark or new-module gain
+> is claimed before the complete comparisons.
+
 > **当前主线（2026-11-30）**：训练视频理解 VLM 与其核心视觉/时序/记忆模块，完成匹配训练和公开评测。
 > 冻结模型路由诊断不作为主方法；新增路由校准已撤下。已有模型资产与下一交付见
 > [主线纠偏](docs/core_vlm/mainline_reset_20261130.md)。

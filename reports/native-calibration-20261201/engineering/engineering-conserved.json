@@ -1,0 +1,147 @@
+{
+  "complete": true,
+  "passed": true,
+  "binding": {
+    "protocol": "native-calibration-engineering-admission-v1",
+    "mode": "conserved",
+    "initial_checkpoint": {
+      "run": "6e8e3dc0c567365a7d73a9ee89339cb6ff620c7a8473ba6dd6aa6720d07a8d0d",
+      "update": 256,
+      "adapter_sha256": "38a48bf1dfad0f40db0340708f7698fb1aa896aa39f22b43fecfdb55178de19d"
+    },
+    "model": {
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "config.json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+      "configuration.json": "f888421726665e8a84b738eed42a64875aed79de8be7daade851ac8bf4c0cef9",
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "model.safetensors-00001-of-00002.safetensors": "26a93f066e1916adb13453dae5a0c707c0fbc71299ed98779571a907b8e74c61",
+      "model.safetensors-00002-of-00002.safetensors": "cb544bd9bfae93dc59b0f22b292f5933573854a7f9b97835c67060d7d910e188",
+      "model.safetensors.index.json": "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "manifest_sha256": "242ac96bf380d9bbae31ce450691c3226012fc97da07be0ea27f687a84922fa4",
+    "media_index_sha256": "82ca359beadc901f6fa9510a9ec03a9e3bb98e78bb8841ccb64b6f05aa9c1eef",
+    "code": {
+      "native_calibration_admit.py": "7c0ea2194060128b4fd02083d32d1572c9cb967c2e163d7024347cfac6f8c5c7",
+      "calibration_training.py": "c408e1514052cccf1f52f75357aaaf9b1d700fac5813dbe3dd5d09d3beceeb35",
+      "calibrated_native.py": "2b38de4ae12b4878dfa521656951581ec0d3ae0a2f7f0419456a856bc660fe99",
+      "conditional_calibration.py": "46cfb7a02b9a47d13eeef8e990c49c3bf756040ee85dc01765c03986a129b7fa",
+      "calibration_generation.py": "480bf5c978471d8f7ef82e33724d2c35415ff07004c3a80761b8f2dde592c31f",
+      "capped_native_samples.py": "02f4609446877f4ef8c11301a5269d8934aa776fec6187c2002ff8b3b781b980",
+      "native_backend.py": "471b0f8aa0efa8cd71938318485afacd139020ee18a94ebdc91b799ae78a7300",
+      "train.py": "2954bd519a52285cf386fa774d9620e38fbb6d4bbc3d56c343c0ab3a9eb68256",
+      "native.py": "8e0fae18c857387f37a0dec2f56da347840e9153fe87e8d058bdce61b45bd953",
+      "data.py": "59d467a3badcde8db24510b5b06e21500ebf81c0ba5954f4c4d21932f64df1bf",
+      "feature_cache.py": "9fee6034b91c06deb6d1616f0416bbb661aac1549b07fa2f231369e521d14799",
+      "t2_evaluate.py": "1e995e6e7dd8663765565e9cf568bd17c5813d0c3ab457b3504a4e5009c6e99a",
+      "../v3/backbone.py": "c8a569a009a8eeac922b634f645fa2d0f72d17b9a85a1cc2daedacc15e449aeb"
+    },
+    "backend": {
+      "policy": "hf-torch-reference-v1",
+      "requested": "torch",
+      "before_backbone": true,
+      "versions": {
+        "torch": "2.8.0+cu128",
+        "transformers": "5.20.2",
+        "triton": "3.4.0",
+        "peft": "0.21.2"
+      },
+      "hf_source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3",
+      "helper_sha256": "471b0f8aa0efa8cd71938318485afacd139020ee18a94ebdc91b799ae78a7300",
+      "providers": {
+        "chunk": {
+          "provider": "HF Torch reference",
+          "module": "transformers.models.qwen3_5.modeling_qwen3_5",
+          "qualname": "torch_chunk_gated_delta_rule",
+          "source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3",
+          "optimized_vendor": false
+        },
+        "recurrent": {
+          "provider": "HF Torch reference",
+          "module": "transformers.models.qwen3_5.modeling_qwen3_5",
+          "qualname": "torch_recurrent_gated_delta_rule",
+          "source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3",
+          "optimized_vendor": false
+        },
+        "conv": {
+          "provider": "HF Torch reference",
+          "module": "transformers.models.qwen3_5.modeling_qwen3_5",
+          "qualname": "causal_conv1d_fn",
+          "source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3",
+          "optimized_vendor": false
+        },
+        "conv_update": {
+          "provider": "HF Torch reference",
+          "module": "transformers.models.qwen3_5.modeling_qwen3_5",
+          "qualname": "causal_conv1d_update",
+          "source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3",
+          "optimized_vendor": false
+        }
+      },
+      "hub_kernels": false,
+      "USE_HUB_KERNELS": "NO",
+      "package_or_operator_mutation": false,
+      "auto_adopted_backend": false
+    },
+    "device": "cuda:0",
+    "engineering_only": true,
+    "quality_evaluation": false
+  },
+  "binding_sha256": "0206369b185d77cfa91e7f94f530388ce4bb9355c20a6d261d06d9063639127e",
+  "mode": "conserved",
+  "initialization": {
+    "parent_lora_sha256": "38a48bf1dfad0f40db0340708f7698fb1aa896aa39f22b43fecfdb55178de19d",
+    "loaded_lora_sha256": "38a48bf1dfad0f40db0340708f7698fb1aa896aa39f22b43fecfdb55178de19d",
+    "parent_lora_exact": true,
+    "calibration_zero": true,
+    "added_parameters": 65792,
+    "fresh_optimizer": true
+  },
+  "zero_initial_parity": {
+    "passed": true,
+    "protocol": "native-calibration-exact-initial-parity-v1",
+    "teacher_forced_max_all_vocab_logit_gap": 0.0,
+    "cached_max_all_vocab_logit_gap": 0.0,
+    "prefix_exact": true,
+    "target_ids_equal": true,
+    "eos_included": true,
+    "raw_greedy_equal": true,
+    "generated_tokens": 1,
+    "parameters_unchanged": true,
+    "observed_blocks": 64,
+    "historical_blocks": 62,
+    "sequence_tokens": 1769
+  },
+  "long_observation_sha256": "421053ffa5157a1753d4c076053343060e1b914a5d7fa524e081cfa2456c41fa",
+  "long_observed_blocks": 64,
+  "long_calibration_qa_gradient_norms": {
+    "calibrators.15.weight": 0.0036416719667613506,
+    "calibrators.15.bias": 0.0043777767568826675,
+    "calibrators.27.weight": 2.647689871082548e-05,
+    "calibrators.27.bias": 2.651293107192032e-05
+  },
+  "long_lora_qa_gradient_norm": 1.7984837293624878,
+  "short_observed_blocks": 2,
+  "short_scope": "engineering-only recent2 view; no label-validity or curriculum observation claim",
+  "short_calibration_qa_gradient_norms": {
+    "calibrators.15.weight": 0.0,
+    "calibrators.15.bias": 0.0,
+    "calibrators.27.weight": 0.0,
+    "calibrators.27.bias": 0.0
+  },
+  "short_lora_qa_gradient_norm": 34.40524673461914,
+  "short_all_parameters_in_graph": true,
+  "optimizer_movement_l2": {
+    "lora": 0.049563609063625336,
+    "temporal": 0.0,
+    "calibration": 0.21726785600185394
+  },
+  "reloaded_parameters_sha256": "568da989a98f360a7110836ed20b48cfa1018136656624aba33d7e9246d332a6",
+  "checkpoint_reload_exact": true,
+  "standalone_calibration_load_exact": true,
+  "quality_evaluation": false
+}

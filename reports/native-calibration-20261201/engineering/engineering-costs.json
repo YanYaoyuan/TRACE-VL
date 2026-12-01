@@ -1,0 +1,66 @@
+[
+  {
+    "stage": "cpu-contracts",
+    "wall_seconds": 6.785073993727565,
+    "cuda_visible_devices": "",
+    "exit_code": 0
+  },
+  {
+    "stage": "cpu-lint",
+    "wall_seconds": 0.03234753105789423,
+    "cuda_visible_devices": "",
+    "exit_code": 0
+  },
+  {
+    "stage": "engineering-unnormalized",
+    "wall_seconds": 85.71221090480685,
+    "cuda_visible_devices": "0",
+    "exit_code": 0
+  },
+  {
+    "stage": "engineering-conserved",
+    "wall_seconds": 85.30794144235551,
+    "cuda_visible_devices": "0",
+    "exit_code": 0
+  },
+  {
+    "stage": "flow-none",
+    "wall_seconds": 101.69142414536327,
+    "cuda_visible_devices": "0,1,2,3",
+    "exit_code": 0
+  },
+  {
+    "stage": "flow-unnormalized",
+    "wall_seconds": 89.22087289020419,
+    "cuda_visible_devices": "0,1,2,3",
+    "exit_code": 0
+  },
+  {
+    "stage": "flow-conserved",
+    "wall_seconds": 88.72453339956701,
+    "cuda_visible_devices": "0,1,2,3",
+    "exit_code": 0
+  },
+  {
+    "stage": "smoke-nextqa-initial_full",
+    "wall_seconds": 27.03049872070551,
+    "gpu_shards": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "quality_inspected": false
+  },
+  {
+    "stage": "smoke-ovo-initial_full",
+    "wall_seconds": 26.031896493397653,
+    "gpu_shards": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "quality_inspected": false
+  }
+]

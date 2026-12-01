@@ -42,6 +42,8 @@ from .temporal import attach_temporal
 def initial_checkpoint(args):
     path = getattr(args, "init_checkpoint", None)
     if not path:
+        if getattr(args, "allow_native_calibration_migration", False):
+            raise ValueError("calibration migration requires an authenticated F256 checkpoint")
         if getattr(args, "allow_native_observation_migration", False):
             raise ValueError("native observation migration requires an authenticated initial checkpoint")
         return None
@@ -50,6 +52,11 @@ def initial_checkpoint(args):
     record = checked_checkpoint(path, previous["id"])
     if previous["model"] != checkpoint_identity(args.model):
         raise ValueError("initial checkpoint base weights differ")
+    if getattr(args, "allow_native_calibration_migration", False):
+        from .calibration_training import initial_checkpoint as calibration_initial_checkpoint
+        return calibration_initial_checkpoint(args, previous, record)
+    if getattr(args, "native_calibration", "none") != "none":
+        raise ValueError("calibration requires explicit F256 migration")
     side = getattr(args, "side_attention", "none")
     native_prefix = getattr(args, "native_prefix", "all")
     migrate_native = getattr(args, "allow_native_observation_migration", False)
@@ -126,9 +133,11 @@ def tensor_digest(parameters):
 
 def parameter_groups(parameters):
     """Keep the language adapter and visual module independently auditable."""
-    return {"lora": {n: p for n, p in parameters.items() if "lora_" in n},
+    return {"lora": {n: p for n, p in parameters.items()
+                     if "lora_" in n and not n.startswith(("calibrators.", "temporal.", "side_adapters."))},
             "temporal": {n: p for n, p in parameters.items()
-                         if n.startswith(("temporal.", "side_adapters."))}}
+                         if n.startswith(("temporal.", "side_adapters."))},
+            "calibration": {n: p for n, p in parameters.items() if n.startswith("calibrators.")}}
 
 
 def gradient_norm(parameters):
@@ -204,7 +213,10 @@ def save_checkpoint(out, update, run_id, bb, params, optimizer, rank, world, met
             torch.save(state, temporary / "training.pt")
             files = {str(p.relative_to(temporary)): sha256(p) for p in temporary.rglob("*") if p.is_file()}
             atomic_text(temporary / "complete.json", json.dumps({"run": run_id, "update": update,
-                        "adapter_sha256": hashes[0], "files": files}, indent=2) + "\n")
+                        "adapter_sha256": hashes[0], "files": files,
+                        "parameter_groups": {name: {"sha256": tensor_digest(values),
+                            "parameters": sum(p.numel() for p in values.values())}
+                            for name, values in parameter_groups(params).items()}}, indent=2) + "\n")
             temporary.rename(target)
         finally:
             if temporary.exists():
@@ -293,7 +305,21 @@ def run(args):
     side = getattr(args, "side_attention", "none")
     native_prefix = getattr(args, "native_prefix", "all")
     migrate_native = getattr(args, "allow_native_observation_migration", False)
-    native_control = migrate_native or native_prefix == "recent"
+    from .calibration_training import validate_arguments as validate_calibration_arguments
+    calibration_pilot = validate_calibration_arguments(args)
+    backend_proof = None
+    if calibration_pilot:
+        from .native_backend import prepare_backend
+        backend_proof = prepare_backend(getattr(args, "native_backend", "torch"))
+    calibration = getattr(args, "native_calibration", "none")
+    calibration_lr_factor = getattr(args, "calibration_lr_factor", 50.)
+    observation_policy = getattr(args, "native_observation_policy", "strict")
+    native_control = migrate_native or native_prefix == "recent" or calibration_pilot
+    if observation_policy != "strict":
+        from .capped_native_samples import validate_arguments as validate_capped_arguments
+        validate_capped_arguments(args)
+    elif getattr(args, "training_media_index", None):
+        raise ValueError("training-media-index requires the explicit capped observation policy")
     if native_prefix not in ("all", "recent"):
         raise ValueError("native_prefix must be all or recent")
     if (migrate_native or native_prefix == "recent") and (
@@ -354,6 +380,9 @@ def run(args):
         if len(rows) < args.examples:
             raise ValueError("not enough training questions")
         rows = rows[:args.examples]
+    if calibration_pilot:
+        from .calibration_training import validate_curriculum
+        validate_curriculum(rows, args, world)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     lock = None
@@ -392,6 +421,17 @@ def run(args):
                 identity["code"][name] = sha256(Path(__file__).with_name(name))
             identity["protocol"] = "native-prefix-control-qa-train-v1"
             identity["native_prefix_scope"] = native_prefix
+        if calibration_pilot:
+            for name in ("calibration_training.py", "conditional_calibration.py", "calibrated_native.py",
+                         "capped_native_samples.py", "t2_evaluate.py", "native_backend.py",
+                         "calibration_generation.py"):
+                identity["code"][name] = sha256(Path(__file__).with_name(name))
+            from .capped_native_samples import observation_binding
+            identity["native_observation_binding"] = observation_binding(args, identity)
+            identity["protocol"] = "native-calibration-balanced-qa-train-v1"
+            identity["calibration_scope"] = calibration
+            identity["model_backend"] = backend_proof
+            identity["curriculum_scope"] = "common balanced 2048 general + 2048 temporal; cap128/min4; 4096 unique QA"
         identity["id"] = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
         ensure_run_manifest(out / "run.json", identity)
     if world > 1:
@@ -412,7 +452,11 @@ def run(args):
     bb.enable_checkpointing()
     if bb.tokenizer.eos_token_id is None:
         raise ValueError("answer EOS required")
-    if side != "none":
+    if calibration != "none":
+        from .calibrated_native import CalibratedNativeVideoQALoss
+        net = CalibratedNativeVideoQALoss(bb, mode=calibration,
+            answer_end_token_id=bb.tokenizer.eos_token_id)
+    elif side != "none":
         from .t2_native import T2NativeVideoQALoss
         net = T2NativeVideoQALoss(bb, side_mode=side, width=args.side_width,
             history_blocks=args.history_blocks, writer_seed=args.seed,
@@ -430,8 +474,14 @@ def run(args):
                                    recent_dense_steps=recent_dense_steps)
         attach_temporal(net, getattr(args, "temporal", "none"))
     params = {n: p for n, p in net.named_parameters() if p.requires_grad}
-    if not params or any("lora_" not in n and not n.startswith(("temporal.", "side_adapters.")) for n in params):
-        raise ValueError("only LM LoRA and the declared temporal adapter may train")
+    if not params or any("lora_" not in n and not n.startswith(("temporal.", "side_adapters.", "calibrators.")) for n in params):
+        raise ValueError("only LM LoRA and declared temporal/calibration adapters may train")
+    if len({id(p) for p in params.values()}) != len(params):
+        raise ValueError("a trainable parameter was registered twice")
+    initialization_proof = None
+    if calibration_pilot:
+        from .calibration_training import verify_loaded_initialization
+        initialization_proof = verify_loaded_initialization(args, params)
     groups = parameter_groups(params)
     if not groups["lora"]:
         raise ValueError("trainable LM LoRA parameters are required")
@@ -449,7 +499,10 @@ def run(args):
             initial["temporal_history_enabled"] = net.temporal.history_enabled
         if hasattr(getattr(getattr(net, "temporal", None), "predict", None), "weight"):
             initial["predictor_sha256"] = tensor_digest({"predict.weight": net.temporal.predict.weight})
-        if side != "none":
+        if calibration_pilot:
+            initial["calibration_initialization"] = initialization_proof
+            initial["native_path"] = net.architecture_config()
+        elif side != "none":
             initial["side_architecture"] = net.architecture_config()
         elif native_control:
             initial["native_path"] = net.architecture_config()
@@ -458,7 +511,10 @@ def run(args):
     # LM operations on the same stream in the two fresh-base arms.
     torch.manual_seed(args.seed + 100000)
     torch.cuda.manual_seed_all(args.seed + 100000)
-    if side != "none":
+    if calibration_pilot:
+        from .calibration_training import make_optimizer
+        optimizer = make_optimizer(groups, args.lr, calibration_lr_factor)
+    elif side != "none":
         optimizer = torch.optim.AdamW([
             {"params": list(groups["lora"].values()), "lr_multiplier": 1.},
             {"params": list(groups["temporal"].values()), "lr_multiplier": side_lr_factor}],
@@ -467,7 +523,10 @@ def run(args):
         optimizer = torch.optim.AdamW(list(params.values()), lr=args.lr, weight_decay=0.)
     start, metrics = (0, []) if previous is None else restore_checkpoint(previous, run_id, params, optimizer, rank, world)
     wrapped = DDP(net, device_ids=[local], broadcast_buffers=False) if world > 1 else net
-    if getattr(args, "feature_cache", None):
+    if observation_policy != "strict":
+        from .capped_native_samples import CappedNativeTrainingSamples
+        samples = CappedNativeTrainingSamples(bb, args, rows, run_record)
+    elif getattr(args, "feature_cache", None):
         samples = SharedVisionSamples(bb, args, rows, run_record)
     else:
         samples = Samples(bb, args)
@@ -512,11 +571,15 @@ def run(args):
             bb.language_model.train()
             if microbatch == 1:
                 steps, record = batch[0]
-                if side != "none" and args.native_check and update == 0 and micro == 0:
+                if calibration != "none" and args.native_check and update == 0 and micro == 0:
+                    from .calibration_training import validate_initial_native
+                    parity = validate_initial_native(net, steps, record)
+                    atomic_text(out / f"native-parity-rank{rank}.json", json.dumps(parity, indent=2) + "\n")
+                elif side != "none" and args.native_check and update == 0 and micro == 0:
                     from .t2_validation import validate_initial_native
                     parity = validate_initial_native(net, steps, record)
                     atomic_text(out / f"native-parity-rank{rank}.json", json.dumps(parity, indent=2) + "\n")
-                elif (migrate_native or native_prefix == "recent") and args.native_check and update == 0 and micro == 0:
+                elif native_control and args.native_check and update == 0 and micro == 0:
                     from .native_recent import validate_native_path
                     parity = validate_native_path(net, steps, record)
                     atomic_text(out / f"native-parity-rank{rank}.json", json.dumps(parity, indent=2) + "\n")
@@ -553,6 +616,11 @@ def run(args):
         norm = float(torch.nn.utils.clip_grad_norm_(list(params.values()), 1., error_if_nonfinite=True))
         lora_norm = gradient_norm(groups["lora"])
         temporal_norm = gradient_norm(groups["temporal"])
+        calibration_norm = gradient_norm(groups["calibration"])
+        calibration_gradients = {}
+        if calibration != "none":
+            from .calibration_training import gradient_audit
+            calibration_gradients = gradient_audit(groups["calibration"])
         if (hasattr(net, "temporal") or side != "none") and (not math.isfinite(temporal_norm) or temporal_norm <= 0):
             raise RuntimeError("temporal adapter receives no finite QA gradient")
         if not math.isfinite(lora_norm) or lora_norm <= 0:
@@ -612,6 +680,13 @@ def run(args):
             entry.update(vision_cache_hits_rank0=samples.hits, vision_cache_writes_rank0=samples.writes)
         if inner_gradients:
             entry["temporal_inner_gradient_norms_after_clip"] = inner_gradients
+        if calibration_pilot:
+            entry.update(native_calibration=calibration,
+                         calibration_learning_rate=lr * calibration_lr_factor if calibration != "none" else 0.,
+                         calibration_gradient_norm_after_clip=calibration_norm,
+                         calibration_inner_gradient_norms_after_clip=calibration_gradients,
+                         calibration_parameter_update_l2=deltas["calibration"],
+                         input_prefetch_across_accumulation=getattr(args, "prefetch_accumulation", False))
         if side != "none":
             entry.update(side_attention=side, side_learning_rate=lr * side_lr_factor,
                          reader_gradient_norm_after_clip=temporal_norm,
@@ -660,6 +735,12 @@ def main():
     p.add_argument("--side-width", type=int, default=256)
     p.add_argument("--history-blocks", type=int, default=64)
     p.add_argument("--side-lr-factor", type=float, default=10.)
+    p.add_argument("--native-calibration", choices=("none", "unnormalized", "conserved"), default="none")
+    p.add_argument("--native-backend", choices=("torch",), default="torch")
+    p.add_argument("--calibration-lr-factor", type=float, default=50.)
+    p.add_argument("--allow-native-calibration-migration", action="store_true")
+    p.add_argument("--native-observation-policy", choices=("strict", "native-uniform-causal-cap128-min4-v1"), default="strict")
+    p.add_argument("--training-media-index")
     p.add_argument("--native-prefix", choices=("all", "recent"), default="all",
                    help="plain LM LoRA control: all native visual blocks or dense recent2 only")
     p.add_argument("--allow-native-observation-migration", action="store_true",

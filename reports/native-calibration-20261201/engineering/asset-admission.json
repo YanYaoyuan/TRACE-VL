@@ -1,0 +1,23 @@
+{
+  "complete": true,
+  "passed": true,
+  "qualified_files": {
+    "train.jsonl": "242ac96bf380d9bbae31ce450691c3226012fc97da07be0ea27f687a84922fa4",
+    "train-media-index.json": "82ca359beadc901f6fa9510a9ec03a9e3bb98e78bb8841ccb64b6f05aa9c1eef",
+    "schedule.json": "daff446b9379aa212553e87d08a3e9524b27f27168a69c2c658e65c6f7e5c308",
+    "qualification.json": "30997f7211e6aca3649da42f9fc91b3da8c52a64d98854c52027242f0b3d1853"
+  },
+  "private_complete_sha256": "5d369bc22d890154ddcf2394d8ce929d249aabbecd93845ab76e98bfbe14f197",
+  "common_checkpoint": {
+    "run": "6e8e3dc0c567365a7d73a9ee89339cb6ff620c7a8473ba6dd6aa6720d07a8d0d",
+    "update": 256,
+    "adapter_sha256": "38a48bf1dfad0f40db0340708f7698fb1aa896aa39f22b43fecfdb55178de19d",
+    "files": {
+      "training.pt": "b5942702e8bfcf6ee52a79cc9c101d75827341ed87f75423613161729459f5b7",
+      "adapter/adapter_config.json": "da662b4e70865dec4af717796ba896f0e8726858b255aebda6cbfe0573f124bf",
+      "adapter/adapter_model.safetensors": "1684f05fb359f729183b2d80340057912787917a59783054590bbb5ea1709a45",
+      "adapter/README.md": "8602c3e9443ede4dafba595e0b9c7bbd6bcf97fba87d9489bca799d3b68d5b91"
+    }
+  },
+  "backend": "torch"
+}

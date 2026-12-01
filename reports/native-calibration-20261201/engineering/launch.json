@@ -1,0 +1,13 @@
+{
+  "root": "/data/yyy/tracevl-runs/native-calibration-20261201-001",
+  "source_files": 296,
+  "baseline_copies": 265,
+  "uploaded_files": 31,
+  "a100_lint_exit_code": 0,
+  "lint_output": "Found 10 errors (10 fixed, 0 remaining).\n",
+  "no_gpu_work_yet": true,
+  "release_id": "9413fbae7eb67a9a76ba33e20e33fa84f5b4d1323c20db6a490f28d854e84d28",
+  "pid": 1225562,
+  "source_frozen": true,
+  "controller_started": true
+}

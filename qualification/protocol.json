@@ -1,0 +1,65 @@
+{
+  "protocol": "conditional-balanced-capped-native-rf-v1",
+  "status": "source_only_not_deployed_or_launched",
+  "activation": "Only after current six native evaluations complete, independent audit, and root decision",
+  "scientific_scope": "Curriculum representativeness and native historical-input control; no new architecture or continuous-memory claim",
+  "population": {
+    "original_train_questions": 39997,
+    "manifest_sha256": "0494dd154d813ebaea11124a3a605e585d05715dcfecb5c7ec527f1e670c3a21",
+    "selection": "Existing balanced_selection source round-robin; 2048 general plus 2048 temporal; no answer/output selection or duration>=64 filter",
+    "selected_questions": 4096,
+    "seed": 17,
+    "invalid_metadata_or_overlap": "Hold selected cohort; no silent drop/replacement"
+  },
+  "observation": {
+    "policy": "native-uniform-causal-cap128-min4-v1",
+    "maximum_frames": 128,
+    "minimum_frames": 4,
+    "formula": "2*min(64,floor(original_bounds_and_query_eligible_actual_PTS/2))",
+    "sampling": "Exact inherited uniform actual frame-index selection and native timestamp audit",
+    "no_crop_repeat_or_query_shift": true,
+    "grid": [
+      4,
+      4
+    ],
+    "recent_dense_blocks": 2,
+    "pixels": 65536,
+    "timestamp_policy": "native-index-fps"
+  },
+  "training": {
+    "arms": {
+      "R": "recent two native dense blocks",
+      "F": "available native pooled history plus same recent two dense blocks"
+    },
+    "added_parameters": 0,
+    "common_initializer": {
+      "checkpoint": "/data/yyy/tracevl-runs/t1-mainline-20261130-001/train/plain/checkpoint-000128",
+      "run": "cedc6dd9248d381c6fc11fa8556f7f31b021f9cc3421593c2a235329738f4863",
+      "update": 128,
+      "adapter_sha256": "b33ceb5aea83e5386c8cab17adec144f865e560a3c646242be2ead222152a9df",
+      "policy": "Same authenticated original Plain128; no current R/F continuation"
+    },
+    "fresh_optimizer": true,
+    "world_size": 4,
+    "microbatch": 1,
+    "accumulation": 4,
+    "updates": 256,
+    "qa_presentations_per_arm": 4096,
+    "unique_presentations": 4096,
+    "rank": 8,
+    "dropout": 0,
+    "lr": 2e-05,
+    "seed": 17,
+    "objective": "Per-question answer CE including EOS only",
+    "selection": "Fixed final256; no score-based checkpoint selection",
+    "backend": "Unchanged active backend unless separate full-model kernel admission and explicit later decision"
+  },
+  "privacy": "Only aggregate qualifications/hashes exported; raw rows, schedule and media map stay private on A100",
+  "pending": [
+    "Independent current-six-results decision",
+    "A100 CPU contracts/lint",
+    "Read-only metadata qualification",
+    "Private materialization",
+    "Real matched engineering flow/native/cache parity"
+  ]
+}

@@ -1,0 +1,722 @@
+{
+  "none": {
+    "updates": 2,
+    "run_metadata": {
+      "id": "3477cca32c47e39843209ac793173044ce2a6f6788b7ee53e7a269e0fb62cde6",
+      "protocol": "native-calibration-balanced-qa-train-v1",
+      "config": {
+        "model": "/data/yyy/tracevl-data/core-pool-probe-2efc7cc/model",
+        "manifest": "/data/yyy/tracevl-runs/native-calibration-20261201-001/train.jsonl",
+        "mode": "grid",
+        "temporal": "none",
+        "side_attention": "none",
+        "side_width": 256,
+        "history_blocks": 64,
+        "side_lr_factor": 10.0,
+        "native_calibration": "none",
+        "native_backend": "torch",
+        "calibration_lr_factor": 50.0,
+        "allow_native_calibration_migration": true,
+        "native_observation_policy": "native-uniform-causal-cap128-min4-v1",
+        "training_media_index": "/data/yyy/tracevl-runs/native-calibration-20261201-001/train-media-index.json",
+        "native_prefix": "all",
+        "allow_native_observation_migration": false,
+        "preservation_teacher": false,
+        "preservation_weight": 0.0,
+        "preservation_temperature": 2.0,
+        "init_checkpoint": "/data/yyy/tracevl-runs/native-path-20261201-001/train/full/checkpoint-000256",
+        "pool_grid": [
+          4,
+          4
+        ],
+        "recent_dense_steps": 2,
+        "steps": 64,
+        "pixels": 65536,
+        "examples": 0,
+        "updates": 256,
+        "accumulation": 4,
+        "microbatch_size": 1,
+        "decode_workers": 4,
+        "prefetch_accumulation": true,
+        "rank": 8,
+        "lr": 2e-05,
+        "seed": 17,
+        "save_every": 32,
+        "cache_mb": 1024,
+        "feature_cache": "/data/yyy/tracevl-runs/native-calibration-20261201-001/train-features",
+        "timestamp_policy": "native-index-fps",
+        "native_check": true
+      },
+      "world_size": 4,
+      "objective": "mean per-question answer-token CE including EOS",
+      "manifest_sha256": "242ac96bf380d9bbae31ce450691c3226012fc97da07be0ea27f687a84922fa4",
+      "torch": "2.8.0+cu128",
+      "transformers": "5.20.2",
+      "deterministic_algorithms": true,
+      "cublas_workspace": ":4096:8",
+      "initial_checkpoint": {
+        "run": "6e8e3dc0c567365a7d73a9ee89339cb6ff620c7a8473ba6dd6aa6720d07a8d0d",
+        "update": 256,
+        "adapter_sha256": "38a48bf1dfad0f40db0340708f7698fb1aa896aa39f22b43fecfdb55178de19d",
+        "files": {
+          "training.pt": "b5942702e8bfcf6ee52a79cc9c101d75827341ed87f75423613161729459f5b7",
+          "adapter/adapter_config.json": "da662b4e70865dec4af717796ba896f0e8726858b255aebda6cbfe0573f124bf",
+          "adapter/adapter_model.safetensors": "1684f05fb359f729183b2d80340057912787917a59783054590bbb5ea1709a45",
+          "adapter/README.md": "8602c3e9443ede4dafba595e0b9c7bbd6bcf97fba87d9489bca799d3b68d5b91"
+        },
+        "parent_run": "6e8e3dc0c567365a7d73a9ee89339cb6ff620c7a8473ba6dd6aa6720d07a8d0d",
+        "parent_configuration": {
+          "model": "/data/yyy/tracevl-data/core-pool-probe-2efc7cc/model",
+          "manifest": "/data/yyy/tracevl-runs/native-path-20261201-001/train.jsonl",
+          "mode": "grid",
+          "temporal": "none",
+          "side_attention": "none",
+          "side_width": 256,
+          "history_blocks": 64,
+          "side_lr_factor": 10.0,
+          "native_prefix": "all",
+          "allow_native_observation_migration": true,
+          "preservation_teacher": false,
+          "preservation_weight": 0.0,
+          "preservation_temperature": 2.0,
+          "init_checkpoint": "/data/yyy/tracevl-runs/t1-mainline-20261130-001/train/plain/checkpoint-000128",
+          "pool_grid": [
+            4,
+            4
+          ],
+          "recent_dense_steps": 2,
+          "steps": 64,
+          "pixels": 65536,
+          "examples": 0,
+          "updates": 256,
+          "accumulation": 4,
+          "microbatch_size": 1,
+          "decode_workers": 4,
+          "prefetch_accumulation": true,
+          "rank": 8,
+          "lr": 2e-05,
+          "seed": 17,
+          "save_every": 16,
+          "cache_mb": 1024,
+          "feature_cache": "/data/yyy/tracevl-runs/t2-quick-20261130-001/train-features",
+          "timestamp_policy": "native-index-fps",
+          "native_check": true
+        },
+        "interface_migration": "native F256 strict64 to capped-max64; fresh optimizer and zero calibration",
+        "native_calibration_migration": {
+          "authorized": true,
+          "parent_update": 256,
+          "from_steps": 64,
+          "to_maximum_steps": 64,
+          "from_observation_policy": "strict",
+          "to_observation_policy": "native-uniform-causal-cap128-min4-v1",
+          "minimum_actual_frames": 4,
+          "maximum_actual_frames": 128,
+          "optimizer_reused": false,
+          "calibration": "none",
+          "new_calibration_parameters": 0
+        }
+      },
+      "code": {
+        "train.py": "2954bd519a52285cf386fa774d9620e38fbb6d4bbc3d56c343c0ab3a9eb68256",
+        "native.py": "8e0fae18c857387f37a0dec2f56da347840e9153fe87e8d058bdce61b45bd953",
+        "qa.py": "3ee22ce84ec050d8b8536e8459760171d9e711642887f8cf5cdaac241930ac58",
+        "data.py": "59d467a3badcde8db24510b5b06e21500ebf81c0ba5954f4c4d21932f64df1bf",
+        "control.py": "253d1645a704794bb9e19eacfdc54250b5d8a451b978a22068fbf70fa422de55",
+        "temporal.py": "79fe810d61853116cb61f5700273df6441a8d98d8d9c78ca35031b72cc9479ea",
+        "causal_memory.py": "3c8675f595b7ae146db965351f5430f0d6a97fb25cd3c0a51af3bf4446b50941",
+        "preservation.py": "b86053a210622285e205b5c50e100052605f12dc7698d36c5392dccf4475b14d",
+        "../v3/backbone.py": "c8a569a009a8eeac922b634f645fa2d0f72d17b9a85a1cc2daedacc15e449aeb",
+        "../v3/positions.py": "8a9aeb629e33bf46a5a1e5f5a55db1631f7f2c7ba839e4a20e82aadab4cc0cf6",
+        "../v3/run_io.py": "16c1ba89527b76f52f781e2cc245b1b0a667c0a4099dcd2a1bf177671dd45c5b",
+        "feature_cache.py": "9fee6034b91c06deb6d1616f0416bbb661aac1549b07fa2f231369e521d14799",
+        "native_recent.py": "a4e2e47e277114a3de234936beb59508b9f3032f1b9a163504420cc98661c538",
+        "t2_native.py": "12e3ff7a3f9139354c81a139e5e3c3f7691cc5ba351e4c2262afe7c7710ce80b",
+        "native_generate.py": "05cfa2c2411fe3eafed39cd890f7572a44288bd3d1d5b6a50cd6480b8e43e901",
+        "calibration_training.py": "c408e1514052cccf1f52f75357aaaf9b1d700fac5813dbe3dd5d09d3beceeb35",
+        "conditional_calibration.py": "46cfb7a02b9a47d13eeef8e990c49c3bf756040ee85dc01765c03986a129b7fa",
+        "calibrated_native.py": "2b38de4ae12b4878dfa521656951581ec0d3ae0a2f7f0419456a856bc660fe99",
+        "capped_native_samples.py": "02f4609446877f4ef8c11301a5269d8934aa776fec6187c2002ff8b3b781b980",
+        "t2_evaluate.py": "1e995e6e7dd8663765565e9cf568bd17c5813d0c3ab457b3504a4e5009c6e99a",
+        "native_backend.py": "471b0f8aa0efa8cd71938318485afacd139020ee18a94ebdc91b799ae78a7300",
+        "calibration_generation.py": "480bf5c978471d8f7ef82e33724d2c35415ff07004c3a80761b8f2dde592c31f"
+      },
+      "native_observation_binding": {
+        "policy": "native-uniform-causal-cap128-min4-v1",
+        "maximum_actual_frames": 128,
+        "minimum_actual_frames": 4,
+        "selection": "2*min(64,floor(eligible_actual_PTS/2)); exact inherited uniform indices",
+        "helper_sha256": "02f4609446877f4ef8c11301a5269d8934aa776fec6187c2002ff8b3b781b980",
+        "capped_decoder_sha256": "1e995e6e7dd8663765565e9cf568bd17c5813d0c3ab457b3504a4e5009c6e99a",
+        "training_media_index_sha256": "82ca359beadc901f6fa9510a9ec03a9e3bb98e78bb8841ccb64b6f05aa9c1eef",
+        "frozen_visual_producers": {
+          "native.py": "8e0fae18c857387f37a0dec2f56da347840e9153fe87e8d058bdce61b45bd953",
+          "data.py": "59d467a3badcde8db24510b5b06e21500ebf81c0ba5954f4c4d21932f64df1bf",
+          "feature_cache.py": "9fee6034b91c06deb6d1616f0416bbb661aac1549b07fa2f231369e521d14799",
+          "../v3/backbone.py": "c8a569a009a8eeac922b634f645fa2d0f72d17b9a85a1cc2daedacc15e449aeb"
+        }
+      },
+      "calibration_scope": "none",
+      "model_backend": {
+        "policy": "hf-torch-reference-v1",
+        "requested": "torch",
+        "before_backbone": true,
+        "versions": {
+          "torch": "2.8.0+cu128",
+          "transformers": "5.20.2",
+          "triton": "3.4.0",
+          "peft": "0.21.2"
+        },
+        "hf_source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3",
+        "helper_sha256": "471b0f8aa0efa8cd71938318485afacd139020ee18a94ebdc91b799ae78a7300",
+        "providers": {
+          "chunk": {
+            "provider": "HF Torch reference",
+            "module": "transformers.models.qwen3_5.modeling_qwen3_5",
+            "qualname": "torch_chunk_gated_delta_rule",
+            "source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3",
+            "optimized_vendor": false
+          },
+          "recurrent": {
+            "provider": "HF Torch reference",
+            "module": "transformers.models.qwen3_5.modeling_qwen3_5",
+            "qualname": "torch_recurrent_gated_delta_rule",
+            "source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3",
+            "optimized_vendor": false
+          },
+          "conv": {
+            "provider": "HF Torch reference",
+            "module": "transformers.models.qwen3_5.modeling_qwen3_5",
+            "qualname": "causal_conv1d_fn",
+            "source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3",
+            "optimized_vendor": false
+          },
+          "conv_update": {
+            "provider": "HF Torch reference",
+            "module": "transformers.models.qwen3_5.modeling_qwen3_5",
+            "qualname": "causal_conv1d_update",
+            "source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3",
+            "optimized_vendor": false
+          }
+        },
+        "hub_kernels": false,
+        "USE_HUB_KERNELS": "NO",
+        "package_or_operator_mutation": false,
+        "auto_adopted_backend": false
+      },
+      "curriculum_scope": "common balanced 2048 general + 2048 temporal; cap128/min4; 4096 unique QA"
+    },
+    "private_run_sha256": "edda3d9d708d9bc48c3f2ba538cde8548c90fc930068abecdceff9eb7194a5e7",
+    "question_count": 4096,
+    "video_count": 4096,
+    "checkpoint": {
+      "run": "3477cca32c47e39843209ac793173044ce2a6f6788b7ee53e7a269e0fb62cde6",
+      "update": 2,
+      "adapter_sha256": "ce0014876a9e6dbf3680cf169629bdfade69ca8f2732fd9703cf42aad0efde81",
+      "files": {
+        "training.pt": "3f9b868782d77ce1166323b4a6a473b8f53c53edd4d2b6d2a03ca14d7ae35508",
+        "adapter/adapter_config.json": "da662b4e70865dec4af717796ba896f0e8726858b255aebda6cbfe0573f124bf",
+        "adapter/adapter_model.safetensors": "9772b93680af9015e4d65456c63a339535bd8bbde20d0e1d03436fb78effac67",
+        "adapter/README.md": "8602c3e9443ede4dafba595e0b9c7bbd6bcf97fba87d9489bca799d3b68d5b91"
+      },
+      "parameter_groups": {
+        "lora": {
+          "sha256": "ce0014876a9e6dbf3680cf169629bdfade69ca8f2732fd9703cf42aad0efde81",
+          "parameters": 6193152
+        },
+        "temporal": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "parameters": 0
+        },
+        "calibration": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "parameters": 0
+        }
+      }
+    },
+    "seconds_per_update": [
+      24.77500086836517,
+      21.112893673591316
+    ]
+  },
+  "unnormalized": {
+    "updates": 2,
+    "run_metadata": {
+      "id": "dbdd88d0dd65fd67684dfe38d29eed8780a62b6e110459863c0cd3ddf64f872f",
+      "protocol": "native-calibration-balanced-qa-train-v1",
+      "config": {
+        "model": "/data/yyy/tracevl-data/core-pool-probe-2efc7cc/model",
+        "manifest": "/data/yyy/tracevl-runs/native-calibration-20261201-001/train.jsonl",
+        "mode": "grid",
+        "temporal": "none",
+        "side_attention": "none",
+        "side_width": 256,
+        "history_blocks": 64,
+        "side_lr_factor": 10.0,
+        "native_calibration": "unnormalized",
+        "native_backend": "torch",
+        "calibration_lr_factor": 50.0,
+        "allow_native_calibration_migration": true,
+        "native_observation_policy": "native-uniform-causal-cap128-min4-v1",
+        "training_media_index": "/data/yyy/tracevl-runs/native-calibration-20261201-001/train-media-index.json",
+        "native_prefix": "all",
+        "allow_native_observation_migration": false,
+        "preservation_teacher": false,
+        "preservation_weight": 0.0,
+        "preservation_temperature": 2.0,
+        "init_checkpoint": "/data/yyy/tracevl-runs/native-path-20261201-001/train/full/checkpoint-000256",
+        "pool_grid": [
+          4,
+          4
+        ],
+        "recent_dense_steps": 2,
+        "steps": 64,
+        "pixels": 65536,
+        "examples": 0,
+        "updates": 256,
+        "accumulation": 4,
+        "microbatch_size": 1,
+        "decode_workers": 4,
+        "prefetch_accumulation": true,
+        "rank": 8,
+        "lr": 2e-05,
+        "seed": 17,
+        "save_every": 32,
+        "cache_mb": 1024,
+        "feature_cache": "/data/yyy/tracevl-runs/native-calibration-20261201-001/train-features",
+        "timestamp_policy": "native-index-fps",
+        "native_check": true
+      },
+      "world_size": 4,
+      "objective": "mean per-question answer-token CE including EOS",
+      "manifest_sha256": "242ac96bf380d9bbae31ce450691c3226012fc97da07be0ea27f687a84922fa4",
+      "torch": "2.8.0+cu128",
+      "transformers": "5.20.2",
+      "deterministic_algorithms": true,
+      "cublas_workspace": ":4096:8",
+      "initial_checkpoint": {
+        "run": "6e8e3dc0c567365a7d73a9ee89339cb6ff620c7a8473ba6dd6aa6720d07a8d0d",
+        "update": 256,
+        "adapter_sha256": "38a48bf1dfad0f40db0340708f7698fb1aa896aa39f22b43fecfdb55178de19d",
+        "files": {
+          "training.pt": "b5942702e8bfcf6ee52a79cc9c101d75827341ed87f75423613161729459f5b7",
+          "adapter/adapter_config.json": "da662b4e70865dec4af717796ba896f0e8726858b255aebda6cbfe0573f124bf",
+          "adapter/adapter_model.safetensors": "1684f05fb359f729183b2d80340057912787917a59783054590bbb5ea1709a45",
+          "adapter/README.md": "8602c3e9443ede4dafba595e0b9c7bbd6bcf97fba87d9489bca799d3b68d5b91"
+        },
+        "parent_run": "6e8e3dc0c567365a7d73a9ee89339cb6ff620c7a8473ba6dd6aa6720d07a8d0d",
+        "parent_configuration": {
+          "model": "/data/yyy/tracevl-data/core-pool-probe-2efc7cc/model",
+          "manifest": "/data/yyy/tracevl-runs/native-path-20261201-001/train.jsonl",
+          "mode": "grid",
+          "temporal": "none",
+          "side_attention": "none",
+          "side_width": 256,
+          "history_blocks": 64,
+          "side_lr_factor": 10.0,
+          "native_prefix": "all",
+          "allow_native_observation_migration": true,
+          "preservation_teacher": false,
+          "preservation_weight": 0.0,
+          "preservation_temperature": 2.0,
+          "init_checkpoint": "/data/yyy/tracevl-runs/t1-mainline-20261130-001/train/plain/checkpoint-000128",
+          "pool_grid": [
+            4,
+            4
+          ],
+          "recent_dense_steps": 2,
+          "steps": 64,
+          "pixels": 65536,
+          "examples": 0,
+          "updates": 256,
+          "accumulation": 4,
+          "microbatch_size": 1,
+          "decode_workers": 4,
+          "prefetch_accumulation": true,
+          "rank": 8,
+          "lr": 2e-05,
+          "seed": 17,
+          "save_every": 16,
+          "cache_mb": 1024,
+          "feature_cache": "/data/yyy/tracevl-runs/t2-quick-20261130-001/train-features",
+          "timestamp_policy": "native-index-fps",
+          "native_check": true
+        },
+        "interface_migration": "native F256 strict64 to capped-max64; fresh optimizer and zero calibration",
+        "native_calibration_migration": {
+          "authorized": true,
+          "parent_update": 256,
+          "from_steps": 64,
+          "to_maximum_steps": 64,
+          "from_observation_policy": "strict",
+          "to_observation_policy": "native-uniform-causal-cap128-min4-v1",
+          "minimum_actual_frames": 4,
+          "maximum_actual_frames": 128,
+          "optimizer_reused": false,
+          "calibration": "unnormalized",
+          "new_calibration_parameters": 65792
+        }
+      },
+      "code": {
+        "train.py": "2954bd519a52285cf386fa774d9620e38fbb6d4bbc3d56c343c0ab3a9eb68256",
+        "native.py": "8e0fae18c857387f37a0dec2f56da347840e9153fe87e8d058bdce61b45bd953",
+        "qa.py": "3ee22ce84ec050d8b8536e8459760171d9e711642887f8cf5cdaac241930ac58",
+        "data.py": "59d467a3badcde8db24510b5b06e21500ebf81c0ba5954f4c4d21932f64df1bf",
+        "control.py": "253d1645a704794bb9e19eacfdc54250b5d8a451b978a22068fbf70fa422de55",
+        "temporal.py": "79fe810d61853116cb61f5700273df6441a8d98d8d9c78ca35031b72cc9479ea",
+        "causal_memory.py": "3c8675f595b7ae146db965351f5430f0d6a97fb25cd3c0a51af3bf4446b50941",
+        "preservation.py": "b86053a210622285e205b5c50e100052605f12dc7698d36c5392dccf4475b14d",
+        "../v3/backbone.py": "c8a569a009a8eeac922b634f645fa2d0f72d17b9a85a1cc2daedacc15e449aeb",
+        "../v3/positions.py": "8a9aeb629e33bf46a5a1e5f5a55db1631f7f2c7ba839e4a20e82aadab4cc0cf6",
+        "../v3/run_io.py": "16c1ba89527b76f52f781e2cc245b1b0a667c0a4099dcd2a1bf177671dd45c5b",
+        "feature_cache.py": "9fee6034b91c06deb6d1616f0416bbb661aac1549b07fa2f231369e521d14799",
+        "native_recent.py": "a4e2e47e277114a3de234936beb59508b9f3032f1b9a163504420cc98661c538",
+        "t2_native.py": "12e3ff7a3f9139354c81a139e5e3c3f7691cc5ba351e4c2262afe7c7710ce80b",
+        "native_generate.py": "05cfa2c2411fe3eafed39cd890f7572a44288bd3d1d5b6a50cd6480b8e43e901",
+        "calibration_training.py": "c408e1514052cccf1f52f75357aaaf9b1d700fac5813dbe3dd5d09d3beceeb35",
+        "conditional_calibration.py": "46cfb7a02b9a47d13eeef8e990c49c3bf756040ee85dc01765c03986a129b7fa",
+        "calibrated_native.py": "2b38de4ae12b4878dfa521656951581ec0d3ae0a2f7f0419456a856bc660fe99",
+        "capped_native_samples.py": "02f4609446877f4ef8c11301a5269d8934aa776fec6187c2002ff8b3b781b980",
+        "t2_evaluate.py": "1e995e6e7dd8663765565e9cf568bd17c5813d0c3ab457b3504a4e5009c6e99a",
+        "native_backend.py": "471b0f8aa0efa8cd71938318485afacd139020ee18a94ebdc91b799ae78a7300",
+        "calibration_generation.py": "480bf5c978471d8f7ef82e33724d2c35415ff07004c3a80761b8f2dde592c31f"
+      },
+      "native_observation_binding": {
+        "policy": "native-uniform-causal-cap128-min4-v1",
+        "maximum_actual_frames": 128,
+        "minimum_actual_frames": 4,
+        "selection": "2*min(64,floor(eligible_actual_PTS/2)); exact inherited uniform indices",
+        "helper_sha256": "02f4609446877f4ef8c11301a5269d8934aa776fec6187c2002ff8b3b781b980",
+        "capped_decoder_sha256": "1e995e6e7dd8663765565e9cf568bd17c5813d0c3ab457b3504a4e5009c6e99a",
+        "training_media_index_sha256": "82ca359beadc901f6fa9510a9ec03a9e3bb98e78bb8841ccb64b6f05aa9c1eef",
+        "frozen_visual_producers": {
+          "native.py": "8e0fae18c857387f37a0dec2f56da347840e9153fe87e8d058bdce61b45bd953",
+          "data.py": "59d467a3badcde8db24510b5b06e21500ebf81c0ba5954f4c4d21932f64df1bf",
+          "feature_cache.py": "9fee6034b91c06deb6d1616f0416bbb661aac1549b07fa2f231369e521d14799",
+          "../v3/backbone.py": "c8a569a009a8eeac922b634f645fa2d0f72d17b9a85a1cc2daedacc15e449aeb"
+        }
+      },
+      "calibration_scope": "unnormalized",
+      "model_backend": {
+        "policy": "hf-torch-reference-v1",
+        "requested": "torch",
+        "before_backbone": true,
+        "versions": {
+          "torch": "2.8.0+cu128",
+          "transformers": "5.20.2",
+          "triton": "3.4.0",
+          "peft": "0.21.2"
+        },
+        "hf_source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3",
+        "helper_sha256": "471b0f8aa0efa8cd71938318485afacd139020ee18a94ebdc91b799ae78a7300",
+        "providers": {
+          "chunk": {
+            "provider": "HF Torch reference",
+            "module": "transformers.models.qwen3_5.modeling_qwen3_5",
+            "qualname": "torch_chunk_gated_delta_rule",
+            "source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3",
+            "optimized_vendor": false
+          },
+          "recurrent": {
+            "provider": "HF Torch reference",
+            "module": "transformers.models.qwen3_5.modeling_qwen3_5",
+            "qualname": "torch_recurrent_gated_delta_rule",
+            "source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3",
+            "optimized_vendor": false
+          },
+          "conv": {
+            "provider": "HF Torch reference",
+            "module": "transformers.models.qwen3_5.modeling_qwen3_5",
+            "qualname": "causal_conv1d_fn",
+            "source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3",
+            "optimized_vendor": false
+          },
+          "conv_update": {
+            "provider": "HF Torch reference",
+            "module": "transformers.models.qwen3_5.modeling_qwen3_5",
+            "qualname": "causal_conv1d_update",
+            "source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3",
+            "optimized_vendor": false
+          }
+        },
+        "hub_kernels": false,
+        "USE_HUB_KERNELS": "NO",
+        "package_or_operator_mutation": false,
+        "auto_adopted_backend": false
+      },
+      "curriculum_scope": "common balanced 2048 general + 2048 temporal; cap128/min4; 4096 unique QA"
+    },
+    "private_run_sha256": "3dd5738e7c94adb5a6c3f7aa53784f99d189b8fc6fdb202e81468e26a0378449",
+    "question_count": 4096,
+    "video_count": 4096,
+    "checkpoint": {
+      "run": "dbdd88d0dd65fd67684dfe38d29eed8780a62b6e110459863c0cd3ddf64f872f",
+      "update": 2,
+      "adapter_sha256": "9c07fee6ebbe12798e23ba937fe2097c4638a9b834b975df5638d9668c3a8998",
+      "files": {
+        "training.pt": "582f13fe5d53bffb3db8a43b00d9a41a187d612473def0d60bc2b467a4e37e0a",
+        "adapter/adapter_config.json": "da662b4e70865dec4af717796ba896f0e8726858b255aebda6cbfe0573f124bf",
+        "adapter/adapter_model.safetensors": "872dd99f370bb21607853431e534825914956134fadb2072bd0f7cc88ebee6e7",
+        "adapter/README.md": "8602c3e9443ede4dafba595e0b9c7bbd6bcf97fba87d9489bca799d3b68d5b91"
+      },
+      "parameter_groups": {
+        "lora": {
+          "sha256": "087b045e253f52adf5a83738ad3a40ce72a5988e2c6e560ec7a00cbb91bde14e",
+          "parameters": 6193152
+        },
+        "temporal": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "parameters": 0
+        },
+        "calibration": {
+          "sha256": "10a26b48f6b0e289912ca416c0533c133858d76bcf540187d924bd6e48e3101f",
+          "parameters": 65792
+        }
+      }
+    },
+    "seconds_per_update": [
+      21.898868673481047,
+      11.770295361056924
+    ]
+  },
+  "conserved": {
+    "updates": 2,
+    "run_metadata": {
+      "id": "1ada24e0d40a8f839e3310feead2bdccc880a3425d2bf2376d57f4de8c46ef09",
+      "protocol": "native-calibration-balanced-qa-train-v1",
+      "config": {
+        "model": "/data/yyy/tracevl-data/core-pool-probe-2efc7cc/model",
+        "manifest": "/data/yyy/tracevl-runs/native-calibration-20261201-001/train.jsonl",
+        "mode": "grid",
+        "temporal": "none",
+        "side_attention": "none",
+        "side_width": 256,
+        "history_blocks": 64,
+        "side_lr_factor": 10.0,
+        "native_calibration": "conserved",
+        "native_backend": "torch",
+        "calibration_lr_factor": 50.0,
+        "allow_native_calibration_migration": true,
+        "native_observation_policy": "native-uniform-causal-cap128-min4-v1",
+        "training_media_index": "/data/yyy/tracevl-runs/native-calibration-20261201-001/train-media-index.json",
+        "native_prefix": "all",
+        "allow_native_observation_migration": false,
+        "preservation_teacher": false,
+        "preservation_weight": 0.0,
+        "preservation_temperature": 2.0,
+        "init_checkpoint": "/data/yyy/tracevl-runs/native-path-20261201-001/train/full/checkpoint-000256",
+        "pool_grid": [
+          4,
+          4
+        ],
+        "recent_dense_steps": 2,
+        "steps": 64,
+        "pixels": 65536,
+        "examples": 0,
+        "updates": 256,
+        "accumulation": 4,
+        "microbatch_size": 1,
+        "decode_workers": 4,
+        "prefetch_accumulation": true,
+        "rank": 8,
+        "lr": 2e-05,
+        "seed": 17,
+        "save_every": 32,
+        "cache_mb": 1024,
+        "feature_cache": "/data/yyy/tracevl-runs/native-calibration-20261201-001/train-features",
+        "timestamp_policy": "native-index-fps",
+        "native_check": true
+      },
+      "world_size": 4,
+      "objective": "mean per-question answer-token CE including EOS",
+      "manifest_sha256": "242ac96bf380d9bbae31ce450691c3226012fc97da07be0ea27f687a84922fa4",
+      "torch": "2.8.0+cu128",
+      "transformers": "5.20.2",
+      "deterministic_algorithms": true,
+      "cublas_workspace": ":4096:8",
+      "initial_checkpoint": {
+        "run": "6e8e3dc0c567365a7d73a9ee89339cb6ff620c7a8473ba6dd6aa6720d07a8d0d",
+        "update": 256,
+        "adapter_sha256": "38a48bf1dfad0f40db0340708f7698fb1aa896aa39f22b43fecfdb55178de19d",
+        "files": {
+          "training.pt": "b5942702e8bfcf6ee52a79cc9c101d75827341ed87f75423613161729459f5b7",
+          "adapter/adapter_config.json": "da662b4e70865dec4af717796ba896f0e8726858b255aebda6cbfe0573f124bf",
+          "adapter/adapter_model.safetensors": "1684f05fb359f729183b2d80340057912787917a59783054590bbb5ea1709a45",
+          "adapter/README.md": "8602c3e9443ede4dafba595e0b9c7bbd6bcf97fba87d9489bca799d3b68d5b91"
+        },
+        "parent_run": "6e8e3dc0c567365a7d73a9ee89339cb6ff620c7a8473ba6dd6aa6720d07a8d0d",
+        "parent_configuration": {
+          "model": "/data/yyy/tracevl-data/core-pool-probe-2efc7cc/model",
+          "manifest": "/data/yyy/tracevl-runs/native-path-20261201-001/train.jsonl",
+          "mode": "grid",
+          "temporal": "none",
+          "side_attention": "none",
+          "side_width": 256,
+          "history_blocks": 64,
+          "side_lr_factor": 10.0,
+          "native_prefix": "all",
+          "allow_native_observation_migration": true,
+          "preservation_teacher": false,
+          "preservation_weight": 0.0,
+          "preservation_temperature": 2.0,
+          "init_checkpoint": "/data/yyy/tracevl-runs/t1-mainline-20261130-001/train/plain/checkpoint-000128",
+          "pool_grid": [
+            4,
+            4
+          ],
+          "recent_dense_steps": 2,
+          "steps": 64,
+          "pixels": 65536,
+          "examples": 0,
+          "updates": 256,
+          "accumulation": 4,
+          "microbatch_size": 1,
+          "decode_workers": 4,
+          "prefetch_accumulation": true,
+          "rank": 8,
+          "lr": 2e-05,
+          "seed": 17,
+          "save_every": 16,
+          "cache_mb": 1024,
+          "feature_cache": "/data/yyy/tracevl-runs/t2-quick-20261130-001/train-features",
+          "timestamp_policy": "native-index-fps",
+          "native_check": true
+        },
+        "interface_migration": "native F256 strict64 to capped-max64; fresh optimizer and zero calibration",
+        "native_calibration_migration": {
+          "authorized": true,
+          "parent_update": 256,
+          "from_steps": 64,
+          "to_maximum_steps": 64,
+          "from_observation_policy": "strict",
+          "to_observation_policy": "native-uniform-causal-cap128-min4-v1",
+          "minimum_actual_frames": 4,
+          "maximum_actual_frames": 128,
+          "optimizer_reused": false,
+          "calibration": "conserved",
+          "new_calibration_parameters": 65792
+        }
+      },
+      "code": {
+        "train.py": "2954bd519a52285cf386fa774d9620e38fbb6d4bbc3d56c343c0ab3a9eb68256",
+        "native.py": "8e0fae18c857387f37a0dec2f56da347840e9153fe87e8d058bdce61b45bd953",
+        "qa.py": "3ee22ce84ec050d8b8536e8459760171d9e711642887f8cf5cdaac241930ac58",
+        "data.py": "59d467a3badcde8db24510b5b06e21500ebf81c0ba5954f4c4d21932f64df1bf",
+        "control.py": "253d1645a704794bb9e19eacfdc54250b5d8a451b978a22068fbf70fa422de55",
+        "temporal.py": "79fe810d61853116cb61f5700273df6441a8d98d8d9c78ca35031b72cc9479ea",
+        "causal_memory.py": "3c8675f595b7ae146db965351f5430f0d6a97fb25cd3c0a51af3bf4446b50941",
+        "preservation.py": "b86053a210622285e205b5c50e100052605f12dc7698d36c5392dccf4475b14d",
+        "../v3/backbone.py": "c8a569a009a8eeac922b634f645fa2d0f72d17b9a85a1cc2daedacc15e449aeb",
+        "../v3/positions.py": "8a9aeb629e33bf46a5a1e5f5a55db1631f7f2c7ba839e4a20e82aadab4cc0cf6",
+        "../v3/run_io.py": "16c1ba89527b76f52f781e2cc245b1b0a667c0a4099dcd2a1bf177671dd45c5b",
+        "feature_cache.py": "9fee6034b91c06deb6d1616f0416bbb661aac1549b07fa2f231369e521d14799",
+        "native_recent.py": "a4e2e47e277114a3de234936beb59508b9f3032f1b9a163504420cc98661c538",
+        "t2_native.py": "12e3ff7a3f9139354c81a139e5e3c3f7691cc5ba351e4c2262afe7c7710ce80b",
+        "native_generate.py": "05cfa2c2411fe3eafed39cd890f7572a44288bd3d1d5b6a50cd6480b8e43e901",
+        "calibration_training.py": "c408e1514052cccf1f52f75357aaaf9b1d700fac5813dbe3dd5d09d3beceeb35",
+        "conditional_calibration.py": "46cfb7a02b9a47d13eeef8e990c49c3bf756040ee85dc01765c03986a129b7fa",
+        "calibrated_native.py": "2b38de4ae12b4878dfa521656951581ec0d3ae0a2f7f0419456a856bc660fe99",
+        "capped_native_samples.py": "02f4609446877f4ef8c11301a5269d8934aa776fec6187c2002ff8b3b781b980",
+        "t2_evaluate.py": "1e995e6e7dd8663765565e9cf568bd17c5813d0c3ab457b3504a4e5009c6e99a",
+        "native_backend.py": "471b0f8aa0efa8cd71938318485afacd139020ee18a94ebdc91b799ae78a7300",
+        "calibration_generation.py": "480bf5c978471d8f7ef82e33724d2c35415ff07004c3a80761b8f2dde592c31f"
+      },
+      "native_observation_binding": {
+        "policy": "native-uniform-causal-cap128-min4-v1",
+        "maximum_actual_frames": 128,
+        "minimum_actual_frames": 4,
+        "selection": "2*min(64,floor(eligible_actual_PTS/2)); exact inherited uniform indices",
+        "helper_sha256": "02f4609446877f4ef8c11301a5269d8934aa776fec6187c2002ff8b3b781b980",
+        "capped_decoder_sha256": "1e995e6e7dd8663765565e9cf568bd17c5813d0c3ab457b3504a4e5009c6e99a",
+        "training_media_index_sha256": "82ca359beadc901f6fa9510a9ec03a9e3bb98e78bb8841ccb64b6f05aa9c1eef",
+        "frozen_visual_producers": {
+          "native.py": "8e0fae18c857387f37a0dec2f56da347840e9153fe87e8d058bdce61b45bd953",
+          "data.py": "59d467a3badcde8db24510b5b06e21500ebf81c0ba5954f4c4d21932f64df1bf",
+          "feature_cache.py": "9fee6034b91c06deb6d1616f0416bbb661aac1549b07fa2f231369e521d14799",
+          "../v3/backbone.py": "c8a569a009a8eeac922b634f645fa2d0f72d17b9a85a1cc2daedacc15e449aeb"
+        }
+      },
+      "calibration_scope": "conserved",
+      "model_backend": {
+        "policy": "hf-torch-reference-v1",
+        "requested": "torch",
+        "before_backbone": true,
+        "versions": {
+          "torch": "2.8.0+cu128",
+          "transformers": "5.20.2",
+          "triton": "3.4.0",
+          "peft": "0.21.2"
+        },
+        "hf_source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3",
+        "helper_sha256": "471b0f8aa0efa8cd71938318485afacd139020ee18a94ebdc91b799ae78a7300",
+        "providers": {
+          "chunk": {
+            "provider": "HF Torch reference",
+            "module": "transformers.models.qwen3_5.modeling_qwen3_5",
+            "qualname": "torch_chunk_gated_delta_rule",
+            "source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3",
+            "optimized_vendor": false
+          },
+          "recurrent": {
+            "provider": "HF Torch reference",
+            "module": "transformers.models.qwen3_5.modeling_qwen3_5",
+            "qualname": "torch_recurrent_gated_delta_rule",
+            "source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3",
+            "optimized_vendor": false
+          },
+          "conv": {
+            "provider": "HF Torch reference",
+            "module": "transformers.models.qwen3_5.modeling_qwen3_5",
+            "qualname": "causal_conv1d_fn",
+            "source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3",
+            "optimized_vendor": false
+          },
+          "conv_update": {
+            "provider": "HF Torch reference",
+            "module": "transformers.models.qwen3_5.modeling_qwen3_5",
+            "qualname": "causal_conv1d_update",
+            "source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3",
+            "optimized_vendor": false
+          }
+        },
+        "hub_kernels": false,
+        "USE_HUB_KERNELS": "NO",
+        "package_or_operator_mutation": false,
+        "auto_adopted_backend": false
+      },
+      "curriculum_scope": "common balanced 2048 general + 2048 temporal; cap128/min4; 4096 unique QA"
+    },
+    "private_run_sha256": "d426ed6a3c6c16b68ff506648f6b22e54c4b7047c6a1c76efb930ed79dc4d602",
+    "question_count": 4096,
+    "video_count": 4096,
+    "checkpoint": {
+      "run": "1ada24e0d40a8f839e3310feead2bdccc880a3425d2bf2376d57f4de8c46ef09",
+      "update": 2,
+      "adapter_sha256": "f861b508656aaf6a19add7f6c4610ccd531d118661a6c3eeeca66a6cc47984ed",
+      "files": {
+        "training.pt": "3bb74447f97c821fa121e213fb81ebbbd354065c3300e272eab9a69cb9df507b",
+        "adapter/adapter_config.json": "da662b4e70865dec4af717796ba896f0e8726858b255aebda6cbfe0573f124bf",
+        "adapter/adapter_model.safetensors": "243c82d18129756df0ce469b4ebb3ce9843b90686c6e3c44fa42199c4d72b633",
+        "adapter/README.md": "8602c3e9443ede4dafba595e0b9c7bbd6bcf97fba87d9489bca799d3b68d5b91"
+      },
+      "parameter_groups": {
+        "lora": {
+          "sha256": "8f3dd48b77987d879a57e39b509bed3f69130a058dd40cb9d4f437160e935b26",
+          "parameters": 6193152
+        },
+        "temporal": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "parameters": 0
+        },
+        "calibration": {
+          "sha256": "5702adf62268eaa3bbad9a06c475f78f44fc3d97ef57e5d66b5849e076374d77",
+          "parameters": 65792
+        }
+      }
+    },
+    "seconds_per_update": [
+      21.523256179876626,
+      11.745084474794567
+    ]
+  }
+}
