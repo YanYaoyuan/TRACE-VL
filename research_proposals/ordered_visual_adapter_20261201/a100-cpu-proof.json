@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "passed": true,
+  "exit_code": 0,
+  "seconds": 2.8202628139406443,
+  "source_manifest_sha256": "075e63954d95bfe98f96e37f4f453a9b867d3f0c8ab6cf8ffc8af21359b6b9b2",
+  "CPU_output": "----------------------------------------------------------------------\nRan 17 tests in 0.990s\n\nOK\n",
+  "GPU_used": false,
+  "model_loaded": false,
+  "media_or_quality_used": false,
+  "training_ready": false,
+  "scope": "Standalone tensor contracts; actual native QA/DDP admission remains"
+}

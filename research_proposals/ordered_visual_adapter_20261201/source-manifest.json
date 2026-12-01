@@ -1,0 +1,19 @@
+{
+  "schema": "ordered-visual-adapter-source-draft-v1",
+  "status": "static source only; no project imports/tests/models/media/remote runs executed",
+  "files": {
+    "README.md": "b256508203564085cfd2b60efb273e3f9659d8a47580d23c1638dc0d956bb246",
+    "factory.py": "9ce3d368f8dd6fe0df436f2cf6293f971a651a91eb9fba2284dc1b57fe140da3",
+    "ordered_visual_adapter.py": "3f43c0d0ad8aebbb2fb0ed2ebb4ef448c8ecd14a238d4e5312486ff5edf5371a",
+    "pilot.json": "bb43293e663fe338d861df4622fbd4c22272258f9067c63cb115e524267bea39",
+    "test_ordered_visual_adapter.py": "aabac9478fa95641587b7f077ad17d452fb0121dd4f46d30792ffbfd39eb2ba6"
+  },
+  "tests_authored": 17,
+  "native_integration_required": [
+    "versioned allow_empty_history opt-in",
+    "returned prefix K2/K3 connected-zero anchor over all candidate parameters",
+    "new trainer/producer/checkpoint/cache source binding"
+  ],
+  "training_ready": false,
+  "method_benefit_or_novelty_established": false
+}

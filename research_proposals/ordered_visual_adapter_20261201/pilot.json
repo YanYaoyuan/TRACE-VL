@@ -1,0 +1,28 @@
+{
+  "schema": "ordered-visual-adapter-paired-pilot-draft-v1",
+  "status": "source proposal; not executed; no method benefit or novelty established",
+  "arms": {"F": "matched continued native F, LM LoRA only", "T": "ordered difference adapter plus LM LoRA", "S": "symmetric sum adapter plus LM LoRA"},
+  "initialization": {
+    "same_completed_continued_F_for_all_arms": true,
+    "expected_initial_lora_sha256": "0472d53a3e710e5c8e50f4d8ed64f730d33b28e2e8f6a52316006b9df14e9b95",
+    "fresh_optimizer_all_arms": true,
+    "T_S_same_down_and_zero_up": true,
+    "full_checkpoint_and_new_source_release_binding_required_before_launch": true
+  },
+  "data": {"existing_balanced_curriculum_sha256": "242ac96bf380d9bbae31ce450691c3226012fc97da07be0ea27f687a84922fa4", "unique_qa": 4096, "unique_sources": 4096, "general_qa": 2048, "temporal_qa": 2048, "presentations_per_arm": 4096, "same_order_and_media_indices": true, "reused_development_not_untouched": true},
+  "training": {"world_size": 4, "microbatch_per_gpu": 1, "accumulation": 4, "updates": 256, "final_checkpoint": 256, "select_best_step": false, "seed": 17, "lora_rank": 8, "lora_lr": 0.00002, "adapter_lr": 0.001, "weight_decay": 0, "optimizer": "AdamW", "schedule": "lr*(0.1+0.9*0.5*(1+cos(pi*update/255))); common 50x adapter multiplier", "objective": "mean per-question answer CE including EOS", "vision_frozen": true, "cache_only_frozen_dense_native_features": true},
+  "observations": {"maximum_frames": 128, "minimum_actual_frames": 4, "maximum_blocks": 64, "pixels_per_frame": 65536, "pool_grid": [4,4], "recent_dense_blocks": 2, "timestamp_policy": "native-index-fps", "same_actual_frames_positions_prompts_answers": true, "new_tokens": 0, "adapter_has_no_question_times_or_cache": true},
+  "adapter": {"rank": 32, "parameter_dtype": "float32", "parameter_count": "64*backbone.hidden", "zero_up_init": true, "first_historical_and_recent_blocks_unchanged": true, "empty_history": "explicit versioned native opt-in; connected zero gradients; unchanged baseline packing"},
+  "matching": {"T_S_same_active_parameter_count_and_FLOPs": true, "all_arms_same_training_data_updates_tokens": true, "F_is_cheaper_compute": true, "all_three_compute_matched_claim": false, "record_actual_gpu_hours_memory_throughput": true},
+  "proposed_preregistered_decision": {
+    "primary": "NExT option-normalized gold NLL: T-minus-F AND T-minus-S",
+    "interval": "source-cluster paired95%; 4000 bootstrap draws; fixed seed23; question weighted",
+    "continue_nll": "both primary CI upper bounds below zero",
+    "practical_effect": "T-minus-F strict accuracy >=1 percentage point; co-report both accuracy intervals",
+    "perception_guardrail": "OVO available RT task macro T-minus-F and T-minus-S paired lower bounds > -1 percentage point; no noninferiority claim otherwise",
+    "stop_or_hold": "failed effect/interval/retention gate: no scale-up from this pilot; no posthoc best arm, step, task, threshold or metric",
+    "later": "matched larger-data F/T/S, three paired seeds, admitted full OVO/StreamingBench protocols plus independently held-out source-disjoint validation; disclose reused public development exposure",
+    "official_primary_metric_not_yet_frozen": true
+  },
+  "required_before_quality_launch": ["new authenticated native allow_empty_history source release", "A100 CPU contracts pass", "real TRAIN QA gradient and checkpoint roundtrip admission", "same LM LoRA initialization and T/S exact parameter equality", "T/S operation and native packing/frame audits", "freeze actual run/source/checkpoint/manifest bindings"]
+}
