@@ -1,0 +1,111 @@
+{
+  "protocol": "ordered-visual-matched-pilot-orchestration-v1",
+  "source_release": "c2559e24575e1d622b9927a4e026388da72442e9be4d45c1575ac5b747ca1669",
+  "stage": "/data/yyy/tracevl-ordered-training-integration-20261201-002",
+  "launcher_sha256": "2424e45063f8f1a5a7dc3d6c7b822f5ebc06545d752d06d233fa0161c3ebf7b9",
+  "common_parent": {
+    "run": "3477cca32c47e39843209ac793173044ce2a6f6788b7ee53e7a269e0fb62cde6",
+    "update": 256,
+    "adapter_sha256": "0472d53a3e710e5c8e50f4d8ed64f730d33b28e2e8f6a52316006b9df14e9b95"
+  },
+  "parent_checkpoint": "/data/yyy/tracevl-runs/native-calibration-20261201-001/train/none/checkpoint-000256",
+  "model": "/data/yyy/tracevl-data/core-pool-probe-2efc7cc/model",
+  "probe": {
+    "receipt": "/data/yyy/tracevl-runs/ordered-visual-single-gpu-engineering-20261201-002/export/receipt.json",
+    "protocol": "ordered-actual-train-single-gpu-engineering-v3",
+    "probe_sha256": "a4debc976f0ba0a25eb82581eabf2e3d3c45c5c204400b1f760163ed38941af9",
+    "source_manifest_sha256": "e9325b99b9c18bae3e2cbb51dfc3f281ab9205d4db0f9e8cf2879843dee2dab9",
+    "wait_seconds": 1800,
+    "source_manifest": "/data/yyy/tracevl-ordered-training-integration-20261201-002/engineering-v3/source-manifest.json",
+    "receipt_sha256": "c12313dc41e6d23e3f20b67a209f2e53628393a70949f8a679fa822eb01e1180"
+  },
+  "training": {
+    "arms": [
+      "T",
+      "S",
+      "F"
+    ],
+    "world_size": 4,
+    "updates": 256,
+    "microbatch": 1,
+    "accumulation": 4,
+    "seed": 17,
+    "lora_lr": 2e-05,
+    "adapter_lr_factor": 50,
+    "presentations": 4096,
+    "unique_QA": 4096,
+    "fresh_optimizer": true,
+    "final_checkpoint": 256,
+    "choose_best_step": false
+  },
+  "data": {
+    "manifest_sha256": "242ac96bf380d9bbae31ce450691c3226012fc97da07be0ea27f687a84922fa4",
+    "media_index_sha256": "82ca359beadc901f6fa9510a9ec03a9e3bb98e78bb8841ccb64b6f05aa9c1eef",
+    "general": 2048,
+    "temporal": 2048,
+    "replayed_curriculum": true
+  },
+  "engineering_root": "/data/yyy/tracevl-runs/ordered-visual-engineering-ddp-20261201-002",
+  "quality_root": "/data/yyy/tracevl-runs/ordered-visual-continuation-20261201-001",
+  "timeouts": {
+    "DDP_arm_seconds": 1800,
+    "full_arm_seconds": 43200,
+    "evaluation_batch_seconds": 21600,
+    "CPU_audit_seconds": 300
+  },
+  "evaluation": {
+    "datasets": {
+      "nextqa": {
+        "manifest": "/nas-data/vlm/yyy/tracevl-data/core-transfer-v1-f1c19a7/nextqa.jsonl",
+        "sha256": "6acb39f456bec3513b4b61d6d073f2f0f12de8056b86cf6b6b400a16a55f17ac",
+        "questions": 1744
+      },
+      "ovo": {
+        "manifest": "/nas-data/vlm/yyy/tracevl-data/core-transfer-v1-f1c19a7/ovo.jsonl",
+        "sha256": "5f196abfa6f1515f16924f96ce63434fca98009886bce63e25b60099a5ac6c54",
+        "questions": 674
+      }
+    },
+    "shared_eval_root": "/data/yyy/tracevl-runs/t2-quick-20261130-002",
+    "media_index": "/data/yyy/tracevl-runs/t2-quick-20261130-002/eval-media-index.json",
+    "media_index_sha256": "d618883e616bcd8554e4f18edb5e7284b45b4bb60d12073c289ae7235ed01a09",
+    "shards": 4,
+    "raw_max_new_tokens": 8,
+    "scope": "Complete reused NExT1744/OVO674 development; not official protocol scores",
+    "all_six_before_quality": true
+  },
+  "analysis": {
+    "primary": "NExT option-normalized gold NLL: T-minus-F AND T-minus-S",
+    "paired_source_cluster_bootstrap": {
+      "draws": 4000,
+      "seed": 23,
+      "question_weighted": true,
+      "confidence": 0.95
+    },
+    "NLL_gate": "Both paired95% CI upper bounds below zero",
+    "practical_gate": "NExT strict accuracy T-minus-F >=1 percentage point; co-report T-minus-F and T-minus-S accuracy intervals",
+    "OVO_guardrail": "Available RT task-macro T-minus-F and T-minus-S paired lower bounds >-1 percentage point. If no RT coverage is present, guardrail is not established and scaling is held; do not substitute BT or overall accuracy.",
+    "selection": "No best step/arm/task/threshold; no scaling if any effect/retention gate fails or is unestablished",
+    "no_training_loss_effect_claim": true,
+    "development_exposure_disclosed": true,
+    "official_primary_metric_frozen": false
+  },
+  "resources": {
+    "all_four_A100s_free_before_each_GPU_batch": true,
+    "gpus": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "minimum_free_MiB_each": 30720,
+    "never_stop_unrelated_processes": true,
+    "only_own_child_process_groups_may_be_terminated_on_timeout": true
+  },
+  "privacy": {
+    "logs_checkpoints_raw_predictions_and_IDs": "A100 private",
+    "partial_quality_reads": false,
+    "training_loss_headlines": false
+  },
+  "core_source_mutation": false
+}

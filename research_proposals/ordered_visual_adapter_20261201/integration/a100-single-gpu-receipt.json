@@ -1,0 +1,443 @@
+{
+  "GPU_guard": {
+    "four_A100_free_before_probe": true,
+    "owned_GPU": 0,
+    "world_size": 1
+  },
+  "TRAIN_manifest_sha256": "242ac96bf380d9bbae31ce450691c3226012fc97da07be0ea27f687a84922fa4",
+  "TRAIN_media_index_sha256": "82ca359beadc901f6fa9510a9ec03a9e3bb98e78bb8841ccb64b6f05aa9c1eef",
+  "active_historical_pairs": 61,
+  "actual_frames": 128,
+  "anonymous": true,
+  "arms": {
+    "F": {
+      "checkpoint_sha256": "b825451daa81a57c283b283d8376fc578ed96891a91b06751fd594798e2bb6ed",
+      "checkpoint_update": 2,
+      "initialization": {
+        "added_parameters": 0,
+        "fresh_optimizer": true,
+        "initial_temporal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "loaded_lora_sha256": "0472d53a3e710e5c8e50f4d8ed64f730d33b28e2e8f6a52316006b9df14e9b95",
+        "parent_lora_exact": true,
+        "parent_lora_sha256": "0472d53a3e710e5c8e50f4d8ed64f730d33b28e2e8f6a52316006b9df14e9b95",
+        "parent_optimizer_reused": false,
+        "zero_up": true
+      },
+      "peak_allocated_gib": 9.852683067321777,
+      "roundtrip": {
+        "RNG_exact": true,
+        "added_parameters": 0,
+        "exact_checkpoint_copy": true,
+        "lora_parameters": 6193152,
+        "lora_sha256": "37212952d8811a6c3030b2809e65af8e257ed0c6595ee2094b93bf30b796a65b",
+        "optimizer_exact": true,
+        "parameter_sha256": "37212952d8811a6c3030b2809e65af8e257ed0c6595ee2094b93bf30b796a65b",
+        "parameter_tensors": 208,
+        "parameters_exact": true,
+        "targets_EOS_exact": true,
+        "teacher_full_vocabulary_exact": true,
+        "temporal_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "updates": [
+        {
+          "active_historical_pairs": 61,
+          "all_gradients_finite": true,
+          "answer_tokens": 2,
+          "lora_delta_norm": 0.04950615391135216,
+          "lora_gradient_norm": 0.6607840568636026,
+          "seconds": 2.8706149626523256,
+          "sequence_tokens": 1769,
+          "temporal_delta_norms": {},
+          "temporal_gradient_norms": {},
+          "update": 1
+        },
+        {
+          "active_historical_pairs": 61,
+          "all_gradients_finite": true,
+          "answer_tokens": 2,
+          "lora_delta_norm": 0.04240978881716728,
+          "lora_gradient_norm": 0.21601179298070883,
+          "seconds": 2.7934732334688306,
+          "sequence_tokens": 1769,
+          "temporal_delta_norms": {},
+          "temporal_gradient_norms": {},
+          "update": 2
+        }
+      ],
+      "zero_parity": {
+        "MRoPE_exact": true,
+        "active_emitted_pairs": 61,
+        "answer_EOS_targets_exact": true,
+        "architecture": {
+          "active_emitted_pairs": "max(observed_blocks-3,0)",
+          "adapter_source_sha256": "3f43c0d0ad8aebbb2fb0ed2ebb4ef448c8ecd14a238d4e5312486ff5edf5371a",
+          "added_parameters": 0,
+          "architecture": "native-ordered-visual-continuation-v1",
+          "calibration_context": null,
+          "carried_lm_state": false,
+          "factory_source_sha256": "cdd5f4871aa1a77cb046251bd77c3fcbec2c5b10e4c0ae6fbed247a1f18110f8",
+          "method_benefit_established": false,
+          "mode": "grid",
+          "native_prefix": "all",
+          "native_source_sha256": "af871addbefb3d97d3ff8f8c63056c1b06d62a8fa2c448e1b2d4243e3926fa82",
+          "new_positions": 0,
+          "new_tokens": 0,
+          "official_protocol_admitted": false,
+          "ordered_arm": "F",
+          "ordered_module": null,
+          "pool_grid": [
+            4,
+            4
+          ],
+          "recent_dense_steps": 2,
+          "side_readers": false,
+          "temporal_kind": "none",
+          "trainable_scope": "LM LoRA only"
+        },
+        "cached_max_all_vocab_logit_gap": 0.0,
+        "observed_blocks": 64,
+        "ordered_arm": "F",
+        "parameters_unchanged": true,
+        "passed": true,
+        "prefix_exact": true,
+        "protocol": "ordered-exact-initial-native-parity-v1",
+        "raw_generation_exact": true,
+        "teacher_forced_max_all_vocab_logit_gap": 0.0
+      }
+    },
+    "S": {
+      "checkpoint_sha256": "2f4e156c42f53514e04c882a0cc100737dc9df6acaaf5c02bc0abdec6722b9b7",
+      "checkpoint_update": 2,
+      "initialization": {
+        "added_parameters": 163840,
+        "fresh_optimizer": true,
+        "initial_temporal_sha256": "f4f25fbc774a12794bfae545609ac4ad375cb26c548559f51da15d5fea3b02b9",
+        "loaded_lora_sha256": "0472d53a3e710e5c8e50f4d8ed64f730d33b28e2e8f6a52316006b9df14e9b95",
+        "parent_lora_exact": true,
+        "parent_lora_sha256": "0472d53a3e710e5c8e50f4d8ed64f730d33b28e2e8f6a52316006b9df14e9b95",
+        "parent_optimizer_reused": false,
+        "zero_up": true
+      },
+      "peak_allocated_gib": 9.948216915130615,
+      "roundtrip": {
+        "RNG_exact": true,
+        "added_parameters": 163840,
+        "exact_checkpoint_copy": true,
+        "lora_parameters": 6193152,
+        "lora_sha256": "3845c792edc9f4f2ba3b9f2d7c3171baaddb880ab216b098971394525043bdcf",
+        "optimizer_exact": true,
+        "parameter_sha256": "84a8055c6063c1d33e42aa3afcf551e48ba7cfca94787c7b3f28285aaaeaa592",
+        "parameter_tensors": 210,
+        "parameters_exact": true,
+        "targets_EOS_exact": true,
+        "teacher_full_vocabulary_exact": true,
+        "temporal_sha256": "86326ba767070449a737c81e77905f456c7d0d598e083410644a0e51101f1418"
+      },
+      "updates": [
+        {
+          "active_historical_pairs": 61,
+          "all_gradients_finite": true,
+          "answer_tokens": 2,
+          "lora_delta_norm": 0.049506042152643204,
+          "lora_gradient_norm": 0.6606524554931215,
+          "seconds": 2.8586233826354146,
+          "sequence_tokens": 1769,
+          "temporal_delta_norms": {
+            "temporal.down.weight": 0.0,
+            "temporal.up.weight": 0.2861451804637909
+          },
+          "temporal_gradient_norms": {
+            "temporal.down.weight": 0.0,
+            "temporal.up.weight": 0.16821925342082977
+          },
+          "update": 1
+        },
+        {
+          "active_historical_pairs": 61,
+          "all_gradients_finite": true,
+          "answer_tokens": 2,
+          "lora_delta_norm": 0.034868206828832626,
+          "lora_gradient_norm": 0.02771334001429898,
+          "seconds": 2.82704509049654,
+          "sequence_tokens": 1769,
+          "temporal_delta_norms": {
+            "temporal.down.weight": 0.21083609759807587,
+            "temporal.up.weight": 0.19529402256011963
+          },
+          "temporal_gradient_norms": {
+            "temporal.down.weight": 0.008153281174600124,
+            "temporal.up.weight": 0.004140038043260574
+          },
+          "update": 2
+        }
+      ],
+      "zero_parity": {
+        "MRoPE_exact": true,
+        "active_emitted_pairs": 61,
+        "answer_EOS_targets_exact": true,
+        "architecture": {
+          "active_emitted_pairs": "max(observed_blocks-3,0)",
+          "adapter_source_sha256": "3f43c0d0ad8aebbb2fb0ed2ebb4ef448c8ecd14a238d4e5312486ff5edf5371a",
+          "added_parameters": 163840,
+          "architecture": "native-ordered-visual-continuation-v1",
+          "calibration_context": null,
+          "carried_lm_state": false,
+          "factory_source_sha256": "cdd5f4871aa1a77cb046251bd77c3fcbec2c5b10e4c0ae6fbed247a1f18110f8",
+          "method_benefit_established": false,
+          "mode": "grid",
+          "native_prefix": "all",
+          "native_source_sha256": "af871addbefb3d97d3ff8f8c63056c1b06d62a8fa2c448e1b2d4243e3926fa82",
+          "new_positions": 0,
+          "new_tokens": 0,
+          "official_protocol_admitted": false,
+          "ordered_arm": "S",
+          "ordered_module": {
+            "added_parameters": 163840,
+            "allow_empty_history": true,
+            "architecture": "dense-ordered-value-adapter-draft-v1",
+            "carried_state": false,
+            "first_history_unchanged": true,
+            "hidden": 2560,
+            "initialization": "default down; exact zero up",
+            "input": "frozen dense native merged visual features",
+            "kind": "symmetric",
+            "new_positions": 0,
+            "new_tokens": 0,
+            "novelty_or_benefit_established": false,
+            "output": "supplied pooled baseline plus exact nonoverlapping-bin residual means",
+            "parameter_dtype": "float32",
+            "pool_grid": [
+              4,
+              4
+            ],
+            "question_conditioned": false,
+            "rank": 32,
+            "recent_dense_steps": 2,
+            "requires_times": false,
+            "vision_backprop": false
+          },
+          "pool_grid": [
+            4,
+            4
+          ],
+          "recent_dense_steps": 2,
+          "side_readers": false,
+          "temporal_kind": "symmetric",
+          "trainable_scope": "LM LoRA plus temporal.down/up FP32"
+        },
+        "cached_max_all_vocab_logit_gap": 0.0,
+        "observed_blocks": 64,
+        "ordered_arm": "S",
+        "parameters_unchanged": true,
+        "passed": true,
+        "prefix_exact": true,
+        "protocol": "ordered-exact-initial-native-parity-v1",
+        "raw_generation_exact": true,
+        "teacher_forced_max_all_vocab_logit_gap": 0.0
+      }
+    },
+    "T": {
+      "checkpoint_sha256": "8f518ec204c9b7d7e049ee583d0c6ae3e6dafc076fe882b45010db783ac5f03a",
+      "checkpoint_update": 2,
+      "initialization": {
+        "added_parameters": 163840,
+        "fresh_optimizer": true,
+        "initial_temporal_sha256": "f4f25fbc774a12794bfae545609ac4ad375cb26c548559f51da15d5fea3b02b9",
+        "loaded_lora_sha256": "0472d53a3e710e5c8e50f4d8ed64f730d33b28e2e8f6a52316006b9df14e9b95",
+        "parent_lora_exact": true,
+        "parent_lora_sha256": "0472d53a3e710e5c8e50f4d8ed64f730d33b28e2e8f6a52316006b9df14e9b95",
+        "parent_optimizer_reused": false,
+        "zero_up": true
+      },
+      "peak_allocated_gib": 9.946923732757568,
+      "roundtrip": {
+        "RNG_exact": true,
+        "added_parameters": 163840,
+        "exact_checkpoint_copy": true,
+        "lora_parameters": 6193152,
+        "lora_sha256": "3413179e78e5a1bba91f14ad8874a7a22448b8541876d952cec06b746856fe73",
+        "optimizer_exact": true,
+        "parameter_sha256": "2bd62eab258b1d526bd0c39bcef4262be88d04a45833a6bc2281626717a19775",
+        "parameter_tensors": 210,
+        "parameters_exact": true,
+        "targets_EOS_exact": true,
+        "teacher_full_vocabulary_exact": true,
+        "temporal_sha256": "09caa3081a6067a3a6d2c9838af5c5fa504955e07ae3f680ade92949430fef6c"
+      },
+      "updates": [
+        {
+          "active_historical_pairs": 61,
+          "all_gradients_finite": true,
+          "answer_tokens": 2,
+          "lora_delta_norm": 0.04950585588812828,
+          "lora_gradient_norm": 0.6610500815752758,
+          "seconds": 2.819228214211762,
+          "sequence_tokens": 1769,
+          "temporal_delta_norms": {
+            "temporal.down.weight": 0.0,
+            "temporal.up.weight": 0.2861630320549011
+          },
+          "temporal_gradient_norms": {
+            "temporal.down.weight": 0.0,
+            "temporal.up.weight": 0.1264672428369522
+          },
+          "update": 1
+        },
+        {
+          "active_historical_pairs": 61,
+          "all_gradients_finite": true,
+          "answer_tokens": 2,
+          "lora_delta_norm": 0.03499610722064972,
+          "lora_gradient_norm": 0.03057172958660372,
+          "seconds": 2.819059788249433,
+          "sequence_tokens": 1769,
+          "temporal_delta_norms": {
+            "temporal.down.weight": 0.21089601516723633,
+            "temporal.up.weight": 0.19612623751163483
+          },
+          "temporal_gradient_norms": {
+            "temporal.down.weight": 0.0027614678256213665,
+            "temporal.up.weight": 0.0035025065299123526
+          },
+          "update": 2
+        }
+      ],
+      "zero_parity": {
+        "MRoPE_exact": true,
+        "active_emitted_pairs": 61,
+        "answer_EOS_targets_exact": true,
+        "architecture": {
+          "active_emitted_pairs": "max(observed_blocks-3,0)",
+          "adapter_source_sha256": "3f43c0d0ad8aebbb2fb0ed2ebb4ef448c8ecd14a238d4e5312486ff5edf5371a",
+          "added_parameters": 163840,
+          "architecture": "native-ordered-visual-continuation-v1",
+          "calibration_context": null,
+          "carried_lm_state": false,
+          "factory_source_sha256": "cdd5f4871aa1a77cb046251bd77c3fcbec2c5b10e4c0ae6fbed247a1f18110f8",
+          "method_benefit_established": false,
+          "mode": "grid",
+          "native_prefix": "all",
+          "native_source_sha256": "af871addbefb3d97d3ff8f8c63056c1b06d62a8fa2c448e1b2d4243e3926fa82",
+          "new_positions": 0,
+          "new_tokens": 0,
+          "official_protocol_admitted": false,
+          "ordered_arm": "T",
+          "ordered_module": {
+            "added_parameters": 163840,
+            "allow_empty_history": true,
+            "architecture": "dense-ordered-value-adapter-draft-v1",
+            "carried_state": false,
+            "first_history_unchanged": true,
+            "hidden": 2560,
+            "initialization": "default down; exact zero up",
+            "input": "frozen dense native merged visual features",
+            "kind": "ordered",
+            "new_positions": 0,
+            "new_tokens": 0,
+            "novelty_or_benefit_established": false,
+            "output": "supplied pooled baseline plus exact nonoverlapping-bin residual means",
+            "parameter_dtype": "float32",
+            "pool_grid": [
+              4,
+              4
+            ],
+            "question_conditioned": false,
+            "rank": 32,
+            "recent_dense_steps": 2,
+            "requires_times": false,
+            "vision_backprop": false
+          },
+          "pool_grid": [
+            4,
+            4
+          ],
+          "recent_dense_steps": 2,
+          "side_readers": false,
+          "temporal_kind": "ordered",
+          "trainable_scope": "LM LoRA plus temporal.down/up FP32"
+        },
+        "cached_max_all_vocab_logit_gap": 0.0,
+        "observed_blocks": 64,
+        "ordered_arm": "T",
+        "parameters_unchanged": true,
+        "passed": true,
+        "prefix_exact": true,
+        "protocol": "ordered-exact-initial-native-parity-v1",
+        "raw_generation_exact": true,
+        "teacher_forced_max_all_vocab_logit_gap": 0.0
+      }
+    }
+  },
+  "benchmark_questions_read": 0,
+  "complete": true,
+  "engineering_only": true,
+  "full_pilot_completed": false,
+  "full_pilot_eligible": false,
+  "model_backend": {
+    "USE_HUB_KERNELS": "NO",
+    "auto_adopted_backend": false,
+    "before_backbone": true,
+    "helper_sha256": "471b0f8aa0efa8cd71938318485afacd139020ee18a94ebdc91b799ae78a7300",
+    "hf_source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3",
+    "hub_kernels": false,
+    "package_or_operator_mutation": false,
+    "policy": "hf-torch-reference-v1",
+    "providers": {
+      "chunk": {
+        "module": "transformers.models.qwen3_5.modeling_qwen3_5",
+        "optimized_vendor": false,
+        "provider": "HF Torch reference",
+        "qualname": "torch_chunk_gated_delta_rule",
+        "source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3"
+      },
+      "conv": {
+        "module": "transformers.models.qwen3_5.modeling_qwen3_5",
+        "optimized_vendor": false,
+        "provider": "HF Torch reference",
+        "qualname": "causal_conv1d_fn",
+        "source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3"
+      },
+      "conv_update": {
+        "module": "transformers.models.qwen3_5.modeling_qwen3_5",
+        "optimized_vendor": false,
+        "provider": "HF Torch reference",
+        "qualname": "causal_conv1d_update",
+        "source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3"
+      },
+      "recurrent": {
+        "module": "transformers.models.qwen3_5.modeling_qwen3_5",
+        "optimized_vendor": false,
+        "provider": "HF Torch reference",
+        "qualname": "torch_recurrent_gated_delta_rule",
+        "source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3"
+      }
+    },
+    "requested": "torch",
+    "versions": {
+      "peft": "0.21.2",
+      "torch": "2.8.0+cu128",
+      "transformers": "5.20.2",
+      "triton": "3.4.0"
+    }
+  },
+  "official_quality_score": false,
+  "parent_parameter_sha256": "0472d53a3e710e5c8e50f4d8ed64f730d33b28e2e8f6a52316006b9df14e9b95",
+  "passed": true,
+  "private_identifiers_questions_answers_outputs_or_PTS_exported": false,
+  "probe_sha256": "a4debc976f0ba0a25eb82581eabf2e3d3c45c5c204400b1f760163ed38941af9",
+  "protocol": "ordered-actual-train-single-gpu-engineering-v3",
+  "release_id": "c2559e24575e1d622b9927a4e026388da72442e9be4d45c1575ac5b747ca1669",
+  "runtime_flags": {
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+    "cuda_matmul_allow_tf32": false,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "global_deterministic_algorithms_enabled": false,
+    "global_deterministic_algorithms_forced": false,
+    "manual_seed": 17,
+    "post_factory_seed": 100017
+  },
+  "same_T_S_initial_parameters": true,
+  "technical_candidates_inspected": 1,
+  "wall_seconds": 87.09080096986145
+}

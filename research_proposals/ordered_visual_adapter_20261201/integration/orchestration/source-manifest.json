@@ -1,0 +1,26 @@
+{
+  "schema": "ordered-visual-orchestration-source-v1",
+  "source_release": "c2559e24575e1d622b9927a4e026388da72442e9be4d45c1575ac5b747ca1669",
+  "files": {
+    "README.md": "cf5f1918e436019e58553a9bd7ae2b902fecacd95b1f655580b1fa5646c42b49",
+    "audit_training.py": "714de198ab5e1f0da203645ab23d5f48b6d39a11375715902695134f63adf9df",
+    "controller.py": "b184993794badcdda64c584b763ea08b9e994f35bf67ff2bcbf507fdb255eb75",
+    "final_analysis.py": "b3c113ca06ebf25e0bf0a1fd81b7a94e01714ff8fce84903816864988e32c5c4",
+    "protocol.json": "e239d80c265b23ea3507d82a8cf5080d3eb7c613093d9fb04893a799ae369f84",
+    "tests/test_controller.py": "fb1c82859c8d6d4aa85c0f00f3da3e73cceb3d66c09a7640dea56cf361757bab",
+    "tests/test_final_analysis.py": "7b3a115b473c9a9cf7fe8f973cc872977458c956a575fe94465021d45a605b7a"
+  },
+  "A100_CPU_contracts": 17,
+  "authoring_validation": {
+    "AST_parse": true,
+    "JSON_parse": true,
+    "tests_executed": false,
+    "lint_executed": false,
+    "project_imports": false,
+    "models_or_media_executed": false,
+    "remote_actions": false
+  },
+  "frozen_core_source_unchanged": true,
+  "private_logs_and_raw_data_stay_A100": true,
+  "official_scores": false
+}
