@@ -41,7 +41,7 @@
       "claim": "Reservoir64 continuation improves OVO development under the same Reservoir40 read policy",
       "status": "not_supported_in_completed_generative_development_comparison",
       "evidence": "docs/complementary_memory/ovo_generative_results_20261130.md",
-      "limit": "674 questions/260 videos; backward−0.014pp and realtime−0.294pp vsPlain, intervals cross0; one seed and partial reused development protocol."
+      "limit": "674 questions/260 videos; backward\u22120.014pp and realtime\u22120.294pp vsPlain, intervals cross0; one seed and partial reused development protocol."
     },
     {
       "claim": "Answer-aware branch selection shows complementary successes",
@@ -58,19 +58,19 @@
       "claim": "The tested 4x4 spatial compression reduces realtime perception with the same recent frames",
       "status": "supported_in_completed_matched_development_control",
       "evidence": "docs/complementary_memory/ovo_spatial_results_20261130.md",
-      "limit": "Original4B, fresh state, reused 674-question OVO MC subset; −8.10pp [−12.17, −4.48], strict scoring agrees. Visual detail and token count change together; no generic memory-harm or trained-model-gain claim."
+      "limit": "Original4B, fresh state, reused 674-question OVO MC subset; \u22128.10pp [\u221212.17, \u22124.48], strict scoring agrees. Visual detail and token count change together; no generic memory-harm or trained-model-gain claim."
     },
     {
       "claim": "Protecting dense recent detail with separately enabled history improves the model",
       "status": "native_CE_gain_did_not_transfer_to_OVO_learned_gate_collapsed_to_history",
       "evidence": "docs/complementary_memory/ovo_protected_gate_results_20261130.md",
-      "limit": "674/674historychoices. Upstream RT58.7726vsdense70.0421,delta−11.2695pp97.5CI[−16.9882,−5.9235]. Backward43.4609vs44.4973uncertain. FixedOriginal4B; no publicaccuracygain. Closefailedgate, no blindscaling."
+      "limit": "674/674historychoices. Upstream RT58.7726vsdense70.0421,delta\u221211.2695pp97.5CI[\u221216.9882,\u22125.9235]. Backward43.4609vs44.4973uncertain. FixedOriginal4B; no publicaccuracygain. Closefailedgate, no blindscaling."
     },
     {
       "claim": "The predeclared entropy rule improves OVO backward development accuracy",
       "status": "upstream_backward_gain_observed_strict_scoring_uncertain_not_a_learned_method",
       "evidence": "docs/complementary_memory/ovo_protected_gate_results_20261130.md",
-      "limit": "Upstreamback+5.1056pp95CI[+.8663,+9.5313],RT+.5851CIcross0. Strictback+3.9847CIcross0,RT−1.5261CIcross0; reusedMC-onlydev,27malformedresponsesvsrecent2, no officialoverall/current-perceptionnoninferiorityclaim."
+      "limit": "Upstreamback+5.1056pp95CI[+.8663,+9.5313],RT+.5851CIcross0. Strictback+3.9847CIcross0,RT\u22121.5261CIcross0; reusedMC-onlydev,27malformedresponsesvsrecent2, no officialoverall/current-perceptionnoninferiorityclaim."
     },
     {
       "claim": "CCM T1 improves the matched Plain/T0 video-QA pilot",
@@ -89,6 +89,12 @@
       "status": "supported_on_nextqa_development_with_ovo_generalization_tradeoff",
       "evidence": "reports/native-path-20261201/COMPLETED_20261201.md",
       "limit": "NExT-QA F82.0528% versus R71.7890%, +10.2638 pp [8.1286,12.6329], with favorable NLL. OVO F56.6766% remains below initial59.6439%; realtime NLL worsens. Evidence/tokens/compute differ; no new architecture, continuous-memory or official benchmark claim."
+    },
+    {
+      "claim": "Conserved historical calibration improves on continued native F and ordinary temporal bias",
+      "status": "implemented_A100_admitted_fixed_final_comparison_running_quality_pending",
+      "evidence": "reports/native-calibration-20261201/STARTED_20261201.md",
+      "limit": "Both modules have 65792 parameters and jointly train with LM LoRA from common F256 on balanced4096. Engineering passes are not quality results. No aggregate quality before all three update256 checkpoints and eight complete cohorts; reused development, no official or continuous-memory claim."
     }
   ],
   "execution_alignment": {
@@ -101,12 +107,16 @@
     "frozen_router_mainline": false,
     "MC_router_calibration_scheduled": false,
     "training_launched_by_correction": true,
-    "contract": "reports/native-path-20261201/COMPLETED_20261201.md",
-    "current_model_experiment": "Preparing common-F256 balanced three-arm native temporal-calibration pilot",
+    "contract": "reports/native-calibration-20261201/STARTED_20261201.md",
+    "current_model_experiment": "Common-F256 balanced three-arm native temporal-calibration joint-QA pilot running on four A100s",
     "validated_new_architecture": false,
     "architecture_QA_requirement_scope": "Added-module architecture experiments must jointly train the module; native baseline controls intentionally allocate none.",
     "current_control_added_module_parameters": 0,
-    "next_pilot_added_parameters": 65792,
-    "last_completed_control_added_parameters": 0
+    "last_completed_control_added_parameters": 0,
+    "last_completed_control": "reports/native-path-20261201/COMPLETED_20261201.md",
+    "current_pilot_added_parameters": 65792,
+    "release_id": "9413fbae7eb67a9a76ba33e20e33fa84f5b4d1323c20db6a490f28d854e84d28",
+    "A100_engineering_admission_passed": true,
+    "quality_comparison_complete": false
   }
 }

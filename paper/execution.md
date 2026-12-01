@@ -4,7 +4,7 @@
 
 The [complete native comparison](../reports/native-path-20261201/COMPLETED_20261201.md) finds F82.053% versus R71.789% on NExT-QA, +10.264pp [8.129,12.633], with favorable NLL. Both original and anonymous independent audits pass. OVO transfer remains weaker than the common initializer. Native history has clear development headroom, but a new architecture is not yet validated.
 
-The next model experiment inherits F256 and compares continued F with ordinary and partition-preserving temporal bias under the same balanced4,096-QA continuation. Code/data/A100 admission are being prepared; no new architecture result is claimed. The implemented T2 method and its completed negative comparison remain archived. Read native_path_results.tex, claims.json and the completion record for current boundaries. Earlier records below are historical.
+The current model experiment inherits F256 and compares continued F with ordinary and partition-preserving temporal bias under the same balanced 4,096-QA continuation. A100 CPU contracts (119), real-model admissions, all three four-rank flows and count-only evaluator smokes passed; main training is running on four A100s. No new architecture result is claimed. Read [the execution record](../reports/native-calibration-20261201/STARTED_20261201.md) and `native_calibration_method.tex` for the implemented equations and fixed comparison. The implemented T2 method and its completed negative comparison remain archived. Read native_path_results.tex, claims.json and the completion record for current boundaries. Earlier records below are historical.
 
 ## User correction — 30 November 2026
 

@@ -1,0 +1,96 @@
+\section{Current Candidate: Conditional Historical Calibration}
+\label{sec:native-calibration}
+This section describes the implemented, currently running candidate rather
+than a demonstrated improvement. Its controls inherit the completed native
+history model in the native-path results section. All three new models train
+jointly on QA: continued native F, an ordinary temporal-bias control, and
+historical-partition-preserving calibration. Curriculum and continuation gains
+must be separated from the effect of the proposed normalization.
+
+\subsection{Native observation and attention contract}
+Each question starts a fresh native LM prefill. The shared sampler selects
+between four and 128 distinct actual frames from the available causal prefix,
+in chronological two-frame blocks. Historical blocks use fixed $4\times4$
+pooling; the final two retain native dense features. Native Q/K/V projections,
+M-RoPE positions, cache updates, text and timestamps remain unchanged. This
+is bounded-prefix video QA, not a model carrying LM state continuously through
+the full source. The prototype adds calibration only at native full-attention
+decoder layers 15 and 27 (zero-based).
+
+For an active question/answer query and one attention head, let
+$a_j=\operatorname{softmax}(z)_j$ be the reference native attention weights,
+with native masking and positions, and let $\mathcal H$ contain historical
+visual keys only. Recent visual keys, timestamps and text are outside
+$\mathcal H$. The native value vectors $v_j$ are retained. Write
+$\alpha=\sum_{j\in\mathcal H}a_j$.
+
+\subsection{A query-conditioned temporal bias}
+The module uses the unit-normalized native query before RoPE, $u_h$, and the
+physical age of each historical block, $d_j=t-(t_{j,0}+t_{j,1})/2$. Eight
+fixed radial features use centers $c\in\{0,1,2,4,8,16,64,256\}$ seconds:
+\begin{align}
+ \phi_c(d)&=\frac{1}{\sqrt8}\exp\!\left[-\left(
+ \frac{\log(1+d)-\log(1+c)}{\log4}\right)^2\right],\\
+ b_{h,j}&=2\tanh\!\left[(A_hu_h+c_h)^\top\phi(d_j)\right].
+\end{align}
+Here $c_h$ denotes a learned feature-space bias, distinct from the fixed
+feature centers. Keys outside $\mathcal H$ receive zero bias. Each layer has
+16 heads of width 256, so two layers add
+$2\cdot16\cdot8\cdot(256+1)=65{,}792$ FP32 parameters. All coefficients are
+zero initially; there is no additional zero output gate.
+
+\subsection{Matched ordinary and conserved forms}
+The ordinary control adds $b_j$ to historical logits and normalizes over all
+allowed keys. It can change the total historical attention mass. The
+conserved form instead uses
+\begin{equation}
+ \tilde a_j=\begin{cases}
+ \displaystyle\alpha\frac{a_j\exp(b_j)}
+ {\sum_{k\in\mathcal H}a_k\exp(b_k)},&j\in\mathcal H,\\[6pt]
+ a_j,&j\notin\mathcal H.
+ \end{cases}
+\end{equation}
+At fixed native Q/K/V, this redistributes historical weights while preserving
+$\sum_{\mathcal H}\tilde a_j=\alpha$ and every nonhistorical reference weight.
+An empty historical partition returns zero correction with all parameters
+still connected to the training graph.
+
+The original native attention backend executes unchanged. Before its native
+output gate and output projection, the implementation adds
+\begin{equation}
+ \Delta o=\sum_j(\tilde a_j-a_j)v_j.
+\end{equation}
+The reference weights and correction use explicit FP32 arithmetic and an
+\texttt{expm1}-based expression, giving an exactly zero correction at zero
+initialization. The conservation statement concerns this explicit reference;
+it is not a claim of bitwise agreement with nonzero fused-backend weights.
+Nor does a local attention identity guarantee unchanged downstream perception:
+later representations, logits and recurrent states can still change.
+
+\subsection{Joint training and the fixed comparison}
+All three arms load exactly the same authenticated completed native F256
+LM LoRA, then start fresh optimizers. The qualified curriculum contains
+4,096 unique TRAIN questions from 4,096 sources: 2,048 general and 2,048
+temporal questions. The identical question order and shared frozen visual
+observations are used in every arm. Four ranks, microbatch one and
+accumulation four give global batch 16 and one complete 256-update pass.
+LM LoRA has 6,193,152 parameters with learning rate $2\times10^{-5}$;
+either added module uses 50 times that rate, with the same cosine schedule.
+The sole objective is per-question answer-token CE including EOS.
+
+A100 admission passed 119 CPU contracts, both real-model zero-initialization
+parity/gradient/checkpoint checks, all three four-rank short flows, and
+count-only evaluator smokes. These are implementation checks, not quality
+results. The fixed final comparison requires all three update-256 checkpoints
+and all eight complete inference populations before reporting any quality:
+initial F and the three trained arms on NExT-QA1,744 and OVO674.
+
+The two primary contrasts are conserved-minus-continued-F and
+conserved-minus-ordinary-bias option-normalized gold NLL on NExT-QA.
+Both paired source-cluster 95\% interval upper bounds must be below zero
+for the predeclared exploratory progression gate (4,000 draws, seed 23).
+Strict/choice accuracy, output validity, OVO backward/realtime task macros
+and retention against initial F are co-reported. No perception noninferiority
+margin was specified. These reused development comparisons cannot establish
+official benchmark performance, novelty or continuous-stream memory.
+
