@@ -1,0 +1,154 @@
+{
+  "protocol": "TRACE-VL-T2-quick128-fullprefix-20261130-v1",
+  "status": "Recovery002 prepared on2026-12-01; corrected-source A100 qualification and fresh paired training pending",
+  "scope": "Offline bounded sampled-prefix architecture mechanism pilot. 128 distinct actual frames uniformly sample the complete declared source/query prefix; not 2fps continuous ingestion, full-source LM-state carry, or a final benchmark result.",
+  "model": "/data/yyy/tracevl-data/core-pool-probe-2efc7cc/model",
+  "common_initialization": {
+    "checkpoint": "/data/yyy/tracevl-runs/t1-mainline-20261130-001/train/plain/checkpoint-000128",
+    "run_id": "cedc6dd9248d381c6fc11fa8556f7f31b021f9cc3421593c2a235329738f4863",
+    "audited_parameter_digest": "b33ceb5aea83e5386c8cab17adec144f865e560a3c646242be2ead222152a9df",
+    "load": "Authenticated LoRA only, identical for all arms; fresh readers and optimizer; do not resume old optimizer",
+    "inherited_training_presentations": 2048
+  },
+  "training_population": {
+    "manifest": "/data/yyy/tracevl-data/core-scale40k-54e161a/manifest.jsonl",
+    "sha256": "0494dd154d813ebaea11124a3a605e585d05715dcfecb5c7ec527f1e670c3a21",
+    "questions": 39997,
+    "videos": 20371,
+    "metadata_probes": "/data/yyy/tracevl-runs/t1-mainline-20261130-001/qualification-probes.json",
+    "eligibility": "TRAIN source duration >=64s and physical frame count >=128; complete declared observation retained; actual decode must produce 128 distinct strictly causal PTS",
+    "target_questions": 2418,
+    "preferred_minimum_source_videos": 300,
+    "selection": "All2418 eligible long TRAIN questions on833 sources; seed17 global stream;256updates=4096presentations with1678repeats",
+    "selected_manifest": "/data/yyy/tracevl-runs/t2-quick-20261130-002/train.jsonl",
+    "selected_manifest_sha256": null,
+    "actual_questions": 2418,
+    "actual_sources": 833,
+    "no_silent_fallback": "If quota unavailable, report actual counts and explicitly amend protocol before training; never replace with 32-frame architecture results"
+  },
+  "observation": {
+    "sampling": "uniform-frame-index-within-observation-v1",
+    "actual_frames": 128,
+    "temporal_blocks": 64,
+    "recent_dense_blocks": 2,
+    "historical_blocks": 62,
+    "historical_grid": [
+      4,
+      4
+    ],
+    "pixels_per_frame": 65536,
+    "source_prefix": "full declared source/query prefix, not last64s crop",
+    "timestamp_policy": "native-index-fps for existing native packing; bank times from actual frame_times/PTS intervals",
+    "recent_hz": null,
+    "bank": "Immutable source-local visual features and actual time/space metadata; write independent of question; fresh LM prefill per QA"
+  },
+  "arms": {
+    "S": "Two independent unary history reads; all history/time inputs retained; report effective parameter count and capacity difference",
+    "U": "Pair-addressing marginals; product of marginal projected values; identical active projections and exact parameter count to P",
+    "P": "Joint ordered-pair value expectation; otherwise identical to U"
+  },
+  "training": {
+    "world_size": 4,
+    "microbatch_per_rank": 1,
+    "gradient_accumulation": 4,
+    "effective_batch": 16,
+    "updates_per_arm": 256,
+    "additional_qa_presentations_per_arm": 4096,
+    "lora_rank": 8,
+    "lora_dropout": 0,
+    "lm_learning_rate": 0.00002,
+    "reader_learning_rate": 0.0002,
+    "optimizer": "AdamW",
+    "weight_decay": 0,
+    "clip_global_gradient_norm": 1,
+    "seed": 17,
+    "objective": "Mean per-question answer-token CE including EOS; no auxiliary localization/KL loss",
+    "schedule": "Identical cosine decay to0.1 initial LR over256updates",
+    "save_every": 16,
+    "selection": "Fixed final256 only; checkpoint128 is recovery/engineering artifact, not score-selected",
+    "decode_workers": 4,
+    "prefetch_accumulation": true
+  },
+  "evaluation": {
+    "nextqa": {
+      "manifest": "/nas-data/vlm/yyy/tracevl-data/core-transfer-v1-f1c19a7/nextqa.jsonl",
+      "questions": 1744,
+      "sources": 200,
+      "sha256": "6acb39f456bec3513b4b61d6d073f2f0f12de8056b86cf6b6b400a16a55f17ac"
+    },
+    "ovo": {
+      "manifest": "/nas-data/vlm/yyy/tracevl-data/core-transfer-v1-f1c19a7/ovo.jsonl",
+      "questions": 674,
+      "sha256": "5f196abfa6f1515f16924f96ce63434fca98009886bce63e25b60099a5ac6c54"
+    },
+    "sampling": "All rows retained; max128 uniformly sampled actual distinct frames from each full causal prefix; warmup uses largest even count <=128, never repeats frames or shifts query",
+    "primary": "Co-reported NExT-QA gold-option normalized NLL improvements NLL(S)-NLL(P) and NLL(U)-NLL(P), with paired source intervals; strict/choice accuracy co-reported",
+    "secondary": [
+      "NExT-QA strict greedy accuracy and option accuracy for all arms",
+      "NExT-QA frozen task strata TN/TP/TC and all other task labels, without relabeling them evidence-dependent",
+      "OVO backward/realtime task macros, format validity, actual frame-count/span strata",
+      "P-minus-S reader-reference contrast; this differs from P-minus-U covariance-value attribution"
+    ],
+    "generation": {
+      "strategy": "greedy",
+      "max_new_tokens": 8
+    },
+    "paired_interval": {
+      "unit": "source-video",
+      "draws": 4000,
+      "seed": 23,
+      "confidence": 0.95
+    },
+    "interpretation": "Repeatedly used public-development cohorts with internal native prompts; not official confirmatory paper scores"
+  },
+  "runtime": {
+    "cache": "Reuse shared_cache_root/flow-features and shared_cache_root/train-features. Native/data/backbone/feature-cache producers and observation identities are unchanged; cache frozen visual features only. Old T1 32-frame features remain ineligible.",
+    "required_receipts": [
+      "source revision and module hashes",
+      "selected TRAIN IDs/SHA and source overlaps",
+      "common adapter authentication and same initialized LoRA/readers",
+      "actual128 TRAIN PTS and query cutoffs",
+      "actual per-update shared QA IDs/LRs",
+      "reader/LoRA gradient norms and parameter movement after multiple updates",
+      "cache misses/build seconds separately from warm training",
+      "complete final256 and all evaluation IDs"
+    ],
+    "eta": "Measure first16 real128-frame updates; estimate768total arm-updates plus uncached vision preparation and full evaluation. Do not extrapolate directly from32-frame caches.",
+    "metadata_reuse": {
+      "source_attempt": "/data/yyy/tracevl-runs/t2-quick-20261130-001",
+      "index": "/data/yyy/tracevl-runs/t2-quick-20261130-002/eval-media-index.json",
+      "status": "/data/yyy/tracevl-runs/t2-quick-20261130-002/eval-metadata-status.json",
+      "qualified_videos": 460,
+      "policy": "Copy completed index and status; skip a new CPU metadata child only when complete=true, both cohort question counts match, and media_index_sha256 matches the copied index. Wait/clean up only a child created by this controller."
+    },
+    "summarizer": "Run-root summarize.py is deployed and hashed in the002 release; complete final256 and all six evaluations remain required before scoring",
+    "cached_wrapper_audit": {
+      "script": "audit_cached_wrappers.py",
+      "before": "TRAIN qualification and GPU flows",
+      "cache_root": "/data/yyy/tracevl-runs/t2-quick-20261130-001",
+      "model": "/data/yyy/tracevl-data/core-pool-probe-2efc7cc/model",
+      "output": "cached-wrapper-audit.json",
+      "scope": "A100 tokenizer-only regression over existing real128-frame flow/train feature layouts; no LM inference"
+    }
+  },
+  "data_amendment_before_training": "A100 inventory found2418 eligible QA/833sources, below4096unique target. Use all eligible and4096matched presentations (1.694passes); do not claim4096unique QA.",
+  "run_root": "/data/yyy/tracevl-runs/t2-quick-20261130-002",
+  "shared_cache_root": "/data/yyy/tracevl-runs/t2-quick-20261130-001",
+  "recovery": {
+    "attempt": "2026-12-01-002",
+    "preserved_previous_attempt": "/data/yyy/tracevl-runs/t2-quick-20261130-001",
+    "previous_verified_state": "All three real four-rank two-update flows and four native parity checks passed. Main pair training reached8updates, then timestamp-wrapper validation failed before the scheduled64update checkpoint.",
+    "failure": "At source timestamp50.05s, validation reconstructed50.1 while the native processor emitted50.0. The corrected parser and regression tests must pass A100 qualification before new training.",
+    "restart": "Restart pair/unary/marginal from the same authenticated Plain128 LoRA with fresh readers and optimizer; identical seed17 QA schedule and scientific recipe; do not resume unsaved001 training.",
+    "engineering_changes": [
+      "Checkpoint every16updates instead of64",
+      "Four decode workers and --prefetch-accumulation; prepare the four rank-local accumulated QAs together, preserving forward order",
+      "Reuse qualified001 frozen128-frame feature caches",
+      "Reuse hash-verified completed460-video development metadata",
+      "Include evaluator contracts in A100 CPU checks and lint; pin run-root summarizer",
+      "Run the tokenizer-only real cached128-frame wrapper audit after CPU contracts/lint and before new TRAIN/GPU work"
+    ],
+    "scientific_changes": false,
+    "final_selection": "Final256 fixed in advance; no outcome-based selection or partial effect scores"
+  }
+}

@@ -48,13 +48,23 @@ def initial_checkpoint(args):
     record = checked_checkpoint(path, previous["id"])
     if previous["model"] != checkpoint_identity(args.model):
         raise ValueError("initial checkpoint base weights differ")
-    for key in ("mode", "pool_grid", "rank", "steps", "pixels", "timestamp_policy"):
+    side = getattr(args, "side_attention", "none")
+    # This explicit new architecture starts every arm from the SAME audited
+    # plain LoRA but deliberately changes its observation/read interface. It
+    # never resumes that run's optimizer or silently migrates a temporal model.
+    keys = (("rank", "pixels", "timestamp_policy") if side != "none" else
+            ("mode", "pool_grid", "rank", "steps", "pixels", "timestamp_policy"))
+    for key in keys:
         if previous["config"][key] != getattr(args, key):
             raise ValueError(f"initial checkpoint configuration differs: {key}")
-    if previous["config"].get("recent_dense_steps", 0) != getattr(args, "recent_dense_steps", 0):
+    if side == "none" and previous["config"].get("recent_dense_steps", 0) != getattr(args, "recent_dense_steps", 0):
         raise ValueError("initial checkpoint configuration differs: recent_dense_steps")
-    if previous["config"].get("temporal", "none") != "none":
+    if (previous["config"].get("temporal", "none") != "none"
+            or previous["config"].get("side_attention", "none") != "none"):
         raise ValueError("continuation pilot must start from the frozen plain-grid baseline")
+    if side != "none":
+        record = {**record, "interface_migration": "common plain LoRA to T2 native recent-only prefix; fresh side readers/optimizer",
+                  "parent_run": previous["id"], "parent_configuration": previous["config"]}
     return record
 
 
@@ -90,7 +100,8 @@ def tensor_digest(parameters):
 def parameter_groups(parameters):
     """Keep the language adapter and visual module independently auditable."""
     return {"lora": {n: p for n, p in parameters.items() if "lora_" in n},
-            "temporal": {n: p for n, p in parameters.items() if n.startswith("temporal.")}}
+            "temporal": {n: p for n, p in parameters.items()
+                         if n.startswith(("temporal.", "side_adapters."))}}
 
 
 def gradient_norm(parameters):
@@ -252,6 +263,14 @@ def run(args):
     world, rank, local = (int(os.environ.get(k, default))
                           for k, default in (("WORLD_SIZE", 1), ("RANK", 0), ("LOCAL_RANK", 0)))
     microbatch = getattr(args, "microbatch_size", 1)
+    side = getattr(args, "side_attention", "none")
+    side_lr_factor = getattr(args, "side_lr_factor", 10.)
+    if (side not in ("none", "unary", "marginal", "pair")
+            or not math.isfinite(side_lr_factor) or side_lr_factor <= 0):
+        raise ValueError("invalid T2 mode or reader learning-rate factor")
+    if side != "none" and (microbatch != 1 or getattr(args, "temporal", "none") != "none"
+                            or getattr(args, "preservation_teacher", False)):
+        raise ValueError("T2 quick pilot uses microbatch1, no temporal compressor and answer CE only")
     if not 1 <= getattr(args, "decode_workers", 1) <= 16:
         raise ValueError("decode_workers must be in [1, 16]")
     if min(args.updates, args.accumulation, args.rank, args.save_every, args.steps, microbatch) < 1 or args.updates >= 1_000_000:
@@ -325,6 +344,11 @@ def run(args):
                                           "../v3/backbone.py", "../v3/positions.py", "../v3/run_io.py")}}
         if getattr(args, "feature_cache", None):
             identity["code"]["feature_cache.py"] = sha256(Path(__file__).with_name("feature_cache.py"))
+        if side != "none":
+            identity["protocol"] = "t2-native-relation-qa-train-v1"
+            identity["side_module_scope"] = "two decoder side readers + LM LoRA; timestamped visual side bank, fresh recent-only LM prefill"
+            for name in ("t2_native.py", "temporal_relation.py", "t2_validation.py"):
+                identity["code"][name] = sha256(Path(__file__).with_name(name))
         identity["id"] = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
         ensure_run_manifest(out / "run.json", identity)
     if world > 1:
@@ -345,12 +369,19 @@ def run(args):
     bb.enable_checkpointing()
     if bb.tokenizer.eos_token_id is None:
         raise ValueError("answer EOS required")
-    net = NativeVideoQALoss(bb, mode=args.mode, pool_grid=tuple(args.pool_grid),
-                           answer_end_token_id=bb.tokenizer.eos_token_id,
-                           recent_dense_steps=recent_dense_steps)
-    attach_temporal(net, getattr(args, "temporal", "none"))
+    if side != "none":
+        from .t2_native import T2NativeVideoQALoss
+        net = T2NativeVideoQALoss(bb, side_mode=side, width=args.side_width,
+            history_blocks=args.history_blocks, writer_seed=args.seed,
+            pool_grid=tuple(args.pool_grid), recent_dense_steps=recent_dense_steps,
+            answer_end_token_id=bb.tokenizer.eos_token_id)
+    else:
+        net = NativeVideoQALoss(bb, mode=args.mode, pool_grid=tuple(args.pool_grid),
+                               answer_end_token_id=bb.tokenizer.eos_token_id,
+                               recent_dense_steps=recent_dense_steps)
+        attach_temporal(net, getattr(args, "temporal", "none"))
     params = {n: p for n, p in net.named_parameters() if p.requires_grad}
-    if not params or any("lora_" not in n and not n.startswith("temporal.") for n in params):
+    if not params or any("lora_" not in n and not n.startswith(("temporal.", "side_adapters.")) for n in params):
         raise ValueError("only LM LoRA and the declared temporal adapter may train")
     groups = parameter_groups(params)
     if not groups["lora"]:
@@ -369,12 +400,20 @@ def run(args):
             initial["temporal_history_enabled"] = net.temporal.history_enabled
         if hasattr(getattr(getattr(net, "temporal", None), "predict", None), "weight"):
             initial["predictor_sha256"] = tensor_digest({"predict.weight": net.temporal.predict.weight})
+        if side != "none":
+            initial["side_architecture"] = net.architecture_config()
         ensure_run_manifest(out / "initialization.json", {"id": run_id, **initial})
     # Temporal construction consumes random numbers; keep subsequent stochastic
     # LM operations on the same stream in the two fresh-base arms.
     torch.manual_seed(args.seed + 100000)
     torch.cuda.manual_seed_all(args.seed + 100000)
-    optimizer = torch.optim.AdamW(list(params.values()), lr=args.lr, weight_decay=0.)
+    if side != "none":
+        optimizer = torch.optim.AdamW([
+            {"params": list(groups["lora"].values()), "lr_multiplier": 1.},
+            {"params": list(groups["temporal"].values()), "lr_multiplier": side_lr_factor}],
+            lr=args.lr, weight_decay=0.)
+    else:
+        optimizer = torch.optim.AdamW(list(params.values()), lr=args.lr, weight_decay=0.)
     start, metrics = (0, []) if previous is None else restore_checkpoint(previous, run_id, params, optimizer, rank, world)
     wrapped = DDP(net, device_ids=[local], broadcast_buffers=False) if world > 1 else net
     if getattr(args, "feature_cache", None):
@@ -397,19 +436,35 @@ def run(args):
         optimizer.zero_grad(set_to_none=True)
         lr = args.lr * (.1 + .9 * .5 * (1 + math.cos(math.pi * update / max(1, args.updates - 1))))
         for group in optimizer.param_groups:
-            group["lr"] = lr
+            group["lr"] = lr * group.get("lr_multiplier", 1.)
         selected = sample_indices(len(rows), update, world, args.accumulation * microbatch, rank, args.seed)
         local_loss, local_tokens, selected_ids = 0., 0, []
         local_visual, local_dense_visual, local_historical_visual = 0, 0, 0
         local_ce, local_kl, local_anchors = 0., 0., 0
         sample_seconds = 0.
-        for micro in range(args.accumulation):
+        prepared_batch = None
+        if getattr(args, "prefetch_accumulation", False):
+            # Decode the already-frozen accumulation window concurrently. The
+            # question/gradient order remains exactly the same; no LM state or
+            # trainable projection is cached. This avoids serial CPU decode
+            # with an otherwise microbatch1 training loop.
             begin_samples = time.monotonic()
-            batch = samples.batch([rows[index] for index in selected[micro * microbatch:(micro + 1) * microbatch]])
-            sample_seconds += time.monotonic() - begin_samples
+            prepared_batch = samples.batch([rows[index] for index in selected])
+            sample_seconds = time.monotonic() - begin_samples
+        for micro in range(args.accumulation):
+            if prepared_batch is not None:
+                batch = prepared_batch[micro * microbatch:(micro + 1) * microbatch]
+            else:
+                begin_samples = time.monotonic()
+                batch = samples.batch([rows[index] for index in selected[micro * microbatch:(micro + 1) * microbatch]])
+                sample_seconds += time.monotonic() - begin_samples
             bb.language_model.train()
             if microbatch == 1:
                 steps, record = batch[0]
+                if side != "none" and args.native_check and update == 0 and micro == 0:
+                    from .t2_validation import validate_initial_native
+                    parity = validate_initial_native(net, steps, record)
+                    atomic_text(out / f"native-parity-rank{rank}.json", json.dumps(parity, indent=2) + "\n")
                 anchors = int(preserve and record.get('mixture_family') == 'general')
                 teacher = original_answer_logits(net, steps, record) if anchors else None
                 applied_weight = weight if anchors else 0.
@@ -443,7 +498,7 @@ def run(args):
         norm = float(torch.nn.utils.clip_grad_norm_(list(params.values()), 1., error_if_nonfinite=True))
         lora_norm = gradient_norm(groups["lora"])
         temporal_norm = gradient_norm(groups["temporal"])
-        if hasattr(net, "temporal") and (not math.isfinite(temporal_norm) or temporal_norm <= 0):
+        if (hasattr(net, "temporal") or side != "none") and (not math.isfinite(temporal_norm) or temporal_norm <= 0):
             raise RuntimeError("temporal adapter receives no finite QA gradient")
         if not math.isfinite(lora_norm) or lora_norm <= 0:
             raise RuntimeError("LM LoRA receives no finite answer gradient")
@@ -453,6 +508,13 @@ def run(args):
                 parameter = params["temporal." + name]
                 inner_gradients[name] = (float(parameter.grad.detach().float().norm())
                                          if parameter.grad is not None else 0.)
+        if side != "none":
+            for name, parameter in groups["temporal"].items():
+                if name.endswith(("query_down.weight", "bank_down.weight", "query_relation.weight", "query_time.weight", "out.weight")):
+                    inner_gradients[name] = (float(parameter.grad.detach().float().norm())
+                                             if parameter.grad is not None else 0.)
+            if update >= 1 and any(not math.isfinite(v) or v <= 0 for v in inner_gradients.values()):
+                raise RuntimeError("T2 inner reader receives no finite QA gradient after zero-output warm-up")
         # Observe real optimizer movement separately from nonzero gradients.
         # These are temporary device-side adapter copies, never cached features.
         before = {n: p.detach().clone() for n, p in params.items()}
@@ -495,6 +557,11 @@ def run(args):
             entry.update(vision_cache_hits_rank0=samples.hits, vision_cache_writes_rank0=samples.writes)
         if inner_gradients:
             entry["temporal_inner_gradient_norms_after_clip"] = inner_gradients
+        if side != "none":
+            entry.update(side_attention=side, side_learning_rate=lr * side_lr_factor,
+                         reader_gradient_norm_after_clip=temporal_norm,
+                         reader_parameter_update_l2=deltas["temporal"],
+                         input_prefetch_across_accumulation=getattr(args, "prefetch_accumulation", False))
         if hasattr(getattr(net, "temporal", None), "history_enabled"):
             entry["temporal_history_enabled"] = net.temporal.history_enabled
         metrics.append(entry)
@@ -534,6 +601,10 @@ def main():
         p.add_argument(f"--{name}", required=True)
     p.add_argument("--mode", choices=("full", "grid"), default="grid")
     p.add_argument("--temporal", choices=("none", "causal", "causal-pool", "static-pool", "causal-memory"), default="none")
+    p.add_argument("--side-attention", choices=("none", "unary", "marginal", "pair"), default="none")
+    p.add_argument("--side-width", type=int, default=256)
+    p.add_argument("--history-blocks", type=int, default=64)
+    p.add_argument("--side-lr-factor", type=float, default=10.)
     p.add_argument("--preservation-teacher", action="store_true")
     p.add_argument("--preservation-weight", type=float, default=0.)
     p.add_argument("--preservation-temperature", type=float, default=2.)
@@ -548,6 +619,8 @@ def main():
     p.add_argument("--accumulation", type=int, default=4)
     p.add_argument("--microbatch-size", type=int, default=1, help="questions processed together per GPU")
     p.add_argument("--decode-workers", type=int, default=1, help="parallel CPU decoders per GPU process")
+    p.add_argument("--prefetch-accumulation", action="store_true",
+                   help="prepare the fixed accumulation-window samples together; preserve QA/gradient order")
     p.add_argument("--rank", type=int, default=8)
     p.add_argument("--lr", type=float, default=1e-4)
     p.add_argument("--seed", type=int, default=7)
