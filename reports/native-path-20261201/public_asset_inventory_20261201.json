@@ -1,0 +1,371 @@
+{
+  "complete": true,
+  "metadata_only": true,
+  "anonymous": true,
+  "script_sha256": "ad79277243ff974dfd06128bf39db9f93a608b2c0c1ae48c1376474b82568a53",
+  "recorded_revisions": {
+    "ovo_code_commit": "c34093f9a072d93f9e1c6b923446dfba71f4528e",
+    "ovo_annotation_git_blob": "72a84caa67e077f381434bbc811fc96b445c51be",
+    "ovo_dataset_revision_recorded": "fec29e3385747b5642d995370143ba92d2819bd2",
+    "streaming_code_commit": "89299232c4cc1cc3721951173c5f107b48cf6877",
+    "streaming_dataset_revision_recorded": "48872fa707124474ce4c5172ddc58efb8bc88058"
+  },
+  "dataset_revision_status": "Recorded revisions are references; local CSV/JSON hashes are measured, not inferred to prove dataset revision.",
+  "media_hashes_computed": false,
+  "media_decoded": false,
+  "downloads": false,
+  "models_loaded": false,
+  "identifiers_or_labels_exported": false,
+  "source_receipts": {
+    "official_source_receipt_candidates": [
+      {
+        "candidate_ordinal": 0,
+        "exists": false
+      },
+      {
+        "candidate_ordinal": 1,
+        "exists": false
+      },
+      {
+        "candidate_ordinal": 2,
+        "exists": false
+      }
+    ],
+    "new_run_inherited_assets": {
+      "exists": true,
+      "bytes": 1673,
+      "mtime_ns": 1796097421694773354,
+      "sha256": "fa2f4f5150b2762afa08d8be18df00669c0e43f10a468d379b520ecd0307e3e8",
+      "complete": true,
+      "metadata_file_count": 6
+    },
+    "new_run_protocol": {
+      "exists": true,
+      "bytes": 6221,
+      "mtime_ns": 1796097248434356193,
+      "sha256": "3603e7f4e1a37fdb5f8b1c3bc339c1badcd346e9dc109e8ef0c852e092622ee4"
+    },
+    "parent_eval_metadata_index": {
+      "exists": true,
+      "bytes": 323929465,
+      "mtime_ns": 1796052286254172484,
+      "sha256": "d618883e616bcd8554e4f18edb5e7284b45b4bb60d12073c289ae7235ed01a09"
+    }
+  },
+  "ovo": {
+    "root_exists": true,
+    "annotation": {
+      "exists": true,
+      "bytes": 918443,
+      "mtime_ns": 1794233782280791857,
+      "sha256": "dc4a90daf26764dc8ab8b228ea4af864ba2ea50c2833ead8c9af6573f78ccf97",
+      "git_blob_sha1": "72a84caa67e077f381434bbc811fc96b445c51be",
+      "matches_recorded_blob": true
+    },
+    "published_reference": {
+      "videos": 644,
+      "queries": 3100
+    },
+    "current_development": {
+      "exists": true,
+      "bytes": 448714,
+      "mtime_ns": 1794637207072660392,
+      "sha256": "5f196abfa6f1515f16924f96ce63434fca98009886bce63e25b60099a5ac6c54",
+      "questions": 674,
+      "distinct_question_ids": 674,
+      "distinct_media_paths": 260
+    },
+    "metadata_records": 1640,
+    "distinct_annotation_ids": 1640,
+    "metadata_source_videos": 644,
+    "matches_published_644_sources": true,
+    "expanded_decisions_match_readme_3100": false,
+    "readme_query_number_minus_expanded_decisions": 65,
+    "annotation_records_and_expanded_decisions_are_different_units": true,
+    "by_task_record_counts": {
+      "ACR": 109,
+      "ASI": 148,
+      "ATR": 116,
+      "CRR": 48,
+      "EPM": 297,
+      "FPD": 101,
+      "HLD": 186,
+      "OCR": 149,
+      "OJR": 184,
+      "REC": 82,
+      "SSR": 42,
+      "STU": 178
+    },
+    "far_records": 172,
+    "far_poll_decisions": 1567,
+    "expanded_decisions": 3035,
+    "invalid_metadata_records": 0,
+    "source_media": {
+      "expected": 644,
+      "existing": 644,
+      "missing": 0,
+      "empty": 0,
+      "stat_errors": 0,
+      "unique_inodes": 644,
+      "unique_existing_bytes": 46331346958,
+      "coverage": 1.0,
+      "verified": "size/stat only; no media hashes, decode, duration, PTS or audio validation"
+    },
+    "official_prechunked_media": {
+      "expected": 3035,
+      "existing": 0,
+      "missing": 3035,
+      "empty": 0,
+      "stat_errors": 0,
+      "unique_inodes": 0,
+      "unique_existing_bytes": 0,
+      "coverage": 0.0,
+      "verified": "size/stat only; no media hashes, decode, duration, PTS or audio validation"
+    }
+  },
+  "streamingbench": {
+    "root_exists": true,
+    "scanned_file_entries": 40,
+    "published_reference": {
+      "videos": 900,
+      "qa_pairs": 4500
+    },
+    "csv_metadata": {
+      "real": {
+        "exists": true,
+        "bytes": 753115,
+        "mtime_ns": 1793948257688883335,
+        "sha256": "0121417a71e1dcf367222ae97e9512e3e99725d72e60d50760a050816ccd58da",
+        "rows": 2500,
+        "duplicate_question_ids": 0,
+        "recognized_source_rows": 2500,
+        "unresolved_source_rows": 0,
+        "source_keys": 500,
+        "normalized_identifier_collisions": 0,
+        "anonymous_identifier_shapes": {
+          "category_recognized": 2500,
+          "outer_whitespace_present": 0,
+          "sample_tokens_one": 2500,
+          "with_numeric_question_suffix": 2500
+        },
+        "source_resolution_policy": "Whitespace-normalized source metadata only; original question IDs and labels are never rewritten",
+        "extracted_sources_present": 0,
+        "old_development_staged_sources_present": 250,
+        "archive_sources_present": 500,
+        "any_recorded_location_sources_present": 500,
+        "sources_unambiguous_in_at_least_one_location": 500,
+        "unresolved_or_missing_sources": 0,
+        "coverage_of_resolved_sources": 1.0,
+        "coverage_scope": "metadata source-key presence only; ZIP payload/CRC/media hashes, decode and audio not checked"
+      },
+      "omni": {
+        "exists": true,
+        "bytes": 691242,
+        "mtime_ns": 1793946235772296004,
+        "sha256": "1edeb827b118b3d696efaa13cf324fecd9fe17c7abfc060b22a51c7030b107ac",
+        "rows": 1000,
+        "duplicate_question_ids": 0,
+        "recognized_source_rows": 1000,
+        "unresolved_source_rows": 0,
+        "source_keys": 200,
+        "normalized_identifier_collisions": 0,
+        "anonymous_identifier_shapes": {
+          "category_recognized": 1000,
+          "outer_whitespace_present": 0,
+          "sample_tokens_one": 1000,
+          "with_numeric_question_suffix": 1000
+        },
+        "source_resolution_policy": "Whitespace-normalized source metadata only; original question IDs and labels are never rewritten",
+        "extracted_sources_present": 0,
+        "old_development_staged_sources_present": 0,
+        "archive_sources_present": 200,
+        "any_recorded_location_sources_present": 200,
+        "sources_unambiguous_in_at_least_one_location": 200,
+        "unresolved_or_missing_sources": 0,
+        "coverage_of_resolved_sources": 1.0,
+        "coverage_scope": "metadata source-key presence only; ZIP payload/CRC/media hashes, decode and audio not checked"
+      },
+      "contextual": {
+        "exists": true,
+        "bytes": 307525,
+        "mtime_ns": 1793945835510417925,
+        "sha256": "c668659a1dc1a6145c8a43695753511639176d44f88a5b7bca8b86efd963a3e8",
+        "rows": 500,
+        "duplicate_question_ids": 0,
+        "recognized_source_rows": 500,
+        "unresolved_source_rows": 0,
+        "source_keys": 100,
+        "normalized_identifier_collisions": 0,
+        "anonymous_identifier_shapes": {
+          "category_recognized": 500,
+          "outer_whitespace_present": 0,
+          "sample_tokens_one": 500,
+          "with_numeric_question_suffix": 500
+        },
+        "source_resolution_policy": "Whitespace-normalized source metadata only; original question IDs and labels are never rewritten",
+        "extracted_sources_present": 0,
+        "old_development_staged_sources_present": 0,
+        "archive_sources_present": 100,
+        "any_recorded_location_sources_present": 100,
+        "sources_unambiguous_in_at_least_one_location": 100,
+        "unresolved_or_missing_sources": 0,
+        "coverage_of_resolved_sources": 1.0,
+        "coverage_scope": "metadata source-key presence only; ZIP payload/CRC/media hashes, decode and audio not checked"
+      },
+      "sqa": {
+        "exists": true,
+        "bytes": 55547,
+        "mtime_ns": 1793948627303699756,
+        "sha256": "1966ccb2eb5143e3a621d9b49aa40749e67791b8d6d0432a9e9424cd1a839a72",
+        "rows": 250,
+        "duplicate_question_ids": 0,
+        "recognized_source_rows": 250,
+        "unresolved_source_rows": 0,
+        "source_keys": 50,
+        "normalized_identifier_collisions": 0,
+        "anonymous_identifier_shapes": {
+          "category_recognized": 250,
+          "outer_whitespace_present": 0,
+          "sample_tokens_one": 250,
+          "with_numeric_question_suffix": 250
+        },
+        "source_resolution_policy": "Whitespace-normalized source metadata only; original question IDs and labels are never rewritten",
+        "extracted_sources_present": 0,
+        "old_development_staged_sources_present": 0,
+        "archive_sources_present": 50,
+        "any_recorded_location_sources_present": 50,
+        "sources_unambiguous_in_at_least_one_location": 50,
+        "unresolved_or_missing_sources": 0,
+        "coverage_of_resolved_sources": 1.0,
+        "coverage_scope": "metadata source-key presence only; ZIP payload/CRC/media hashes, decode and audio not checked"
+      },
+      "proactive": {
+        "exists": true,
+        "bytes": 42071,
+        "mtime_ns": 1793946391324646614,
+        "sha256": "12c984e2ef693e08e5904cb21c956844c4dbf110dd02a810ab5386470db6adf0",
+        "rows": 250,
+        "duplicate_question_ids": 0,
+        "recognized_source_rows": 250,
+        "unresolved_source_rows": 0,
+        "source_keys": 50,
+        "normalized_identifier_collisions": 0,
+        "anonymous_identifier_shapes": {
+          "category_recognized": 248,
+          "outer_whitespace_present": 0,
+          "sample_tokens_one": 250,
+          "with_numeric_question_suffix": 250
+        },
+        "source_resolution_policy": "Whitespace-normalized source metadata only; original question IDs and labels are never rewritten",
+        "extracted_sources_present": 0,
+        "old_development_staged_sources_present": 0,
+        "archive_sources_present": 50,
+        "any_recorded_location_sources_present": 50,
+        "sources_unambiguous_in_at_least_one_location": 50,
+        "unresolved_or_missing_sources": 0,
+        "coverage_of_resolved_sources": 1.0,
+        "coverage_scope": "metadata source-key presence only; ZIP payload/CRC/media hashes, decode and audio not checked"
+      },
+      "proactive_50_alternative": {
+        "exists": true,
+        "bytes": 8160,
+        "mtime_ns": 1793946392986650408,
+        "sha256": "62f2b2662bd4222de6ed8f392d01fbe75dd9e632919c7f5b4c04d731424b258f",
+        "rows": 50,
+        "duplicate_question_ids": 0,
+        "recognized_source_rows": 0,
+        "unresolved_source_rows": 50,
+        "source_keys": 0,
+        "normalized_identifier_collisions": 0,
+        "anonymous_identifier_shapes": {
+          "category_recognized": 50,
+          "other": 50,
+          "outer_whitespace_present": 0,
+          "sample_tokens_zero": 50
+        },
+        "source_resolution_policy": "Whitespace-normalized source metadata only; original question IDs and labels are never rewritten",
+        "extracted_sources_present": 0,
+        "old_development_staged_sources_present": 0,
+        "archive_sources_present": 0,
+        "any_recorded_location_sources_present": 0,
+        "sources_unambiguous_in_at_least_one_location": 0,
+        "unresolved_or_missing_sources": 0,
+        "coverage_of_resolved_sources": null,
+        "coverage_scope": "metadata source-key presence only; ZIP payload/CRC/media hashes, decode and audio not checked"
+      }
+    },
+    "canonical_preprocessed_json": {
+      "questions_omni.json": {
+        "candidate_files": 0
+      },
+      "questions_proactive.json": {
+        "candidate_files": 0
+      },
+      "questions_proactive_50.json": {
+        "candidate_files": 0
+      },
+      "questions_real.json": {
+        "candidate_files": 0
+      },
+      "questions_sqa.json": {
+        "candidate_files": 0
+      }
+    },
+    "default_csv_rows_discovered": 4500,
+    "default_csv_resolved_source_keys": 900,
+    "matches_published_4500_default_rows": true,
+    "extracted_media": {
+      "unique_inode_files": 0,
+      "bytes": 0,
+      "separate_audio_files": 0,
+      "resolved_video_source_keys": 0,
+      "unresolved_video_files": 0,
+      "ambiguous_source_keys": 0,
+      "audio_in_container_unverified": true
+    },
+    "recorded_old_development_staged_media": {
+      "unique_inode_files": 250,
+      "bytes": 46258083176,
+      "separate_audio_files": 0,
+      "resolved_video_source_keys": 250,
+      "unresolved_video_files": 0,
+      "ambiguous_source_keys": 0,
+      "audio_in_container_unverified": true
+    },
+    "archives": {
+      "files": 21,
+      "bytes": 202547769721,
+      "failed_central_directories": 0,
+      "video_members": 900,
+      "uncompressed_video_bytes": 203068361258,
+      "resolved_source_keys": 900,
+      "unresolved_video_members": 0,
+      "ambiguous_source_keys": 0,
+      "payloads_read": false,
+      "payload_crc_checked": false,
+      "media_hashes_computed": false
+    },
+    "current_development": {
+      "exists": true,
+      "bytes": 151030,
+      "mtime_ns": 1795335960269513546,
+      "sha256": "33457ec0ea3319fa97d2a9b289b2feadde5c19ed0574afb5ce87dbd94497a757",
+      "questions": 250,
+      "distinct_question_ids": 250,
+      "distinct_media_paths": 250
+    },
+    "audio_stream_presence_and_sync": "unverified; separate audio file counts do not establish embedded audio support"
+  },
+  "elapsed_seconds": 2.7801196156069636,
+  "errors": [
+    {
+      "component": "proactive_50_alternative",
+      "code": "some_source_metadata_unresolved",
+      "exception_type": null
+    }
+  ],
+  "error_count": 1,
+  "inventory_execution_without_errors": false,
+  "full_official_readiness_certified": false,
+  "scope": "Anonymous counts/stat coverage and metadata hashes only. Missing/ambiguous metadata and unsupported schemas stay explicit. No official result, decode qualification, audio validation or full media integrity is certified."
+}

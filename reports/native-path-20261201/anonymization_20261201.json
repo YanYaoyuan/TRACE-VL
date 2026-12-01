@@ -1,0 +1,47 @@
+{
+  "complete": true,
+  "passed": true,
+  "ready_for_transfer": true,
+  "protocol": "native-complete-evidence-identifier-anonymization-v1",
+  "anonymizer_sha256": "55a684c5f3736146e82f799a2394eeb5a986595a4d270b7e7c27b2b3c51d1a05",
+  "identifier_map_exported": false,
+  "original_bundle_sha256": "a38a3b8752938cb6610801ba107e069bcf5dec565199f19e3d41c894999b21fc",
+  "anonymous_bundle_sha256": "1b6af4f1e94542cc6a51e50885a3eaa5e7d1fdb3eeb36ed99603660f4c2ad799",
+  "anonymous_bundle_bytes": 680427,
+  "anonymous_audit_sha256": "aed08694ec8ee7f56cdefa0aa60247ca32f30f93f3f39508d418de3987f9f8ad",
+  "unchanged_verifier_sha256": "c1f029b4a61670d5add8e0811dc53fef1ab6e53a85e3a8cfede9a87e566e348c",
+  "original_bundle_preserved": true,
+  "original_ordered_ids_sha256": {
+    "nextqa": "9f477681487efecf99664634729900258dbb1c2acb89a51b081e10984677c98d",
+    "ovo": "16587b6e5beb03dec78dbb80fe419ff96580daa02b70153d2023856e069732d7"
+  },
+  "anonymous_ordered_ids_sha256": {
+    "nextqa": "49b88d4de7eca55789e191741629bae9cf082a8570ffb6f33fdb0717d15c50c7",
+    "ovo": "eeb40301d385c02ff9f681ae459ba540c7f2611d6ae6b07aa57e628f22112588"
+  },
+  "cohort_order_proofs": {
+    "nextqa": {
+      "questions": 1744,
+      "source_clusters": 200,
+      "row_order_preserved": true,
+      "source_lexicographic_order_preserved": true,
+      "bootstrap_strata_checked": 9
+    },
+    "ovo": {
+      "questions": 674,
+      "source_clusters": 260,
+      "row_order_preserved": true,
+      "source_lexicographic_order_preserved": true,
+      "bootstrap_strata_checked": 12
+    }
+  },
+  "report_numeric_comparisons": 579,
+  "exact_count_comparisons": 10069,
+  "raw_fp32_nll_comparisons": 9672,
+  "maximum_report_numeric_error": {
+    "absolute_error": 2.498001805406602e-16,
+    "path": "results.nextqa.contrasts.training_recent_vs_initial.nll_gain_reference_minus_alternative.ci95[1]"
+  },
+  "scope": "Pseudonymous numeric-reproduction package, not a formal anonymity guarantee. Task labels, times, gold option indices, model predictions and media hashes are deliberately retained; external data could permit linkage. No question/option text, TRAIN rows or identifier lookup is exported.",
+  "elapsed_seconds": 6.87789633218199
+}

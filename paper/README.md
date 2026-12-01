@@ -1,5 +1,13 @@
 # TRACE-VL manuscript workspace
 
+## Latest evidence - 1 December 2026
+
+The [complete native comparison](../reports/native-path-20261201/COMPLETED_20261201.md) finds F82.053% versus R71.789% on NExT-QA, +10.264pp [8.129,12.633], with favorable NLL. Both original and anonymous independent audits pass. OVO transfer remains weaker than the common initializer. Native history has clear development headroom, but a new architecture is not yet validated.
+
+The next model experiment inherits F256 and compares continued F with ordinary and partition-preserving temporal bias under the same balanced4,096-QA continuation. Code/data/A100 admission are being prepared; no new architecture result is claimed. The implemented T2 method and its completed negative comparison remain archived. Read native_path_results.tex, claims.json and the completion record for current boundaries. Earlier records below are historical.
+
+## Historical workspace inventory
+
 This is an English working manuscript, not a submission-ready paper. The user has assigned the complete model, experiment and manuscript work to this agent; progress does not depend on another developer's reply.
 
 - `main.tex`: editable manuscript. Completed diagnostic observations are separated from the candidate method and pending experiments.

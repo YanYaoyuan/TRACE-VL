@@ -1,5 +1,7 @@
 # TRACE-VL mainline correction — 30 November 2026
 
+**Current status, 1 December:** both native R/F checkpoints and all six evaluations are complete. Native F reaches82.053% versus R71.789% on NExT-QA, +10.264pp [8.129,12.633], with favorable NLL; OVO generalization remains unresolved. See the [complete result and next model decision](../../reports/native-path-20261201/COMPLETED_20261201.md). T1/T2 did not establish their proposed architecture gains. The next source package compares continued F and two temporal-calibration variants with the same balanced QA continuation; A100 qualification/training is pending. Candidate selections and queue snapshots below are historical.
+
 The user identified a second drift from the agreed research goal. The authoritative goal remains [the core-model mainline](mainline.md): train the video-understanding VLM, test a core architectural improvement, and compare with Mage-VL/MOSS-VL under explicit public-benchmark protocols. Recent frozen-backbone routing diagnostics do not satisfy that goal.
 
 ## What counts as mainline work

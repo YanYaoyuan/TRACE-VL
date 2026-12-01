@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-01",
   "manuscript_status": "working_draft_not_submission_ready",
   "claims": [
     {
@@ -71,10 +71,28 @@
       "status": "upstream_backward_gain_observed_strict_scoring_uncertain_not_a_learned_method",
       "evidence": "docs/complementary_memory/ovo_protected_gate_results_20261130.md",
       "limit": "Upstreamback+5.1056pp95CI[+.8663,+9.5313],RT+.5851CIcross0. Strictback+3.9847CIcross0,RT−1.5261CIcross0; reusedMC-onlydev,27malformedresponsesvsrecent2, no officialoverall/current-perceptionnoninferiorityclaim."
+    },
+    {
+      "claim": "CCM T1 improves the matched Plain/T0 video-QA pilot",
+      "status": "not_established_in_completed_joint_QA_pilot",
+      "evidence": "reports/t1-mainline-20261130/final_results.md",
+      "limit": "Fixed 128 updates and 32 sampled frames. Both architecture-comparison intervals cross zero; no continuous-memory or official benchmark claim."
+    },
+    {
+      "claim": "The T2 joint pair reader improves beyond independent unary and marginal-product readers",
+      "status": "not_supported_in_completed_fixed_final_pilot",
+      "evidence": "reports/t2-quick-20261130/COMPLETED_20261201.md",
+      "limit": "All three final-256 checkpoints and six development evaluations are complete. P minus S NExT-QA accuracy is +0.401 pp with an interval crossing zero; predeclared option NLL favors S on both cohorts. P minus U does not establish the joint-value hypothesis. Do not scale P."
+    },
+    {
+      "claim": "The matched native historical prefix improves on the recent-only trained model",
+      "status": "supported_on_nextqa_development_with_ovo_generalization_tradeoff",
+      "evidence": "reports/native-path-20261201/COMPLETED_20261201.md",
+      "limit": "NExT-QA F82.0528% versus R71.7890%, +10.2638 pp [8.1286,12.6329], with favorable NLL. OVO F56.6766% remains below initial59.6439%; realtime NLL worsens. Evidence/tokens/compute differ; no new architecture, continuous-memory or official benchmark claim."
     }
   ],
   "execution_alignment": {
-    "as_of": "2026-11-30",
+    "as_of": "2026-12-01",
     "goal": "Train the video-understanding VLM and its core architecture, then matched public evaluation and paper",
     "QA_updates_LM_adapters": true,
     "architecture_QA_updates_added_module_required": true,
@@ -82,7 +100,13 @@
     "counterfactual_writer_selected_as_main_method": false,
     "frozen_router_mainline": false,
     "MC_router_calibration_scheduled": false,
-    "training_launched_by_correction": false,
-    "contract": "docs/core_vlm/mainline_reset_20261130.md"
+    "training_launched_by_correction": true,
+    "contract": "reports/native-path-20261201/COMPLETED_20261201.md",
+    "current_model_experiment": "Preparing common-F256 balanced three-arm native temporal-calibration pilot",
+    "validated_new_architecture": false,
+    "architecture_QA_requirement_scope": "Added-module architecture experiments must jointly train the module; native baseline controls intentionally allocate none.",
+    "current_control_added_module_parameters": 0,
+    "next_pilot_added_parameters": 65792,
+    "last_completed_control_added_parameters": 0
   }
 }

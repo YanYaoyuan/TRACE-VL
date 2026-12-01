@@ -1,3 +1,7 @@
+# Complete result - 1 December 2026
+
+The [completed comparison and decision](COMPLETED_20261201.md) finds NExT-QA F82.053% versus R71.789%, +10.264pp [8.129,12.633], with favorable NLL. OVO transfer remains weaker than the common initializer. Both original and anonymous independent audits pass. The frozen protocol below is retained as authored; status fields in it describe preparation, not the final runtime.
+
 # Native-path controls, 1 December 2026
 
 This package asks two baseline questions after the completed T2 comparison: does additional native recent-path QA training help, and does the original native history path help beyond that recent path? It adds no reader, memory writer, event gate, or architecture search.

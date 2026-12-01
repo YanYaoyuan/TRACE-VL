@@ -1,12 +1,18 @@
 # TRACE-VL model and paper execution
 
+## Latest execution - 1 December 2026
+
+The [complete native comparison](../reports/native-path-20261201/COMPLETED_20261201.md) finds F82.053% versus R71.789% on NExT-QA, +10.264pp [8.129,12.633], with favorable NLL. Both original and anonymous independent audits pass. OVO transfer remains weaker than the common initializer. Native history has clear development headroom, but a new architecture is not yet validated.
+
+The next model experiment inherits F256 and compares continued F with ordinary and partition-preserving temporal bias under the same balanced4,096-QA continuation. Code/data/A100 admission are being prepared; no new architecture result is claimed. The implemented T2 method and its completed negative comparison remain archived. Read native_path_results.tex, claims.json and the completion record for current boundaries. Earlier records below are historical.
+
 ## User correction — 30 November 2026
 
 The user identified drift from the agreed mainline. The objective is a trained video-understanding VLM and a validated core architecture, with public comparisons to Mage-VL/MOSS-VL. Read `docs/core_vlm/mainline.md` and `docs/core_vlm/mainline_reset_20261130.md` as the controlling scope.
 
 QA loss must update the language-model adapters. In an architecture comparison it must also train the added visual/temporal/memory module. A frozen vision encoder is allowed; a frozen VLM plus a separately fitted router is not the main model deliverable.
 
-## Current work queue
+## Historical T1 queue - 30 November 2026
 
 1. **The matched pilot is complete:** Plain, ordinary temporal T0 and CCM T1 each reached the fixed four-GPU checkpoint 128, with 2,048 QA presentations per arm. All three training/checkpoint audits passed. The implemented baseline is commit `4c7d331`; the [frozen training contract](../docs/core_vlm/t1_causal_memory_20261130.md) remains unchanged.
 2. **All five NExT-QA development arms are complete:** T1, Plain, T0, Original-mixed and extra-budget Original-full32 each cover all 1,744 questions. Independent final evaluation verification passed. Read the [completed results](../reports/t1-mainline-20261130/final_results.md) and [independent audit](../reports/t1-mainline-20261130/final_evaluation_audit.json). T1's architecture gain remains unvalidated; the frozen exploratory progression criterion failed.
@@ -39,7 +45,7 @@ The large strict-output differences from Original must be interpreted alongside 
 
 Independent saved-artifact verification reproduces raw-token decodes, exact coverage and primary paired statistics, alongside audited training checkpoints. Choice accuracy is recomputed from saved option indices, without an independent option-logit model forward. These are one-seed, reused development results under bounded sampled observations—not full official OVO/StreamingBench scores, continuous LM memory evidence or a validated paper contribution.
 
-## Selected T1 and frozen pilot
+## Implemented T1 and its historical frozen pilot
 
 The frozen Qwen vision tower produces dense features for **32 actual sampled frames**, or 16 two-frame blocks (`--steps 16`). Historical blocks 1–14 each contribute 16 tokens in a 4×4 grid. The final two retain their original dense features and native M-RoPE coordinates. All blocks enter one native LM prefix; native text, timestamps and answer continuation keep their coordinates.
 

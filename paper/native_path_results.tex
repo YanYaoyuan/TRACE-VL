@@ -1,0 +1,19 @@
+\section{Completed Native-Path Model Controls}
+The subsequent model-path control uses the same qualified 2,418 long-source TRAIN QAs on 833 videos, common authenticated LoRA initializer and 256-update schedule in both arms. Each sees 4,096 presentations, including 1,678 repeats. Both optimize 6,193,152 LM-LoRA parameters with no added visual reader. R retains two dense recent blocks from the common 128-sampled observation. F adds up to 62 historical 4$\times$4 blocks through the original native prefix. Each QA starts fresh LM state.
+\begin{table}[ht]
+\centering
+\caption{Complete native-path development comparison. Strict greedy and option scores agree; all outputs have valid MC format. These are not full official benchmark scores.}
+\begin{tabular}{lrrrr}
+\toprule
+Subject & NExT (\%) & OVO (\%) & NExT NLL & OVO NLL \\
+\midrule
+Initial recent &68.3486&59.6439&0.907096&1.006564\\
+Trained R &71.7890&55.6380&0.761972&1.067307\\
+Trained F &82.0528&56.6766&0.487956&1.117195\\
+\bottomrule
+\end{tabular}
+\end{table}
+F minus R on 1,744 NExT-QA questions is$+10.2638$pp, source-cluster 95\% CI$[8.1286,12.6329]$. Gold NLL(R)-NLL(F) is$+0.274016$ $[0.224541,0.324082]$. R minus the exact-input initializer is$+3.4404$pp$[1.5481,5.2574]$. Native historical inputs have clear value in this cohort, while the change in evidence, token budget and computation prevents isolated architectural or temporal-causality attribution.
+On 674 OVO questions, both trained models remain below the initializer. F minus R is$+1.0386$pp$[-2.2525,4.6027]$. Backward-task macro accuracy recovers$+8.3816$pp$[2.2676,14.8686]$ against the degraded R, but is still below the initializer in point estimate. Realtime F-R NLL gain is$-0.147012$ $[-0.237961,-0.061697]$. Broader generalization remains unresolved.
+Both original and identifier-only derivative evidence pass the unchanged independent verifier:579 report numbers,10,069 counts,17 booleans and 9,672 raw FP32 NLL values, including imported unary outputs. Maximum report discrepancy is$2.498\times 10^{-16}$. An evaluation-only GPU-resource pause and incidental completed-arm diagnostic output are documented in the completion record; no checkpoint, training schedule, frozen source or evaluation configuration changed. This one-seed reused-development control does not establish a new architecture or continuous-stream memory.
+The next planned comparison gives continued F and two matched temporal-calibration variants the same balanced general/temporal QA continuation. Its added-module benefit and novelty remain pending A100 admission and complete matched evaluation.
