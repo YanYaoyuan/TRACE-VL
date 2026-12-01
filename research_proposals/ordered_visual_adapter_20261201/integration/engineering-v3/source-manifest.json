@@ -1,0 +1,21 @@
+{
+  "schema": "ordered-actual-TRAIN-engineering-source-v3",
+  "status": "static source only; no local project imports/tests/model/media/remote execution",
+  "supersedes_without_overwriting": "engineering-v2/source-manifest.json",
+  "frozen_core_release_unchanged": "c2559e24575e1d622b9927a4e026388da72442e9be4d45c1575ac5b747ca1669",
+  "files": {
+    "README.md": "ea0f2f84dbd0b845dc01fb284647eba43a7fc627bea666c554ab548a688cad75",
+    "probe.py": "a4debc976f0ba0a25eb82581eabf2e3d3c45c5c204400b1f760163ed38941af9",
+    "test_probe.py": "d721f818138fceff81dad5548baad41dfb49dfa28c2d2cd6bd1d03d0fd006f9c"
+  },
+  "CPU_contracts_authored": 9,
+  "actual_updates_per_arm": 2,
+  "actual_world_size": 1,
+  "full_pilot_eligible": false,
+  "changes": [
+    "flatten optimizer tensors only at existing byte digester boundary",
+    "separately bind original dtype and shape",
+    "real Torch CPU scalar AdamW/vector-state regression with core tensor_digest"
+  ],
+  "root_review_and_A100_CPU_tests_required": true
+}
