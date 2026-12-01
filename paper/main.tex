@@ -6,20 +6,20 @@
 \setlength{\belowcaptionskip}{6pt}
 \newcommand{\pending}{\textit{Pending}}
 \newcommand{\method}{TRACE-VL}
-\title{TRACE-VL: Trainable Streaming Video Understanding\\Working Research Draft}
+\title{TRACE-VL: Native Historical Context for Video Understanding\\Working Research Draft}
 \author{Anonymous working draft}
 \date{1 December 2026}
 \begin{document}
 \maketitle
 
-\noindent\textbf{Draft status.} The completed native-history control establishes a strong NExT-QA development gain and an OVO generalization trade-off. The current candidate is conditional historical calibration, jointly trained with LM LoRA against continued native F and an equal-parameter ordinary temporal-bias control. All A100 engineering admissions and four-rank short flows passed; the fixed three-arm, 256-update comparison is running. Its model quality and novelty remain unvalidated. Earlier CCM, pair-reader and frozen-router studies are archived evidence below.
+\noindent\textbf{Draft status.} The matched native-history baseline is complete, followed by the fixed three-arm balanced-continuation experiment. Continued F reaches 82.7408\% on NExT-QA and 57.4184\% on OVO development, with favorable NLL changes versus common F256 initialization. Conserved calibration reaches 82.7982/57.8635\%, but neither predeclared module NLL contrast excludes zero. The calibration progression criterion is not passed. No useful new architectural contribution or official overall benchmark result has been established. Earlier CCM, pair-reader and router studies remain archived evidence.
 
 \medskip
 \noindent\textbf{1 December update.} The matched native recent/history control completed both final-256 checkpoints and all six evaluations. F reaches 82.0528\% on NExT-QA versus R71.7890\%, a difference of$+10.2638$pp$[8.1286,12.6329]$ with favorable gold-option NLL. OVO transfer remains worse than the common initializer. These are baseline model-path results, not a validated new architecture. Complete results, independent audits and the next controlled model decision are recorded in the native-path results insert.
 \medskip
 
 \begin{abstract}
-We investigate trainable video understanding with native historical context and protected recent detail. A matched model-path control jointly trains LM LoRA for 256 updates from identical initialization and QA order, using 128 distinct sampled frames from each declared causal prefix. On 1,744 reused NExT-QA development questions, a native pooled-history model reaches 82.0528\% strict accuracy versus 71.7890\% for the recent-only control: $+10.2638$ percentage points, source-cluster 95\% CI$[8.1286,12.6329]$. Gold-option NLL also favors history. The models differ in historical evidence, tokens and computation, so this does not isolate architectural capacity or temporal causality. On 674 OVO development questions, both trained models remain below their common initializer, exposing a generalization limitation. Earlier correspondence-pooling and joint-pair-reader pilots did not establish their proposed benefits. All reported comparisons use fixed checkpoints and independently reconstructed results. A balanced-curriculum native temporal-calibration comparison has passed A100 engineering admission and is running; its architecture gain and novelty remain unvalidated. These bounded-prefix, fresh-state experiments establish neither continuous-stream memory nor complete official benchmark performance.
+We investigate trainable video understanding with native historical context and protected recent detail. A matched model-path control jointly trains LM LoRA for 256 updates from identical initialization and QA order, using 128 distinct sampled frames from each declared causal prefix. On 1,744 reused NExT-QA development questions, a native pooled-history model reaches 82.0528\% strict accuracy versus 71.7890\% for the recent-only control: $+10.2638$ percentage points, source-cluster 95\% CI$[8.1286,12.6329]$. Gold-option NLL also favors history. The models differ in historical evidence, tokens and computation, so this does not isolate architectural capacity or temporal causality. On 674 OVO development questions, both trained models remain below their common initializer, exposing a generalization limitation. Earlier correspondence-pooling and joint-pair-reader pilots did not establish their proposed benefits. All reported comparisons use fixed checkpoints and independently reconstructed results. A completed balanced-curriculum continuation improves baseline NLL on both cohorts, while ordinary and conserved temporal calibration do not establish additional benefits in the two predeclared paired contrasts. A validated architectural contribution remains outstanding. These bounded-prefix, fresh-state experiments establish neither continuous-stream memory nor complete official benchmark performance.
 \end{abstract}
 
 \section{Introduction}
@@ -27,7 +27,7 @@ An online video model observes a stream incrementally and answers questions usin
 
 Hybrid backbones add a second source of history: recurrent linear-attention states coexist with growing full-attention key--value caches. The existence of both memories does not establish that an explicit cache adds information beyond the recurrent state, nor that a novelty score selects the most useful entries. We therefore separate three questions: whether history is useful, whether a retention signal predicts its answer value, and whether training the resulting model improves video understanding under a matched budget.
 
-The current candidate learns a temporal bias inside native full attention while normalizing within the historical visual partition. The matched ordinary-bias control has identical added parameters; continued native F controls for the balanced QA curriculum. QA loss updates both LM LoRA and each added module. This candidate is implemented and training, with its proposed quality benefit still pending. Earlier correspondence pooling, pair readers, query-time routers and the counterfactual writer are retained as historical evidence rather than a validated main method.
+The current candidate learns a temporal bias inside native full attention while normalizing within the historical visual partition. The matched ordinary-bias control has identical added parameters; continued native F controls for the balanced QA curriculum. QA loss updates both LM LoRA and each added module. This candidate has completed matched training and evaluation without establishing its proposed extra benefit. Earlier correspondence pooling, pair readers, query-time routers and the counterfactual writer are retained as historical evidence rather than a validated main method.
 
 \section{Related Work}
 WAT separates query-independent visual memory construction from query-triggered retrieval and trains retrieval alignment~\cite{wat}. SelectStream coordinates writing, consolidation and query-conditioned latent evidence allocation~\cite{selectstream}. These methods make retrieval alone an insufficient contribution for this work.
@@ -40,11 +40,12 @@ EditText already preserves a partition's attention mass while redistributing
 its internal weights, including the native-output residual pattern used
 here~\cite{chu2026edittext}. RAVE learns native visual-logit corrections from
 pre-RoPE features~\cite{leng2026rave}. CAPD calibrates temporal-group teacher
-attention through counterfactual distillation~\cite{ju2026capd}. Our running
+attention through counterfactual distillation~\cite{ju2026capd}. Our completed
 experiment tests a physical-age-conditioned video adaptation of existing
 attention operations, rather than a new normalization operator.
 
 \input{native_calibration_method}
+\input{native_calibration_results}
 
 \section{Archived CCM Candidate and Observation Contract}
 \subsection{Bounded causal prefixes}

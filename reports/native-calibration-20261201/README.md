@@ -1,3 +1,5 @@
+**Completed 1 December 2026.** All three final checkpoints and eight cohorts are complete; independent audits pass. The added-calibration primary criterion was not passed. Read [the completed result](COMPLETED_20261201.md).
+
 The new pilot starts three matched models from the same authenticated native
 F256 LoRA: continued F (`none`), unnormalized temporal bias, and conserved
 historical calibration. Both added modules contain exactly 65,792 initially

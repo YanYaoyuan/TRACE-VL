@@ -92,15 +92,21 @@
     },
     {
       "claim": "Conserved historical calibration improves on continued native F and ordinary temporal bias",
-      "status": "implemented_A100_admitted_fixed_final_comparison_running_quality_pending",
-      "evidence": "reports/native-calibration-20261201/STARTED_20261201.md",
-      "limit": "Both modules have 65792 parameters and jointly train with LM LoRA from common F256 on balanced4096. Engineering passes are not quality results. No aggregate quality before all three update256 checkpoints and eight complete cohorts; reused development, no official or continuous-memory claim."
+      "status": "not_established_in_completed_fixed_final_comparison",
+      "evidence": "reports/native-calibration-20261201/COMPLETED_20261201.md",
+      "limit": "All3checkpoints/all8cohorts complete and independent audits pass. Conserved-minus-none NExT NLL+0.000213 CI[-0.001465,0.001817]; conserved-minus-bias-0.000253 CI[-0.001681,0.001149]. Net accuracy gain vsnone1/1744 and3/674; both intervals cross0. No scale-up; no equivalence claim."
     },
     {
       "claim": "Historical-partition conservation and native-output residual are new attention operators",
       "status": "not_new_operator_prior_art_identified",
       "evidence": "reports/native-calibration-20261201/prior-art/README.md",
       "limit": "EditText Eq14 and AppendixB.4 already implement partition-mass-preserving redistribution and native-output residuals. Current pilot tests a joint-QA-trained physical-age video adaptation; no first-operator claim and no running protocol change."
+    },
+    {
+      "claim": "Balanced continuation improves the native F option NLL",
+      "status": "supported_on_both_reused_development_cohorts_continuation_and_curriculum_jointly",
+      "evidence": "reports/native-calibration-20261201/COMPLETED_20261201.md",
+      "limit": "NExT NLL-0.016593 CI[-0.025423,-0.007683], OVO-0.029340 CI[-0.045170,-0.014337]. Accuracy points82.7408/57.4184 with intervals vsinitialcross0; no isolated balancing or new-module attribution."
     }
   ],
   "execution_alignment": {
@@ -113,8 +119,8 @@
     "frozen_router_mainline": false,
     "MC_router_calibration_scheduled": false,
     "training_launched_by_correction": true,
-    "contract": "reports/native-calibration-20261201/STARTED_20261201.md",
-    "current_model_experiment": "Common-F256 balanced three-arm native temporal-calibration joint-QA pilot running on four A100s",
+    "contract": "reports/native-calibration-20261201/COMPLETED_20261201.md",
+    "current_model_experiment": "Completed three-arm calibration comparison; no expansion of this module recipe; advance existing native model public-protocol integration",
     "validated_new_architecture": false,
     "architecture_QA_requirement_scope": "Added-module architecture experiments must jointly train the module; native baseline controls intentionally allocate none.",
     "current_control_added_module_parameters": 0,
@@ -123,6 +129,12 @@
     "current_pilot_added_parameters": 65792,
     "release_id": "9413fbae7eb67a9a76ba33e20e33fa84f5b4d1323c20db6a490f28d854e84d28",
     "A100_engineering_admission_passed": true,
-    "quality_comparison_complete": false
+    "quality_comparison_complete": true,
+    "all_final_checkpoints": 256,
+    "complete_evaluation_populations": 8,
+    "independent_numeric_audit_passed": true,
+    "public_cluster_replay_passed": true,
+    "primary_module_progression_passed": false,
+    "public_protocol_model_reference": "continued native F; conserved retained as optional matched comparator"
   }
 }

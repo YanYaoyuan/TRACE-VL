@@ -1,0 +1,133 @@
+{
+  "protocol": "native-history-calibration-balanced-pilot-v1",
+  "model_backend": "torch",
+  "common_F256": {
+    "run": "6e8e3dc0c567365a7d73a9ee89339cb6ff620c7a8473ba6dd6aa6720d07a8d0d",
+    "update": 256,
+    "adapter_sha256": "38a48bf1dfad0f40db0340708f7698fb1aa896aa39f22b43fecfdb55178de19d",
+    "files": {
+      "training.pt": "b5942702e8bfcf6ee52a79cc9c101d75827341ed87f75423613161729459f5b7",
+      "adapter/adapter_config.json": "da662b4e70865dec4af717796ba896f0e8726858b255aebda6cbfe0573f124bf",
+      "adapter/adapter_model.safetensors": "1684f05fb359f729183b2d80340057912787917a59783054590bbb5ea1709a45",
+      "adapter/README.md": "8602c3e9443ede4dafba595e0b9c7bbd6bcf97fba87d9489bca799d3b68d5b91"
+    }
+  },
+  "training": {
+    "arms": [
+      "none",
+      "unnormalized",
+      "conserved"
+    ],
+    "world_size": 4,
+    "microbatch": 1,
+    "accumulation": 4,
+    "updates": 256,
+    "save_every": 32,
+    "rank": 8,
+    "dropout": 0,
+    "lr": 2e-05,
+    "calibration_lr_factor": 50.0,
+    "calibration_initial_lr": 0.001,
+    "seed": 17,
+    "steps": 64,
+    "pixels": 65536,
+    "pool_grid": [
+      4,
+      4
+    ],
+    "recent_dense_steps": 2,
+    "timestamp_policy": "native-index-fps",
+    "objective": "Mean per-question answer CE including EOS only",
+    "new_parameters": {
+      "none": 0,
+      "unnormalized": 65792,
+      "conserved": 65792
+    },
+    "fixed_final_checkpoint": 256,
+    "common_curriculum": true,
+    "architecture_comparators": "conserved vs continuedF(none) AND same-parameter unnormalized bias; continuation/curriculum gains vs initial_full are not architecture gains"
+  },
+  "data": {
+    "questions": 4096,
+    "families": {
+      "general": 2048,
+      "temporal": 2048
+    },
+    "presentations": 4096,
+    "unique_presentations": 4096,
+    "repeats": 0,
+    "manifest_sha256": "242ac96bf380d9bbae31ce450691c3226012fc97da07be0ea27f687a84922fa4",
+    "media_index_sha256": "82ca359beadc901f6fa9510a9ec03a9e3bb98e78bb8841ccb64b6f05aa9c1eef",
+    "schedule_sha256": "daff446b9379aa212553e87d08a3e9524b27f27168a69c2c658e65c6f7e5c308",
+    "qualification_sha256": "30997f7211e6aca3649da42f9fc91b3da8c52a64d98854c52027242f0b3d1853",
+    "private_complete_sha256": "5d369bc22d890154ddcf2394d8ce929d249aabbecd93845ab76e98bfbe14f197",
+    "observation_policy": "native-uniform-causal-cap128-min4-v1",
+    "maximum_actual_frames": 128,
+    "minimum_actual_frames": 4,
+    "selection": "existing source-round-robin balanced_selection; no duration>=64 filter, labels/bounds/query/splits unchanged",
+    "no_drop_or_replacement": true,
+    "external_overlap_gate": "known alias and exact-byte overlaps must be zero",
+    "qualified_aggregate": {
+      "questions": 4096,
+      "sources": 4096,
+      "families": {
+        "general": 2048,
+        "temporal": 2048
+      },
+      "general_option_counts": {
+        "4": 2042,
+        "3": 6
+      },
+      "temporal_option_counts": {
+        "5": 2048
+      },
+      "errors": 0,
+      "known_overlaps": 0,
+      "actual_frame_counts": {
+        "128": 4092,
+        "40": 1,
+        "84": 1,
+        "86": 1,
+        "112": 1
+      }
+    }
+  },
+  "evaluation": {
+    "subjects": [
+      "initial_full",
+      "none",
+      "unnormalized",
+      "conserved"
+    ],
+    "datasets": {
+      "nextqa": {
+        "sha256": "6acb39f456bec3513b4b61d6d073f2f0f12de8056b86cf6b6b400a16a55f17ac",
+        "questions": 1744
+      },
+      "ovo": {
+        "sha256": "5f196abfa6f1515f16924f96ce63434fca98009886bce63e25b60099a5ac6c54",
+        "questions": 674
+      }
+    },
+    "scope": "Reused1744NExT-QA/674OVO development; capped uniform native observations; not official benchmark scores",
+    "max_new_tokens": 8
+  },
+  "analysis": {
+    "primary": "NExT option-normalized gold NLL: conserved-minus-none AND conserved-minus-unnormalized",
+    "direction": "negative NLL delta is better",
+    "bootstrap_samples": 4000,
+    "bootstrap_seed": 23,
+    "cluster": "source_group, else video",
+    "question_weighted": true,
+    "primary_gate": "both paired95%CI upper bounds below0; exploratory reused-development progression only",
+    "secondary": [
+      "strictgreedy accuracy",
+      "option accuracy",
+      "format validity",
+      "OVO available BT/RT task macros",
+      "retention vs initial_full"
+    ],
+    "retention_margin": "not set; co-report, do not invent a noninferiority claim"
+  },
+  "source_release_id": "9413fbae7eb67a9a76ba33e20e33fa84f5b4d1323c20db6a490f28d854e84d28"
+}

@@ -1,0 +1,53 @@
+{
+  "observed_unix": 1796122049.2021205,
+  "status": {
+    "stage": "completed",
+    "observed_unix": 1796120060.1704888,
+    "all_three_checkpoints": 256,
+    "complete_evaluation_populations": 8,
+    "final_report_sha256": "12eded817fe788f0ece75adb136ddb9a8e9a5ba45f01d499cd28eaebd7e40621"
+  },
+  "checkpoints": {
+    "none": true,
+    "unnormalized": true,
+    "conserved": true
+  },
+  "counts": {
+    "nextqa": {
+      "initial_full": 1744,
+      "none": 1744,
+      "unnormalized": 1744,
+      "conserved": 1744
+    },
+    "ovo": {
+      "initial_full": 674,
+      "none": 674,
+      "unnormalized": 674,
+      "conserved": 674
+    }
+  },
+  "all_required_artifacts_complete": true,
+  "sidecar_status": {
+    "stage": "complete",
+    "controller_report_sha256": "12eded817fe788f0ece75adb136ddb9a8e9a5ba45f01d499cd28eaebd7e40621",
+    "independent_audit_sha256": "9c6c890ae046fde795da3d89bf09c1a2c094ad058906035a15a34d89f1eaf148",
+    "anonymous_bundle_sha256": "a17c2d60e39071588731ba38c1dffe3e1de6e73e25e370ce753e7ba693a34479",
+    "GPU_used": false,
+    "partial_quality_inspected": false,
+    "raw_ids_logits_or_source_labels_exported": false,
+    "observed_unix": 1796120115.9404838
+  },
+  "quality_read": false,
+  "audit_metadata": {
+    "complete": true,
+    "passed": true,
+    "error_type": null,
+    "error_code": null,
+    "elapsed_seconds": 26.14801152702421
+  },
+  "bundle": {
+    "remote": "/data/yyy/tracevl-runs/native-calibration-20261201-001/delivery/independent-final-audit-001/anonymous-final-review.tar.gz",
+    "bytes": 57437,
+    "sha256": "a17c2d60e39071588731ba38c1dffe3e1de6e73e25e370ce753e7ba693a34479"
+  }
+}

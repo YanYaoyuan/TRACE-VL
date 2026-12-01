@@ -1,0 +1,70 @@
+\section{Completed Native Calibration Comparison}
+\label{sec:calibration-results}
+All three fixed update-256 checkpoints and all eight complete development
+populations are available. The independent raw-unit audit passed, followed by
+an independent anonymous source-cluster replay. Every model starts from the
+same completed native F256 LoRA; all continued arms share the balanced
+4,096-question curriculum, observations, order and optimization schedule.
+
+\begin{table}[ht]
+\centering
+\caption{Complete reused-development results. Strict and auxiliary choice
+accuracy agree; all outputs have valid MC format. Initial F256 is the common
+initializer. Lower option NLL is better.}
+\begin{tabular}{lrrrr}
+\toprule
+Model & NExT strict (\%) & NExT NLL & OVO strict (\%) & OVO NLL \\
+\midrule
+Initial F256 & 82.0528 & 0.487956 & 56.6766 & 1.117195 \\
+Continued F & 82.7408 & 0.471363 & 57.4184 & 1.087855 \\
+Ordinary bias & 82.7982 & 0.471829 & 57.5668 & 1.088289 \\
+Conserved bias & 82.7982 & 0.471576 & 57.8635 & 1.086804 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The exact NExT-QA counts are 1,431, 1,443, 1,444 and 1,444 out of 1,744;
+OVO counts are 382, 387, 388 and 390 out of 674, in table order. Continued
+F versus initial F256 improves NLL by $-0.016593$ on NExT-QA,
+95\% CI $[-0.025423,-0.007683]$, and $-0.029340$ on OVO,
+$[-0.045170,-0.014337]$. These comparisons combine further training with the
+balanced curriculum; balancing alone is not isolated. The accuracy gains
+are $+0.6881$ pp $[-0.0582,1.4881]$ and $+0.7418$ pp
+$[-0.5293,2.1399]$, respectively, so both accuracy intervals include zero.
+
+The two predeclared NExT NLL contrasts do not pass the joint progression
+criterion. Conserved minus continued F is $+0.000213$,
+CI $[-0.001465,+0.001817]$; conserved minus ordinary bias is
+$-0.000253$, CI $[-0.001681,+0.001149]$. Both include zero. There was no
+additional $+2$ pp accuracy requirement in this experiment. The added module's
+benefit remains unestablished despite successful gradients, optimizer updates
+and exact checkpoint loading.
+
+Conserved calibration gives a net one additional correct NExT answer over
+continued F: $+0.0573$ pp, CI $[-0.1746,+0.3375]$. OVO gives a net three:
+$+0.4451$ pp, CI $[-0.3091,+1.2233]$. Net changes are not the total numbers
+of changed responses. These results establish neither equivalence nor the
+universal ineffectiveness of attention adaptation; they do not justify
+expanding this recipe on the expectation of a concealed large effect.
+
+OVO backward/realtime task-macro accuracies are 49.87098/64.00363\% for
+continued F and 50.65524/64.15719\% for conserved calibration. Category
+paired intervals and a perception noninferiority margin were not specified.
+Realtime NLL is 0.997240 and 0.995932, respectively, versus 0.993719 at
+initialization. Local attention conservation therefore does not supply a
+validated perception-preservation result.
+
+The source-cluster analysis uses 4,000 draws with seed 23 over 200 NExT and
+260 OVO source groups. The private A100 audit reconstructed NLL from raw saved
+FP32 option logits, checked raw-token/context provenance and authenticated
+checkpoint files/live load receipts; it did not rerun model inference or
+independently deserialize tensors. The anonymous replay matched all 122
+numeric comparisons and 167 exact checks, with maximum error
+$2.22\times10^{-16}$.
+
+We retain continued F as the simplest trained reference for complete public
+protocol integration. The calibration recipe is not expanded from these
+results. Full official evaluation, a validated architectural improvement and
+publication-level contribution remain outstanding. These bounded-prefix,
+fresh-state, one-seed development comparisons do not establish continuous
+stream memory.

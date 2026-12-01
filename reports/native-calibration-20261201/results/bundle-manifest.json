@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "release_id": "9413fbae7eb67a9a76ba33e20e33fa84f5b4d1323c20db6a490f28d854e84d28",
+  "files": {
+    "independent-audit.json": "9c6c890ae046fde795da3d89bf09c1a2c094ad058906035a15a34d89f1eaf148",
+    "anonymous-cluster-sufficient-statistics.json": "c1975436832255c2c59579e3c391bcc3a8b29a687c2b3df4a6d5c98d15ac0c1f",
+    "controller-final-report.json": "12eded817fe788f0ece75adb136ddb9a8e9a5ba45f01d499cd28eaebd7e40621",
+    "final-results.md": "a983b33cec5f8c24f008cb9cf2ada13ece412cf4f8c28a6b565b5931704fb9b6",
+    "protocol-public.json": "c0e0cd07c1f7536d19f806bbcc57224efb58e6d6112165121e8c5867183c32ab",
+    "audit-contract.json": "55466652f9287641aed88a9331f440e97df251dc336a0d1436a79cb7087e6469",
+    "independent_final_audit.py": "e17dc26b4e405eca34f7ddc53c60395a0f6680162eeac39c8f0da56819951b56"
+  },
+  "controller_report_sha256": "12eded817fe788f0ece75adb136ddb9a8e9a5ba45f01d499cd28eaebd7e40621",
+  "raw_QIDs_or_logits": false,
+  "source_labels_or_private_rank_map": false,
+  "replay_scope": "Public ordinal cluster sufficient statistics reproduce the same source-ranked bootstrap. The independent raw-unit NLL/token/context/checkpoint audit ran privately on A100; this public replay is not a raw-logit re-audit."
+}
