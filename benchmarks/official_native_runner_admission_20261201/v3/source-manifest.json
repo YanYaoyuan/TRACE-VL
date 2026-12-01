@@ -1,0 +1,22 @@
+{
+  "schema": "authored-v3-source-v1",
+  "files": {
+    "README.md": "6d0c1cd2808c415d62d00adacc226865c30039f7e2efd5344ce0a2fcb5811073",
+    "admit.py": "fcc59de121262030545d30834a95811d1a18b793491219007daca7913771de43",
+    "producer.py": "8b0757c44c166f6577f435a8467b9033a4dba649a826ff9f329718af872d7f7e",
+    "protocol.json": "ab384f598b47fd13966e90e7023ea3087f3f1c12e3a66a2634ff4652a5f30f23",
+    "runner-source-pins.json": "aed1872c296ce25eaa0c640f01fe58b89025ce55a4bed4b66a0923360f810768",
+    "test_admit.py": "adf7e3a4e1182ab1337e187f560694af51282293f106f8bb414266fbb3cbd1d6",
+    "test_producer.py": "6cb207f2328eb45e00aaaf3ba37ae583135380b06baea082d6e2c8a1bceb9d1a"
+  },
+  "prior_versions_preserved": true,
+  "authoring_validation": {
+    "AST_parse": true,
+    "JSON_parse": true,
+    "project_tests_executed": false,
+    "lint_executed": false,
+    "media_or_models_executed": false,
+    "remote_actions": false
+  },
+  "actual_GPU_admitted": false
+}

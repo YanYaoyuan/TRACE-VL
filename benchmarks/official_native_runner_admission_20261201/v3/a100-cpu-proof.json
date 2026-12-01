@@ -1,0 +1,26 @@
+{
+  "complete": true,
+  "passed": true,
+  "source_manifest_sha256": {
+    "v3": "f6df9ae6b1bddbe9b0d729552c0ad7dd0bfb32a373aa310ee5b42bbc827c9bbd",
+    "thinrunner-v2": "133bf8797e31c4fe482b59701890b71c97a17751da68e71d7aa366aa541277f1"
+  },
+  "suites": [
+    {
+      "suite": "v3",
+      "exit_code": 0,
+      "seconds": 0.09320838283747435,
+      "output": "----------------------------------------------------------------------\nRan 13 tests in 0.009s\n\nOK\n"
+    },
+    {
+      "suite": "thinrunner-v2",
+      "exit_code": 0,
+      "seconds": 0.10070899873971939,
+      "output": "----------------------------------------------------------------------\nRan 13 tests in 0.015s\n\nOK\n"
+    }
+  ],
+  "GPU_used": false,
+  "model_loaded": false,
+  "quality_scored": false,
+  "official_ready": false
+}

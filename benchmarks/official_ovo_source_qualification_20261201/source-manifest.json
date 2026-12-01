@@ -1,0 +1,15 @@
+{
+  "schema": "ovo-source-qualification-source-manifest-v1",
+  "status": "source authored; no tests or media operations executed locally",
+  "files": {
+    "README.md": "acadea9c284c73377be4cf843412cb2c1114ad1604e9c3be732b140a938017d5",
+    "qualify_sources.py": "bd28911a46eb43b9c17de1dcb53c8c115a908c3f94c4b9422d644c46fab3abd5",
+    "test_qualify_sources.py": "e52f80bb5dcd93aa992fad54346696c8d14d1a81ac3bb5cb09a96098377a6168"
+  },
+  "frozen_dependencies": {
+    "../official-evaluation-preparation-20261201/ovo/protocol.py": "3a5d0d6a3ec3a74a054873a3983bb94531fe2bc726e7ea27735cc43d1bae266f",
+    "../native-path-20261201/official-asset-inventory-v2.json": "bf4ab6374fae4a74fbd12db712020381e56a262beca038fa173c674fa2d94b64"
+  },
+  "no_models_or_gpu_or_quality": true,
+  "all_private_media_evidence_stays_on_A100": true
+}

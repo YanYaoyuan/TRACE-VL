@@ -1,0 +1,22 @@
+{
+  "schema": "authored-thinrunner-v2-source-v1",
+  "files": {
+    "README.md": "b7741cabd489c03d6c86a47abc20380a76e2c9c03f3b983d6732553a17258dbb",
+    "executed_runtime.py": "752f4e15e012bd1b0fc7962c03f9516d2c2b53bafc88cbf9ad69ba7aea74610a",
+    "native_runner.py": "001865e639ae3416b64784465ac0765462906f8c28c2981f25b0f107b41acc81",
+    "run_one.py": "579eee3f1edf63e34b536192877ea1568ac0e5b9e14747265d3bc73a20f476c7",
+    "source-pins.json": "e15107e221a724c79d71fef47549e3c65b684fdacd86b8847d26386c9f917262",
+    "test_native_runner.py": "ec5a3736567359afc3e956ac28a8eb0135825b2fdd10a4df8a473b2bde969dd8",
+    "test_runtime_context.py": "bde9400a4d4d4ada8361fc4cd50ee7f75a2a7bf9de4dcdc26ef8fca5d1432504"
+  },
+  "prior_versions_preserved": true,
+  "authoring_validation": {
+    "AST_parse": true,
+    "JSON_parse": true,
+    "project_tests_executed": false,
+    "lint_executed": false,
+    "media_or_models_executed": false,
+    "remote_actions": false
+  },
+  "actual_GPU_admitted": false
+}

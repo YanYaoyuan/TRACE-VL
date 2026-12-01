@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "passed": true,
+  "exit_code": 0,
+  "seconds": 0.4422944923862815,
+  "source_manifest_sha256": "e6501ecec7bdfd83895898cac6ec1684ab65a00e35627b7c0d299e2546d851f9",
+  "CPU_output": "----------------------------------------------------------------------\nRan 17 tests in 0.355s\n\nOK\n",
+  "GPU_used": false,
+  "model_loaded": false,
+  "benchmark_media_touched": false,
+  "synthetic_media_contract_included": true,
+  "official_runner_admitted": false
+}

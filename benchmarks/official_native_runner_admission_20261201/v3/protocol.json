@@ -1,0 +1,111 @@
+{
+  "schema": "official-thin-runner-real-GPU-baseline-admission-v3",
+  "engineering_only": true,
+  "benchmark_quality_scored": false,
+  "official_ready": false,
+  "model_training_performed": false,
+  "wall_budget_seconds": 1800,
+  "producer_wall_budget_seconds": 480,
+  "GPU_policy": {
+    "all_four_physical_A100_devices_free_before_CPU_fixture_and_before_GPU_import": true,
+    "minimum_free_memory_MiB_each": 30720,
+    "no_compute_apps_on_any_GPU": true,
+    "visible_physical_GPU": 0,
+    "models_loaded_sequentially": true,
+    "kill_unrelated_processes": false
+  },
+  "fixture": {
+    "manifest": "Pinned completed calibration TRAIN manifest only; labels never consulted",
+    "manifest_sha256": "242ac96bf380d9bbae31ce450691c3226012fc97da07be0ea27f687a84922fa4",
+    "selection": "First technically qualifying video among the first eight unique videos in sorted TRAIN-id order",
+    "selection_depends_on_model_output": false,
+    "clip_prefix_max_seconds": 8,
+    "minimum_measured_clip_frames": 8,
+    "strictly_increasing_actual_PTS": true,
+    "source_normalized_prefix_PTS_equal_clip_normalized_PTS_exactly": true,
+    "whole_clip_ffprobe_and_ffmpeg_decode_required": true,
+    "measured_video_duration_bounds_query": true,
+    "receipt_producer_SHA_bound_by_adapter": true,
+    "qualifying_receipt_does_not_admit_official_benchmark_media": true
+  },
+  "subjects": [
+    "none"
+  ],
+  "checkpoint_update": 256,
+  "runtime_release_id": "9413fbae7eb67a9a76ba33e20e33fa84f5b4d1323c20db6a490f28d854e84d28",
+  "runtime_source_pins": 175,
+  "official_prompt_constant_git_blob": "b9a03ca03b7e94a93b6fc8173e5b20a9638dbfc1",
+  "cases": [
+    {
+      "name": "mc",
+      "official_template": "BR_PROMPT_TEMPLATE",
+      "max_new_tokens": 8
+    },
+    {
+      "name": "number",
+      "official_template": "REC_PROMPT_TEMPLATE",
+      "max_new_tokens": 8
+    },
+    {
+      "name": "yesno",
+      "official_template": "CRR_PROMPT_TEMPLATE",
+      "max_new_tokens": 8
+    },
+    {
+      "name": "free64",
+      "official_template": null,
+      "max_new_tokens": 64
+    }
+  ],
+  "generations_per_subject": 15,
+  "checks": [
+    "Executed factory authenticates all frozen source pins and exact loaded baseline LoRA tensors",
+    "Direct decoder/processor/encoder/native factory is called independently of wrapper runtime entry points",
+    "Direct/cold/warm raw prompt, input tensors, actual sampled PTS/indices, visual features, prefix embeddings and M-RoPE are exact",
+    "Direct/cold/warm full-vocabulary first-token FP32 logit vectors are exactly equal",
+    "Raw token IDs, uncleaned response, EOS, truncation and stop metadata are exactly equal",
+    "Cold cache writes once and warm cache hits once for each of four fixed prompts",
+    "A separate neutral feature-cache namespace is cold then physically warm for the same baseline request; cross-subject reuse is not admitted",
+    "Fresh empty disposable native LM cache created per generation and fixed A/B/A output is exact"
+  ],
+  "holds": [
+    "Prior complete study or independent audit no longer matches",
+    "Any GPU occupied or any device is not A100",
+    "No fixed TRAIN candidate passes measured clip qualification",
+    "Any media, source, checkpoint, prompt, prefix, cache or generation parity failure",
+    "Short prefix below existing four-frame minimum; no new warmup interface",
+    "Thirty-minute wall budget exceeded"
+  ],
+  "privacy": {
+    "public_export_allowlist": [
+      "receipt.json",
+      "execution-stage-public.json",
+      "failure-public.json"
+    ],
+    "TRAIN_ids_media_paths_raw_generation_full_logits_stay_on_A100": true,
+    "receipt_contains_only_synthetic_case_names_counts_hashes_and_engineering_proofs": true
+  },
+  "limits": [
+    "One TRAIN clip and synthetic prompts establish adapter engineering parity only",
+    "No official benchmark score, quality selection, comparison or complete official-protocol claim",
+    "Frozen cache verification recomputes visual encoding; these timings are not production throughput",
+    "No new architecture, training, short-prefix path, benchmark media extraction or audio admission",
+    "Final none checkpoint only; calibration efficacy retired from this admission and no conserved checkpoint claim"
+  ],
+  "observability": {
+    "version": 3,
+    "diagnostic_only_change": true,
+    "bounded_public_stage_enums": true,
+    "public_failure_fields": "Exception type, last fixed stage and at most 24 stack frames containing source basename/function/line only",
+    "private_full_traceback_and_exception_message": "PRIVATE-failure.json; A100 only",
+    "public_export_allowlist": [
+      "receipt.json",
+      "execution-stage-public.json",
+      "failure-public.json"
+    ],
+    "gates_thresholds_prompts_subjects_unchanged_from_v1": false,
+    "gates_thresholds_prompts_unchanged_from_v2_except_subject_scope": true
+  },
+  "thinrunner_version": "thinrunner-v2; source pins authenticated by runner-source-pins.json",
+  "calibration_context_policy": "Not applicable for none; calibrated branches unchanged and fail closed; no calibrated subject admitted"
+}

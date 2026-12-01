@@ -7,6 +7,14 @@
 > See the [complete result and next model integration step](reports/native-calibration-20261201/COMPLETED_20261201.md).
 > Official overall benchmarks and a validated architectural contribution remain outstanding.
 
+> **Integration update (2026-12-01):** the continued native-F checkpoint passed
+> a 93.7-second, fifteen-generation A100 engineering admission after 26 CPU
+> contracts. The versioned wrapper preserves native prompts, actual frames,
+> embeddings, positions, raw generation and cache isolation. See the
+> [receipt and exact scope](benchmarks/official_native_runner_admission_20261201/README.md).
+> The full OVO source census is running separately on CPUs; official clips and
+> quality scores remain outstanding. Additional calibration training is stopped.
+
 > **当前主线（2026-11-30）**：训练视频理解 VLM 与其核心视觉/时序/记忆模块，完成匹配训练和公开评测。
 > 冻结模型路由诊断不作为主方法；新增路由校准已撤下。已有模型资产与下一交付见
 > [主线纠偏](docs/core_vlm/mainline_reset_20261130.md)。

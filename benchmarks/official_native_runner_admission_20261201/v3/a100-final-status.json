@@ -1,0 +1,172 @@
+{
+  "receipt": {
+    "complete": true,
+    "passed": true,
+    "engineering_only": true,
+    "scope": "Baseline none-only TRAIN-clip adapter/native-factory parity, not benchmark quality or complete official protocol admission",
+    "gate": {
+      "completed_training": 3,
+      "completed_inference_populations": 8,
+      "independent_audit_passed": true,
+      "all_four_GPUs_free_before_launch": true,
+      "owned_visible_GPU": 0,
+      "prior_final_report_sha256": "12eded817fe788f0ece75adb136ddb9a8e9a5ba45f01d499cd28eaebd7e40621"
+    },
+    "fixture": {
+      "complete": true,
+      "passed": true,
+      "producer_sha256": "8b0757c44c166f6577f435a8467b9033a4dba649a826ff9f329718af872d7f7e",
+      "engineering_only": true,
+      "official_media_qualified": false,
+      "source_prefix_pts_exact": true,
+      "clip_pts_strict": true,
+      "full_decode_verified": true,
+      "clip_frame_count": 480,
+      "cutoff_seconds": 8.0,
+      "clip_duration_seconds": 8.008,
+      "private_identifiers_exported": false,
+      "candidate_attempts": 1
+    },
+    "subjects": [
+      {
+        "subject": "none",
+        "passed": true,
+        "cases": [
+          {
+            "case": "mc",
+            "role": "short",
+            "max_new_tokens": 8,
+            "generated_tokens": 1,
+            "raw_tokens_text_EOS_exact": true,
+            "first_full_vocab_logits_exact": true,
+            "first_logits_max_abs_gap": 0.0,
+            "first_logits_sha256": "93ef42ea9b56e90e31d683a9af3b0a7dacee33dfaebbf60dff9de3e398ed9829",
+            "cold_write_then_warm_hit": true,
+            "prefix_and_observation": {
+              "native_inputs_exact": true,
+              "actual_PTS_and_indices_exact": true,
+              "frozen_visual_features_exact": true,
+              "prefix_embeddings_exact": true,
+              "MRoPE_exact": true,
+              "prefix_tokens": 1718,
+              "prefix_sha256": "b290a79c5291e313bc5ce1348cbb054faeff8e3aa34cf0b65aa613efec20d1fe",
+              "MRoPE_sha256": "8cbcc9e245233838af12067375766e331e9575bf2561b1c9120e7662931bacbb"
+            },
+            "quality_scored": false
+          },
+          {
+            "case": "number",
+            "role": "short",
+            "max_new_tokens": 8,
+            "generated_tokens": 1,
+            "raw_tokens_text_EOS_exact": true,
+            "first_full_vocab_logits_exact": true,
+            "first_logits_max_abs_gap": 0.0,
+            "first_logits_sha256": "479a65b37879a728d9c1aaf77ef575dd2214b945847c4cf5b81a9fd328d95737",
+            "cold_write_then_warm_hit": true,
+            "prefix_and_observation": {
+              "native_inputs_exact": true,
+              "actual_PTS_and_indices_exact": true,
+              "frozen_visual_features_exact": true,
+              "prefix_embeddings_exact": true,
+              "MRoPE_exact": true,
+              "prefix_tokens": 1781,
+              "prefix_sha256": "e66f3f68c6652933ae4ec2f1413c68723d9c5a477cf8a2b3afd8eed5019f25ab",
+              "MRoPE_sha256": "9680abc9be18e0860f5f3275af8547712a51c86755af988be56384ff56927302"
+            },
+            "quality_scored": false
+          },
+          {
+            "case": "yesno",
+            "role": "short",
+            "max_new_tokens": 8,
+            "generated_tokens": 1,
+            "raw_tokens_text_EOS_exact": true,
+            "first_full_vocab_logits_exact": true,
+            "first_logits_max_abs_gap": 0.0,
+            "first_logits_sha256": "73230f9bdeb6a70c0a8b9f0985d07e4a6442b1a3c9706ff4311cf7ecbf38840d",
+            "cold_write_then_warm_hit": true,
+            "prefix_and_observation": {
+              "native_inputs_exact": true,
+              "actual_PTS_and_indices_exact": true,
+              "frozen_visual_features_exact": true,
+              "prefix_embeddings_exact": true,
+              "MRoPE_exact": true,
+              "prefix_tokens": 1749,
+              "prefix_sha256": "e0bd384a70d3893031f100ac8adde09d6df9b8d6786706c013f1f20926ab5339",
+              "MRoPE_sha256": "4a256d2d61bc729a7cc3262798aa0727ec0d4c5de96ca2542de6c6a56be09fd2"
+            },
+            "quality_scored": false
+          },
+          {
+            "case": "free64",
+            "role": "free",
+            "max_new_tokens": 64,
+            "generated_tokens": 64,
+            "raw_tokens_text_EOS_exact": true,
+            "first_full_vocab_logits_exact": true,
+            "first_logits_max_abs_gap": 0.0,
+            "first_logits_sha256": "06d04e236f7ce3714ecd30f92b220ddf043bd8dd6ba5fbacfff9b62e9121d1f9",
+            "cold_write_then_warm_hit": true,
+            "prefix_and_observation": {
+              "native_inputs_exact": true,
+              "actual_PTS_and_indices_exact": true,
+              "frozen_visual_features_exact": true,
+              "prefix_embeddings_exact": true,
+              "MRoPE_exact": true,
+              "prefix_tokens": 1662,
+              "prefix_sha256": "ef60a62361cc5fb5d9d0267c7ab483620d420d03965396f2c721433c554727e5",
+              "MRoPE_sha256": "7557d1310c5872578d7387579ca8e3c163f9f7895527481a84be1aaa05f37d78"
+            },
+            "quality_scored": false
+          }
+        ],
+        "fresh_cache_constructor_events": 15,
+        "A_B_A_isolation_exact": true,
+        "separate_namespace_cold_then_warm_vision_cache": true,
+        "cross_subject_cache_reuse_admitted": false,
+        "actual_checkpoint_copy_exact": {
+          "exact_checkpoint_copy": true,
+          "parameter_sha256": "0472d53a3e710e5c8e50f4d8ed64f730d33b28e2e8f6a52316006b9df14e9b95",
+          "lora_sha256": "0472d53a3e710e5c8e50f4d8ed64f730d33b28e2e8f6a52316006b9df14e9b95",
+          "calibration_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "lora_parameters": 6193152,
+          "added_parameters": 0,
+          "parameter_tensors": 208
+        },
+        "GPU_used": 0,
+        "quality_scored": false
+      }
+    ],
+    "source_sha256": {
+      "admit.py": "fcc59de121262030545d30834a95811d1a18b793491219007daca7913771de43",
+      "producer.py": "8b0757c44c166f6577f435a8467b9033a4dba649a826ff9f329718af872d7f7e"
+    },
+    "thinrunner_v2_source_sha256": {
+      "native_runner.py": "001865e639ae3416b64784465ac0765462906f8c28c2981f25b0f107b41acc81",
+      "executed_runtime.py": "752f4e15e012bd1b0fc7962c03f9516d2c2b53bafc88cbf9ad69ba7aea74610a",
+      "source-pins.json": "e15107e221a724c79d71fef47549e3c65b684fdacd86b8847d26386c9f917262",
+      "run_one.py": "579eee3f1edf63e34b536192877ea1568ac0e5b9e14747265d3bc73a20f476c7"
+    },
+    "wall_seconds": 93.66519933287054,
+    "raw_training_paths_or_ids_exported": false,
+    "model_training_performed": false,
+    "benchmark_quality_scored": false,
+    "official_ready": false,
+    "short_prefix_under4_interface_added": false,
+    "limits": [
+      "One qualified TRAIN clip; synthetic prompts; no benchmark labels or quality read.",
+      "Cache verification recomputes vision; timings are not production throughput.",
+      "No full benchmark clips, frame-budget comparison, short-prefix model path or audio admission."
+    ]
+  },
+  "failure-public": null,
+  "execution-stage-public": {
+    "event": "engineering_stage",
+    "stage": "complete",
+    "subject": null,
+    "case": null,
+    "elapsed_seconds": 93.669
+  },
+  "receipt_sha256": "3a12d99f2ba9e44139a3679944b954ce795964fd3fd814dff89c1ead93391fb5"
+}
