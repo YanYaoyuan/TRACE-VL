@@ -1,0 +1,9 @@
+{
+  "archive_sha256": "f171fa0a819694f2cfa9b0ced01bfc0d4dd367fc6eb0537a7859cddeb91ee580",
+  "archive_bytes": 610316,
+  "source_release_id": "c2559e24575e1d622b9927a4e026388da72442e9be4d45c1575ac5b747ca1669",
+  "outer_manifest_sha256": "47a06807b39c9d0e872668ace1f7aa27d54c6482f9e08fa9cd54c4f5be0c6e1d",
+  "engineering_manifest_sha256": "43ad8df4e35e597459d2df84eadf3b4a63c4eb5602b06bc7fe58361fc414bb91",
+  "source_files": 179,
+  "A100_integration_contracts_executed": false
+}

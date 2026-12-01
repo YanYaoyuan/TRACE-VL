@@ -1,0 +1,1173 @@
+--- a/src/trace_vl/core_vlm/native.py
++++ b/src/trace_vl/core_vlm/native.py
+@@ -132,7 +132,8 @@
+         if self.recent_dense_steps > len(steps):
+             raise ValueError("dense recent block count exceeds observed blocks")
+         history_steps = len(steps) - self.recent_dense_steps
+-        if hasattr(self, "temporal") and history_steps < 1:
++        allow_empty = bool(getattr(getattr(self, "temporal", None), "allow_empty_history", False))
++        if hasattr(self, "temporal") and history_steps < 1 and not allow_empty:
+             raise ValueError("a trainable temporal module requires pooled historical blocks")
+         if (getattr(getattr(self, "temporal", None), "requires_times", False)
+                 and history_steps < 3):
+@@ -210,4 +211,13 @@
+                 "frame_times": [t for s in steps for t in s.frame_times], "step_ends": [s.end for s in steps],
+                 "native_input_ids_sha256": layout.audit.get("input_ids_sha256"),
+                 "timestamp_text_seconds": layout.audit.get("timestamp_text_seconds")}
+-        return torch.cat(parts, 1), torch.cat(pos, 1), counter, answer, info
++        embeds = torch.cat(parts, 1)
++        if allow_empty:
++            info["ordered_active_pairs"] = max(len(steps) - 3, 0)
++            if history_steps == 0:
++                # No temporal output is emitted for K2. Keep every ordered
++                # Parameter connected to real QA autograd with an exact zero.
++                if not callable(getattr(self.temporal, "zero_link", None)):
++                    raise ValueError("empty-history adapter must declare a connected zero")
++                embeds = embeds + self.temporal.zero_link().to(embeds.dtype)
++        return embeds, torch.cat(pos, 1), counter, answer, info
+--- /dev/null
++++ b/src/trace_vl/core_vlm/ordered_evaluate.py
+@@ -0,0 +1,397 @@
++"""Ordered F/T/S evaluation on complete, reused development cohorts only.
++
++New authenticated model and visual-cache producer; no calibration context,
++official-protocol claim, borrowed cache writes, or candidate-selected rows.
++Generation sees label-free records. MC scores are calculated afterwards.
++"""
++from __future__ import annotations
++
++import argparse
++import fcntl
++import hashlib
++import json
++import time
++from pathlib import Path
++
++import torch
++
++from trace_vl.v3.backbone import Backbone
++from trace_vl.v3.config import BackboneConfig, StreamConfig
++from trace_vl.v3.run_io import atomic_text, ensure_run_manifest
++
++from .control import checkpoint_identity, score_answer, select_records
++from .data import read_split, sha256
++from .native_calibration_evaluate import load_training, runtime_backend_proof
++from .native_path_evaluate import validate_native_prefix, validate_observation
++from .ordered_native import make_ordered_qa
++from .ordered_training import authenticate_release, load_ordered_parameters, validate_subject
++from .prepare import digest
++from .t2_evaluate import CappedEvaluationSamples, EvaluationMedia, _validated_prediction, option_scores, summarize
++
++PROTOCOL = "ordered-visual-capped-development-eval-v1"
++VISUAL_POLICY = "ordered-release-frozen-native-cap128-development-v1"
++COHORTS = {"nextqa": 1744, "ovo": 674}
++COMMON_CHECKPOINT = "/data/yyy/tracevl-runs/native-calibration-20261201-001/train/none/checkpoint-000256"
++CACHE_CODE = ("native.py", "data.py", "feature_cache.py", "../v3/backbone.py")
++REFERENCE_PROTOCOL = "t2-capped-uniform-prefix-eval-v1"
++GENERATION_FIELDS = {"token_ids", "response", "eos", "truncated", "stop_reason", "stop_token_id",
++                     "predicted_tokens", "max_new_tokens"}
++
++
++def model_record(row):
++    """Whitelist observation/prompt fields; dummy zero is never a gold label."""
++    keys = ("id", "video", "protocol", "question", "options", "query_time", "observation", "media_sha256")
++    return {**{key: row[key] for key in keys if key in row}, "answer": 0}
++
++
++def validate_architecture(descriptor, arm, release):
++    kind = {"F": "none", "T": "ordered", "S": "symmetric"}.get(arm)
++    pins = release["source_files"]
++    expected = {"architecture": "native-ordered-visual-continuation-v1", "ordered_arm": arm,
++        "native_prefix": "all", "temporal_kind": kind, "pool_grid": [4, 4], "recent_dense_steps": 2,
++        "side_readers": False, "carried_lm_state": False, "calibration_context": None,
++        "native_source_sha256": pins["src/trace_vl/core_vlm/native.py"],
++        "adapter_source_sha256": pins["src/trace_vl/core_vlm/ordered_visual_adapter.py"],
++        "factory_source_sha256": pins["src/trace_vl/core_vlm/ordered_native.py"]}
++    if kind is None or not isinstance(descriptor, dict) or any(descriptor.get(key) != value for key, value in expected.items()):
++        raise ValueError("actual ordered factory descriptor differs from release/arm")
++    module = descriptor.get("ordered_module")
++    if arm == "F":
++        if module is not None or descriptor.get("added_parameters") != 0:
++            raise ValueError("F architecture must allocate no ordered adapter")
++    elif (not isinstance(module, dict) or module.get("kind") != kind or module.get("rank") != 32
++          or module.get("parameter_dtype") != "float32" or module.get("allow_empty_history") is not True
++          or type(module.get("hidden")) is not int or module["hidden"] < 1
++          or module.get("added_parameters") != 64 * module["hidden"]
++          or descriptor.get("added_parameters") != module["added_parameters"]):
++        raise ValueError("ordered module kind/rank/capacity/FP32 descriptor differs")
++
++
++def load_architecture(checkpoint, training, arm, release):
++    path = Path(checkpoint).parent / "initialization.json"
++    initial = json.loads(path.read_text())
++    if initial.get("id") != training["id"] or initial.get("run") != training["id"]:
++        raise ValueError("child initialization identity differs")
++    descriptor = initial.get("native_path")
++    validate_architecture(descriptor, arm, release)
++    return descriptor, sha256(path)
++
++
++def validate_arguments(args):
++    if (args.ordered_arm not in ("F", "T", "S") or args.split != "val"
++            or args.steps != 64 or args.pixels != 65536 or args.timestamp_policy != "native-index-fps"
++            or args.shards != 4 or not 0 <= args.shard < 4 or args.max_new_tokens != 8
++            or args.decode_workers < 1 or args.limit or args.expected_count not in COHORTS.values()
++            or args.question_limit_per_shard < 0 or not args.media_index or args.backend != "torch"
++            or args.backend_installation or args.backend_admission):
++        raise ValueError("ordered evaluation requires final F/T/S, complete reused1744/674 development, cap128, four shards and Torch rawgreedy8")
++    if Path(args.feature_cache).resolve().is_relative_to(Path(args.shared_eval_root).resolve()):
++        raise ValueError("new ordered cache must be outside the frozen reference study")
++
++
++def feature_binding(args, rows, model, release, versions, videos):
++    """Authenticate original observations, create a distinct arm-free producer.
++
++    The old reference supplies population and measured observations only. No old
++    feature entry is read or relabeled. Changed native.py is authenticated by
++    the new release; unchanged capping/decoder/cache/backbone must match source.
++    """
++    root = Path(args.shared_eval_root).resolve()
++    protocol = json.loads((root / "protocol.json").read_text())
++    manifest_hash, ids = sha256(args.manifest), [row["id"] for row in rows]
++    if len(ids) != len(set(ids)):
++        raise ValueError("duplicate development IDs")
++    datasets = [name for name, value in protocol["evaluation"].items()
++                if name in COHORTS and isinstance(value, dict) and value.get("sha256") == manifest_hash]
++    if len(datasets) != 1 or len(rows) != COHORTS[datasets[0]]:
++        raise ValueError("one complete frozen development cohort is required")
++    dataset = datasets[0]
++    reference_path = root / "eval" / dataset / "pair" / "run.json"
++    reference = json.loads(reference_path.read_text())
++    if (reference.get("id") != digest({key: value for key, value in reference.items() if key != "id"})
++            or reference.get("protocol") != REFERENCE_PROTOCOL
++            or reference.get("manifest_sha256") != manifest_hash or reference.get("ids") != ids
++            or reference.get("model") != model or reference.get("videos") != videos
++            or any(reference.get(key) != value for key, value in versions.items())):
++        raise ValueError("frozen development reference identity/media/runtime differs")
++    index_hash = sha256(args.media_index)
++    if index_hash != reference.get("media_index_sha256") or index_hash != sha256(root / "eval-media-index.json"):
++        raise ValueError("development media index differs from reference")
++    package = Path(__file__).parent
++    old_source = root / "source" / "src" / "trace_vl" / "core_vlm"
++    code = {name: sha256(package / name) for name in (*CACHE_CODE, "t2_evaluate.py")}
++    for name in (*CACHE_CODE, "t2_evaluate.py"):
++        if sha256(old_source / name) != reference["code"].get(name):
++            raise ValueError("original development reference producer differs")
++        if name != "native.py" and code[name] != reference["code"].get(name):
++            raise ValueError("capping/decoder/cache/backbone changed outside ordered native hook")
++    native_pin = release["source_files"]["src/trace_vl/core_vlm/native.py"]
++    if code["native.py"] != native_pin:
++        raise ValueError("new native producer is not release-authenticated")
++    for key in ("steps", "pixels", "timestamp_policy", "split"):
++        if reference["config"][key] != getattr(args, key):
++            raise ValueError("development observation configuration differs")
++    observations = {}
++    with (reference_path.parent / "predictions.jsonl").open() as handle:
++        for line in handle:
++            item = json.loads(line)
++            key = item["id"]
++            if (key in observations or item.get("run") != reference["id"]
++                    or item["observation"].get("video_sha256") != videos.get(item["video"])):
++                raise ValueError("reference observation identity differs")
++            observations[key] = {"video": item["video"], "observation": item["observation"]}
++    if set(observations) != set(ids) or any(observations[row["id"]]["video"] != row["video"] for row in rows):
++        raise ValueError("complete development observation coverage is required")
++    binding = {"policy": VISUAL_POLICY, "release_id": release["id"], "code": code,
++               "model": model, **versions, "manifest_sha256": manifest_hash, "ids": ids,
++               "videos": videos, "media_index_sha256": index_hash,
++               "config": {key: getattr(args, key) for key in ("steps", "pixels", "timestamp_policy", "split")}}
++    cache_root = str(Path(args.feature_cache) / VISUAL_POLICY / digest(binding))
++    # SharedVisionSamples consumes these legacy field names, but this is a NEW
++    # producer with an explicit new outer namespace and current source hashes.
++    cache_run = {**binding, "manifest_sha256": manifest_hash}
++    proof = {"policy": VISUAL_POLICY, "cache_root": cache_root, "binding_sha256": digest(binding),
++             "reference_run_sha256": sha256(reference_path),
++             "reference_predictions_sha256": sha256(reference_path.parent / "predictions.jsonl"),
++             "protocol_sha256": sha256(root / "protocol.json"), "dataset": dataset,
++             "media_index_sha256": index_hash, "old_cache_entries_imported": False,
++             "new_decodes_under_new_producer": True, "same_for_all_arms": True}
++    return cache_run, observations, proof
++
++
++def validate_generation(generated, budget):
++    if (not isinstance(generated, dict) or set(generated) != GENERATION_FIELDS
++            or not isinstance(generated["response"], str) or generated["max_new_tokens"] != budget
++            or not isinstance(generated["token_ids"], list)
++            or any(type(token) is not int or token < 0 for token in generated["token_ids"])
++            or type(generated["eos"]) is not bool or type(generated["truncated"]) is not bool
++            or generated["truncated"] == generated["eos"]
++            or type(generated["predicted_tokens"]) is not int
++            or generated["predicted_tokens"] != len(generated["token_ids"]) + int(generated["eos"])
++            or not 1 <= generated["predicted_tokens"] <= budget):
++        raise ValueError("raw native greedy generation contract differs")
++    if generated["eos"]:
++        if (generated["stop_reason"] != "eos" or type(generated["stop_token_id"]) is not int
++                or generated["stop_token_id"] < 0):
++            raise ValueError("EOS metadata differs")
++    elif (generated["stop_reason"] != "max_new_tokens" or generated["stop_token_id"] is not None
++          or len(generated["token_ids"]) != budget):
++        raise ValueError("truncation metadata differs")
++
++
++def validate_prediction(row, prediction, identity, observations):
++    metrics = _validated_prediction(row, prediction, identity["id"])
++    if prediction.get("ordered_arm") != identity["config"]["ordered_arm"]:
++        raise ValueError("saved ordered arm differs")
++    validate_observation(row, prediction["observation"], observations)
++    validate_native_prefix(prediction["architecture"], prediction["observation"], "full")
++    if prediction.get("ordered_architecture") != identity["ordered_architecture"]:
++        raise ValueError("saved actual ordered architecture differs")
++    loaded = prediction.get("loaded_parameters", {})
++    if (loaded.get("exact_checkpoint_copy") is not True
++            or loaded.get("parameter_sha256") != identity["checkpoint"]["adapter_sha256"]
++            or loaded.get("added_parameters") != identity["ordered_architecture"]["added_parameters"]):
++        raise ValueError("saved exact parameter proof differs")
++    validate_generation(prediction["generation"], identity["config"]["max_new_tokens"])
++    if (prediction["generation"]["response"] != prediction["answer"]
++            or prediction["generation"]["token_ids"] != prediction["token_ids"]
++            or prediction.get("scope") != "reused-development-only"):
++        raise ValueError("saved raw output/scope differs")
++    return metrics
++
++
++def require_complete_comparison(out, release):
++    """Check only completion/identity, before inspecting any sibling score."""
++    out = Path(out).resolve()
++    if out.name not in ("F", "T", "S") or out.parent.name not in COHORTS or out.parent.parent.name != "eval":
++        raise ValueError("complete comparison reporting requires root/eval/dataset/arm layout")
++    root = out.parent.parent.parent
++    common_training, common_receipt = load_training(COMMON_CHECKPOINT)
++    checkpoints, schedule = {}, None
++    for arm in ("F", "T", "S"):
++        training, receipt = load_training(root / "train" / arm / "checkpoint-000256")
++        validate_subject(argparse.Namespace(ordered_arm=arm), training, receipt, common_training, common_receipt)
++        current = training.get("ordered_schedule_sha256")
++        if not current or (schedule is not None and current != schedule):
++            raise ValueError("all three final models must share the frozen QA schedule")
++        schedule, checkpoints[arm] = current, receipt
++    for dataset, count in COHORTS.items():
++        expected = None
++        for arm in ("F", "T", "S"):
++            folder = root / "eval" / dataset / arm
++            run = json.loads((folder / "run.json").read_text())
++            ids = run.get("ids", [])
++            if (run.get("id") != digest({key: value for key, value in run.items() if key != "id"})
++                    or run.get("protocol") != PROTOCOL or run.get("release") != release
++                    or run.get("config", {}).get("ordered_arm") != arm
++                    or run.get("checkpoint") != checkpoints[arm] or len(ids) != len(set(ids))
++                    or len(ids) != count):
++                raise ValueError("one complete ordered development run identity differs")
++            names = {hashlib.sha256(qid.encode()).hexdigest() + ".json" for qid in ids}
++            if {path.name for path in (folder / "questions").glob("*.json")} != names:
++                raise ValueError("all six complete populations are required before quality reporting")
++            shared = (ids, run["manifest_sha256"], run["videos"], run["feature_cache_producer"],
++                      run["model"], run["backend"])
++            if expected is not None and shared != expected:
++                raise ValueError("ordered comparison observations/cache/backend differ")
++            expected = shared
++
++
++@torch.no_grad()
++def run(args):
++    import peft
++    import transformers
++
++    validate_arguments(args)
++    release = authenticate_release()
++    backend = runtime_backend_proof(args)
++    rows = select_records(read_split(Path(args.manifest), args.split), 0)
++    if len(rows) != args.expected_count or any("options" not in row for row in rows):
++        raise ValueError("complete MC development cohort required")
++    training, receipt = load_training(args.checkpoint)
++    common_training, common_receipt = load_training(args.common_parent)
++    original = checkpoint_identity(args.model)
++    if training["model"] != original or common_training["model"] != original:
++        raise ValueError("actual base weights differ from child/common parent")
++    subject = validate_subject(args, training, receipt, common_training, common_receipt)
++    architecture, initialization_sha = load_architecture(args.checkpoint, training, args.ordered_arm, release)
++    media = EvaluationMedia(args.media_index, args.feature_cache)
++    videos = {video: media.get(video)["sha256"] for video in sorted({row["video"] for row in rows})}
++    versions = {"torch": str(torch.__version__), "transformers": transformers.__version__}
++    cache_run, observations, producer = feature_binding(args, rows, original, release, versions, videos)
++    config = {key: value for key, value in vars(args).items()
++              if key not in ("out", "shard", "device", "report_only", "question_limit_per_shard")}
++    identity = {"protocol": PROTOCOL, "config": config, "subject": subject, **versions,
++                "peft": peft.__version__, "model": original, "checkpoint": receipt,
++                "training_run": training["id"], "release": release, "backend": backend,
++                "ordered_architecture": architecture, "initialization_sha256": initialization_sha,
++                "manifest_sha256": sha256(args.manifest), "ids": [row["id"] for row in rows],
++                "videos": videos, "feature_cache_producer": producer,
++                "scope": "reused-development-only", "official_ready": False,
++                "generation": "fresh native cache; gold-free raw full-vocabulary greedy8; NLL scored afterwards"}
++    identity["id"] = digest(identity)
++    out = Path(args.out)
++    out.mkdir(parents=True, exist_ok=True)
++    ensure_run_manifest(out / "run.json", identity)
++    units = out / "questions"
++    units.mkdir(exist_ok=True)
++
++    def path_for(row):
++        return units / (hashlib.sha256(row["id"].encode()).hexdigest() + ".json")
++
++    if args.report_only:
++        require_complete_comparison(out, release)
++        if any(not path_for(row).is_file() for row in rows):
++            raise ValueError("complete development coverage required before reporting")
++        predictions = [json.loads(path_for(row).read_text()) for row in rows]
++        for row, prediction in zip(rows, predictions, strict=True):
++            validate_prediction(row, prediction, identity, observations)
++        report = {**summarize(rows, predictions, identity["id"]), "ordered_arm": args.ordered_arm,
++                  "ordered_architecture": architecture, "feature_cache_producer": producer,
++                  "scope": "reused-development-only", "official_ready": False, "carried_lm_state": False}
++        atomic_text(out / "predictions.jsonl", "".join(json.dumps(item, allow_nan=False) + "\n" for item in predictions))
++        atomic_text(out / "report.json", json.dumps(report, indent=2, allow_nan=False) + "\n")
++        print(json.dumps(report, allow_nan=False), flush=True)
++        return report
++
++    with (out / f".shard-{args.shard}.lock").open("a") as guard:
++        fcntl.flock(guard, fcntl.LOCK_EX | fcntl.LOCK_NB)
++        pending = []
++        for row in rows[args.shard::args.shards]:
++            if path_for(row).is_file():
++                validate_prediction(row, json.loads(path_for(row).read_text()), identity, observations)
++            else:
++                pending.append(row)
++        if args.question_limit_per_shard:
++            pending = pending[:args.question_limit_per_shard]
++        if not pending:
++            return {"shard": args.shard, "pending": 0}
++        torch.manual_seed(7)
++        bb = Backbone(BackboneConfig(name=args.model, dtype="bfloat16", local_files_only=True),
++                      StreamConfig(pixels_per_frame=args.pixels), device=args.device)
++        bb.add_lora(8, 16, dropout=0., adapter=str(Path(args.checkpoint) / "adapter"))
++        if bb.tokenizer.eos_token_id is None:
++            raise ValueError("native tokenizer EOS is required")
++        net = make_ordered_qa(bb, args.ordered_arm, answer_end_token_id=bb.tokenizer.eos_token_id,
++            expected_native_sha256=release["source_files"]["src/trace_vl/core_vlm/native.py"])
++        try:
++            actual_architecture = net.architecture_config()
++            validate_architecture(actual_architecture, args.ordered_arm, release)
++            if actual_architecture != architecture:
++                raise ValueError("actual ordered factory differs from saved child architecture")
++            loaded = load_ordered_parameters(net, args.checkpoint, receipt, args.ordered_arm)
++            net.eval()
++            net.requires_grad_(False)
++            inputs = [model_record(row) for row in rows]
++            by_id = {row["id"]: row for row in inputs}
++            cache_args = argparse.Namespace(**vars(args))
++            cache_args.feature_cache = producer["cache_root"]
++            samples = CappedEvaluationSamples(bb, cache_args, inputs, cache_run, media)
++            for number, row in enumerate(pending):
++                began = time.monotonic()
++                hits, writes = samples.hits, samples.writes
++                steps, record = samples.batch([by_id[row["id"]]])[0]
++                observation = record["native_layout"].audit
++                validate_observation(row, observation, observations)
++                embeds, _, _, _, info = net.prefix(steps, record)
++                proof = {**info, "prefix_tokens": int(embeds.shape[1])}
++                del embeds
++                validate_native_prefix(proof, observation, "full")
++                prepared = time.monotonic()
++                generated, logits = net.generate_native(steps, record, max_new_tokens=args.max_new_tokens,
++                    eos_ids=bb.tokenizer.eos_token_id, return_first_logits=True)
++                validate_generation(generated, args.max_new_tokens)
++                if bb.device.type == "cuda":
++                    torch.cuda.synchronize(bb.device)
++                finished = time.monotonic()
++                letters = [bb.ids(chr(65 + index)) for index in range(len(row["options"]))]
++                if any(len(value) != 1 for value in letters):
++                    raise ValueError("option-normalized NLL requires single-token option letters")
++                scores = option_scores(logits, [value[0] for value in letters], row["answer"])
++                prediction = {"run": identity["id"], "ordered_arm": args.ordered_arm, "id": row["id"],
++                    "video": row["video"], "source_group": row.get("source_group", row["video"]),
++                    "task": row.get("task"), "answer": generated["response"], "token_ids": generated["token_ids"],
++                    "generation": generated, **scores, **score_answer(generated["response"], row),
++                    "observation": observation, "architecture": proof, "ordered_architecture": actual_architecture,
++                    "loaded_parameters": loaded, "scope": "reused-development-only",
++                    "timing": {"sample_preparation_seconds": prepared - began,
++                               "generation_seconds": finished - prepared, "total_seconds": finished - began,
++                               "vision_cache_hit": samples.hits - hits, "vision_cache_write": samples.writes - writes}}
++                validate_prediction(row, prediction, identity, observations)
++                atomic_text(path_for(row), json.dumps(prediction, allow_nan=False) + "\n")
++                print(json.dumps({"ordered_arm": args.ordered_arm, "shard": args.shard,
++                    "completed_this_invocation": number + 1, "id": row["id"],
++                    "actual_frames": 2 * len(steps), "seconds": finished - began}), flush=True)
++        finally:
++            net.close()
++    return {"shard": args.shard, "completed_this_invocation": len(pending)}
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--ordered-arm", choices=("F", "T", "S"), required=True)
++    for key in ("model", "checkpoint", "manifest", "out", "feature-cache", "media-index", "shared-eval-root"):
++        parser.add_argument("--" + key, required=True)
++    parser.add_argument("--common-parent", default=COMMON_CHECKPOINT)
++    parser.add_argument("--split", default="val")
++    parser.add_argument("--steps", type=int, default=64)
++    parser.add_argument("--pixels", type=int, default=65536)
++    parser.add_argument("--timestamp-policy", default="native-index-fps")
++    parser.add_argument("--max-new-tokens", type=int, default=8)
++    parser.add_argument("--decode-workers", type=int, default=2)
++    parser.add_argument("--shards", type=int, default=4)
++    parser.add_argument("--shard", type=int, default=0)
++    parser.add_argument("--device", default="cuda:0")
++    parser.add_argument("--limit", type=int, default=0)
++    parser.add_argument("--expected-count", type=int, required=True)
++    parser.add_argument("--question-limit-per-shard", type=int, default=0)
++    parser.add_argument("--native-check", action="store_true")
++    parser.add_argument("--report-only", action="store_true")
++    parser.add_argument("--backend", default="torch", choices=("torch",))
++    parser.add_argument("--backend-installation")
++    parser.add_argument("--backend-admission")
++    run(parser.parse_args())
++
++
++if __name__ == "__main__":
++    main()
+--- /dev/null
++++ b/src/trace_vl/core_vlm/ordered_native.py
+@@ -0,0 +1,48 @@
++"""Explicit ordered/symmetric native visual-value factories; no LM hooks or cache."""
++from __future__ import annotations
++
++import hashlib
++from pathlib import Path
++
++from . import native
++from .native_recent import NativePathVideoQALoss
++from .ordered_visual_adapter import build_adapter
++
++ARMS = ('F', 'T', 'S')
++KINDS = {'F': 'none', 'T': 'ordered', 'S': 'symmetric'}
++
++
++def sha(path):
++    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
++
++
++class OrderedNativeVideoQALoss(NativePathVideoQALoss):
++    def __init__(self, backbone, arm, *, answer_end_token_id=None, expected_native_sha256):
++        if arm not in ARMS or sha(native.__file__) != expected_native_sha256:
++            raise ValueError('ordered factory arm or authenticated native source differs')
++        super().__init__(backbone, mode='grid', pool_grid=(4, 4), recent_dense_steps=2,
++                         answer_end_token_id=answer_end_token_id)
++        self.ordered_arm = arm
++        self.native_source_sha256 = expected_native_sha256
++        if arm != 'F':
++            self.temporal = build_adapter(backbone.hidden, KINDS[arm], device=backbone.device)
++
++    def architecture_config(self):
++        base = super().architecture_config()
++        module = None if self.ordered_arm == 'F' else self.temporal.architecture_config()
++        return {**base, 'architecture': 'native-ordered-visual-continuation-v1',
++            'ordered_arm': self.ordered_arm, 'temporal_kind': KINDS[self.ordered_arm],
++            'added_parameters': 0 if module is None else module['added_parameters'],
++            'trainable_scope': 'LM LoRA only' if module is None else 'LM LoRA plus temporal.down/up FP32',
++            'native_source_sha256': self.native_source_sha256,
++            'ordered_module': module,
++            'adapter_source_sha256': sha(Path(__file__).with_name('ordered_visual_adapter.py')),
++            'factory_source_sha256': sha(__file__),
++            'active_emitted_pairs': 'max(observed_blocks-3,0)',
++            'calibration_context': None, 'new_tokens': 0, 'new_positions': 0,
++            'official_protocol_admitted': False, 'method_benefit_established': False}
++
++
++def make_ordered_qa(backbone, arm, *, answer_end_token_id=None, expected_native_sha256):
++    return OrderedNativeVideoQALoss(backbone, arm, answer_end_token_id=answer_end_token_id,
++                                   expected_native_sha256=expected_native_sha256)
+--- /dev/null
++++ b/src/trace_vl/core_vlm/ordered_training.py
+@@ -0,0 +1,349 @@
++"""Explicit common-parent F/T/S continuation helpers for the existing QA loop.
++
++No calibration flags, checkpoint identity aliases or optimizer migration. The
++new release authenticates its own sources and frozen-observation namespace.
++"""
++from __future__ import annotations
++
++import argparse
++from collections import Counter
++import hashlib
++import json
++from pathlib import Path
++import sys
++
++import torch
++
++from .ordered_native import KINDS, make_ordered_qa
++from .prepare import digest
++from .t2_evaluate import CappedEvaluationSamples, EvaluationMedia
++
++COMMON_PARENT = {
++    'run': '3477cca32c47e39843209ac793173044ce2a6f6788b7ee53e7a269e0fb62cde6',
++    'update': 256,
++    'adapter_sha256': '0472d53a3e710e5c8e50f4d8ed64f730d33b28e2e8f6a52316006b9df14e9b95',
++}
++PARENT_FILES = {
++    'training.pt': 'af61cb5c8b8ba915b59c48a0ee56da057a9314fec8022f2dc71a737e6c342fa1',
++    'adapter/adapter_config.json': 'da662b4e70865dec4af717796ba896f0e8726858b255aebda6cbfe0573f124bf',
++    'adapter/adapter_model.safetensors': '23b1d18dff334f5c2c404c89dd0cf1161407ffa111a0142119bdf45c3f04c7dd',
++}
++POLICY = 'native-uniform-causal-cap128-min4-v1'
++TRAIN_MANIFEST = '242ac96bf380d9bbae31ce450691c3226012fc97da07be0ea27f687a84922fa4'
++TRAIN_MEDIA = '82ca359beadc901f6fa9510a9ec03a9e3bb98e78bb8841ccb64b6f05aa9c1eef'
++PROTOCOL = 'ordered-visual-balanced-common-parent-train-v1'
++CACHE_POLICY = 'ordered-visual-frozen-native-training-v1'
++SOURCE_KEY = 'src/trace_vl/core_vlm/native.py'
++
++
++def sha(path):
++    h = hashlib.sha256()
++    with Path(path).open('rb') as stream:
++        for block in iter(lambda: stream.read(8 << 20), b''):
++            h.update(block)
++    return h.hexdigest()
++
++
++def require(value, message):
++    if not value:
++        raise ValueError(message)
++
++
++def authenticate_release():
++    root = Path(__file__).resolve().parents[3]
++    proof = json.loads((root / 'ordered-release.json').read_text())
++    payload = {key: value for key, value in proof.items() if key != 'id'}
++    require(proof.get('id') == hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest(),
++            'ordered release identity differs')
++    require(proof.get('protocol') == PROTOCOL and proof.get('common_parent') == COMMON_PARENT,
++            'ordered release protocol or common parent differs')
++    expected_files = proof.get('source_files', {})
++    actual_files = {str(p.relative_to(root)) for p in (root / 'src').rglob('*.py')}
++    require(set(expected_files) == actual_files and SOURCE_KEY in expected_files,
++            'ordered release source coverage differs')
++    for name, expected in expected_files.items():
++        relative = Path(name)
++        require(not relative.is_absolute() and '..' not in relative.parts and sha(root / relative) == expected,
++                'ordered executed source differs')
++    for name, module in tuple(sys.modules.items()):
++        if name == 'trace_vl' or name.startswith('trace_vl.'):
++            origin = getattr(module, '__file__', None)
++            require(origin is not None and Path(origin).resolve().is_relative_to(root / 'src'),
++                    'ordered import escaped its authenticated source release')
++            relative = str(Path(origin).resolve().relative_to(root))
++            require(expected_files.get(relative) == sha(origin), 'ordered imported dependency differs')
++    return proof
++
++
++def validate_arguments(args):
++    arm = getattr(args, 'ordered_arm', None)
++    enabled = getattr(args, 'allow_ordered_visual_continuation', False)
++    if arm is None and not enabled:
++        require(getattr(args, 'temporal', 'none') not in ('ordered', 'symmetric'),
++                'ordered architecture requires explicit continuation admission')
++        return False
++    require(enabled is True and arm in KINDS, 'explicit ordered continuation arm admission required')
++    require(not getattr(args, 'allow_native_calibration_migration', False)
++            and not getattr(args, 'allow_native_observation_migration', False)
++            and getattr(args, 'native_calibration', 'none') == 'none'
++            and getattr(args, 'side_attention', 'none') == 'none'
++            and getattr(args, 'temporal', 'none') == KINDS[arm],
++            'ordered continuation cannot borrow legacy migration or architecture flags')
++    expected = {'mode': 'grid', 'pool_grid': [4, 4], 'rank': 8, 'pixels': 65536,
++        'steps': 64, 'recent_dense_steps': 2, 'timestamp_policy': 'native-index-fps',
++        'native_prefix': 'all', 'native_observation_policy': POLICY,
++        'updates': 256, 'accumulation': 4, 'microbatch_size': 1,
++        'seed': 17, 'lr': 2e-5, 'ordered_adapter_lr_factor': 50., 'examples': 0,
++        'native_backend': 'torch', 'native_check': True}
++    require(all(getattr(args, key, None) == value for key, value in expected.items()),
++            'ordered pilot requires the frozen native grid4 recent2 balanced256 configuration')
++    require(bool(getattr(args, 'init_checkpoint', None)) and bool(getattr(args, 'feature_cache', None))
++            and bool(getattr(args, 'training_media_index', None))
++            and not getattr(args, 'preservation_teacher', False)
++            and getattr(args, 'preservation_weight', 0.) == 0.,
++            'ordered pilot requires common parent frozen shared vision and QA CE only')
++    require(sha(args.manifest) == TRAIN_MANIFEST and sha(args.training_media_index) == TRAIN_MEDIA,
++            'ordered TRAIN curriculum or qualified media differs')
++    return True
++
++
++def validate_curriculum(rows, args, world):
++    require(world == 4 and len(rows) == len({row['id'] for row in rows}) == 4096
++            and Counter(row.get('mixture_family') for row in rows) == {'general': 2048, 'temporal': 2048}
++            and args.updates * world * args.accumulation * args.microbatch_size == len(rows),
++            'ordered pilot requires a common complete balanced4096 one-pass schedule on four ranks')
++
++
++def validate_parent(args, previous, record):
++    require(validate_arguments(args), 'explicit ordered continuation required')
++    payload = {key: value for key, value in previous.items() if key != 'id'}
++    require(previous.get('id') == hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest(),
++            'common parent run identity differs')
++    require(previous['id'] == COMMON_PARENT['run']
++            and all(record.get(key) == value for key, value in COMMON_PARENT.items())
++            and all(record['files'].get(name) == value for name, value in PARENT_FILES.items()),
++            'new common continued-F256 checkpoint identity differs')
++    expected = {'mode': 'grid', 'pool_grid': [4, 4], 'rank': 8, 'steps': 64, 'pixels': 65536,
++        'recent_dense_steps': 2, 'timestamp_policy': 'native-index-fps', 'native_prefix': 'all',
++        'native_observation_policy': POLICY, 'temporal': 'none', 'side_attention': 'none',
++        'native_calibration': 'none', 'preservation_teacher': False}
++    require(all(previous['config'].get(key) == value for key, value in expected.items()),
++            'new common parent must be the audited capped uncalibrated native baseline')
++    return {**record, 'parent_run': previous['id'], 'parent_configuration': previous['config'],
++        'interface_migration': 'audited capped continued-F256 to matched F/T/S; fresh optimizer',
++        'ordered_visual_continuation': {'authorized': True, 'parent': COMMON_PARENT,
++            'ordered_arm': args.ordered_arm, 'temporal': KINDS[args.ordered_arm],
++            'optimizer_reused': False, 'additional_updates': 256,
++            'maximum_actual_frames': 128, 'minimum_actual_frames': 4}}
++
++
++def parameter_schema(net, arm):
++    require(arm in KINDS and getattr(net, 'ordered_arm', None) == arm, 'ordered factory arm differs')
++    require(not hasattr(net, 'calibrators') and not hasattr(net, 'side_adapters'),
++            'ordered factory allocated an unrelated module')
++    require(all(name.startswith(('lm_model.', 'temporal.')) for name, _ in net.named_parameters()),
++            'ordered factory allocated an unknown parameter root')
++    temporal = {name: value for name, value in net.named_parameters() if name.startswith('temporal.')}
++    expected = {} if arm == 'F' else {
++        'temporal.down.weight': (32, net.bb.hidden), 'temporal.up.weight': (net.bb.hidden, 32)}
++    require(temporal.keys() == expected.keys() and hasattr(net, 'temporal') == (arm != 'F'),
++            'ordered adapter parameter schema differs')
++    for name, value in temporal.items():
++        require(tuple(value.shape) == expected[name] and value.dtype == torch.float32,
++                'ordered adapter shape or FP32 storage differs')
++    if temporal:
++        require(net.temporal.kind == KINDS[arm] and net.temporal.allow_empty_history is True,
++                'ordered adapter mode or native opt-in differs')
++    return temporal
++
++
++def verify_loaded_initialization(args, parameters):
++    from .train import tensor_digest
++    state = torch.load(Path(args.init_checkpoint) / 'training.pt', map_location='cpu', weights_only=True)
++    saved = state.get('parameters', {})
++    lora = {name: value for name, value in parameters.items() if name.startswith('lm_model.') and 'lora_' in name}
++    temporal = {name: value for name, value in parameters.items() if name.startswith('temporal.')}
++    require(set(parameters) == set(lora) | set(temporal)
++            and saved.keys() == lora.keys() and state.get('run') == COMMON_PARENT['run']
++            and state.get('update') == 256 and tensor_digest(saved) == COMMON_PARENT['adapter_sha256'],
++            'ordered parent saved LoRA parameter identity differs')
++    for name, value in lora.items():
++        old = saved[name]
++        require(isinstance(old, torch.Tensor) and old.shape == value.shape and old.dtype == value.dtype
++                and bool(torch.isfinite(old).all()) and torch.equal(old, value.detach().cpu()),
++                'ordered parent LoRA was not copied exactly')
++    expected_count = 0
++    # Use exact schema rather than depending on dictionary iteration for counts.
++    if args.ordered_arm == 'F':
++        require(not temporal, 'F must allocate no temporal adapter')
++    else:
++        require(set(temporal) == {'temporal.down.weight', 'temporal.up.weight'}
++                and temporal['temporal.down.weight'].shape[0] == 32
++                and temporal['temporal.up.weight'].shape == temporal['temporal.down.weight'].shape[::-1]
++                and all(p.dtype == torch.float32 and bool(torch.isfinite(p).all()) for p in temporal.values())
++                and not bool(torch.count_nonzero(temporal['temporal.up.weight'])),
++                'ordered adapter must have the declared FP32 down and exact-zero up')
++        expected_count = sum(p.numel() for p in temporal.values())
++    return {'parent_lora_exact': True, 'parent_lora_sha256': tensor_digest(saved),
++        'loaded_lora_sha256': tensor_digest(lora), 'initial_temporal_sha256': tensor_digest(temporal),
++        'added_parameters': expected_count, 'zero_up': True, 'fresh_optimizer': True,
++        'parent_optimizer_reused': False}
++
++
++def make_optimizer(groups, args):
++    values = [value for group in groups.values() for value in group.values()]
++    require(groups['lora'] and not groups['calibration']
++            and bool(groups['temporal']) == (args.ordered_arm != 'F')
++            and len(values) == len({id(value) for value in values}), 'ordered optimizer groups differ or overlap')
++    specs = [{'params': list(groups['lora'].values()), 'lr': args.lr, 'lr_multiplier': 1.}]
++    if groups['temporal']:
++        specs.append({'params': list(groups['temporal'].values()),
++            'lr': args.lr * args.ordered_adapter_lr_factor, 'lr_multiplier': args.ordered_adapter_lr_factor})
++    optimizer = torch.optim.AdamW(specs, lr=args.lr, weight_decay=0.)
++    require(not optimizer.state, 'ordered continuation must start with empty AdamW state')
++    return optimizer
++
++
++def gradient_audit(parameters, global_active_pairs):
++    result = {}
++    for name, value in parameters.items():
++        if value.grad is None or not bool(torch.isfinite(value.grad).all()):
++            raise RuntimeError('ordered parameter is unused or has nonfinite QA gradient')
++        result[name] = float(value.grad.detach().float().norm())
++    if parameters and global_active_pairs > 0 and not any(value > 0 for value in result.values()):
++        raise RuntimeError('signal-bearing ordered update has no QA gradient')
++    return result
++
++
++def load_ordered_parameters(net, checkpoint, receipt, arm):
++    from .train import tensor_digest
++    temporal = parameter_schema(net, arm)
++    state = torch.load(Path(checkpoint) / 'training.pt', map_location='cpu', weights_only=True)
++    saved = state.get('parameters', {})
++    actual = {name: value for name, value in net.named_parameters()
++              if (name.startswith('lm_model.') and 'lora_' in name) or name.startswith('temporal.')}
++    require({name for name, value in net.named_parameters() if value.requires_grad} == set(actual),
++            'ordered runtime has an undeclared or frozen trainable parameter set')
++    require(saved and saved.keys() == actual.keys() and state.get('run') == receipt['run']
++            and state.get('update') == receipt['update']
++            and tensor_digest(saved) == receipt['adapter_sha256'], 'ordered saved parameter identity differs')
++    if temporal:
++        net.temporal.load_state_dict({name.removeprefix('temporal.'): saved[name] for name in temporal}, strict=True)
++    for name, value in actual.items():
++        old = saved[name]
++        require(isinstance(old, torch.Tensor) and old.shape == value.shape and old.dtype == value.dtype
++                and bool(torch.isfinite(old).all()) and torch.equal(old, value.detach().cpu()),
++                'ordered loaded parameter does not exactly match checkpoint')
++    lora = {name: value for name, value in actual.items() if name.startswith('lm_model.')}
++    groups = {'lora': lora, 'temporal': temporal, 'calibration': {}}
++    expected_groups = {key: {'sha256': tensor_digest(values),
++        'parameters': sum(value.numel() for value in values.values())} for key, values in groups.items()}
++    require(receipt.get('parameter_groups') == expected_groups, 'ordered checkpoint group proof differs')
++    return {'exact_checkpoint_copy': True, 'parameter_sha256': tensor_digest(actual),
++        'lora_sha256': tensor_digest(lora), 'temporal_sha256': tensor_digest(temporal),
++        'lora_parameters': sum(value.numel() for value in lora.values()),
++        'added_parameters': sum(value.numel() for value in temporal.values()), 'parameter_tensors': len(actual)}
++
++
++def validate_subject(args, training, receipt, common_training, common_receipt):
++    arm = getattr(args, 'ordered_arm', None) or getattr(args, 'subject', None)
++    release = authenticate_release()
++    require(arm in KINDS and common_training.get('id') == COMMON_PARENT['run']
++            and all(common_receipt.get(key) == value for key, value in COMMON_PARENT.items())
++            and all(common_receipt.get('files', {}).get(key) == value for key, value in PARENT_FILES.items()),
++            'ordered evaluation common parent or subject differs')
++    cfg = training['config']
++    initial = training.get('initial_checkpoint', {})
++    migration = initial.get('ordered_visual_continuation', {})
++    require(training.get('protocol') == PROTOCOL and training.get('ordered_release') == release
++            and cfg.get('ordered_arm') == arm and cfg.get('temporal') == KINDS[arm]
++            and cfg.get('allow_ordered_visual_continuation') is True
++            and not cfg.get('allow_native_calibration_migration', False)
++            and not cfg.get('allow_native_observation_migration', False)
++            and cfg.get('native_calibration', 'none') == 'none'
++            and cfg.get('side_attention', 'none') == 'none'
++            and not cfg.get('preservation_teacher', False)
++            and cfg.get('updates') == receipt.get('update') == 256
++            and cfg.get('accumulation') == 4 and cfg.get('microbatch_size') == 1
++            and cfg.get('seed') == 17 and cfg.get('lr') == 2e-5
++            and cfg.get('ordered_adapter_lr_factor') == 50.
++            and training.get('world_size') == 4
++            and training.get('manifest_sha256') == TRAIN_MANIFEST
++            and all(initial.get(key) == value for key, value in COMMON_PARENT.items())
++            and migration.get('authorized') is True and migration.get('parent') == COMMON_PARENT
++            and migration.get('optimizer_reused') is False and migration.get('ordered_arm') == arm,
++            'ordered evaluation subject differs from the matched new continuation')
++    expected = {'mode': 'grid', 'pool_grid': [4, 4], 'rank': 8, 'steps': 64, 'pixels': 65536,
++        'recent_dense_steps': 2, 'timestamp_policy': 'native-index-fps', 'native_prefix': 'all',
++        'native_observation_policy': POLICY}
++    require(all(cfg.get(key) == value for key, value in expected.items()), 'ordered observation configuration differs')
++    return {'ordered_arm': arm, 'native_prefix': 'all', 'temporal_kind': KINDS[arm],
++        'common_parent': COMMON_PARENT, 'interface_migration': migration,
++        'side_readers': False, 'carried_lm_state': False, 'official_protocol_admitted': False}
++
++
++def observation_binding(args, run):
++    require(validate_arguments(args), 'ordered capped samples require explicit admission')
++    release = authenticate_release()
++    initial = run.get('initial_checkpoint', {})
++    require(run.get('ordered_release') == release
++            and all(initial.get(key) == value for key, value in COMMON_PARENT.items()),
++            'ordered observation binding lacks authenticated release or new common parent')
++    names = ('native.py', 'data.py', 'feature_cache.py', 't2_evaluate.py', '../v3/backbone.py')
++    producer = {name: sha(Path(__file__).parent / name) for name in names}
++    require(all(run['code'].get(name) == value for name, value in producer.items()),
++            'ordered frozen visual producer identity differs')
++    return {'policy': CACHE_POLICY, 'sampling_policy': POLICY,
++        'minimum_actual_frames': 4, 'maximum_actual_frames': 128,
++        'selection': '2*min(64,floor(eligible_actual_PTS/2)); inherited uniform actual distinct indices',
++        'common_parent': COMMON_PARENT, 'new_release_id': release['id'],
++        'training_media_index_sha256': sha(args.training_media_index),
++        'helper_sha256': sha(__file__), 'frozen_visual_producers': producer}
++
++
++class OrderedTrainingSamples(CappedEvaluationSamples):
++    def __init__(self, backbone, args, rows, run):
++        binding = observation_binding(args, run)
++        require(run.get('native_observation_binding') == binding, 'ordered run observation binding differs')
++        child = argparse.Namespace(**vars(args))
++        child.feature_cache = str(Path(args.feature_cache) / CACHE_POLICY / digest(binding))
++        self.observation_binding = binding
++        super().__init__(backbone, child, rows, run, EvaluationMedia(args.training_media_index, child.feature_cache))
++
++
++@torch.no_grad()
++def validate_initial_native(net, steps, record):
++    from .train import tensor_digest
++    require(net.ordered_arm in KINDS, 'ordered zero-init parity requires the declared factory')
++    if hasattr(net, 'temporal'):
++        require(not bool(torch.count_nonzero(net.temporal.up.weight)), 'ordered parity requires zero output projection')
++    flags = [(module, module.training) for module in net.modules()]
++    parameters = {name: p for name, p in net.named_parameters() if p.requires_grad}
++    before = tensor_digest(parameters)
++    try:
++        net.eval()
++        control = make_ordered_qa(net.bb, 'F', answer_end_token_id=net.answer_end_token_id,
++                                  expected_native_sha256=net.native_source_sha256)
++        left, right = net.prefix(steps, record), control.prefix(steps, record)
++        require(torch.equal(left[0], right[0]) and torch.equal(left[1], right[1])
++                and left[2].pos == right[2].pos, 'ordered zero-init prefix or native positions differ')
++        logits, targets, _ = net.answer_logits(steps, record)
++        expected, target, _ = control.answer_logits(steps, record)
++        require(torch.equal(logits, expected) and torch.equal(targets, target),
++                'ordered zero-init teacher forced full-vocabulary/EOS parity differs')
++        raw, first = net.generate_native(steps, record, max_new_tokens=8,
++            eos_ids=net.answer_end_token_id, return_first_logits=True)
++        baseline, baseline_first = control.generate_native(steps, record, max_new_tokens=8,
++            eos_ids=net.answer_end_token_id, return_first_logits=True)
++        require(raw == baseline and torch.equal(first, baseline_first),
++                'ordered zero-init raw generation or first full-vocabulary logits differ')
++        require(before == tensor_digest(parameters), 'ordered parity mutated trainable parameters')
++        return {'passed': True, 'protocol': 'ordered-exact-initial-native-parity-v1',
++            'ordered_arm': net.ordered_arm, 'prefix_exact': True, 'MRoPE_exact': True,
++            'teacher_forced_max_all_vocab_logit_gap': 0., 'cached_max_all_vocab_logit_gap': 0.,
++            'answer_EOS_targets_exact': True, 'raw_generation_exact': True,
++            'observed_blocks': len(steps), 'active_emitted_pairs': max(len(steps) - 3, 0),
++            'architecture': net.architecture_config(), 'parameters_unchanged': True}
++    finally:
++        for module, training in flags:
++            module.training = training
+--- /dev/null
++++ b/src/trace_vl/core_vlm/ordered_visual_adapter.py
+@@ -0,0 +1,103 @@
++"""Draft dense-feature value adapter. No model construction or execution at import.
++
++QA-trained candidate, not an established method or an accuracy claim. Inputs are
++already frozen native features; no question, timestamps, cache or writer enters.
++"""
++from __future__ import annotations
++
++import math
++import torch
++from torch import nn
++from torch.nn import functional as F
++
++
++class OrderedVisualAdapter(nn.Module):
++    dense_input = True
++    allow_empty_history = True
++    requires_times = False
++
++    def __init__(self, hidden: int, *, kind="ordered", rank=32):
++        super().__init__()
++        if type(hidden) is not int or hidden < 1 or rank != 32 or type(rank) is not int:
++            raise ValueError("positive hidden width and fixed rank32 required")
++        if kind not in ("ordered", "symmetric"):
++            raise ValueError("kind must be ordered or symmetric")
++        self.hidden, self.rank, self.kind = hidden, rank, kind
++        self.eps = 1e-6
++        self.down = nn.Linear(hidden, rank, bias=False, dtype=torch.float32)
++        self.up = nn.Linear(rank, hidden, bias=False, dtype=torch.float32)
++        nn.init.zeros_(self.up.weight)
++
++    def architecture_config(self):
++        return {"architecture": "dense-ordered-value-adapter-draft-v1", "kind": self.kind,
++                "rank": self.rank, "hidden": self.hidden, "parameter_dtype": "float32",
++                "added_parameters": 2 * self.hidden * self.rank, "pool_grid": [4, 4],
++                "recent_dense_steps": 2, "first_history_unchanged": True,
++                "allow_empty_history": True, "new_tokens": 0, "new_positions": 0,
++                "requires_times": False, "question_conditioned": False,
++                "vision_backprop": False, "carried_state": False,
++                "input": "frozen dense native merged visual features",
++                "output": "supplied pooled baseline plus exact nonoverlapping-bin residual means",
++                "initialization": "default down; exact zero up", "novelty_or_benefit_established": False}
++
++    def zero_link(self):
++        # Indexing retains a complete zero gradient tensor for both Parameters
++        # without an overflow-prone sum of potentially large finite weights.
++        return self.down.weight.flatten()[0] * 0 + self.up.weight.flatten()[0] * 0
++
++    def _validate(self, dense, spatial, target, pooled):
++        if (not isinstance(dense, torch.Tensor) or dense.ndim != 4
++                or not torch.is_floating_point(dense) or dense.shape[0] < 2):
++            raise ValueError("dense features must be floating [K,H,W,D], K>=2")
++        if (not isinstance(spatial, (tuple, list)) or len(spatial) != 2
++                or any(type(value) is not int or value < 1 for value in spatial)
++                or tuple(dense.shape[1:3]) != tuple(spatial) or dense.shape[-1] != self.hidden):
++            raise ValueError("dense spatial/hidden layout differs")
++        if not isinstance(target, (tuple, list)) or tuple(target) != (4, 4) or min(spatial) < 4:
++            raise ValueError("exact grid4x4 must fit the merged spatial grid")
++        if (not isinstance(pooled, torch.Tensor) or pooled.shape != (len(dense), 16, self.hidden)
++                or not torch.is_floating_point(pooled) or pooled.dtype != dense.dtype
++                or pooled.device != dense.device or self.down.weight.device != dense.device):
++            raise ValueError("supplied pooled baseline shape/dtype/device differs")
++        if dense.requires_grad or pooled.requires_grad:
++            raise ValueError("native visual features and supplied baseline must be frozen")
++        if any(value.dtype != torch.float32 for value in self.parameters()):
++            raise ValueError("adapter parameters must remain FP32")
++        if (not bool(torch.isfinite(dense).all() & torch.isfinite(pooled).all())
++                or any(not bool(torch.isfinite(value).all()) for value in self.parameters())):
++            raise ValueError("nonfinite adapter input or parameter")
++
++    def forward(self, dense, spatial, target, pooled):
++        self._validate(dense, spatial, target, pooled)
++        history = len(dense) - 2
++        if history < 2:
++            # K2 has no history, K3 has only its unchanged first history block.
++            # The versioned native.prefix guard must explicitly opt in to K2.
++            return pooled + self.zero_link().to(pooled.dtype)
++        # Exclude recent blocks before any projection; no later block can
++        # affect an earlier historical output. First history has no predecessor.
++        current, previous = dense[1:history].float(), dense[:history - 1].float()
++        with torch.autocast(device_type=dense.device.type, enabled=False):
++            signal = (current - previous if self.kind == "ordered" else current + previous) / math.sqrt(2.)
++            signal = signal * torch.rsqrt(signal.square().mean(-1, keepdim=True) + self.eps)
++            residual = self.up(F.gelu(self.down(signal)))
++            # Match qa.grid_pool integer boundaries, not adaptive_avg_pool2d.
++            height, width = spatial
++            bins = []
++            for row in range(4):
++                lo_r, hi_r = row * height // 4, (row + 1) * height // 4
++                for col in range(4):
++                    lo_c, hi_c = col * width // 4, (col + 1) * width // 4
++                    bins.append(residual[:, lo_r:hi_r, lo_c:hi_c].mean((1, 2)))
++            correction = torch.stack(bins, dim=1)
++            historical = pooled[1:history].float() + correction
++        # Bypass tokens are copied without a lower/higher precision round trip.
++        result = torch.cat((pooled[:1], historical.to(pooled.dtype), pooled[history:]), dim=0)
++        if not bool(torch.isfinite(result).all()):
++            raise ValueError("nonfinite adapter output")
++        return result
++
++
++def build_adapter(hidden, kind, *, device="cpu"):
++    """Preserve FP32 parameter storage; never call .to(backbone.dtype)."""
++    return OrderedVisualAdapter(hidden, kind=kind, rank=32).to(device=device)
+--- a/src/trace_vl/core_vlm/train.py
++++ b/src/trace_vl/core_vlm/train.py
+@@ -42,6 +42,8 @@
+ def initial_checkpoint(args):
+     path = getattr(args, "init_checkpoint", None)
+     if not path:
++        if getattr(args, "allow_ordered_visual_continuation", False) or getattr(args, "ordered_arm", None):
++            raise ValueError("ordered continuation requires the authenticated newer baseline checkpoint")
+         if getattr(args, "allow_native_calibration_migration", False):
+             raise ValueError("calibration migration requires an authenticated F256 checkpoint")
+         if getattr(args, "allow_native_observation_migration", False):
+@@ -52,6 +54,9 @@
+     record = checked_checkpoint(path, previous["id"])
+     if previous["model"] != checkpoint_identity(args.model):
+         raise ValueError("initial checkpoint base weights differ")
++    if getattr(args, "allow_ordered_visual_continuation", False) or getattr(args, "ordered_arm", None):
++        from .ordered_training import validate_parent
++        return validate_parent(args, previous, record)
+     if getattr(args, "allow_native_calibration_migration", False):
+         from .calibration_training import initial_checkpoint as calibration_initial_checkpoint
+         return calibration_initial_checkpoint(args, previous, record)
+@@ -307,17 +312,21 @@
+     migrate_native = getattr(args, "allow_native_observation_migration", False)
+     from .calibration_training import validate_arguments as validate_calibration_arguments
+     calibration_pilot = validate_calibration_arguments(args)
++    from .ordered_training import validate_arguments as validate_ordered_arguments, authenticate_release
++    ordered_pilot = validate_ordered_arguments(args)
++    ordered_release = authenticate_release() if ordered_pilot else None
+     backend_proof = None
+-    if calibration_pilot:
++    if calibration_pilot or ordered_pilot:
+         from .native_backend import prepare_backend
+         backend_proof = prepare_backend(getattr(args, "native_backend", "torch"))
+     calibration = getattr(args, "native_calibration", "none")
+     calibration_lr_factor = getattr(args, "calibration_lr_factor", 50.)
+     observation_policy = getattr(args, "native_observation_policy", "strict")
+-    native_control = migrate_native or native_prefix == "recent" or calibration_pilot
++    native_control = migrate_native or native_prefix == "recent" or calibration_pilot or ordered_pilot
+     if observation_policy != "strict":
+-        from .capped_native_samples import validate_arguments as validate_capped_arguments
+-        validate_capped_arguments(args)
++        if not ordered_pilot:
++            from .capped_native_samples import validate_arguments as validate_capped_arguments
++            validate_capped_arguments(args)
+     elif getattr(args, "training_media_index", None):
+         raise ValueError("training-media-index requires the explicit capped observation policy")
+     if native_prefix not in ("all", "recent"):
+@@ -383,6 +392,9 @@
+     if calibration_pilot:
+         from .calibration_training import validate_curriculum
+         validate_curriculum(rows, args, world)
++    if ordered_pilot:
++        from .ordered_training import validate_curriculum
++        validate_curriculum(rows, args, world)
+     out = Path(args.out)
+     out.mkdir(parents=True, exist_ok=True)
+     lock = None
+@@ -432,6 +444,21 @@
+             identity["calibration_scope"] = calibration
+             identity["model_backend"] = backend_proof
+             identity["curriculum_scope"] = "common balanced 2048 general + 2048 temporal; cap128/min4; 4096 unique QA"
++        if ordered_pilot:
++            from .ordered_training import observation_binding, PROTOCOL
++            for name in ("ordered_training.py", "ordered_native.py", "ordered_visual_adapter.py",
++                         "ordered_evaluate.py", "t2_evaluate.py", "native_backend.py"):
++                identity["code"][name] = sha256(Path(__file__).with_name(name))
++            identity["protocol"] = PROTOCOL
++            identity["ordered_release"] = ordered_release
++            identity["model_backend"] = backend_proof
++            identity["ordered_arm"] = args.ordered_arm
++            identity["native_observation_binding"] = observation_binding(args, identity)
++            identity["curriculum_scope"] = "same balanced4096 replay; 256 additional updates; no parent optimizer reuse"
++            schedule = [[[rows[i]["id"] for i in sample_indices(len(rows), update, world,
++                         args.accumulation * microbatch, worker, args.seed)]
++                         for worker in range(world)] for update in range(args.updates)]
++            identity["ordered_schedule_sha256"] = hashlib.sha256(json.dumps(schedule).encode()).hexdigest()
+         identity["id"] = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
+         ensure_run_manifest(out / "run.json", identity)
+     if world > 1:
+@@ -452,7 +479,11 @@
+     bb.enable_checkpointing()
+     if bb.tokenizer.eos_token_id is None:
+         raise ValueError("answer EOS required")
+-    if calibration != "none":
++    if ordered_pilot:
++        from .ordered_native import make_ordered_qa
++        net = make_ordered_qa(bb, args.ordered_arm, answer_end_token_id=bb.tokenizer.eos_token_id,
++            expected_native_sha256=ordered_release["source_files"]["src/trace_vl/core_vlm/native.py"])
++    elif calibration != "none":
+         from .calibrated_native import CalibratedNativeVideoQALoss
+         net = CalibratedNativeVideoQALoss(bb, mode=calibration,
+             answer_end_token_id=bb.tokenizer.eos_token_id)
+@@ -482,6 +513,10 @@
+     if calibration_pilot:
+         from .calibration_training import verify_loaded_initialization
+         initialization_proof = verify_loaded_initialization(args, params)
++    if ordered_pilot:
++        from .ordered_training import parameter_schema, verify_loaded_initialization
++        parameter_schema(net, args.ordered_arm)
++        initialization_proof = verify_loaded_initialization(args, params)
+     groups = parameter_groups(params)
+     if not groups["lora"]:
+         raise ValueError("trainable LM LoRA parameters are required")
+@@ -499,7 +534,12 @@
+             initial["temporal_history_enabled"] = net.temporal.history_enabled
+         if hasattr(getattr(getattr(net, "temporal", None), "predict", None), "weight"):
+             initial["predictor_sha256"] = tensor_digest({"predict.weight": net.temporal.predict.weight})
+-        if calibration_pilot:
++        if ordered_pilot:
++            initial["ordered_initialization"] = initialization_proof
++            initial["ordered_architecture"] = net.architecture_config()
++            initial["native_path"] = net.architecture_config()
++            initial["ordered_schedule_sha256"] = run_record["ordered_schedule_sha256"]
++        elif calibration_pilot:
+             initial["calibration_initialization"] = initialization_proof
+             initial["native_path"] = net.architecture_config()
+         elif side != "none":
+@@ -511,7 +551,10 @@
+     # LM operations on the same stream in the two fresh-base arms.
+     torch.manual_seed(args.seed + 100000)
+     torch.cuda.manual_seed_all(args.seed + 100000)
+-    if calibration_pilot:
++    if ordered_pilot:
++        from .ordered_training import make_optimizer
++        optimizer = make_optimizer(groups, args)
++    elif calibration_pilot:
+         from .calibration_training import make_optimizer
+         optimizer = make_optimizer(groups, args.lr, calibration_lr_factor)
+     elif side != "none":
+@@ -523,7 +566,10 @@
+         optimizer = torch.optim.AdamW(list(params.values()), lr=args.lr, weight_decay=0.)
+     start, metrics = (0, []) if previous is None else restore_checkpoint(previous, run_id, params, optimizer, rank, world)
+     wrapped = DDP(net, device_ids=[local], broadcast_buffers=False) if world > 1 else net
+-    if observation_policy != "strict":
++    if ordered_pilot:
++        from .ordered_training import OrderedTrainingSamples
++        samples = OrderedTrainingSamples(bb, args, rows, run_record)
++    elif observation_policy != "strict":
+         from .capped_native_samples import CappedNativeTrainingSamples
+         samples = CappedNativeTrainingSamples(bb, args, rows, run_record)
+     elif getattr(args, "feature_cache", None):
+@@ -551,6 +597,7 @@
+         local_loss, local_tokens, selected_ids = 0., 0, []
+         local_visual, local_dense_visual, local_historical_visual = 0, 0, 0
+         local_ce, local_kl, local_anchors = 0., 0., 0
++        local_active_pairs = 0
+         sample_seconds = 0.
+         prepared_batch = None
+         if getattr(args, "prefetch_accumulation", False):
+@@ -571,7 +618,11 @@
+             bb.language_model.train()
+             if microbatch == 1:
+                 steps, record = batch[0]
+-                if calibration != "none" and args.native_check and update == 0 and micro == 0:
++                if ordered_pilot and args.native_check and update == 0 and micro == 0:
++                    from .ordered_training import validate_initial_native
++                    parity = validate_initial_native(net, steps, record)
++                    atomic_text(out / f"native-parity-rank{rank}.json", json.dumps(parity, indent=2) + "\n")
++                elif calibration != "none" and args.native_check and update == 0 and micro == 0:
+                     from .calibration_training import validate_initial_native
+                     parity = validate_initial_native(net, steps, record)
+                     atomic_text(out / f"native-parity-rank{rank}.json", json.dumps(parity, indent=2) + "\n")
+@@ -612,7 +663,16 @@
+             local_visual += meta["visual_tokens_total"]
+             local_dense_visual += meta.get("dense_visual_tokens", 0)
+             local_historical_visual += meta.get("historical_visual_tokens", 0)
++            if ordered_pilot:
++                local_active_pairs += max(meta["observed_blocks"] - 3, 0)
+             selected_ids.extend(x[1]["id"] for x in batch)
++        global_active_pairs = None
++        ordered_gradients = {}
++        if ordered_pilot:
++            active = torch.tensor(local_active_pairs, dtype=torch.long, device=f"cuda:{local}")
++            if world > 1:
++                dist.all_reduce(active)
++            global_active_pairs = int(active)
+         norm = float(torch.nn.utils.clip_grad_norm_(list(params.values()), 1., error_if_nonfinite=True))
+         lora_norm = gradient_norm(groups["lora"])
+         temporal_norm = gradient_norm(groups["temporal"])
+@@ -621,7 +681,10 @@
+         if calibration != "none":
+             from .calibration_training import gradient_audit
+             calibration_gradients = gradient_audit(groups["calibration"])
+-        if (hasattr(net, "temporal") or side != "none") and (not math.isfinite(temporal_norm) or temporal_norm <= 0):
++        if ordered_pilot:
++            from .ordered_training import gradient_audit
++            ordered_gradients = gradient_audit(groups["temporal"], global_active_pairs)
++        if not ordered_pilot and (hasattr(net, "temporal") or side != "none") and (not math.isfinite(temporal_norm) or temporal_norm <= 0):
+             raise RuntimeError("temporal adapter receives no finite QA gradient")
+         if not math.isfinite(lora_norm) or lora_norm <= 0:
+             raise RuntimeError("LM LoRA receives no finite answer gradient")
+@@ -631,6 +694,8 @@
+                 parameter = params["temporal." + name]
+                 inner_gradients[name] = (float(parameter.grad.detach().float().norm())
+                                          if parameter.grad is not None else 0.)
++        if ordered_pilot:
++            inner_gradients.update(ordered_gradients)
+         if side != "none":
+             for name, parameter in groups["temporal"].items():
+                 if name.endswith(("query_down.weight", "bank_down.weight", "query_relation.weight", "query_time.weight", "out.weight")):
+@@ -643,6 +708,8 @@
+         before = {n: p.detach().clone() for n, p in params.items()}
+         optimizer.step()
+         deltas = {name: parameter_delta_norm(values, before) for name, values in groups.items()}
++        ordered_parameter_deltas = ({name: parameter_delta_norm({name: value}, {name: before[name]})
++                                    for name, value in groups["temporal"].items()} if ordered_pilot else {})
+         del before
+         totals = torch.tensor([local_loss, local_tokens, local_ce, local_kl, local_anchors,
+                                local_visual, local_dense_visual, local_historical_visual],
+@@ -680,6 +747,15 @@
+             entry.update(vision_cache_hits_rank0=samples.hits, vision_cache_writes_rank0=samples.writes)
+         if inner_gradients:
+             entry["temporal_inner_gradient_norms_after_clip"] = inner_gradients
++        if ordered_pilot:
++            entry.update(ordered_arm=args.ordered_arm,
++                         ordered_active_pairs_global=global_active_pairs,
++                         ordered_gradient_norms_after_clip=ordered_gradients,
++                         ordered_parameter_update_l2=ordered_parameter_deltas,
++                         ordered_adapter_learning_rate=(lr * args.ordered_adapter_lr_factor
++                                                        if args.ordered_arm != "F" else 0.),
++                         ordered_schedule_sha256=run_record["ordered_schedule_sha256"],
++                         input_prefetch_across_accumulation=getattr(args, "prefetch_accumulation", False))
+         if calibration_pilot:
+             entry.update(native_calibration=calibration,
+                          calibration_learning_rate=lr * calibration_lr_factor if calibration != "none" else 0.,
+@@ -730,7 +806,10 @@
+     for name in ("model", "manifest", "out"):
+         p.add_argument(f"--{name}", required=True)
+     p.add_argument("--mode", choices=("full", "grid"), default="grid")
+-    p.add_argument("--temporal", choices=("none", "causal", "causal-pool", "static-pool", "causal-memory"), default="none")
++    p.add_argument("--temporal", choices=("none", "causal", "causal-pool", "static-pool", "causal-memory", "ordered", "symmetric"), default="none")
++    p.add_argument("--ordered-arm", choices=("F", "T", "S"))
++    p.add_argument("--allow-ordered-visual-continuation", action="store_true")
++    p.add_argument("--ordered-adapter-lr-factor", type=float, default=50.)
+     p.add_argument("--side-attention", choices=("none", "unary", "marginal", "pair"), default="none")
+     p.add_argument("--side-width", type=int, default=256)
+     p.add_argument("--history-blocks", type=int, default=64)
