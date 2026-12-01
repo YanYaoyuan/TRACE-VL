@@ -1,5 +1,7 @@
 # TRACE-VL
 
+> **Training update (2026-12-01, 22:13 China time):** the new matched F/T/S visual-value pilot is running on four A100s. All real engineering checks passed; T has completed 2/256 full-training updates. S/F training and six complete reused-development evaluations follow automatically. There is no new quality score yet. See the [frozen comparison and execution evidence](reports/ordered-visual-20261201/STARTED_20261201.md).
+
 > **Current result (2026-12-01):** the balanced three-arm follow-up is complete.
 > Continued native F reaches **82.74% NExT-QA / 57.42% OVO development**;
 > conserved calibration reaches 82.80% / 57.86%, but both predeclared module

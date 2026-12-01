@@ -1,0 +1,56 @@
+{
+  "complete": true,
+  "passed": true,
+  "target_update": 2,
+  "source_release": "c2559e24575e1d622b9927a4e026388da72442e9be4d45c1575ac5b747ca1669",
+  "world_size": 4,
+  "arms": {
+    "T": {
+      "passed": true,
+      "updates": 2,
+      "presentations": 32,
+      "serialized_parameters_finite": true,
+      "full_and_group_digests_verified": true,
+      "four_rank_RNG_states_present": true,
+      "four_rank_initial_QA_parity": true,
+      "rank_parameter_equality_enforced_by_pinned_checkpoint_writer": true,
+      "individual_adapter_movement_verified": true,
+      "parameter_sha256": "e994def686d79d7ae036e7a38ac41985f614d953ec55274639e58f47f1a72955",
+      "complete_sha256": "53f7fe73325df8431abf1fc1070d01fc4284b4fa250ffb69bbb55cb78d8d9a9b"
+    },
+    "S": {
+      "passed": true,
+      "updates": 2,
+      "presentations": 32,
+      "serialized_parameters_finite": true,
+      "full_and_group_digests_verified": true,
+      "four_rank_RNG_states_present": true,
+      "four_rank_initial_QA_parity": true,
+      "rank_parameter_equality_enforced_by_pinned_checkpoint_writer": true,
+      "individual_adapter_movement_verified": true,
+      "parameter_sha256": "2d64e3a8050445488dc9d862cdcf78b28686f34ca18cbe8e962b122932415c35",
+      "complete_sha256": "7c9cfad2932a11e9362cd97d82cb27a3ef6d7f191c348d03f0d9b43950c9f6bd"
+    },
+    "F": {
+      "passed": true,
+      "updates": 2,
+      "presentations": 32,
+      "serialized_parameters_finite": true,
+      "full_and_group_digests_verified": true,
+      "four_rank_RNG_states_present": true,
+      "four_rank_initial_QA_parity": true,
+      "rank_parameter_equality_enforced_by_pinned_checkpoint_writer": true,
+      "individual_adapter_movement_verified": false,
+      "parameter_sha256": "b8a7907b571b83b8eaa09735dde390ac90dd690788dc89b5b297b40e1f867e34",
+      "complete_sha256": "0eae1f8043c3eb061d50e05674b344d4272ba081f805f7ba47e5a5e5e6edc5f4"
+    }
+  },
+  "same_initial_LoRA": true,
+  "T_S_same_initial_adapter": true,
+  "same_complete_schedule": true,
+  "same_actual_ID_order": true,
+  "schedule_sha256": "c79b5b4a440d48b2167590e5b8594ea0bb6689ea839c49c84ffd3a84b32824c0",
+  "quality_read": false,
+  "audit_source_sha256": "714de198ab5e1f0da203645ab23d5f48b6d39a11375715902695134f63adf9df",
+  "rank_exactness_limit": "Pinned writer gathers all four actual parameter digests and refuses unequal ranks before checkpoint publication; this CPU audit independently verifies the single published parameter copy and fourRNG states, not four separately saved model copies."
+}

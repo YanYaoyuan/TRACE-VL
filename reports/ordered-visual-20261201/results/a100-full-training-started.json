@@ -1,0 +1,23 @@
+{
+  "status": {
+    "phase": "full-matched-training",
+    "updated_unix": 1796134276.191397,
+    "source_release": "c2559e24575e1d622b9927a4e026388da72442e9be4d45c1575ac5b747ca1669",
+    "partial_quality_read": false,
+    "arm": "T",
+    "target_update": 256
+  },
+  "T_updates": 2,
+  "T_target": 256,
+  "recent_seconds_per_update": [
+    25.15896961465478,
+    24.003353886306286
+  ],
+  "peak_allocated_gib_max": 10.156096935272217,
+  "GPU": [
+    "0, 13822, 100",
+    "1, 12257, 85",
+    "2, 12257, 100",
+    "3, 12257, 100"
+  ]
+}
