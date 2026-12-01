@@ -95,6 +95,12 @@
       "status": "implemented_A100_admitted_fixed_final_comparison_running_quality_pending",
       "evidence": "reports/native-calibration-20261201/STARTED_20261201.md",
       "limit": "Both modules have 65792 parameters and jointly train with LM LoRA from common F256 on balanced4096. Engineering passes are not quality results. No aggregate quality before all three update256 checkpoints and eight complete cohorts; reused development, no official or continuous-memory claim."
+    },
+    {
+      "claim": "Historical-partition conservation and native-output residual are new attention operators",
+      "status": "not_new_operator_prior_art_identified",
+      "evidence": "reports/native-calibration-20261201/prior-art/README.md",
+      "limit": "EditText Eq14 and AppendixB.4 already implement partition-mass-preserving redistribution and native-output residuals. Current pilot tests a joint-QA-trained physical-age video adaptation; no first-operator claim and no running protocol change."
     }
   ],
   "execution_alignment": {

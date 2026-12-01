@@ -36,6 +36,14 @@ DeltaS uses normalized recurrent-state drift as a question-blind, training-free 
 
 Protecting recent observations while compressing history is already part of the nearby design space~\cite{wat,selectstream}; it is not itself a novelty claim. The archived CCM candidate combined cross-region transport of visual state with signed-innovation pooling and joint QA supervision, without an established pilot gain. The current historical-calibration proposal instead requires direct comparison with ordinary native logit bias. Neither recurrence, residual initialization, prediction error nor normalization alone is claimed as new; a nearest-method novelty review remains necessary.
 
+EditText already preserves a partition's attention mass while redistributing
+its internal weights, including the native-output residual pattern used
+here~\cite{chu2026edittext}. RAVE learns native visual-logit corrections from
+pre-RoPE features~\cite{leng2026rave}. CAPD calibrates temporal-group teacher
+attention through counterfactual distillation~\cite{ju2026capd}. Our running
+experiment tests a physical-age-conditioned video adaptation of existing
+attention operations, rather than a new normalization operator.
+
 \input{native_calibration_method}
 
 \section{Archived CCM Candidate and Observation Contract}

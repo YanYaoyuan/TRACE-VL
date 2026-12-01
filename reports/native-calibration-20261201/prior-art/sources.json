@@ -1,0 +1,63 @@
+{
+  "review_date": "2026-12-01",
+  "scope": "Primary-source overlap review of the frozen native historical temporal-calibration module; no pending quality inspection, execution, or source modification",
+  "operator_novelty": "Exact partition-mass-preserving redistribution already exists in EditText; no first-operator claim",
+  "papers": [
+    {
+      "key": "chu2026edittext",
+      "title": "EditText: Structure-Aware Generation and Selective Visual Transport for Fine-Grained Text Editing",
+      "authors": ["Zhaobin Chu", "Guandong Li", "Xin Lv", "Zhiwei Zeng"],
+      "arxiv": "2611.32134",
+      "reviewed_revision": 2,
+      "first_submitted_utc": "2026-11-24T07:49:43Z",
+      "revision_utc": "2026-11-25T03:48:24Z",
+      "metadata_url": "https://arxiv.org/abs/2611.32134v2",
+      "method_url": "https://arxiv.org/html/2611.32134v2#S3.SS3",
+      "method_location": "Selective Visual Transport, Section 3.3, Equations 12--14; Appendix B.4 native fused-output residual implementation",
+      "revision_comment": "Updated author affiliations; scientific content unchanged",
+      "overlap": "Exact partition-mass-preserving conditional exponential redistribution, unchanged outside attention, zero-bias identity, and adding the historical value-weight difference as a native fused-output residual"
+    },
+    {
+      "key": "leng2026rave",
+      "title": "RAVE: Re-Allocating Visual Attention in Large Multimodal Models",
+      "authors": ["Xi Leng", "Xinhong Ma", "Ziqiang Dong", "Feng Zhang", "Xiaoying Tang", "Yang Yang", "Guanjun Jiang"],
+      "arxiv": "2605.18359",
+      "reviewed_revision": 4,
+      "first_submitted_utc": "2026-05-18T13:12:50Z",
+      "revision_utc": "2026-09-18T06:45:20Z",
+      "metadata_url": "https://arxiv.org/abs/2605.18359v4",
+      "method_url": "https://arxiv.org/html/2605.18359v4#S5",
+      "method_location": "Section 5, pre-RoPE pair gate, additive visual recalibration, prefill-aware and GQA-aware application",
+      "overlap": "Learned pre-RoPE native visual-logit correction jointly trained with the model; global normalization rather than fixed historical partition mass"
+    },
+    {
+      "key": "ju2026capd",
+      "title": "Counterfactual Attention Policy Distillation for Temporal Video Grounding",
+      "authors": ["Shaobo Ju", "Haiyang Yu", "Xuecheng Wu", "Qiong Wu", "Jiacong Wang", "Fan Shi", "Jun Peng", "Yiyi Zhou"],
+      "arxiv": "2609.34581",
+      "reviewed_revision": 2,
+      "first_submitted_utc": "2026-09-28T08:24:34Z",
+      "revision_utc": "2026-09-29T08:12:10Z",
+      "metadata_url": "https://arxiv.org/abs/2609.34581v2",
+      "method_url": "https://arxiv.org/html/2609.34581v2#S3.S5",
+      "method_location": "Method: Temporal-Group Attention Policy, Counterfactual Group Importance, Counterfactual Attention Calibration; Equations 5--12 and 16--17",
+      "overlap": "Temporal attention calibration using counterfactual teacher targets and distillation; its global group softmax does not preserve nonvisual probabilities"
+    }
+  ],
+  "other_primary_methods": [
+    {"name": "D-Attn", "url": "https://arxiv.org/html/2502.01906v2#S3.SS3"},
+    {"name": "MAST", "url": "https://arxiv.org/html/2604.12281v2#S3.SS3"},
+    {"name": "Visual Attention Redistribution", "url": "https://arxiv.org/html/2503.03321v1#S5"},
+    {"name": "ALiBi", "url": "https://arxiv.org/html/2108.12409#S3"},
+    {"name": "VideoRoPE", "url": "https://arxiv.org/html/2502.05173v3#S4"},
+    {"name": "Mage-VL", "url": "https://arxiv.org/html/2607.24904v1"},
+    {"name": "MOSS-VL", "url": "https://arxiv.org/html/2608.15045#S2.SS2"},
+    {"name": "VLX-Flow 1.5 author technical post", "url": "https://om-ai-lab.github.io/2026_11_01_vlx_flow_1_5_en.html"},
+    {"name": "VLX-Flow official README", "url": "https://github.com/om-ai-lab/VLX-Flow/blob/7ea406ff0a16a5735ff9f4f794ce9884cc12b0a6/README.md"}
+  ],
+  "name_resolution": {"MEGA-VL": "Unconfirmed distinct primary work; not assumed to be Mage-VL", "VLX": "VLX-Flow by current project context, not VLX-VR"},
+  "reviewed_source_sha256": {
+    "conditional_calibration.py": "46cfb7a02b9a47d13eeef8e990c49c3bf756040ee85dc01765c03986a129b7fa",
+    "calibrated_native.py": "2b38de4ae12b4878dfa521656951581ec0d3ae0a2f7f0419456a856bc660fe99"
+  }
+}
