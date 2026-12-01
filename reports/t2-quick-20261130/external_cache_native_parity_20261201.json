@@ -1,0 +1,107 @@
+{
+  "complete": true,
+  "passed": true,
+  "external_worker_sha256": "3538799a2e161c9db0ca8dcb3ec2a438ba76acc05eb27c712ba712c234bf2dc1",
+  "media_index_sha256": "d618883e616bcd8554e4f18edb5e7284b45b4bb60d12073c289ae7235ed01a09",
+  "data_sha256": "59d467a3badcde8db24510b5b06e21500ebf81c0ba5954f4c4d21932f64df1bf",
+  "inputs_modified": false,
+  "answers_generated": false,
+  "outcome_scoring": false,
+  "canonical_run": "d3d2b36ff9168037f774be288dcb3ecc31f03e4ccb3a5df0ddd8a17a0606daa6",
+  "case_ids": [
+    "ovo-204",
+    "ovo-1002",
+    "ovo-535",
+    "ovo-755",
+    "ovo-538",
+    "ovo-100",
+    "ovo-1007",
+    "ovo-1056"
+  ],
+  "prior_rgb_gate": "/data/yyy/tracevl-runs/t2-quick-20261130-002/extra-validation/t2-early-stop-parity-1796094777845660735/receipt.json",
+  "prior_rgb_gate_sha256": "ba337925f7226a274b6792680a45304e6bf14c4f223bfd98c0cef435a0ec2688",
+  "cases": [
+    {
+      "id": "ovo-204",
+      "frames": 22,
+      "query_time": 22.0,
+      "decoded_rgb_sha256": "353f7b53e09901e5cae2cb55b4b7e07a1b6b6337f2d10029b629de00f7856586",
+      "native_input_ids_sha256": "49a439f93fec37547459456c20bf180d29cdff3f3d822dfa79599f99d171f855",
+      "exact_audit_equal": true,
+      "decode_seconds": 0.21596532128751278,
+      "processor_seconds": 0.10048145055770874
+    },
+    {
+      "id": "ovo-1002",
+      "frames": 128,
+      "query_time": 23.0,
+      "decoded_rgb_sha256": "e443a570a078e3389b209295db98719e676d8b38c5b573c2a876b277181e776c",
+      "native_input_ids_sha256": "3e876c957eea89ab35036706057d98ab0f3a37ce150736cabb9ef2070dd5c992",
+      "exact_audit_equal": true,
+      "decode_seconds": 0.6510495971888304,
+      "processor_seconds": 0.26058507338166237
+    },
+    {
+      "id": "ovo-535",
+      "frames": 128,
+      "query_time": 101.0,
+      "decoded_rgb_sha256": "9cb5a29053b9b429214fba97e3e73f2a01ab0c2002c6aaae573046dd75317ce9",
+      "native_input_ids_sha256": "c1b4939d034479f503d6a3c4419fddd7d312dcee84d322c6c676abceb479f3dd",
+      "exact_audit_equal": true,
+      "decode_seconds": 1.7615849627181888,
+      "processor_seconds": 0.26981889735907316
+    },
+    {
+      "id": "ovo-755",
+      "frames": 128,
+      "query_time": 234.07999999999998,
+      "decoded_rgb_sha256": "be07ff504d2132524fae5393af2c14992a58e9fc9d4ecfc171187352e1308fbd",
+      "native_input_ids_sha256": "acb1f52dea0909f10cda804df0b693e9a00e04ef948cf87b716cb7cee7c7a797",
+      "exact_audit_equal": true,
+      "decode_seconds": 4.794192005880177,
+      "processor_seconds": 0.25465198047459126
+    },
+    {
+      "id": "ovo-538",
+      "frames": 128,
+      "query_time": 588.0,
+      "decoded_rgb_sha256": "acb86264f5116c978b46a8b1d8880605e841adabf395338dd46576a29e83fb22",
+      "native_input_ids_sha256": "52c045537b1600b70b9f637620176397cfc5d1082c4168f31c3c606f73bc152c",
+      "exact_audit_equal": true,
+      "decode_seconds": 7.896178497932851,
+      "processor_seconds": 0.25514997262507677
+    },
+    {
+      "id": "ovo-100",
+      "frames": 128,
+      "query_time": 396.0,
+      "decoded_rgb_sha256": "53f9ea28de4d98e167be0394f16e9a7ddadd95c077db08e8457a18cbcb603182",
+      "native_input_ids_sha256": "93eeefe97bca66d392439572f65c7c52e0d60fb780f2925fe3fb2fdabb8cbfdd",
+      "exact_audit_equal": true,
+      "decode_seconds": 14.29259171243757,
+      "processor_seconds": 0.24162099044770002
+    },
+    {
+      "id": "ovo-1007",
+      "frames": 128,
+      "query_time": 504.0,
+      "decoded_rgb_sha256": "6ff80f2445628548ce6a2e138d8b423e2f537396db1906f82a4b0d834d02bc8d",
+      "native_input_ids_sha256": "4fa2f55a1c28e4e0866e3ba5516b4e55358a3e4369fb88d231a4b2fb7461409a",
+      "exact_audit_equal": true,
+      "decode_seconds": 3.6417328910902143,
+      "processor_seconds": 0.26673676539212465
+    },
+    {
+      "id": "ovo-1056",
+      "frames": 128,
+      "query_time": 289.37,
+      "decoded_rgb_sha256": "eca6073c3ba3c6f110acccaa9b84baf811f78e8ac757c5766e0dd5090f8da68b",
+      "native_input_ids_sha256": "e87171805f8053e3f54e8b837d16f360770e32521e0307c03af33ae824ad3bca",
+      "exact_audit_equal": true,
+      "decode_seconds": 8.766263615339994,
+      "processor_seconds": 0.25421613175421953
+    }
+  ],
+  "scope": "exact external decoder RGB plus complete capped prepare_native audit/input IDs vs eight existing canonical P observations; no features or answers produced",
+  "seconds": 21.778169577009976
+}

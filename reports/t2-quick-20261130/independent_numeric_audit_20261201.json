@@ -1,0 +1,45 @@
+{
+  "complete": true,
+  "passed": true,
+  "bundle": "/data/yyy/tracevl-runs/t2-quick-20261130-002/delivery/complete-evidence.json.gz",
+  "bundle_sha256": "ec203fbfb95b9a107bb9a5c8f73eceeae07702299c0934b5ebaad92aaaeedbb2",
+  "bundle_bytes": 389089,
+  "verifier_sha256": "538b278e8aedf7777639f24d087f87b82c06230c0c5cfc4233f01470ca034e9f",
+  "cohort_rows": {
+    "nextqa": 1744,
+    "ovo": 674
+  },
+  "raw_arm_predictions": 7254,
+  "bootstrap_algorithm": "NumPy seeded source draws converted to bincount multiplicity matrices; matrix-weighted group totals",
+  "scope_notes": [
+    "All aggregate point scores, task strata and paired intervals were reconstructed from compact raw evidence.",
+    "OVO category membership uses the frozen report's task_labels; no benchmark taxonomy was guessed.",
+    "Observation-hash agreementand frame-histogram arithmetic were checked; frame arrays are absent from this compact export.",
+    "This numeric verifier does not independently decode videos or audit training, checkpoints, or source authenticity."
+  ],
+  "exported_source_hashes": {
+    "final_report.json": "1af257ca95f17ef6cf5080b96c0fa1bb7204532dae65b4ab7cabd74f3601b21e",
+    "RESULTS.md": "d91bd3d58a359a00b9513343ed7f2df4c8ce470235694ff49f4eaf9fd3fd3149",
+    "protocol.json": "2d1bd75dd3651127efa1c41784fcbb71c3ec53b05da159a54bffac6a9049382c",
+    "release.json": "4b2cac3cd5fe6a03aac70eebfca9de659c43a25cc58afe37f473442da46549bf",
+    "qualification.json": "03141211c54d0393cf3b5e4aaa808e49fbe37cdad3442270a0a2a84ff9040a6c",
+    "summarize.py": "9b456526fa572d23991f7f56eaec8daeea7c0f9b45581bb280d5ec8cdf0277db"
+  },
+  "report_numeric_comparisons": 331,
+  "exact_count_comparisons": 7528,
+  "exact_boolean_comparisons": 9,
+  "raw_fp32_nll_comparisons": 7254,
+  "report_absolute_tolerance": 1e-09,
+  "raw_fp32_nll_absolute_tolerance": 1e-06,
+  "raw_fp32_nll_relative_tolerance": 1e-06,
+  "maximum_report_numeric_error": {
+    "absolute_error": 4.440892098500626e-16,
+    "path": "results.ovo.by_task.HLD.marginal.gold_option_nll"
+  },
+  "maximum_raw_fp32_nll_error": {
+    "absolute_error": 5.017409137053619e-07,
+    "path": "raw_evidence.nextqa.nextqa-2573424030-7.marginal.gold_option_nll"
+  },
+  "failure_count": 0,
+  "failure_examples": []
+}

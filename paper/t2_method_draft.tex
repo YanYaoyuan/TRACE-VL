@@ -1,0 +1,124 @@
+% Methods-only insert. Requires amsmath/amssymb from the parent document.
+% Not included in main.tex; completed results are in t2_pilot_results.tex.
+\section{T2: Question-Time Temporal Evidence Attention}
+\label{sec:t2-method-draft}
+
+We compare three decoder-side historical readers under a fixed memory writer.
+Cross-attention, bilinear pooling and second-order attention are established
+mechanisms; no first-of-kind claim is made.
+
+\paragraph{Observation and native current path.}
+Each training example contains 128 distinct, chronological frames sampled
+uniformly from its complete declared source/query prefix. A frozen
+Qwen3.5-4B vision tower encodes 64 two-frame blocks. A block becomes available
+only after both frames have arrived. The last two blocks retain dense visual
+features in a recent-only native LM prefix; historical wrappers are removed
+and native M-RoPE positions are recomputed for that prefix. These four most
+recent \emph{sampled} frames need not occupy a fixed-duration window.
+
+Historical blocks retain 4$\times$4 mean-pooled appearance features outside the
+LM self-attention sequence. The two recent blocks are also pooled as reader
+candidates. Writing is question-blind: a source-seeded reservoir caps older
+history at 64 blocks, followed by the two recent candidates. In this pilot,
+there are only 62 historical blocks, so no historical eviction is required;
+the reader receives $M=64$ blocks and $R=16$ regions per block
+($M\leq66$ in the general implementation). Only frozen features are cached;
+trainable projections are recomputed at each read. PTS and block-end checks
+enforce the query cutoff; the temporal address $t_i$ is the midpoint of the
+block's two frame times.
+
+Two adapters of width $d=256$ add residuals after decoder layers 15 and 27
+(zero-based), both native full-attention layers. They act only at the assistant
+boundary that predicts the first answer token and subsequent answer-prediction
+positions. Thus each query hidden state $h$ already incorporates the question.
+Adapters do not rewrite the visual bank or preceding native visual states.
+
+\paragraph{Addressing and spatial values.}
+Let $x_{ir}$ denote a bank region. Separate learned normalization/projection
+paths give $z_{ir}=W_v\operatorname{LN}(x_{ir})$ and
+$q=W_q\operatorname{LN}(h)$. Write
+$\nu(v)=v/\max(\lVert v\rVert_2,\epsilon)$.
+For role $A$, define $\kappa^A_{ir}=K_Az_{ir}$,
+$\bar k^A_i=R^{-1}\sum_r\kappa^A_{ir}$,
+$q_A=\nu(Q_Aq)$ and $r^A_i=\nu(R_A\bar k^A_i)$; role $B$ is analogous.
+Also let $q_R=\nu(Q_Rq)$ and let $\eta_A,\eta_B$ be separately normalized
+two-dimensional projections of $q$. The bounded physical-time encoding is
+\begin{equation}
+ \phi(\Delta)=\frac{1}{\sqrt2}
+ \left[\tanh(\Delta/\tau),\,
+ \frac{\log(1+|\Delta|/\tau)}{1+\log(1+|\Delta|/\tau)}\right],\qquad \tau=60\ \mathrm{s}.
+\end{equation}
+It preserves direction and interval magnitude, with
+$\lVert\phi(\Delta)\rVert_2\leq1$. Define
+\begin{align}
+ a_i&=\sqrt d\,q_A^\top\nu(\bar k^A_i),\quad
+ b_j=\sqrt d\,q_B^\top\nu(\bar k^B_j),\nonumber\\
+ c_{ij}&=\sqrt d\,q_R^\top\nu(r^A_i\odot r^B_j),\nonumber\\
+ s_{ij}&=(a_i+b_j+c_{ij})/\sqrt3
+       +\nu(\eta_B-\eta_A)^\top\phi(t_j-t_i),\nonumber\\
+ P_{ij}&=\operatorname{softmax}_{i,j}(s_{ij}).
+\end{align}
+All ordered pairs, including $i=j$, are allowed. The time term has magnitude
+at most one; content and time logit scales are audited separately.
+Pair addressing uses block summaries, avoiding quadratic pairing of regions.
+Role-specific spatial reads then retain separate regional evidence:
+\begin{equation}
+ v_i^A=\sum_r\operatorname{softmax}_r
+    \bigl(\sqrt d\,q_A^\top\nu(\kappa^A_{ir})\bigr)V_Az_{ir},
+ \qquad \tilde v_i^A=\operatorname{LN}_0(U_Av_i^A),
+\end{equation}
+where $\operatorname{LN}_0$ is affine-free layer normalization; role $B$ is
+defined identically with its own projections.
+
+\paragraph{Three reader modes.}
+For joint addressing, let $\alpha_i=\sum_jP_{ij}$,
+$\beta_j=\sum_iP_{ij}$, $u_A=\sum_i\alpha_iv_i^A$ and
+$u_B=\sum_j\beta_jv_j^B$. Pair mode \textbf{P} uses a joint value expectation,
+whereas marginal-product mode \textbf{U} retains exactly the same addressing,
+spatial reads, and unary means:
+\begin{align}
+ B_P&=\sum_{ij}P_{ij}(\tilde v_i^A\odot\tilde v_j^B),\nonumber\\
+ B_U&=\left(\sum_i\alpha_i\tilde v_i^A\right)\odot
+       \left(\sum_j\beta_j\tilde v_j^B\right).
+\end{align}
+Independent unary mode \textbf{S} instead obtains its role weights from
+\begin{align}
+ \alpha_i^S&=\operatorname{softmax}_i
+   \left((a_i+c_{ii})/\sqrt2+\eta_A^\top\phi(t_i-t_{\mathrm{cut}})\right),\nonumber\\
+ \beta_i^S&=\operatorname{softmax}_i
+   \left((b_i+c_{ii})/\sqrt2+\eta_B^\top\phi(t_i-t_{\mathrm{cut}})\right).
+\end{align}
+S uses these independent weights in the same unary means and projected-value
+product as U. Its nonlinear per-block content term, role-specific spatial
+reads and product output keep all registered projections active. All three
+modes share the implemented parameter shapes, while computation and functional
+capacity differ. Their decoder update is
+$h'=h+W_O[u_A;u_B;B]$. Zero initialization of $W_O$ restores the common native
+path initially; inner-reader gradients can begin after its first update.
+
+P--U isolates the joint value interaction beyond the same addressing marginals;
+U retains coupled pair addressing. The audit statistic $B_P-B_U$ can vanish for
+a useful deterministic pair. A local $P\rightarrow\alpha\beta$ intervention
+preserves unary means; end-to-end interventions can change later queries.
+P--S assesses the complete pair reader against independent historical reads.
+
+\paragraph{Joint training and scope.}
+All modes inherit the same authenticated Plain128 LM LoRA checkpoint, whose
+prior exposure was 2,048 QA presentations under a 32-frame interface. Each
+receives fresh readers and a fresh optimizer. The new common corpus contains
+2,418 eligible TRAIN questions from 833 videos. A fixed 256-update schedule
+on four GPUs, with one question per rank and accumulation four, gives 4,096
+additional presentations per arm: 2,418 distinct questions and 1,678 repeats.
+The seed-17 sample order, observations, bank, initial rank-8 LoRA and answer
+supervision are shared. AdamW uses zero weight decay, gradient clipping at one, a common
+cosine schedule, LM learning rate $2\times10^{-5}$ and reader learning rate
+$2\times10^{-4}$. Mean per-question answer-token cross entropy, including EOS,
+jointly updates LM LoRA and the readers; this pilot adds no auxiliary loss.
+The final update 256 is fixed in advance rather than selected by development
+scores.
+
+This is an offline, uniformly sampled full-prefix comparison with fresh LM
+prefill per question and a disposable generation cache. It does not establish
+fixed-rate continuous ingestion, carried LM/Gated DeltaNet memory or full-source
+backpropagation. Long videos alone do not establish historical evidence
+dependence. The completed pilot is reported in the paired results insert; it did not establish an architectural benefit. Novelty remains unestablished.

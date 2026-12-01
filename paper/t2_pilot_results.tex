@@ -1,0 +1,43 @@
+% Results-only insert for the completed T2 pilot; pairs with t2_method_draft.tex.
+\section{Completed T2 Pilot}
+\label{sec:t2-pilot-results}
+All three readers completed the fixed 256-update, four-GPU recipe and all six
+held-out development evaluations. Each arm received 4,096 additional QA
+presentations from 2,418 distinct questions on 833 videos. All 7,254 outputs
+satisfied the strict single-letter protocol; strict and option accuracy agree.
+
+\begin{table}[ht]
+\centering
+\caption{Complete reused-development results. Observations contain up to 128
+actual uniformly sampled causal frames. These are internal development scores.}
+\begin{tabular}{lrrrr}
+\toprule
+Reader & NExT-QA (\%) & OVO (\%) & NExT NLL & OVO NLL \\
+\midrule
+Joint pair P & 71.617 & 51.929 & 0.791972 & 1.174799 \\
+Independent unary S & 71.216 & 52.819 & 0.786809 & 1.157318 \\
+Marginal product U & 71.273 & 52.522 & 0.789962 & 1.172802 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+P--S accuracy on 1,744 NExT-QA questions is $+0.401$ percentage points (pp),
+source-cluster 95\% interval $[-0.170,+0.978]$: 16 P-only correct answers and
+9 S-only correct answers. The predeclared option-NLL contrast favors S:
+$\operatorname{NLL}(S)-\operatorname{NLL}(P)=-0.005163$
+$[-0.009249,-0.001241]$. P--U accuracy is $+0.344$ pp
+$[-0.234,+0.946]$, and its NLL contrast is $-0.002010$
+$[-0.005700,+0.001633]$. A joint-value benefit is not established.
+
+On 674 OVO questions, P--S accuracy is $-0.890$ pp
+$[-2.044,+0.290]$ and its NLL contrast is $-0.017481$
+$[-0.025950,-0.009968]$. The auxiliary realtime task-macro accuracy contrast
+is $-1.242$ pp $[-2.613,-0.002]$; backward is $+0.196$ pp
+$[-1.629,+2.156]$. No official aggregate OVO score is constructed.
+
+All intervals use 4,000 source-cluster bootstrap draws with seed 23. An
+independent CPU implementation reconstructs report values from raw logits and
+generations with maximum discrepancy $4.44\times10^{-16}$. This pilot does not
+justify scaling P. It is one short training seed on reused development cohorts,
+with fresh LM state and no reservoir eviction, and does not establish a broad
+negative claim about relational modeling or streaming memory.

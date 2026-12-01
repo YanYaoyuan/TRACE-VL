@@ -1,0 +1,83 @@
+{
+  "complete": true,
+  "passed": true,
+  "cases": [
+    {
+      "id": "ovo-204",
+      "frames": 22,
+      "query_time": 22.0,
+      "query_fraction": 0.3235294117647059,
+      "canonical_rgb_sha256": "353f7b53e09901e5cae2cb55b4b7e07a1b6b6337f2d10029b629de00f7856586",
+      "early_stop_seconds": 0.2154536247253418,
+      "canonical_preparation_seconds": 0.4416989106684923
+    },
+    {
+      "id": "ovo-1002",
+      "frames": 128,
+      "query_time": 23.0,
+      "query_fraction": 0.012778014405307875,
+      "canonical_rgb_sha256": "e443a570a078e3389b209295db98719e676d8b38c5b573c2a876b277181e776c",
+      "early_stop_seconds": 0.4805119037628174,
+      "canonical_preparation_seconds": 68.61071955412626
+    },
+    {
+      "id": "ovo-535",
+      "frames": 128,
+      "query_time": 101.0,
+      "query_fraction": 0.9018914046847007,
+      "canonical_rgb_sha256": "9cb5a29053b9b429214fba97e3e73f2a01ab0c2002c6aaae573046dd75317ce9",
+      "early_stop_seconds": 5.489413261413574,
+      "canonical_preparation_seconds": 6.384604073129594
+    },
+    {
+      "id": "ovo-755",
+      "frames": 128,
+      "query_time": 234.07999999999998,
+      "query_fraction": 0.19245277041250972,
+      "canonical_rgb_sha256": "be07ff504d2132524fae5393af2c14992a58e9fc9d4ecfc171187352e1308fbd",
+      "early_stop_seconds": 14.707923650741577,
+      "canonical_preparation_seconds": 76.47252164687961
+    },
+    {
+      "id": "ovo-538",
+      "frames": 128,
+      "query_time": 588.0,
+      "query_fraction": 0.8322010869565218,
+      "canonical_rgb_sha256": "acb86264f5116c978b46a8b1d8880605e841adabf395338dd46576a29e83fb22",
+      "early_stop_seconds": 30.64435648918152,
+      "canonical_preparation_seconds": 38.150184746831656
+    },
+    {
+      "id": "ovo-100",
+      "frames": 128,
+      "query_time": 396.0,
+      "query_fraction": 0.8250572950725348,
+      "canonical_rgb_sha256": "53f9ea28de4d98e167be0394f16e9a7ddadd95c077db08e8457a18cbcb603182",
+      "early_stop_seconds": 52.008957386016846,
+      "canonical_preparation_seconds": 64.88686707429588
+    },
+    {
+      "id": "ovo-1007",
+      "frames": 128,
+      "query_time": 504.0,
+      "query_fraction": 0.28000518522935514,
+      "canonical_rgb_sha256": "6ff80f2445628548ce6a2e138d8b423e2f537396db1906f82a4b0d834d02bc8d",
+      "early_stop_seconds": 10.596421957015991,
+      "canonical_preparation_seconds": 35.17598138097674
+    },
+    {
+      "id": "ovo-1056",
+      "frames": 128,
+      "query_time": 289.37,
+      "query_fraction": 0.6145693957736009,
+      "canonical_rgb_sha256": "eca6073c3ba3c6f110acccaa9b84baf811f78e8ac757c5766e0dd5090f8da68b",
+      "early_stop_seconds": 34.75849151611328,
+      "canonical_preparation_seconds": 54.9940158482641
+    }
+  ],
+  "seconds": 56.0100257396698,
+  "data_sha256": "59d467a3badcde8db24510b5b06e21500ebf81c0ba5954f4c4d21932f64df1bf",
+  "canonical_run": "d3d2b36ff9168037f774be288dcb3ecc31f03e4ccb3a5df0ddd8a17a0606daa6",
+  "scope": "exact selected RGB bytes vs existing canonical OVO observations; no answer scoring",
+  "inputs_modified": false
+}
