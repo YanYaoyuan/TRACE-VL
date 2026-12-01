@@ -1,0 +1,36 @@
+{
+  "complete": true,
+  "passed": true,
+  "test_sha256": "7ff6af1c8ef0672feda6abb3d841b2ebc73f332ed03122b0423cbb05e36409a0",
+  "summary_sha256": "9b456526fa572d23991f7f56eaec8daeea7c0f9b45581bb280d5ec8cdf0277db",
+  "checks": [
+    {
+      "command": [
+        "/data/yyy/TRACE-VL/.venv/bin/ruff",
+        "check",
+        "--no-cache",
+        "/data/yyy/tracevl-runs/t2-quick-20261130-002/extra-validation/t2-summary-contracts-1796090705549959385/test_t2_summary.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.06912660598754883,
+      "log": "/data/yyy/tracevl-runs/t2-quick-20261130-002/extra-validation/t2-summary-contracts-1796090705549959385/check-0.log",
+      "output": "All checks passed!\n"
+    },
+    {
+      "command": [
+        "/data/yyy/TRACE-VL/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "/data/yyy/tracevl-runs/t2-quick-20261130-002/extra-validation/t2-summary-contracts-1796090705549959385/test_t2_summary.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.41025471687316895,
+      "log": "/data/yyy/tracevl-runs/t2-quick-20261130-002/extra-validation/t2-summary-contracts-1796090705549959385/check-1.log",
+      "output": "..............                                                           [100%]\n14 passed in 0.14s\n"
+    }
+  ],
+  "frozen_release_edited": false
+}
