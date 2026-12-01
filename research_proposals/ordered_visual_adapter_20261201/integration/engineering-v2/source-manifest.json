@@ -1,0 +1,21 @@
+{
+  "schema": "ordered-actual-TRAIN-engineering-source-v2",
+  "status": "static source only; no local project imports/tests/model/media/remote execution",
+  "supersedes_without_overwriting": "engineering/source-manifest.json",
+  "frozen_core_release_unchanged": "c2559e24575e1d622b9927a4e026388da72442e9be4d45c1575ac5b747ca1669",
+  "files": {
+    "README.md": "9491c1e6430ec0c2c385a06213bad9b3e59176017dc381e9b3ef369d4f10f97d",
+    "probe.py": "ff4b3f4ad39172c979d4eba4ed95071364e656dce65bf9e9f618d60153f7f6dc",
+    "test_probe.py": "9f6c3ef7370a9d66471cccfd03820e204f593f62755bfcf4171edaf790f9cb82"
+  },
+  "CPU_contracts_authored": 8,
+  "actual_updates_per_arm": 2,
+  "actual_world_size": 1,
+  "full_pilot_eligible": false,
+  "changes": [
+    "remove unused engineering test imports",
+    "do not force global deterministic algorithms; preserve exact parity assertions",
+    "reset CUDA peak statistics before each arm"
+  ],
+  "root_review_and_A100_CPU_tests_required": true
+}
