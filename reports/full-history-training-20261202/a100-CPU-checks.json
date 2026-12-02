@@ -1,0 +1,39 @@
+{
+  "anonymous": true,
+  "observed_unix": 1796184479.1433878,
+  "source_commit": "58af13fcad9e78eb3e023e9aec82bf2e04da5071",
+  "tracked_request_id": "trace-full128-health-20261202-d7",
+  "tracked_status": "completed",
+  "tracked_exit_code": 0,
+  "original_A100_receipt_sha256": "03c8e74b30c41a9d0fa829e5cb177f0b073697cc7226c5ce07e7849617aff1de",
+  "receipt": {
+    "source_commit": "58af13fcad9e78eb3e023e9aec82bf2e04da5071",
+    "bundle_manifest_sha256": "dc277c7afc586e8c534f5ab11d2fbdcf4db4abb86695bfe69ae363b5f661bfe6",
+    "stage": "/data/yyy/tracevl-full-history-training-20261202-001",
+    "checks": {
+      "model-CPU-contracts": {
+        "exit_code": 0,
+        "log_sha256": "386e3d5c53d18bf4f4617f582df1f4fb97e0a2f5040c3d6ab90405302164ad6e",
+        "seconds": 0.11402313876897097
+      },
+      "evaluation-CPU-contracts": {
+        "exit_code": 0,
+        "log_sha256": "dca866748f930d86e9f8d3c13fc01dc980a9dfae02b6d05c8359d6969fb6355e",
+        "seconds": 0.16410752199590206
+      },
+      "orchestration-CPU-contracts": {
+        "exit_code": 0,
+        "log_sha256": "0cd155df137d8748c8ad69d26f5d7c8d1ffa381532ee913cd88f72c9b413aa48",
+        "seconds": 0.06407768372446299
+      },
+      "static-F-E9": {
+        "exit_code": 0,
+        "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "seconds": 0.11403247807174921
+      }
+    },
+    "passed": true,
+    "models_or_GPUs_used": false
+  },
+  "development_quality_summary_read": false
+}

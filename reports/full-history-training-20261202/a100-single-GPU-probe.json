@@ -1,0 +1,190 @@
+{
+  "anonymous": true,
+  "observed_unix": 1796184479.1433878,
+  "source_commit": "58af13fcad9e78eb3e023e9aec82bf2e04da5071",
+  "tracked_request_id": "trace-full128-health-20261202-d7",
+  "tracked_status": "completed",
+  "tracked_exit_code": 0,
+  "original_A100_receipt_sha256": "97a546c89ab44758f63dbab888c7500e610bc0602d4ddc54de9d82c150e5b1c4",
+  "receipt": {
+    "complete": true,
+    "passed": true,
+    "engineering_only": true,
+    "protocol": "full-history-two-QA-engineering-v1",
+    "release_id": "bdad40bea6c3a86033bee8c4a594a8549c0d89acda446dd55c62bdc0e6c97e25",
+    "actual_updates_per_arm": 2,
+    "arms": {
+      "full": {
+        "passed": true,
+        "actual_updates": 2,
+        "real_TRAIN_frames": 128,
+        "native": {
+          "passed": true,
+          "protocol": "native-prefix-matched-parity-v1",
+          "native_prefix": "all",
+          "dtype": "torch.bfloat16",
+          "tolerance": 0.05,
+          "teacher_forced_max_all_vocab_logit_gap": 0,
+          "cached_max_all_vocab_logit_gap": 0,
+          "observed_blocks": 64,
+          "prefix_tokens": 4868,
+          "prefix_visual_tokens": 4224,
+          "added_parameters": 0,
+          "side_readers": false,
+          "carried_lm_state": false
+        },
+        "parent_exact": {
+          "exact_checkpoint_copy": true,
+          "parameter_sha256": "d5992f31936c5c8e9b05c52578f5439f048736a9664991b6fb35fd8a53b20878",
+          "lora_parameters": 6193152,
+          "added_parameters": 0,
+          "parameter_tensors": 208
+        },
+        "updates": [
+          {
+            "update": 1,
+            "all_gradients_finite": true,
+            "lora_gradient_norm": 0.10698014497756958,
+            "lora_delta_norm": 0.04882705956697464
+          },
+          {
+            "update": 2,
+            "all_gradients_finite": true,
+            "lora_gradient_norm": 0.033305540680885315,
+            "lora_delta_norm": 0.04101385176181793
+          }
+        ],
+        "fresh_optimizer": true,
+        "gradient_checkpointing": {
+          "enabled": true,
+          "use_reentrant": false
+        },
+        "roundtrip": {
+          "parameters_exact": true,
+          "optimizer_exact": true,
+          "RNG_exact": true,
+          "teacher_all_vocab_exact": true,
+          "targets_EOS_exact": true,
+          "raw8_first_all_vocab_exact": true
+        },
+        "peak_allocated_bytes": 12705308672,
+        "peak_reserved_bytes": 13503561728
+      },
+      "grid": {
+        "passed": true,
+        "actual_updates": 2,
+        "real_TRAIN_frames": 128,
+        "native": {
+          "passed": true,
+          "protocol": "native-prefix-matched-parity-v1",
+          "native_prefix": "all",
+          "dtype": "torch.bfloat16",
+          "tolerance": 0.05,
+          "teacher_forced_max_all_vocab_logit_gap": 0,
+          "cached_max_all_vocab_logit_gap": 0,
+          "observed_blocks": 64,
+          "prefix_tokens": 1768,
+          "prefix_visual_tokens": 1124,
+          "added_parameters": 0,
+          "side_readers": false,
+          "carried_lm_state": false,
+          "exact_standard_F_prefix_and_raw8": true
+        },
+        "parent_exact": {
+          "exact_checkpoint_copy": true,
+          "parameter_sha256": "d5992f31936c5c8e9b05c52578f5439f048736a9664991b6fb35fd8a53b20878",
+          "lora_parameters": 6193152,
+          "added_parameters": 0,
+          "parameter_tensors": 208
+        },
+        "updates": [
+          {
+            "update": 1,
+            "all_gradients_finite": true,
+            "lora_gradient_norm": 0.5671801567077637,
+            "lora_delta_norm": 0.049469489604234695
+          },
+          {
+            "update": 2,
+            "all_gradients_finite": true,
+            "lora_gradient_norm": 0.12295793741941452,
+            "lora_delta_norm": 0.03987255319952965
+          }
+        ],
+        "fresh_optimizer": true,
+        "gradient_checkpointing": {
+          "enabled": true,
+          "use_reentrant": false
+        },
+        "roundtrip": {
+          "parameters_exact": true,
+          "optimizer_exact": true,
+          "RNG_exact": true,
+          "teacher_all_vocab_exact": true,
+          "targets_EOS_exact": true,
+          "raw8_first_all_vocab_exact": true
+        },
+        "peak_allocated_bytes": 10578055168,
+        "peak_reserved_bytes": 11169431552
+      }
+    },
+    "same_parent": {
+      "run": "8dcddd43802d63366e5e8ef8572871c57c1d8d4471430908d742df1b03efde80",
+      "update": 256,
+      "adapter_sha256": "d5992f31936c5c8e9b05c52578f5439f048736a9664991b6fb35fd8a53b20878"
+    },
+    "new_parameters": 0,
+    "benchmark_questions_read": 0,
+    "quality_result": false,
+    "deterministic_algorithms_actually_enabled": false,
+    "backend": {
+      "policy": "hf-torch-reference-v1",
+      "requested": "torch",
+      "before_backbone": true,
+      "versions": {
+        "torch": "2.8.0+cu128",
+        "transformers": "5.20.2",
+        "triton": "3.4.0",
+        "peft": "0.21.2"
+      },
+      "hf_source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3",
+      "helper_sha256": "471b0f8aa0efa8cd71938318485afacd139020ee18a94ebdc91b799ae78a7300",
+      "providers": {
+        "chunk": {
+          "provider": "HF Torch reference",
+          "module": "transformers.models.qwen3_5.modeling_qwen3_5",
+          "qualname": "torch_chunk_gated_delta_rule",
+          "source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3",
+          "optimized_vendor": false
+        },
+        "recurrent": {
+          "provider": "HF Torch reference",
+          "module": "transformers.models.qwen3_5.modeling_qwen3_5",
+          "qualname": "torch_recurrent_gated_delta_rule",
+          "source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3",
+          "optimized_vendor": false
+        },
+        "conv": {
+          "provider": "HF Torch reference",
+          "module": "transformers.models.qwen3_5.modeling_qwen3_5",
+          "qualname": "causal_conv1d_fn",
+          "source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3",
+          "optimized_vendor": false
+        },
+        "conv_update": {
+          "provider": "HF Torch reference",
+          "module": "transformers.models.qwen3_5.modeling_qwen3_5",
+          "qualname": "causal_conv1d_update",
+          "source_sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3",
+          "optimized_vendor": false
+        }
+      },
+      "hub_kernels": false,
+      "USE_HUB_KERNELS": "NO",
+      "package_or_operator_mutation": false,
+      "auto_adopted_backend": false
+    },
+    "seconds": 70.27636590693146
+  },
+  "development_quality_summary_read": false
+}

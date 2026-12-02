@@ -1,0 +1,21 @@
+{
+  "anonymous": true,
+  "tracked_request_id": "trace-full128-stage-launch-20261202-d3",
+  "tracked_status": "completed",
+  "tracked_exit_code": 0,
+  "receipt": {
+    "source_commit": "58af13fcad9e78eb3e023e9aec82bf2e04da5071",
+    "bundle_manifest_sha256": "dc277c7afc586e8c534f5ab11d2fbdcf4db4abb86695bfe69ae363b5f661bfe6",
+    "stage": "/data/yyy/tracevl-full-history-training-20261202-001",
+    "protocol_sha256": "45fc4711a15c1f642422421fae4c17134c7724ce6bc55f717a7dca4afe4793bd",
+    "CPU_contracts_passed": true,
+    "pid": 2313817,
+    "started_unix": 1796184100.7421935,
+    "controller_detached": true,
+    "new_quality_root": "/data/yyy/tracevl-runs/full-history-training-20261202-001",
+    "full_candidate_trains_first": true,
+    "six_complete_evaluation_populations_before_quality": true,
+    "partial_quality_read": false
+  },
+  "development_quality_summary_read": false
+}

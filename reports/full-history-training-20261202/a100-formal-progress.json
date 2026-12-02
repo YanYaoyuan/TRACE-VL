@@ -1,0 +1,33 @@
+{
+  "anonymous": true,
+  "source_commit": "58af13fcad9e78eb3e023e9aec82bf2e04da5071",
+  "tracked_request_id": "trace-full128-formal-progress-20261202-d9",
+  "tracked_status": "completed",
+  "tracked_exit_code": 0,
+  "receipt": {
+    "unix": 1796184693.745286,
+    "controller": {
+      "phase": "training",
+      "updated_unix": 1796184567.182197,
+      "partial_quality_read": false,
+      "automatic_training_expansion": false,
+      "arm": "full",
+      "target_updates": 256
+    },
+    "full_completed_updates": 1,
+    "recent_timing": [
+      {
+        "update": 1,
+        "seconds_per_update": 57.04421215970069,
+        "sample_preparation_seconds_rank0": 10.367082068696618,
+        "peak_allocated_gib_max": 11.78444242477417,
+        "vision_cache_hits_rank0": 0,
+        "vision_cache_writes_rank0": 4
+      }
+    ],
+    "mean_seconds_per_update": 57.04421215970069,
+    "all_recorded_updates_have_finite_positive_gradient_and_movement": true
+  },
+  "development_quality_summary_read": false,
+  "scope": "Progress and compute metadata; training-loss improvement is not a quality result"
+}
