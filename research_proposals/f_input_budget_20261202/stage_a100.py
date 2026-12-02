@@ -47,7 +47,7 @@ def run_check(name, command, cwd, env, logs):
     with path.open('ab', buffering=0) as output:
         result = subprocess.run(command, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
                                 stdout=output, stderr=subprocess.STDOUT, timeout=300)
-    require(result.returncode == 0, name + '_failed_see_private_log')
+    require(result.returncode == 0, name.replace('-', '_') + '_failed_see_private_log')
     return {'passed': True, 'exit_code': 0, 'log_sha256': sha(path.read_bytes())}
 
 

@@ -16,14 +16,14 @@
     "research_proposals/f_input_budget_20261202/runtime/protocol.json": "9d98eb852e99457698aa30c944785021ca985f103e6b830f8f5b1d90616f0176",
     "research_proposals/f_input_budget_20261202/runtime/source-manifest.json": "351b63bf048aa7dd7f2f9821d770e2ccf1248d2ae5572c64aaccea1caca9ddfc",
     "research_proposals/f_input_budget_20261202/runtime/test_contract.py": "632726fad0a8f40055fa15c3f46b2a62b57e7f24e80879ad9bbe00a7ac843d77",
-    "research_proposals/f_input_budget_20261202/stage_a100.py": "8d80f87cf510aea16a1955f220792448c21d0e87fb0ea3e6c27f3eb3779a8e9b",
+    "research_proposals/f_input_budget_20261202/stage_a100.py": "72686b15774cd6c6c8171990a06ea6ff600929667c8266122fb1f13b9c62635f",
     "benchmarks/official_ovo_next_20261202/CLIP_PRODUCTION_DECISION.md": "df46984dfd04f95b32b36fb228f2f0e506a62fe7162b33c992dbff2f72bfbf7c",
     "benchmarks/official_ovo_next_20261202/README.md": "7f8f4a7d31a44c55f5f031c01d046aca43a8c00fede0804c4d3c2e0d7a8df57b",
-    "benchmarks/official_ovo_next_20261202/admit_moviepy_clocks_a100.py": "4c44e1b32df0845ea9807817369c0dcf5047cadbf3075ca5f8899c4e21c18e97",
+    "benchmarks/official_ovo_next_20261202/admit_moviepy_clocks_a100.py": "6e1430b97e2de1eca5e75d18ac3f02644f2dde6e6b6e3f8a0b73185c1abb0572",
     "benchmarks/official_ovo_next_20261202/inspect_held_sources_a100.py": "358829dd04d61945c6ba51c0dfe493d0c98e755856fb815264e4ec2bd4692e4b",
     "benchmarks/official_ovo_next_20261202/moviepy_clip_core.py": "d718df29864cd5f43883fde76cfcf0907213e2d9cbbfda19989074fee3fb958c",
     "benchmarks/official_ovo_next_20261202/produce_official_moviepy_a100.py": "e5645730ceb55584846869768c0be21a9f66413cec5216e00dd4cc40ea639cd6",
-    "benchmarks/official_ovo_next_20261202/source-manifest.json": "5f74fc170021920d564de7ceb0fec9316403dac14e26eecea2b48a224bc38a39"
+    "benchmarks/official_ovo_next_20261202/source-manifest.json": "87d5e5984b555e02eb335a424b1c21fb71a53dd74e83fd2b09622de3a0f413ae"
   },
   "purpose": "Exact-commit source staging for frozen-F input-budget diagnostic and official OVO input preparation; A100 checks and model admission still required",
   "authoring_validation": "Source/JSON/AST and consistency only; no project tests/lint/models"

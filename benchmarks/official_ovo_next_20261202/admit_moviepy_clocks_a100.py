@@ -11,7 +11,7 @@ from pathlib import Path
 import re
 import shutil
 
-from moviepy_clip_core import POLICY, build_clip, probe, read, run_logged, runtime_identity, sha, write
+from moviepy_clip_core import POLICY, build_clip, probe, run_logged, runtime_identity, sha, write
 
 
 def main():
