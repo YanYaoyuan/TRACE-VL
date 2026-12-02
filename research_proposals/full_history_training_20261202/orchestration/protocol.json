@@ -1,0 +1,128 @@
+{
+  "protocol": "full-history-matched-qa-continuation-v1",
+  "source_root": "/data/yyy/tracevl-full-history-training-20261202-001/model",
+  "model_release_sha256": "6674a1f6a2013b02694e2fdd5e4e10db2f0222d2748b98da3ab8bf96dc50b7cf",
+  "model": "/data/yyy/tracevl-data/core-pool-probe-2efc7cc/model",
+  "python": "/data/yyy/TRACE-VL/.venv/bin/python",
+  "stage": "/data/yyy/tracevl-full-history-training-20261202-001",
+  "training_root": "/data/yyy/tracevl-runs/full-history-training-20261202-001",
+  "engineering_root": "/data/yyy/tracevl-runs/full-history-training-engineering-20261202-001",
+  "parent_checkpoint": "/data/yyy/tracevl-runs/ordered-visual-continuation-20261201-001/train/F/checkpoint-000256",
+  "common_parent": {
+    "run": "8dcddd43802d63366e5e8ef8572871c57c1d8d4471430908d742df1b03efde80",
+    "update": 256,
+    "adapter_sha256": "d5992f31936c5c8e9b05c52578f5439f048736a9664991b6fb35fd8a53b20878",
+    "complete_sha256": "cf7d8dfc92502400a6d6652f271688db244410b05774e74a205df479a1a8dc75"
+  },
+  "training": {
+    "arms": [
+      "full",
+      "grid"
+    ],
+    "world_size": 4,
+    "updates": 256,
+    "microbatch_size": 1,
+    "accumulation": 4,
+    "seed": 17,
+    "lr": 2e-05,
+    "lora_rank": 8,
+    "lora_parameters": 6193152,
+    "weight_decay": 0,
+    "fresh_optimizer": true,
+    "presentations": 4096,
+    "save_every": 32,
+    "steps": 64,
+    "pixels": 65536,
+    "timestamp_policy": "native-index-fps",
+    "observation_policy": "native-uniform-causal-cap128-min4-v1",
+    "manifest": "/data/yyy/tracevl-runs/native-calibration-20261201-001/train.jsonl",
+    "manifest_sha256": "242ac96bf380d9bbae31ce450691c3226012fc97da07be0ea27f687a84922fa4",
+    "media_index": "/data/yyy/tracevl-runs/native-calibration-20261201-001/train-media-index.json",
+    "media_index_sha256": "82ca359beadc901f6fa9510a9ec03a9e3bb98e78bb8841ccb64b6f05aa9c1eef",
+    "general_QA": 2048,
+    "temporal_QA": 2048,
+    "curriculum_replayed": true,
+    "choose_best_step": false
+  },
+  "checkpoints": {
+    "grid": "/data/yyy/tracevl-runs/full-history-training-20261202-001/train/grid/checkpoint-000256",
+    "full": "/data/yyy/tracevl-runs/full-history-training-20261202-001/train/full/checkpoint-000256"
+  },
+  "smoke_checkpoints": {
+    "grid": "/data/yyy/tracevl-runs/full-history-training-engineering-20261202-001/train/grid/checkpoint-000002",
+    "full": "/data/yyy/tracevl-runs/full-history-training-engineering-20261202-001/train/full/checkpoint-000002"
+  },
+  "smoke_data": {
+    "binding": "/data/yyy/tracevl-runs/f-input-budget-20261202-002/TRAIN-fixture/binding.json",
+    "manifest": "/data/yyy/tracevl-runs/f-input-budget-20261202-002/TRAIN-fixture/train.jsonl",
+    "media_index": "/data/yyy/tracevl-runs/f-input-budget-20261202-002/TRAIN-fixture/media-index.json"
+  },
+  "evaluation": {
+    "datasets": {
+      "nextqa": {
+        "binding": "/data/yyy/tracevl-data/f-bottleneck-nextqa-dev-20261202-002/binding.json",
+        "manifest": "/data/yyy/tracevl-data/f-bottleneck-nextqa-dev-20261202-002/manifest.jsonl",
+        "media_index": "/data/yyy/tracevl-data/f-bottleneck-nextqa-dev-20261202-002/media-index.json",
+        "binding_sha256": "e99e92a7a0d8c3e6de01594eed4b4841b59db0a50198d45091e64a6a8f8bafa2",
+        "manifest_sha256": "e62487166adf4d1924644c16dbc137c266ea36ed3dbb13613395ae813b102895",
+        "media_index_sha256": "4bd8c19b23b538fcbf879f424242c9c4257bc55c3224c2a238f209c7c5e8219a",
+        "questions": 600,
+        "source_clusters": 300
+      },
+      "ovo": {
+        "manifest": "/nas-data/vlm/yyy/tracevl-data/core-transfer-v1-f1c19a7/ovo.jsonl",
+        "manifest_sha256": "5f196abfa6f1515f16924f96ce63434fca98009886bce63e25b60099a5ac6c54",
+        "media_index": "/data/yyy/tracevl-runs/t2-quick-20261130-002/eval-media-index.json",
+        "media_index_sha256": "d618883e616bcd8554e4f18edb5e7284b45b4bb60d12073c289ae7235ed01a09",
+        "reference_root": "/data/yyy/tracevl-runs/t2-quick-20261130-002",
+        "questions": 674
+      }
+    },
+    "shards": 4,
+    "raw_max_new_tokens": 8,
+    "configurations": [
+      "full_full",
+      "grid_full",
+      "grid_grid"
+    ],
+    "all_six_before_quality": true,
+    "scope": "Complete frozen NExT600 exploratory development and reused OVO674 diagnostic; not official benchmark scores"
+  },
+  "analysis": {
+    "primary": "NExT gold-option NLL full_full-minus-grid_full at the same full-history inference budget; co-report strict accuracy and full_full-minus-grid_grid",
+    "paired_source_cluster_bootstrap": {
+      "draws": 4000,
+      "seed": 23,
+      "confidence": 0.95,
+      "question_weighted": true
+    },
+    "OVO": "Co-report complete overall/per-task effects and available realtime task-macro point accuracy; realtime paired confidence intervals are question weighted with whole-source resampling. No task-macro retention interval or decision is established by these intervals.",
+    "interpretation": "Paired continuation compares trained dense versus trained grid interfaces, with additional tokens and compute disclosed; no equal-compute architecture or untouched-final-test claim",
+    "automatic_training_expansion": false,
+    "automatic_model_selection": false
+  },
+  "timeouts": {
+    "probe_seconds": 1800,
+    "engineering_arm_seconds": 1800,
+    "training_arm_seconds": 21600,
+    "evaluation_population_seconds": 10800,
+    "CPU_audit_seconds": 600
+  },
+  "resources": {
+    "GPUs": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "minimum_free_MiB_each": 30720,
+    "minimum_start_disk_GiB": 120,
+    "unrelated_processes_untouched": true
+  },
+  "privacy": {
+    "raw_QA_IDs_media_predictions_checkpoints": "A100 private",
+    "partial_quality_reads": false
+  },
+  "project_wide_exposure_audit_complete": false,
+  "project_unknown_legacy_archive_audit_pending": true
+}

@@ -1,0 +1,11 @@
+{
+  "files": {
+    "README.md": "679bcaea7682e362519137b5a1a5783d09bb75ab4ab94bb96baa5a50a1c646bd",
+    "contract.py": "4ac8d09df7755a211a23859ecbca64c55b4e6146308a6400a486b5aff292ebe8",
+    "evaluate.py": "c97764545edefd3d4247bd585f00a21ef60515f0d0f063b64d59c96ab2b13ce1",
+    "finalize.py": "264ec26d3c274260111a3157435f3596f7f3e5e69b4db796b89d925eec9b1ef1",
+    "test_contract.py": "d9b213aef75682e6baebfcff1ad45270ceaad5c15b4a2589b5c835330718b7dc"
+  },
+  "authoring_validation": "AST/source/hash inspection only; no package imports, CPU contracts, project/model code or remote execution",
+  "scope": "Prospectively fixed six complete development populations; reused exploratory data; no new trainable module or official-score claim"
+}
