@@ -1,0 +1,30 @@
+{
+  "anonymous": true,
+  "source_commit": "b472457abbc2a8c30bae934d9753db6f69c05b5b",
+  "tracked_request_id": "trace-ovo-held-policy-launch-20261202-b",
+  "tracked_status": "completed",
+  "tracked_exit_code": 0,
+  "metadata": {
+    "source_commit": "b472457abbc2a8c30bae934d9753db6f69c05b5b",
+    "source_manifest_sha256": "44b94dbbc7c1cdee0ffe553ad57205a63df1dca1e88855fd0e065557d980046c",
+    "CPU_checks": {
+      "CPU-contracts": {
+        "exit_code": 0,
+        "log_sha256": "5afdca71f939b5e8fdd7208d1210934ea9a708b4c300cda27eef97261a81784d"
+      },
+      "static-F-E9": {
+        "exit_code": 0,
+        "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      }
+    },
+    "clock_admission_sha256": "68bf8fa04c61f2dff904a1400122ced2cfbfd95235ec8475ab7b92782bca79b4",
+    "clock_cases_passed": 6,
+    "pid": 2268051,
+    "started_unix": 1796180723.032014,
+    "only_two_held_input_attempts": true,
+    "original_census_changed": false,
+    "models_or_GPUs_used": false
+  },
+  "quality_summary_read": false,
+  "source_ids_QA_media_or_predictions_exported": false
+}

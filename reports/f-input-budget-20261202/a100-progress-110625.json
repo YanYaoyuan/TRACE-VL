@@ -1,0 +1,75 @@
+{
+  "anonymous": true,
+  "source_commit": "aa51036b827e2e8eb4287825e5852c64c1fd319a",
+  "tracked_request_id": "trace-f-active-health-20261202-b6",
+  "tracked_status": "completed",
+  "tracked_exit_code": 0,
+  "metadata": {
+    "unix": 1796180785.9023645,
+    "controller": {
+      "phase": "complete-development-population",
+      "updated_unix": 1796180780.6588995,
+      "package_sha256": "61402fe9281e8917a0530d17fc9b5013545507eefb0f2132a26e48b7458e322c",
+      "partial_quality_read": false,
+      "arm": "B128_full"
+    },
+    "counts": {
+      "A128_grid4": 600
+    },
+    "timing": {
+      "eval-A128_grid4-0.private.log": {
+        "completed": 150,
+        "mean_seconds": 2.5425330870288114,
+        "recent_mean_seconds": 2.036665195412934
+      },
+      "eval-A128_grid4-1.private.log": {
+        "completed": 150,
+        "mean_seconds": 2.54299416926379,
+        "recent_mean_seconds": 2.0347748984582723
+      },
+      "eval-A128_grid4-3.private.log": {
+        "completed": 150,
+        "mean_seconds": 2.5919478233903646,
+        "recent_mean_seconds": 2.513611146248877
+      },
+      "eval-A128_grid4-2.private.log": {
+        "completed": 150,
+        "mean_seconds": 2.5937011988585192,
+        "recent_mean_seconds": 2.5124765277840195
+      }
+    },
+    "OVO_sample": {
+      "status": {
+        "phase": "producing-and-qualifying-input-clips",
+        "updated_unix": 1796180192.5614288,
+        "status_counts": {
+          "pending_original_source_hold": 2,
+          "pending_not_run": 3025,
+          "pending_encoding_or_verification": 8
+        },
+        "full_decision_denominator": 3035,
+        "official_quality_result": false
+      },
+      "published_clips": 0,
+      "attempts": 2,
+      "hold_events": []
+    },
+    "OVO_held": {
+      "status": {
+        "phase": "producing-and-qualifying-input-clips",
+        "updated_unix": 1796180726.3869283,
+        "status_counts": {
+          "pending_not_run": 3033,
+          "pending_encoding_or_verification": 2
+        },
+        "full_decision_denominator": 3035,
+        "official_quality_result": false
+      },
+      "published_clips": 0,
+      "attempts": 2,
+      "hold_events": []
+    }
+  },
+  "quality_summary_read": false,
+  "source_ids_QA_media_or_predictions_exported": false
+}
