@@ -23,22 +23,48 @@ class Contracts(unittest.TestCase):
         media.write_text("{}\n")
         receipt = self.root / "qualification.json"
         write(receipt, {"complete": True, "passed": True, "no_selected_row_dropped": True,
-            "minimum_actual_frames": minimum, "prior_training_source_overlap": 0,
-            "prior_development_source_overlap": 0})
+            "minimum_actual_frames": minimum, "documented_training_source_overlap": 0,
+            "documented_development_source_overlap": 0, "documented_training_exact_byte_overlap": 0,
+            "documented_development_exact_byte_overlap": 0,
+            "exposure_scope": "documented-current-F-lineage-plus-documented-mainline-development-v1",
+            "project_wide_exposure_audit_complete": False,
+            "project_unknown_legacy_archive_audit_pending": True})
         binding = self.root / "binding.json"
-        write(binding, {"purpose": "independent-development", "split": "val", "questions": 600,
+        write(binding, {"purpose": "documented-lineage-disjoint-development", "split": "val", "questions": 600,
             "source_clusters": 300, "manifest_sha256": sha(manifest), "media_index_sha256": sha(media),
             "qualification_receipt_path": str(receipt), "qualification_receipt_sha256": sha(receipt),
-            "independent_from_prior_training_and_development": independent})
+            "independent_from_current_F_training_and_documented_development": independent,
+            "project_wide_exposure_audit_complete": False,
+            "project_unknown_legacy_archive_audit_pending": True})
         return binding, manifest, media
 
-    def test_independent_cohort_is_admitted(self):
+    def test_documented_lineage_cohort_is_admitted(self):
         binding, manifest, media = self.cohort()
         self.assertEqual(validate_binding(binding, manifest, media)["source_clusters"], 300)
 
     def test_old_development_is_rejected(self):
-        with self.assertRaisesRegex(ValueError, "new_300_source"):
+        with self.assertRaisesRegex(ValueError, "documented_lineage_300_source"):
             validate_binding(*self.cohort(independent=False))
+
+    def test_project_wide_independence_claim_is_rejected(self):
+        binding, manifest, media = self.cohort()
+        value = json.loads(binding.read_text())
+        value["project_wide_exposure_audit_complete"] = True
+        write(binding, value)
+        with self.assertRaisesRegex(ValueError, "documented_lineage_300_source"):
+            validate_binding(binding, manifest, media)
+
+    def test_broad_legacy_exclusion_scope_is_rejected(self):
+        binding, manifest, media = self.cohort()
+        receipt = self.root / "qualification.json"
+        value = json.loads(receipt.read_text())
+        value["exposure_scope"] = "all-project-training-and-development"
+        write(receipt, value)
+        value = json.loads(binding.read_text())
+        value["qualification_receipt_sha256"] = sha(receipt)
+        write(binding, value)
+        with self.assertRaisesRegex(ValueError, "documented_lineage_source_exclusion"):
+            validate_binding(binding, manifest, media)
 
     def test_cap_collapse_is_not_admitted(self):
         with self.assertRaisesRegex(ValueError, "qualification"):

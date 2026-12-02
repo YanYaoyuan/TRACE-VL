@@ -119,7 +119,7 @@ def main():
         batch([("CPU-contracts", [PYTHON, "-B", "-m", "unittest", "-q", "test_contract"],
             {**env, "CUDA_VISIBLE_DEVICES": ""})], 300, logs, package)
         write(root / "CPU-contracts.json", {"passed": True, "package_sha256": package_sha,
-            "contracts": 6, "project_or_model_imported": False})
+            "contracts": 8, "project_or_model_imported": False})
         status("preparing-one-existing-TRAIN-fixture")
         prepare(root / "TRAIN-fixture")
         smoke_jobs = []
@@ -143,7 +143,7 @@ def main():
         if args.smoke_only:
             status("TRAIN-engineering-complete-no-quality-run")
             return
-        status("waiting-independent-qualified-cohort-GPUs-released")
+        status("waiting-documented-lineage-qualified-cohort-GPUs-released")
         deadline = time.monotonic() + 21600
         while not args.binding.is_file():
             data_status = args.binding.parent / "status.json"

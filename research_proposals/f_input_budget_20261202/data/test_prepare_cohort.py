@@ -6,6 +6,7 @@ import unittest
 import zipfile
 
 import prepare_cohort as subject
+from run_discovery import discover
 
 
 def simple_alias(value):
@@ -13,6 +14,45 @@ def simple_alias(value):
 
 
 class CohortContracts(unittest.TestCase):
+    def test_documented_scope_rejects_project_wide_or_legacy_broad_independence(self):
+        value = subject.development_scope()
+        subject.validate_development_scope(value)
+        self.assertEqual(value["purpose"], "documented-lineage-disjoint-development")
+        self.assertNotIn("independent_from_prior_training_and_development", value)
+        self.assertTrue(value["project_unknown_legacy_archive_audit_pending"])
+        for unsupported in ({**value, "project_wide_exposure_audit_complete": True},
+                            {**value, "independent_from_prior_training_and_development": True},
+                            {**value, "purpose": "independent-development"}):
+            with self.assertRaisesRegex(ValueError, "independence_claim_not_supported"):
+                subject.validate_development_scope(unsupported)
+
+    def test_GNU_find_preserves_recursive_manifest_coverage_without_following_directory_links(self):
+        with tempfile.TemporaryDirectory() as name:
+            top = Path(name)
+            root = top / "runs"
+            for folder in (root, root / ".hidden/deep/cache", root / "train/F", root / "file-link"):
+                folder.mkdir(parents=True, exist_ok=True)
+            for folder in (root, root / ".hidden/deep/cache", root / "train/F"):
+                (folder / "run.json").write_text("{}")
+            (root / "train/F/run.json.bak").write_text("ignored")
+            outside = top / "outside"
+            outside.mkdir()
+            (outside / "run.json").write_text("{}")
+            (root / "file-link/run.json").symlink_to(outside / "run.json")
+            (root / "directory-link").symlink_to(outside, target_is_directory=True)
+            (root / "broken-file-link").mkdir()
+            (root / "broken-file-link/run.json").symlink_to(top / "missing-manifest.json")
+            # The prior glob has no file-type filter; discovery must not add one.
+            (root / "directory-named/run.json").mkdir(parents=True)
+            expected = {p.relative_to(root) for p in root.rglob("run.json")}
+            found = {p.relative_to(root) for p in discover(root, top / "private")}
+            self.assertEqual(found, expected)
+            self.assertIn(Path(".hidden/deep/cache/run.json"), found)
+            self.assertIn(Path("file-link/run.json"), found)
+            self.assertIn(Path("directory-named/run.json"), found)
+            self.assertNotIn(Path("directory-link/run.json"), found)
+            self.assertNotIn(Path("broken-file-link/run.json"), found)
+
     def test_numeric_aliases_preserve_known_namespace_and_zero_padding(self):
         self.assertIn("nextqa-numeric:123", subject.keys("source:000123", simple_alias))
         self.assertIn("nextqa-numeric:123", subject.keys("/somewhere/000123.mp4", simple_alias))

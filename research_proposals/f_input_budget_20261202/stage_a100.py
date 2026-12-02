@@ -18,8 +18,8 @@ REPO = Path('/data/yyy/TRACE-VL')
 PYTHON = str(REPO / '.venv/bin/python')
 PROPOSAL = Path('research_proposals/f_input_budget_20261202')
 SOURCE = '/data/yyy/tracevl-ordered-training-integration-20261201-002/source/src'
-QUALITY = Path('/data/yyy/tracevl-runs/f-input-budget-20261202-001')
-DATA = Path('/data/yyy/tracevl-data/f-bottleneck-nextqa-dev-20261202-001')
+QUALITY = Path('/data/yyy/tracevl-runs/f-input-budget-20261202-002')
+DATA = Path('/data/yyy/tracevl-data/f-bottleneck-nextqa-dev-20261202-002')
 
 
 def require(value, code):
@@ -62,7 +62,7 @@ def main():
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--commit', required=True)
-    parser.add_argument('--stage', type=Path, default=Path('/data/yyy/tracevl-f-input-budget-20261202-001'))
+    parser.add_argument('--stage', type=Path, default=Path('/data/yyy/tracevl-f-input-budget-20261202-003'))
     args = parser.parse_args()
     require(re.fullmatch(r'[a-f0-9]{40}', args.commit), 'exact_commit_required')
     require(Path(PYTHON).is_file() and Path(SOURCE).is_dir(), 'existing_A100_environment_required')
@@ -106,13 +106,13 @@ def main():
            'HF_HUB_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1',
            'OMP_NUM_THREADS': '4', 'MKL_NUM_THREADS': '4'}
     checks = {}
-    checks['data_eight_contracts'] = run_check('data-contracts',
+    checks['data_contracts'] = run_check('data-contracts',
         [PYTHON, '-B', '-m', 'unittest', '-q', 'test_prepare_cohort'], data_code, env, launch_dir)
     python_files = [str(stage / name) for name in manifest['files'] if name.endswith('.py')]
     checks['static_F_E9'] = run_check('static-F-E9',
         [PYTHON, '-B', '-m', 'ruff', 'check', '--select', 'F,E9', *python_files], stage, env, launch_dir)
     write_new(launch_dir / 'CPU-checks.json', {'passed': True, **binding, 'checks': checks,
-        'runtime_six_contracts': 'Controller runs these once before any model admission',
+        'runtime_contracts': 'Controller runs its bound contracts once before any model admission',
         'models_executed': False, 'A100_only': True})
     write_new(launch_dir / 'starting.json', {**binding, 'started_unix': time.time(),
         'rule': 'Inspect actual owned processes before recovering an interrupted launch'})

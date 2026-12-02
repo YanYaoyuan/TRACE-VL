@@ -1,8 +1,10 @@
 {
   "files": {
-    "README.md": "8cbc3a0bbad086fc208004706ac2e5a8177b41d064f663ba01f838434dd35cd6",
-    "prepare_cohort.py": "c72700871ed892da2d6cdac779c7d8051d98d3d6c7c7afeb29de474f3f7da4e7",
-    "test_prepare_cohort.py": "199b8a787c56615cac7e329d1ea3b40b188e6c75aa667dc69e67b3193f7a03c3"
+    "prepare_cohort.py": "9f76fc9434fa397fb14b2f63d5e94ddb28883a2756e42646a29da7bf726bab88",
+    "run_discovery.py": "57bd2a431c20b1baf114ef959dc5670db9d0b20111e135aceb2a61edfb2ac243",
+    "test_prepare_cohort.py": "bbb490b204dd4693652ef2ae0c5f41628df0c8a75118c6d78700f7095cd8e3fe",
+    "README.md": "758464a14ed65652173015e9128998097e5bd21116d0ccccd4a25d5c655fd310"
   },
-  "authoring_validation": "AST parsing only; CPU tests and project imports not executed here"
+  "authoring_validation": "AST parsing/source/hash inspection only; CPU contracts and project imports not executed here",
+  "scope": "Prospectively documented current-F-lineage/mainline-development/local-registry disjointness only; project-wide legacy NAS exposure audit remains incomplete; no model outcome used"
 }

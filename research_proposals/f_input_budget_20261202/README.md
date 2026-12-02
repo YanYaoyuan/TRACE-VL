@@ -1,5 +1,11 @@
 # Frozen-F input-budget diagnostic — 2 December 2026
 
+**Prospective scope revision, before any development scoring:** source
+disjointness is certified against the documented current-F training lineage,
+documented mainline development registry and discovered local run manifests.
+The project-wide legacy NAS archive audit is incomplete. The binding and final
+report explicitly retain that limit and reject a project-wide untouched claim.
+
 The completed difference adapter T is retired. Preserve the latest native F
 checkpoint and measure whether that reader can exploit additional temporal or
 spatial evidence on a new development population. No new module or model
@@ -38,8 +44,9 @@ stream memory is established by this diagnostic.
 ## Independent development data
 
 The data preparer uses the pinned official NExT-QA validation CSV and its full
-original-video ZIP. It excludes known prior project training/development
-sources by explicit aliases/canonical IDs and exact media bytes. It checks
+original-video ZIP. It excludes documented current-F training/mainline
+development sources and local run inventories by explicit aliases/canonical
+IDs and exact media bytes. It checks
 actual PTS, at least256 distinct frames, grid4 feasibility and duplicate media
 before a fixed hash selection of300 sources. Two native questions per source
 prefer one temporal and one other task when available. Selected sources then
@@ -48,23 +55,27 @@ is not replaced. All600 native endpoint questions remain fixed across cells.
 
 No score, correctness flag or NLL participates in selection. The official test
 CSV and reserved OVO sources are not consumed. The receipt limits independence
-to known project exposure: foundation pretraining and perceptual duplicates
-are not certified. This population becomes development data, not an untouched
-official final score.
+to the stated registry: unknown legacy NAS runs, foundation pretraining and
+perceptual duplicates are not certified. This population becomes exploratory
+development data, not a project-wide untouched or official final score.
 
 ## Execution and current readiness
 
-**Authored and reviewed; A100 execution pending.** Only source/JSON/AST
-operations ran on the authoring PC. The A100 terminal rejected two empty-prompt
-checks before the prior-exposure inventory could be sent; no new GPU task has
-been launched. The user has been asked to restore the existing bash prompt.
+**Initial A100 admission passed; revised scope awaiting execution.** Four
+real TRAIN geometries passed exact native/checkpoint checks in the initial
+package, including the256-frame full case. Its global NAS archive audit then
+held on malformed legacy metadata. No development question was scored. The
+scope revision above was fixed before scoring; it does not waive an unknown
+archive or call it unexposed. The new metadata contract receives fresh A100
+checks in isolated output directories. Original proofs and failed runs remain.
+Only source/JSON/AST operations ran on the authoring PC.
 
 `stage_a100.py --commit EXACT_SHA` fetches only source bytes from the authorized
 research checkout into an isolated directory and verifies the bundle hashes.
-It runs eight data CPU contracts and F/E9 checks on A100, then launches:
+It runs the bound data CPU contracts and F/E9 checks on A100, then launches:
 
 1. The four-worker CPU data preparer, with all media staged under `/data`.
-2. The model controller, which runs its six CPU contracts, prepares one
+2. The model controller, which runs its bound CPU contracts, prepares one
    unmodified TRAIN fixture and admits all four geometries on the four A100s.
    The baseline must exactly reproduce F prefix, native positions and raw
    full-vocabulary generation. It releases GPUs while awaiting qualified data,
@@ -80,6 +91,6 @@ and private logs. Existing launches are not automatically restarted; unrelated
 processes are never stopped.
 
 The intended quality root is
-`/data/yyy/tracevl-runs/f-input-budget-20261202-001`; the data root is
-`/data/yyy/tracevl-data/f-bottleneck-nextqa-dev-20261202-001`.
+`/data/yyy/tracevl-runs/f-input-budget-20261202-002`; the data root is
+`/data/yyy/tracevl-data/f-bottleneck-nextqa-dev-20261202-002`.
 Raw questions, media mappings and predictions stay on A100.

@@ -1,13 +1,13 @@
 {
   "files": {
-    "README.md": "10c71161d4c252d9b08a7d4dc4e77f99cb8dafa041d62364f8628aa0b23deba8",
-    "contract.py": "a04002bcfde00398071e0a4e088a14d38db8114083c8c31e1df674f1839de6af",
-    "controller.py": "5816dd221f424ed8ff205c9bcc28f8e3dc287aaabf435a2a71c1d03c2a0b7b5d",
+    "README.md": "b4cbdd23f4002107fafaa06f1c496f88c52ec7cf7e6ce34716f96edd0075a3c8",
+    "contract.py": "5a7ef679e20d6a4b21e96f57bffacfb9aef8c81e5bf708fd9a25a4b3e820bf83",
+    "controller.py": "94cd9dabb1d748cd761a145c7f879ac8564a664210c11110be78f06a862ac0f8",
     "evaluate.py": "c28b020d073149f21fbf3f31a9875148094aeed9cb0b813eb003c10bfe148668",
-    "finalize.py": "5c047e204f942d7ecc3a16ee5296682c409b92a3f1e7ef5e7ea51bed08181c4c",
+    "finalize.py": "81007d3c63707d8e9e2d0ca61d9048b6f00aaeaaac1ec32fcb7b2fd5c5d9c238",
     "prepare_smoke.py": "5de72099aaf25b4bfb6221e25e0d058590d6778ef5c8c1bdc80fc6a899ed9b11",
-    "protocol.json": "9d98eb852e99457698aa30c944785021ca985f103e6b830f8f5b1d90616f0176",
-    "test_contract.py": "632726fad0a8f40055fa15c3f46b2a62b57e7f24e80879ad9bbe00a7ac843d77"
+    "protocol.json": "1f48fae83196fd4e8e9c1a29a325d0cc2d6b34f65a9f7228b16c8c72a125c82d",
+    "test_contract.py": "ac123beb20ad8cf87c430cbf86718fdb7b0c3c1781cdd22a3fb9e57a2b1ce1fe"
   },
-  "scope": "Authored source only; no A100 execution or effect claim"
+  "scope": "Authored lineage-scoped inference diagnostic revision; project-wide exposure audit incomplete; no execution or effect claim"
 }

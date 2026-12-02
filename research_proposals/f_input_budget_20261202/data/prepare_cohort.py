@@ -1,4 +1,4 @@
-"""CPU-only, outcome-blind NExT development preparation from the official ZIP.
+"""CPU-only, outcome-blind, documented-lineage-disjoint NExT development.
 
 Run on A100 only. Raw annotations, exposure maps, source IDs and errors stay in
 the private output. No model construction, inference or benchmark-score reads.
@@ -23,10 +23,32 @@ import time
 import traceback
 import zipfile
 
+from run_discovery import discover, runtime_identity
+
 CSV_SHA = "43198bdef8436b8d64a9b75d846b0987c10cbf94ebf4be325c4a4e54634d66b8"
 RELEASE = "c2559e24575e1d622b9927a4e026388da72442e9be4d45c1575ac5b747ca1669"
 TEMPORAL = {"TN", "TP", "TC"}
 VIDEO_SUFFIXES = {".mp4", ".mkv", ".avi", ".webm", ".mov"}
+EXPOSURE_SCOPE = "documented-current-F-lineage-plus-documented-mainline-development-v1"
+DEVELOPMENT_PURPOSE = "documented-lineage-disjoint-development"
+
+
+def development_scope():
+    """An explicit restricted claim; never certify unknown historical archives."""
+    return {"purpose": DEVELOPMENT_PURPOSE, "exposure_scope": EXPOSURE_SCOPE,
+            "independent_from_current_F_training_and_documented_development": True,
+            "project_wide_exposure_audit_complete": False,
+            "project_unknown_legacy_archive_audit_pending": True}
+
+
+def validate_development_scope(value):
+    need(value.get("purpose") == DEVELOPMENT_PURPOSE
+         and value.get("exposure_scope") == EXPOSURE_SCOPE
+         and value.get("independent_from_current_F_training_and_documented_development") is True
+         and value.get("project_wide_exposure_audit_complete") is False
+         and value.get("project_unknown_legacy_archive_audit_pending") is True
+         and value.get("independent_from_prior_training_and_development") is not True,
+         "project_wide_or_unscoped_independence_claim_not_supported")
 
 
 class PreparationAlreadyActive(RuntimeError):
@@ -133,10 +155,11 @@ def exposure_inventory(out, args, aliases):
             add_row(kind, row)
             counters[kind + "_explicit_rows"] += 1
     scanned = set()
+    discovery = getattr(args, "find_runtime", None) or runtime_identity()
     for folder in args.run_roots:
         folder = Path(folder)
         need(folder.is_dir(), "required_exposure_root_missing")
-        for path in sorted(folder.rglob("run.json")):
+        for path in discover(folder, out / "private/run-discovery", runtime=discovery):
             actual = path.resolve()
             if actual in scanned or actual.is_relative_to(out):
                 continue
@@ -195,9 +218,13 @@ def exposure_inventory(out, args, aliases):
                           "counts": dict(counters)}), flush=True)
     need(not unresolved, "opaque_prior_exposure_requires_schema_review")
     result = {"cutoff_unix": time.time(), "files": files, "counts": dict(counters),
+              "run_discovery": discovery,
+              "exposure_scope": EXPOSURE_SCOPE,
+              "project_wide_exposure_audit_complete": False,
+              "project_unknown_legacy_archive_audit_pending": True,
               "sets": {kind: {name: sorted(values) for name, values in item.items()}
                        for kind, item in sets.items()},
-              "scope": "Explicit pinned manifests and all top-level videos inventories in discovered prior run.json files; unknown run purpose blocks both categories"}
+              "scope": "Pinned current-F lineage and documented-mainline-development manifests plus the registered local run root only; unknown local run purpose blocks both categories. Unknown NAS legacy archives are not certified."}
     write(target, result)
     return result
 
@@ -368,9 +395,13 @@ def prepare(args, out):
     aliases = frozen_aliases(args.stage)
     grouped = csv_rows(args.csv)
     archive_members, archive = archive_index(args.archive)
-    identity = {"protocol": "frozen-F-independent-nextqa-development-v1", "csv_sha256": CSV_SHA,
+    args.find_runtime = runtime_identity()
+    identity = {"protocol": "frozen-F-documented-lineage-disjoint-development-v1", "csv_sha256": CSV_SHA,
                 "source_release": RELEASE, "preparer_sha256": sha(__file__), "archive": archive,
-                "run_roots": args.run_roots, "manifests": [list(value) for value in args.manifests], "seed": 23,
+                "development_scope": development_scope(),
+                "run_roots": args.run_roots, "manifests": [list(value) for value in args.manifests],
+                "run_discovery": args.find_runtime, "discovery_helper_sha256": sha(Path(__file__).with_name("run_discovery.py")),
+                "seed": 23,
                 "sources": 300, "questions_per_source": 2, "minimum_actual_frames": 256,
                 "pixels": 65536, "minimum_merged_grid": [4, 4],
                 "selection": "source hash after outcome-blind eligibility, known exposure checks and exact-byte source deduplication; one TN/TP/TC plus one other when available; deterministic fill",
@@ -449,14 +480,14 @@ def prepare(args, out):
         write(out / "private/exact-content-source-groups.json", duplicate_sources)
         write(inventory_path, {"qualified": qualified, "errors": errors,
                                "exclusion_counts": dict(reasons)})
-    need(len(qualified) >= 300, "fewer_than_300_eligible_independent_sources")
+    need(len(qualified) >= 300, "fewer_than_300_eligible_documented_lineage_disjoint_sources")
     chosen = sorted(qualified, key=lambda source: digest([23, "source", source]))[:300]
     need(len({qualified[source]["media"]["sha256"] for source in chosen}) == 300,
          "selected_sources_share_exact_media_bytes")
     selected_rows = []
     for source in chosen:
         for row in choose_questions(source, grouped[source]):
-            selected_rows.append({"id": "nextqa-independent:" + source + ":" + row["qid"],
+            selected_rows.append({"id": "nextqa-lineage-dev:" + source + ":" + row["qid"],
                 "source_group": "nextqa:" + source, "source_aliases": sorted(keys(source, aliases)),
                 "video": qualified[source]["video"], "media_sha256": qualified[source]["media"]["sha256"],
                 "split": "val", "protocol": "offline", "observation": {"start": 0., "end": "video_end"},
@@ -501,28 +532,35 @@ def prepare(args, out):
     else:
         write(media_path, media)
     receipt = {"complete": True, "passed": True, "anonymous": True, "questions": 600,
+        **development_scope(),
         "source_clusters": 300, "distinct_media_sha256": 300,
         "minimum_actual_frames": min(qualified[s]["media"]["actual_frames"] for s in chosen),
         "minimum_merged_grid": [min(qualified[s]["media"]["merged_grid"][i] for s in chosen) for i in (0, 1)],
-        "no_selected_row_dropped": True, "prior_training_source_overlap": 0,
-        "prior_development_source_overlap": 0, "prior_training_exact_byte_overlap": 0,
-        "prior_development_exact_byte_overlap": 0, "manifest_sha256": sha(manifest_path),
+        "no_selected_row_dropped": True, "documented_training_source_overlap": 0,
+        "documented_development_source_overlap": 0, "documented_training_exact_byte_overlap": 0,
+        "documented_development_exact_byte_overlap": 0, "manifest_sha256": sha(manifest_path),
         "media_index_sha256": sha(media_path), "csv_sha256": CSV_SHA, "preparer_sha256": sha(__file__),
+        "discovery_helper_sha256": sha(Path(__file__).with_name("run_discovery.py")),
+        "run_discovery": args.find_runtime,
         "selection_sha256": sha(selection_path), "exposure_snapshot_sha256": sha(out / "private/exposure-snapshot.json"),
         "eligible_sources_before_selection": len(qualified), "preselection_exclusion_counts": dict(reasons),
         "preselection_technical_errors": len(errors), "source_ids_QA_or_answers_exported": False,
         "models_or_gpus_used": False, "project_alias_helper_imported_on_A100_CPU": True,
         "duration_seconds": time.time() - started,
-        "limits": ["Known explicit aliases/canonical NExT IDs and exact-byte exclusion only; no foundation-pretraining or perceptual-near-duplicate purity claim",
-                   "Unused official validation sources are now development data; this is not an untouched final benchmark score",
+        "limits": ["Source disjointness covers the documented current-F training lineage, registered mainline development and discovered local run manifests only",
+                   "The project-wide NAS legacy-archive exposure audit remains incomplete; no project-wide untouched-source claim is made",
+                   "Known explicit aliases/canonical NExT IDs and exact-byte exclusion only; no foundation-pretraining or perceptual-near-duplicate purity claim",
+                   "Validation sources disjoint from the documented registry are now development data; this is not an untouched final benchmark score",
                    "Fresh-state bounded-prefix QA; denser/full interfaces differ from F training distribution"]}
     qualification = out / "qualification.json"
+    validate_development_scope(receipt)
     write(qualification, receipt)
-    binding = {"purpose": "independent-development", "split": "val", "manifest": str(manifest_path),
+    binding = {**development_scope(), "split": "val", "manifest": str(manifest_path),
         "manifest_sha256": sha(manifest_path), "media_index": str(media_path), "media_index_sha256": sha(media_path),
-        "questions": 600, "source_clusters": 300, "independent_from_prior_training_and_development": True,
+        "questions": 600, "source_clusters": 300,
         "qualification_receipt_path": str(qualification), "qualification_receipt_sha256": sha(qualification),
         "source_release": RELEASE, "pixels": 65536, "selection_seed": 23}
+    validate_development_scope(binding)
     write(out / "binding.json", binding)
     print("COHORT_READY=" + json.dumps(receipt), flush=True)
     return receipt
@@ -530,13 +568,13 @@ def prepare(args, out):
 
 def parse():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=Path("/data/yyy/tracevl-data/f-bottleneck-nextqa-dev-20261202-001"))
+    parser.add_argument("--out", type=Path, default=Path("/data/yyy/tracevl-data/f-bottleneck-nextqa-dev-20261202-002"))
     parser.add_argument("--csv", type=Path, default=Path("/nas-data/vlm/data/NExTQA/trace-core-official-val.csv"))
     parser.add_argument("--archive", type=Path, default=Path("/nas-data/vlm/data/NExTQA/videos.zip"))
     parser.add_argument("--stage", type=Path, default=Path("/data/yyy/tracevl-ordered-training-integration-20261201-002"))
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
-    args.run_roots = ["/data/yyy/tracevl-runs", "/nas-data/vlm/yyy/tracevl-runs"]
+    args.run_roots = ["/data/yyy/tracevl-runs"]
     args.manifests = [
         ("training", "/data/yyy/tracevl-data/core-scale40k-54e161a/manifest.jsonl", "0494dd154d813ebaea11124a3a605e585d05715dcfecb5c7ec527f1e670c3a21"),
         ("training", "/data/yyy/tracevl-data/native-calibration-balanced4096-20261201-001/train.jsonl", "242ac96bf380d9bbae31ce450691c3226012fc97da07be0ea27f687a84922fa4"),
