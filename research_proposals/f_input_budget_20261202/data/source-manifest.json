@@ -1,0 +1,8 @@
+{
+  "files": {
+    "README.md": "8cbc3a0bbad086fc208004706ac2e5a8177b41d064f663ba01f838434dd35cd6",
+    "prepare_cohort.py": "c72700871ed892da2d6cdac779c7d8051d98d3d6c7c7afeb29de474f3f7da4e7",
+    "test_prepare_cohort.py": "199b8a787c56615cac7e329d1ea3b40b188e6c75aa667dc69e67b3193f7a03c3"
+  },
+  "authoring_validation": "AST parsing only; CPU tests and project imports not executed here"
+}

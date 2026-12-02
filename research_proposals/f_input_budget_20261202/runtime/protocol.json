@@ -1,0 +1,42 @@
+{
+  "protocol": "f-frozen-input-budget-stress-v1",
+  "source_root": "/data/yyy/tracevl-ordered-training-integration-20261201-002/source",
+  "source_release": "c2559e24575e1d622b9927a4e026388da72442e9be4d45c1575ac5b747ca1669",
+  "checkpoint": "/data/yyy/tracevl-runs/ordered-visual-continuation-20261201-001/train/F/checkpoint-000256",
+  "checkpoint_run": "8dcddd43802d63366e5e8ef8572871c57c1d8d4471430908d742df1b03efde80",
+  "checkpoint_complete_sha256": "cf7d8dfc92502400a6d6652f271688db244410b05774e74a205df479a1a8dc75",
+  "checkpoint_parameters_sha256": "d5992f31936c5c8e9b05c52578f5439f048736a9664991b6fb35fd8a53b20878",
+  "model": "/data/yyy/tracevl-data/core-pool-probe-2efc7cc/model",
+  "arms": {
+    "A128_grid4": {"steps": 64, "mode": "grid", "pool_grid": [4, 4], "recent_dense_steps": 2},
+    "B128_full": {"steps": 64, "mode": "full", "pool_grid": [4, 4], "recent_dense_steps": 0},
+    "C256_grid4": {"steps": 128, "mode": "grid", "pool_grid": [4, 4], "recent_dense_steps": 2},
+    "D256_full": {"steps": 128, "mode": "full", "pool_grid": [4, 4], "recent_dense_steps": 0}
+  },
+  "pixels": 65536,
+  "timestamp_policy": "native-index-fps",
+  "maximum_prefix_tokens": 16384,
+  "raw_max_new_tokens": 8,
+  "backend": "torch",
+  "paired_bootstrap": {"draws": 4000, "seed": 23, "source_clustered": true, "question_weighted": true},
+  "contrasts": [
+    ["B128_full", "A128_grid4"],
+    ["C256_grid4", "A128_grid4"],
+    ["D256_full", "C256_grid4"],
+    ["D256_full", "B128_full"]
+  ],
+  "interaction": "(D256_full-C256_grid4)-(B128_full-A128_grid4), source-paired NLL and accuracy differences",
+  "inference_only": true,
+  "new_trainable_parameters": 0,
+  "quality_after_all_four_complete": true,
+  "automatic_training_or_architecture_selection": false,
+  "scope": "Input-budget sensitivity of one frozen F checkpoint on new development sources; not a trained matched-architecture comparison or official benchmark score",
+  "interpretation": [
+    "Full history changes inference geometry relative to training; a negative or null result cannot rule out compression as a training bottleneck.",
+    "128/256 uniform samples are not nested and change the recent four actual frames; this is overall sampling-budget sensitivity, not an isolated historical-coverage effect.",
+    "Within each sampling cap, grid/full must use exactly the same actual frames, native dense features and source coordinates.",
+    "All-native mode preserves every recent token as well as every historical token; no special recent bypass is needed.",
+    "More frames and tokens increase evidence and computation; report actual frames, prefix/native tokens, memory and timings separately.",
+    "No arm, source, task or threshold may be chosen after reading partial quality; retain the complete selected cohort on admission failure."
+  ]
+}

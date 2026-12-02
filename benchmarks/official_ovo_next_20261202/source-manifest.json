@@ -1,0 +1,11 @@
+{
+  "files": {
+    "CLIP_PRODUCTION_DECISION.md": "df46984dfd04f95b32b36fb228f2f0e506a62fe7162b33c992dbff2f72bfbf7c",
+    "README.md": "7f8f4a7d31a44c55f5f031c01d046aca43a8c00fede0804c4d3c2e0d7a8df57b",
+    "admit_moviepy_clocks_a100.py": "4c44e1b32df0845ea9807817369c0dcf5047cadbf3075ca5f8899c4e21c18e97",
+    "inspect_held_sources_a100.py": "358829dd04d61945c6ba51c0dfe493d0c98e755856fb815264e4ec2bd4692e4b",
+    "moviepy_clip_core.py": "d718df29864cd5f43883fde76cfcf0907213e2d9cbbfda19989074fee3fb958c",
+    "produce_official_moviepy_a100.py": "e5645730ceb55584846869768c0be21a9f66413cec5216e00dd4cc40ea639cd6"
+  },
+  "scope": "Authored CPU-only diagnostics, literal MoviePy prefix producer and synthetic clock admission; runtime execution pending"
+}

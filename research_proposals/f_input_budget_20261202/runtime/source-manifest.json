@@ -1,0 +1,13 @@
+{
+  "files": {
+    "README.md": "10c71161d4c252d9b08a7d4dc4e77f99cb8dafa041d62364f8628aa0b23deba8",
+    "contract.py": "a04002bcfde00398071e0a4e088a14d38db8114083c8c31e1df674f1839de6af",
+    "controller.py": "5816dd221f424ed8ff205c9bcc28f8e3dc287aaabf435a2a71c1d03c2a0b7b5d",
+    "evaluate.py": "c28b020d073149f21fbf3f31a9875148094aeed9cb0b813eb003c10bfe148668",
+    "finalize.py": "5c047e204f942d7ecc3a16ee5296682c409b92a3f1e7ef5e7ea51bed08181c4c",
+    "prepare_smoke.py": "5de72099aaf25b4bfb6221e25e0d058590d6778ef5c8c1bdc80fc6a899ed9b11",
+    "protocol.json": "9d98eb852e99457698aa30c944785021ca985f103e6b830f8f5b1d90616f0176",
+    "test_contract.py": "632726fad0a8f40055fa15c3f46b2a62b57e7f24e80879ad9bbe00a7ac843d77"
+  },
+  "scope": "Authored source only; no A100 execution or effect claim"
+}

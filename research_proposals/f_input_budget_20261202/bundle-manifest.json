@@ -1,0 +1,30 @@
+{
+  "source_only": true,
+  "model_or_data_bytes_included": false,
+  "files": {
+    "research_proposals/f_input_budget_20261202/README.md": "f242a2430e2fad35a4e89624898d922779a96b5f93a3a51a6c3a50c08330f9b8",
+    "research_proposals/f_input_budget_20261202/data/README.md": "8cbc3a0bbad086fc208004706ac2e5a8177b41d064f663ba01f838434dd35cd6",
+    "research_proposals/f_input_budget_20261202/data/prepare_cohort.py": "c72700871ed892da2d6cdac779c7d8051d98d3d6c7c7afeb29de474f3f7da4e7",
+    "research_proposals/f_input_budget_20261202/data/source-manifest.json": "92733b76bcfc563d32775bc13270e4edaad55af3497ce1ce33d6043020039ce2",
+    "research_proposals/f_input_budget_20261202/data/test_prepare_cohort.py": "199b8a787c56615cac7e329d1ea3b40b188e6c75aa667dc69e67b3193f7a03c3",
+    "research_proposals/f_input_budget_20261202/runtime/README.md": "10c71161d4c252d9b08a7d4dc4e77f99cb8dafa041d62364f8628aa0b23deba8",
+    "research_proposals/f_input_budget_20261202/runtime/contract.py": "a04002bcfde00398071e0a4e088a14d38db8114083c8c31e1df674f1839de6af",
+    "research_proposals/f_input_budget_20261202/runtime/controller.py": "5816dd221f424ed8ff205c9bcc28f8e3dc287aaabf435a2a71c1d03c2a0b7b5d",
+    "research_proposals/f_input_budget_20261202/runtime/evaluate.py": "c28b020d073149f21fbf3f31a9875148094aeed9cb0b813eb003c10bfe148668",
+    "research_proposals/f_input_budget_20261202/runtime/finalize.py": "5c047e204f942d7ecc3a16ee5296682c409b92a3f1e7ef5e7ea51bed08181c4c",
+    "research_proposals/f_input_budget_20261202/runtime/prepare_smoke.py": "5de72099aaf25b4bfb6221e25e0d058590d6778ef5c8c1bdc80fc6a899ed9b11",
+    "research_proposals/f_input_budget_20261202/runtime/protocol.json": "9d98eb852e99457698aa30c944785021ca985f103e6b830f8f5b1d90616f0176",
+    "research_proposals/f_input_budget_20261202/runtime/source-manifest.json": "351b63bf048aa7dd7f2f9821d770e2ccf1248d2ae5572c64aaccea1caca9ddfc",
+    "research_proposals/f_input_budget_20261202/runtime/test_contract.py": "632726fad0a8f40055fa15c3f46b2a62b57e7f24e80879ad9bbe00a7ac843d77",
+    "research_proposals/f_input_budget_20261202/stage_a100.py": "8d80f87cf510aea16a1955f220792448c21d0e87fb0ea3e6c27f3eb3779a8e9b",
+    "benchmarks/official_ovo_next_20261202/CLIP_PRODUCTION_DECISION.md": "df46984dfd04f95b32b36fb228f2f0e506a62fe7162b33c992dbff2f72bfbf7c",
+    "benchmarks/official_ovo_next_20261202/README.md": "7f8f4a7d31a44c55f5f031c01d046aca43a8c00fede0804c4d3c2e0d7a8df57b",
+    "benchmarks/official_ovo_next_20261202/admit_moviepy_clocks_a100.py": "4c44e1b32df0845ea9807817369c0dcf5047cadbf3075ca5f8899c4e21c18e97",
+    "benchmarks/official_ovo_next_20261202/inspect_held_sources_a100.py": "358829dd04d61945c6ba51c0dfe493d0c98e755856fb815264e4ec2bd4692e4b",
+    "benchmarks/official_ovo_next_20261202/moviepy_clip_core.py": "d718df29864cd5f43883fde76cfcf0907213e2d9cbbfda19989074fee3fb958c",
+    "benchmarks/official_ovo_next_20261202/produce_official_moviepy_a100.py": "e5645730ceb55584846869768c0be21a9f66413cec5216e00dd4cc40ea639cd6",
+    "benchmarks/official_ovo_next_20261202/source-manifest.json": "5f74fc170021920d564de7ceb0fec9316403dac14e26eecea2b48a224bc38a39"
+  },
+  "purpose": "Exact-commit source staging for frozen-F input-budget diagnostic and official OVO input preparation; A100 checks and model admission still required",
+  "authoring_validation": "Source/JSON/AST and consistency only; no project tests/lint/models"
+}
