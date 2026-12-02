@@ -100,9 +100,10 @@ Disjointness covers the documented current-F training lineage, documented
 mainline development and discovered local run manifests. The project-wide
 legacy NAS audit is incomplete; foundation-pretraining and perceptual duplicate
 purity are not certified. OVO674 is an older repeatedly used diagnostic, not
-the full official OVO protocol. Realtime task-macro accuracy is a point estimate;
-realtime paired intervals are question weighted and do not establish a task-macro
-retention interval. Source-cluster paired intervals use4,000 draws,
+the full official OVO protocol. Realtime question-weighted and equal-task-macro
+paired intervals are reported separately. Macro replicates missing a fixed task
+are redrawn, with redraw counts and the conditional scope disclosed.
+Source-cluster paired intervals use4,000 draws,
 seed23 and question weighting. One paired training seed cannot establish
 across-seed robustness or a publishable architecture gain.
 

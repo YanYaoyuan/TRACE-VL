@@ -96,10 +96,18 @@
       "confidence": 0.95,
       "question_weighted": true
     },
-    "OVO": "Co-report complete overall/per-task effects and available realtime task-macro point accuracy; realtime paired confidence intervals are question weighted with whole-source resampling. No task-macro retention interval or decision is established by these intervals.",
+    "OVO": "Co-report complete overall/per-task effects, available realtime task-macro point accuracy, question-weighted paired intervals and equal-task-macro paired intervals. All intervals resample whole sources. Macro draws missing any fixed task are redrawn with counts disclosed; no automatic retention decision is imposed.",
     "interpretation": "Paired continuation compares trained dense versus trained grid interfaces, with additional tokens and compute disclosed; no equal-compute architecture or untouched-final-test claim",
     "automatic_training_expansion": false,
-    "automatic_model_selection": false
+    "automatic_model_selection": false,
+    "RT_macro_bootstrap": {
+      "draws": 4000,
+      "seed": 23,
+      "resampling": "joint paired source clusters",
+      "weighting": "equal fixed-task macro",
+      "undefined_missing_task_draws": "redraw and report count",
+      "maximum_total_attempts": 100000
+    }
   },
   "timeouts": {
     "probe_seconds": 1800,
