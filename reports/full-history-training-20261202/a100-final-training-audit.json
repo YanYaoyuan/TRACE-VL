@@ -1,0 +1,44 @@
+{
+  "anonymous": true,
+  "observed_unix": 1796228362.1271887,
+  "source_commit": "58af13fcad9e78eb3e023e9aec82bf2e04da5071",
+  "tracked_request_id": "trace-full128-completion-20261203-a2",
+  "tracked_status": "completed",
+  "tracked_exit_code": 0,
+  "original_A100_receipt_sha256": "8db8cded5e3fc187db223339e811a97b7ade6d45a57c8ed6bcee826452dfa1bd",
+  "receipt": {
+    "complete": true,
+    "passed": true,
+    "target_update": 256,
+    "model_release_id": "bdad40bea6c3a86033bee8c4a594a8549c0d89acda446dd55c62bdc0e6c97e25",
+    "world_size": 4,
+    "same_initial_LoRA": true,
+    "same_complete_schedule": true,
+    "same_actual_ID_order": true,
+    "schedule_sha256": "c79b5b4a440d48b2167590e5b8594ea0bb6689ea839c49c84ffd3a84b32824c0",
+    "arms": {
+      "full": {
+        "passed": true,
+        "updates": 256,
+        "presentations": 4096,
+        "checkpoint_complete_sha256": "9e7143872532e669f8d9cf7d752b367023eb4cd6fe8636f97a72d49ab0932bb7",
+        "parameter_sha256": "357f5a889fb8ac9e57b1541602268d1649b02dc4b48f5537e9a79cac994048b4",
+        "four_rank_native_parity": true,
+        "serialized_parameters_and_optimizer_finite": true
+      },
+      "grid": {
+        "passed": true,
+        "updates": 256,
+        "presentations": 4096,
+        "checkpoint_complete_sha256": "f74c0d4f5fbcc5cf81a0c47327c2de833e2ec33bbdb10e668c1a290f9c30bbd9",
+        "parameter_sha256": "26929bda17061d8a9bdaad7784aadc5f1c5ad40e43087005d1fae76444321117",
+        "four_rank_native_parity": true,
+        "serialized_parameters_and_optimizer_finite": true
+      }
+    },
+    "quality_read": false,
+    "audit_source_sha256": "159de035321206c9ebec80c7b8841382e15210e7b5e3654bcee7503945a08555",
+    "rank_equality_scope": "Pinned checkpoint writer compares all four rank parameter digests; auditor verifies the published tensor copy and all four RNG states."
+  },
+  "source_ids_raw_QA_media_or_predictions_exported": false
+}

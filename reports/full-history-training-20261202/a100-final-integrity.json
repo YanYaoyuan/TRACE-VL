@@ -1,0 +1,115 @@
+{
+  "anonymous": true,
+  "source_commit": "58af13fcad9e78eb3e023e9aec82bf2e04da5071",
+  "tracked_request_id": "trace-full128-integrity-20261203-a3",
+  "tracked_status": "completed",
+  "tracked_exit_code": 0,
+  "receipt": {
+    "complete": true,
+    "passed": true,
+    "unix": 1796228640.0583758,
+    "units_reconstructed": 3822,
+    "datasets": {
+      "nextqa": {
+        "per_configuration": {
+          "grid_grid": {
+            "count": 600,
+            "correct": 481,
+            "recomputed_NLL": 0.6196770867774553,
+            "run_and_prediction_hashes_match": true
+          },
+          "grid_full": {
+            "count": 600,
+            "correct": 504,
+            "recomputed_NLL": 0.512522956929964,
+            "run_and_prediction_hashes_match": true
+          },
+          "full_full": {
+            "count": 600,
+            "correct": 501,
+            "recomputed_NLL": 0.4982120526981939,
+            "run_and_prediction_hashes_match": true
+          }
+        },
+        "paired": {
+          "full_full_minus_grid_full": {
+            "wins": 6,
+            "losses": 9,
+            "net_questions": -3,
+            "accuracy_delta_pp": -0.5
+          },
+          "full_full_minus_grid_grid": {
+            "wins": 36,
+            "losses": 16,
+            "net_questions": 20,
+            "accuracy_delta_pp": 3.3333333333333335
+          },
+          "grid_full_minus_grid_grid": {
+            "wins": 38,
+            "losses": 15,
+            "net_questions": 23,
+            "accuracy_delta_pp": 3.8333333333333335
+          }
+        }
+      },
+      "ovo": {
+        "per_configuration": {
+          "grid_grid": {
+            "count": 674,
+            "correct": 384,
+            "recomputed_NLL": 1.1754454728642376,
+            "run_and_prediction_hashes_match": true
+          },
+          "grid_full": {
+            "count": 674,
+            "correct": 377,
+            "recomputed_NLL": 1.199727433859179,
+            "run_and_prediction_hashes_match": true
+          },
+          "full_full": {
+            "count": 674,
+            "correct": 380,
+            "recomputed_NLL": 1.1402155110097505,
+            "run_and_prediction_hashes_match": true
+          }
+        },
+        "paired": {
+          "full_full_minus_grid_full": {
+            "wins": 15,
+            "losses": 12,
+            "net_questions": 3,
+            "accuracy_delta_pp": 0.44510385756676557
+          },
+          "full_full_minus_grid_grid": {
+            "wins": 42,
+            "losses": 46,
+            "net_questions": -4,
+            "accuracy_delta_pp": -0.5934718100890207
+          },
+          "grid_full_minus_grid_grid": {
+            "wins": 45,
+            "losses": 52,
+            "net_questions": -7,
+            "accuracy_delta_pp": -1.0385756676557865
+          }
+        }
+      }
+    },
+    "checkpoint_proof": {
+      "full": {
+        "all_published_checkpoint_bytes_match": true,
+        "parameter_sha256": "357f5a889fb8ac9e57b1541602268d1649b02dc4b48f5537e9a79cac994048b4"
+      },
+      "grid": {
+        "all_published_checkpoint_bytes_match": true,
+        "parameter_sha256": "26929bda17061d8a9bdaad7784aadc5f1c5ad40e43087005d1fae76444321117"
+      }
+    },
+    "all_six_artifact_hashes_match": true,
+    "same_observations_across_read_configurations": true,
+    "matched_full_read_prefix_and_native_token_counts": true,
+    "model_rerun": false,
+    "source_ids_or_raw_predictions_exported": false,
+    "final_report_sha256": "06ffa5078d41c4023c0c8e07eabbead6dd3e10717d7c52e85200ed21c0436c3b"
+  }
+}

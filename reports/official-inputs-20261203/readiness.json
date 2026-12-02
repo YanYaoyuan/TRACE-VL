@@ -1,0 +1,124 @@
+{
+  "anonymous": true,
+  "observed_unix": 1796228934.2763143,
+  "full_official_input_production_started": false,
+  "official_model_quality_score_available": false,
+  "CPU_affinity_count": 82,
+  "storage": {
+    "/data/yyy": {
+      "exists": true,
+      "bytes": {
+        "total": 2704464584704,
+        "used": 2281606479872,
+        "free": 285402480640
+      }
+    },
+    "/nas-data/vlm/yyy": {
+      "exists": true,
+      "bytes": {
+        "total": 23394636529664,
+        "used": 20386977677312,
+        "free": 3007658852352
+      }
+    },
+    "/nas-data/vlm/data/OVO_Bench": {
+      "exists": true,
+      "bytes": {
+        "total": 23394636529664,
+        "used": 20386977677312,
+        "free": 3007658852352
+      }
+    }
+  },
+  "resource_sample": {
+    "status": {
+      "phase": "input-production-partial",
+      "updated_unix": 1796188539.9466295,
+      "status_counts": {
+        "pending_original_source_hold": 2,
+        "pending_not_run": 3025,
+        "qualified": 8
+      },
+      "receipt_sha256": "3efb27c69a87992464cd71bf095cbd5e7c90cc387051c1e99db56b739bbe34e2",
+      "receipt_filename": "production-receipt-db340a8601de5be6fbd52a88c9cbb8ef5b996aedfd4614bd5e0fcbb010adb25f.json",
+      "official_quality_result": false
+    },
+    "receipt": {
+      "complete_population_retained": true,
+      "anonymous": true,
+      "policy": "ovo-literal-moviepy-prefix-encoded-clock-v1",
+      "all_official_clips_qualified": false,
+      "population": {
+        "counts": {
+          "parents": 1640,
+          "sources": 644,
+          "mc_decisions": 1468,
+          "far_parents": 172,
+          "far_decisions": 1567,
+          "decisions": 3035
+        },
+        "parents_per_task": {
+          "ACR": 109,
+          "ASI": 148,
+          "ATR": 116,
+          "CRR": 48,
+          "EPM": 297,
+          "FPD": 101,
+          "HLD": 186,
+          "OCR": 149,
+          "OJR": 184,
+          "REC": 82,
+          "SSR": 42,
+          "STU": 178
+        },
+        "decisions_per_task": {
+          "ACR": 109,
+          "ASI": 148,
+          "ATR": 116,
+          "CRR": 240,
+          "EPM": 297,
+          "FPD": 101,
+          "HLD": 186,
+          "OCR": 149,
+          "OJR": 184,
+          "REC": 698,
+          "SSR": 629,
+          "STU": 178
+        },
+        "ordered_decision_ids_sha256": "2654f00392935198e30cf81837abc0e220251e766840b463f71d823d3defeece",
+        "zero_requested_clip_ends": 0
+      },
+      "status_counts": {
+        "pending_original_source_hold": 2,
+        "pending_not_run": 3025,
+        "qualified": 8
+      },
+      "reason_counts": {
+        "decode_error_output": 1,
+        "nonincreasing_frame_pts": 1
+      },
+      "qualified_encoded_bytes": 1329756762,
+      "qualified_encoded_seconds": 1839,
+      "qualified_output_frames": 55170,
+      "newly_qualified_this_invocation": 8,
+      "invocation_wall_seconds": 8351.643198947422,
+      "census_prefix_seconds_proxy": 640430.8398128462,
+      "private_decision_snapshot_sha256": "4da5fb852afe60e835180b909fe5483848afb0a412d5be62878a321037127886",
+      "binding_sha256": "41ae3ccd1d79d1928816327ab9382b3e894985672ff49dd2d61f28ea0600d202",
+      "admission_sha256": "2b3cc8f05080334da7788f52830e2e75b292fcb6b80f76f510c0438bfff760f4",
+      "runtime_id": "593ec742024ac70bbd9e6bbe2f08cb786ef1963ad43c02eb9054e36480038529",
+      "producer_sha256": "e5645730ceb55584846869768c0be21a9f66413cec5216e00dd4cc40ea639cd6",
+      "source_or_decision_exclusions": 0,
+      "original_source_holds_waived": false,
+      "upstream_MC_early_skip_corrected": true,
+      "existing_outputs_verified_not_overwritten": true,
+      "strict_original_PTS_annotation_causality_claimed": false,
+      "models_or_GPUs_used": false,
+      "official_model_runner_admitted": false,
+      "official_quality_result": false,
+      "observed_rate_prorated_full_bytes_estimate_not_bound": 463087134222.11584,
+      "storage_estimate_scope": "Early clip byte-rate extrapolation; source/content mix and encoded clocks vary; not an allocation bound."
+    }
+  },
+  "note": "Eight normal clips and two separate held-policy clips have output receipts. A complete 3035-decision composition, versioned encoded-clock runner and new-checkpoint TRAIN admission remain pending. Sample storage extrapolation is not a bound."
+}
