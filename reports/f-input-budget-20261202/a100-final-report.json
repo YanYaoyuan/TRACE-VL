@@ -1,0 +1,330 @@
+{
+  "anonymous": true,
+  "observed_unix": 1796182699.981143,
+  "source_commit": "aa51036b827e2e8eb4287825e5852c64c1fd319a",
+  "tracked_request_id": "trace-f-completion-check-20261202-c1",
+  "tracked_status": "completed",
+  "tracked_exit_code": 0,
+  "original_A100_final_report_sha256": "fbe8253d4993a9055cb875b9724bbfaae2a4f4b372547bb22302e3425a5ff6c2",
+  "controller": {
+    "phase": "complete",
+    "updated_unix": 1796182006.258535,
+    "package_sha256": "61402fe9281e8917a0530d17fc9b5013545507eefb0f2132a26e48b7458e322c",
+    "partial_quality_read": false,
+    "all_four_complete": true,
+    "final_report_sha256": "fbe8253d4993a9055cb875b9724bbfaae2a4f4b372547bb22302e3425a5ff6c2",
+    "automatic_training": false
+  },
+  "receipt": {
+    "complete": true,
+    "anonymous": true,
+    "all_four_complete_before_quality": true,
+    "protocol": "f-frozen-input-budget-stress-v2-lineage-scoped",
+    "package_sha256": "61402fe9281e8917a0530d17fc9b5013545507eefb0f2132a26e48b7458e322c",
+    "protocol_sha256": "1f48fae83196fd4e8e9c1a29a325d0cc2d6b34f65a9f7228b16c8c72a125c82d",
+    "data_binding_sha256": "e99e92a7a0d8c3e6de01594eed4b4841b59db0a50198d45091e64a6a8f8bafa2",
+    "checkpoint_complete_sha256": "cf7d8dfc92502400a6d6652f271688db244410b05774e74a205df479a1a8dc75",
+    "questions_per_arm": 600,
+    "source_clusters": 300,
+    "data_exposure_scope": "documented-current-F-lineage-plus-documented-mainline-development-v1",
+    "independent_from_current_F_training_and_documented_development": true,
+    "project_wide_exposure_audit_complete": false,
+    "project_unknown_legacy_archive_audit_pending": true,
+    "per_arm": {
+      "A128_grid4": {
+        "questions": 600,
+        "strict_accuracy_percent": 80.16666666666666,
+        "option_normalized_gold_NLL": 0.5841418536921829,
+        "geometry": {
+          "steps": 64,
+          "mode": "grid",
+          "pool_grid": [
+            4,
+            4
+          ],
+          "recent_dense_steps": 2
+        },
+        "actual_budget": {
+          "prefix_tokens": {
+            "min": 1682,
+            "mean": 1737.775,
+            "max": 1792
+          },
+          "observed_dense_visual_tokens": {
+            "min": 3840,
+            "mean": 4106.88,
+            "max": 4480
+          },
+          "actual_frame_count": {
+            "min": 128,
+            "mean": 128,
+            "max": 128
+          }
+        },
+        "mean_sample_preparation_seconds": 1.8299615124768267,
+        "mean_LM_generation_seconds": 0.7378325571585447,
+        "mean_end_to_end_seconds": 2.5677940696353714,
+        "peak_allocated_bytes": 10003055616,
+        "peak_reserved_bytes": 11198791680,
+        "vision_cache_hits": 300,
+        "vision_cache_writes": 300
+      },
+      "B128_full": {
+        "questions": 600,
+        "strict_accuracy_percent": 83.83333333333334,
+        "option_normalized_gold_NLL": 0.4845923158952672,
+        "geometry": {
+          "steps": 64,
+          "mode": "full",
+          "pool_grid": [
+            4,
+            4
+          ],
+          "recent_dense_steps": 0
+        },
+        "actual_budget": {
+          "prefix_tokens": {
+            "min": 4442,
+            "mean": 4724.315,
+            "max": 5122
+          },
+          "observed_dense_visual_tokens": {
+            "min": 3840,
+            "mean": 4106.88,
+            "max": 4480
+          },
+          "actual_frame_count": {
+            "min": 128,
+            "mean": 128,
+            "max": 128
+          }
+        },
+        "mean_sample_preparation_seconds": 0.04774184862306963,
+        "mean_LM_generation_seconds": 1.3045692575117573,
+        "mean_end_to_end_seconds": 1.352311106134827,
+        "peak_allocated_bytes": 10716421120,
+        "peak_reserved_bytes": 12111052800,
+        "vision_cache_hits": 600,
+        "vision_cache_writes": 0
+      },
+      "C256_grid4": {
+        "questions": 600,
+        "strict_accuracy_percent": 82,
+        "option_normalized_gold_NLL": 0.5632700248491359,
+        "geometry": {
+          "steps": 128,
+          "mode": "grid",
+          "pool_grid": [
+            4,
+            4
+          ],
+          "recent_dense_steps": 2
+        },
+        "actual_budget": {
+          "prefix_tokens": {
+            "min": 3221,
+            "mean": 3316.355,
+            "max": 3418
+          },
+          "observed_dense_visual_tokens": {
+            "min": 7680,
+            "mean": 8213.76,
+            "max": 8960
+          },
+          "actual_frame_count": {
+            "min": 256,
+            "mean": 256,
+            "max": 256
+          }
+        },
+        "mean_sample_preparation_seconds": 2.651333704215164,
+        "mean_LM_generation_seconds": 1.1181580075916524,
+        "mean_end_to_end_seconds": 3.7694917118068165,
+        "peak_allocated_bytes": 10766943744,
+        "peak_reserved_bytes": 12972982272,
+        "vision_cache_hits": 300,
+        "vision_cache_writes": 300
+      },
+      "D256_full": {
+        "questions": 600,
+        "strict_accuracy_percent": 82.83333333333334,
+        "option_normalized_gold_NLL": 0.492047864977063,
+        "geometry": {
+          "steps": 128,
+          "mode": "full",
+          "pool_grid": [
+            4,
+            4
+          ],
+          "recent_dense_steps": 0
+        },
+        "actual_budget": {
+          "prefix_tokens": {
+            "min": 8813,
+            "mean": 9385.775,
+            "max": 10171
+          },
+          "observed_dense_visual_tokens": {
+            "min": 7680,
+            "mean": 8213.76,
+            "max": 8960
+          },
+          "actual_frame_count": {
+            "min": 256,
+            "mean": 256,
+            "max": 256
+          }
+        },
+        "mean_sample_preparation_seconds": 0.10420641712999593,
+        "mean_LM_generation_seconds": 2.2791334151104095,
+        "mean_end_to_end_seconds": 2.3833398322404054,
+        "peak_allocated_bytes": 12092155392,
+        "peak_reserved_bytes": 13990100992,
+        "vision_cache_hits": 600,
+        "vision_cache_writes": 0
+      }
+    },
+    "paired_contrasts": {
+      "B128_full_minus_A128_grid4": {
+        "questions": 600,
+        "source_clusters": 300,
+        "bootstrap_draws": 4000,
+        "seed": 23,
+        "nll": {
+          "delta_left_minus_right": -0.09954953779691567,
+          "ci95": [
+            -0.14327339427024902,
+            -0.0571602568832053
+          ]
+        },
+        "accuracy_pp": {
+          "delta_left_minus_right": 3.6666666666666665,
+          "ci95": [
+            1.5,
+            6
+          ]
+        }
+      },
+      "C256_grid4_minus_A128_grid4": {
+        "questions": 600,
+        "source_clusters": 300,
+        "bootstrap_draws": 4000,
+        "seed": 23,
+        "nll": {
+          "delta_left_minus_right": -0.020871828843046943,
+          "ci95": [
+            -0.05893909284876136,
+            0.02094682725313507
+          ]
+        },
+        "accuracy_pp": {
+          "delta_left_minus_right": 1.8333333333333333,
+          "ci95": [
+            0.16666666666666669,
+            3.6666666666666665
+          ]
+        }
+      },
+      "D256_full_minus_C256_grid4": {
+        "questions": 600,
+        "source_clusters": 300,
+        "bootstrap_draws": 4000,
+        "seed": 23,
+        "nll": {
+          "delta_left_minus_right": -0.07122215987207292,
+          "ci95": [
+            -0.11704005967025767,
+            -0.02911428215482644
+          ]
+        },
+        "accuracy_pp": {
+          "delta_left_minus_right": 0.8333333333333334,
+          "ci95": [
+            -1.5,
+            3.166666666666667
+          ]
+        }
+      },
+      "D256_full_minus_B128_full": {
+        "questions": 600,
+        "source_clusters": 300,
+        "bootstrap_draws": 4000,
+        "seed": 23,
+        "nll": {
+          "delta_left_minus_right": 0.007455549081795792,
+          "ci95": [
+            -0.026823230487843488,
+            0.044069728567511054
+          ]
+        },
+        "accuracy_pp": {
+          "delta_left_minus_right": -1,
+          "ci95": [
+            -2.833333333333333,
+            0.8333333333333334
+          ]
+        }
+      }
+    },
+    "factorial_interaction": {
+      "questions": 600,
+      "source_clusters": 300,
+      "bootstrap_draws": 4000,
+      "seed": 23,
+      "nll": {
+        "delta_left_minus_right": 0.028327377924842734,
+        "ci95": [
+          -0.007718603986367678,
+          0.06420298885240364
+        ]
+      },
+      "accuracy_pp": {
+        "delta_left_minus_right": -2.833333333333333,
+        "ci95": [
+          -5.5,
+          -0.33333333333333337
+        ]
+      }
+    },
+    "recent_four_frames_changed_by_sampling_budget": {
+      "questions": 600,
+      "of": 600
+    },
+    "private_artifact_hashes": {
+      "A128_grid4": {
+        "run_sha256": "36b18201e2b23654ac6c1ded4e68cbe9d3acd9ee5f616e11bf9d7adada06af92",
+        "predictions_sha256": "594ccb69b0450a6e784fa0fad5f0b649e8ee4543c48a764afdcd7a7a77020441"
+      },
+      "B128_full": {
+        "run_sha256": "afda21e43ce5c81eedeb38c36999f5f1bef4b5c055bfd1f23dbd337596dcaf69",
+        "predictions_sha256": "93bd741277c9ee8ce8ed355441e4b1e10c69d67e6b6ae0edffb9ae12e973d27a"
+      },
+      "C256_grid4": {
+        "run_sha256": "3722fb54f927b8bda2163c43eb1c08bc03051d41d365f68fdc665f4c261ba41f",
+        "predictions_sha256": "833cb90b7a9f278f940bb1e65c26cb5840a249ccb8d9aeb5a3e0ee7d3a713317"
+      },
+      "D256_full": {
+        "run_sha256": "97a02a1f82cf8afab441f30ea8bd351e941ef9f2843b664da8a14b691f3e8a90",
+        "predictions_sha256": "7a2bc3f96fa84cef25f11d1ae06e5c8d50fb8ba0d47a5726325556aae70288ce"
+      }
+    },
+    "source_ids_or_raw_predictions_exported": false,
+    "inference_only": true,
+    "new_architecture_benefit_established": false,
+    "automatic_training_or_selection": false,
+    "official_score": false,
+    "interpretation": [
+      "Full history changes inference geometry relative to training; a negative or null result cannot rule out compression as a training bottleneck.",
+      "128/256 uniform samples are not nested and change the recent four actual frames; this is overall sampling-budget sensitivity, not an isolated historical-coverage effect.",
+      "Within each sampling cap, grid/full must use exactly the same actual frames, native dense features and source coordinates.",
+      "All-native mode preserves every recent token as well as every historical token; no special recent bypass is needed.",
+      "More frames and tokens increase evidence and computation; report actual frames, prefix/native tokens, memory and timings separately.",
+      "No arm, source, task or threshold may be chosen after reading partial quality; retain the complete selected cohort on admission failure.",
+      "Source exclusion coversthe current F training lineage and documented mainline development registry only. Project-wide historical exposure remains unverified; no project-untouched or independent-final-test claim is permitted.",
+      "Intervals are descriptive exploratory sensitivity estimates for four preplanned contrasts; no multiple-comparison correction or architecture kill-rule is applied.",
+      "Cold-cache and shared-cache timing differ; LM generation time excludes feature preparation but includes native prefix packing and decode.",
+      "Memory and runtime are stress measurements, not energy use or a matched-throughput benchmark."
+    ]
+  },
+  "raw_source_ids_QA_media_or_predictions_exported": false
+}

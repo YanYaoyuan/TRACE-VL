@@ -1,0 +1,71 @@
+{
+  "anonymous": true,
+  "source_commit": "aa51036b827e2e8eb4287825e5852c64c1fd319a",
+  "tracked_request_id": "trace-f-final-integrity-20261202-c2",
+  "tracked_status": "completed",
+  "tracked_exit_code": 0,
+  "receipt": {
+    "complete": true,
+    "passed": true,
+    "unix": 1796182816.822327,
+    "questions_per_arm": 600,
+    "source_clusters": 300,
+    "units_reconstructed": 2400,
+    "per_arm": {
+      "A128_grid4": {
+        "count": 600,
+        "correct": 481,
+        "recomputed_NLL": 0.5841418536921829,
+        "artifact_hashes_match": true
+      },
+      "B128_full": {
+        "count": 600,
+        "correct": 503,
+        "recomputed_NLL": 0.4845923158952672,
+        "artifact_hashes_match": true
+      },
+      "C256_grid4": {
+        "count": 600,
+        "correct": 492,
+        "recomputed_NLL": 0.5632700248491359,
+        "artifact_hashes_match": true
+      },
+      "D256_full": {
+        "count": 600,
+        "correct": 497,
+        "recomputed_NLL": 0.492047864977063,
+        "artifact_hashes_match": true
+      }
+    },
+    "paired": {
+      "B128_full_minus_A128_grid4": {
+        "wins": 36,
+        "losses": 14,
+        "net_questions": 22,
+        "accuracy_delta_pp": 3.6666666666666665
+      },
+      "C256_grid4_minus_A128_grid4": {
+        "wins": 21,
+        "losses": 10,
+        "net_questions": 11,
+        "accuracy_delta_pp": 1.8333333333333333
+      },
+      "D256_full_minus_C256_grid4": {
+        "wins": 28,
+        "losses": 23,
+        "net_questions": 5,
+        "accuracy_delta_pp": 0.8333333333333334
+      },
+      "D256_full_minus_B128_full": {
+        "wins": 13,
+        "losses": 19,
+        "net_questions": -6,
+        "accuracy_delta_pp": -1
+      }
+    },
+    "same_cap_observations_identical": true,
+    "raw_source_ids_or_predictions_exported": false,
+    "model_rerun": false,
+    "final_report_sha256": "fbe8253d4993a9055cb875b9724bbfaae2a4f4b372547bb22302e3425a5ff6c2"
+  }
+}

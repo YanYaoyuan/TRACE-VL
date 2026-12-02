@@ -61,6 +61,19 @@ development data, not a project-wide untouched or official final score.
 
 ## Execution and current readiness
 
+**Completed at 11:26:46 China time on 2 December.** All four 600-question
+populations finished before quality analysis. At 128 frames, full history
+improved strict accuracy from 80.167% to 83.833%, +3.667 pp [1.500, 6.000],
+and NLL by −0.09955 [−0.14327, −0.05716]. Mean prefix tokens and LM generation
+time increased by 2.72× and 1.77×. Increasing full-history sampling to 256 frames
+has no established benefit in this frozen-checkpoint diagnostic. Prioritize
+detail-preserving historical compression for the next matched training study.
+See the [completed report](../../reports/f-input-budget-20261202/COMPLETED_20261202.md)
+and [2,400-output reconstruction](../../reports/f-input-budget-20261202/a100-final-integrity.json).
+The scoped exposure and inference-interface limitations above remain unchanged.
+
+The following launch and intermediate observations are retained as history.
+
 **The scoped A100 queue started at 10:55:29 China time on 2 December.** The
 isolated stage003 launch is pinned to commit
 `aa51036b827e2e8eb4287825e5852c64c1fd319a`. All 10 data CPU contracts,
@@ -106,7 +119,7 @@ Background tasks use detached owned process groups, resumable fixed outputs
 and private logs. Existing launches are not automatically restarted; unrelated
 processes are never stopped.
 
-The active quality root is
+The completed quality root is
 `/data/yyy/tracevl-runs/f-input-budget-20261202-002`; the data root is
 `/data/yyy/tracevl-data/f-bottleneck-nextqa-dev-20261202-002`.
 Raw questions, media mappings and predictions stay on A100.
