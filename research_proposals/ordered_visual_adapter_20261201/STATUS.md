@@ -1,4 +1,6 @@
-# Candidate status — 1 December 2026
+# Candidate status — 2 December 2026
+
+**Completed, no scale-up:** all three final-256 checkpoints and six complete development evaluations finished at 03:33 China time on 2 December. NExT-QA F/T/S strict accuracy is 83.08/82.17/82.74%; OVO is 57.12/55.64/58.01%. Both primary NExT NLL contrasts are significantly unfavorable to T; strict-accuracy differences are not established. The RT accuracy guardrail also fails to establish retention. See the [completed result](../../reports/ordered-visual-20261201/COMPLETED_20261202.md). The source module and earlier readiness statements below are historical; they do not describe the completed integration.
 
 **22:13 China time update:** the integrated F/T/S engineering runs and independent four-rank audit passed; the autonomous full-training queue is now running T at update 2/256, followed by S/F and six complete development evaluations. See the [execution record](../../reports/ordered-visual-20261201/STARTED_20261201.md). Benefit and novelty remain unestablished. The source proposal and early preparation status below are retained as historical records.
 

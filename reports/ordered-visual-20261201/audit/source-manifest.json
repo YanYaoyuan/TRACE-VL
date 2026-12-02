@@ -1,0 +1,7 @@
+{
+  "files": {
+    "audit_completed_a100.py": "ab33dc916fa377efff42dc4349731670f590ea05fe006abc70f1f1e5a2b03124",
+    "replay_anonymous.py": "420cf242bf6e1a19d4c3ef2bf181d96b9f969ab792b5fef1ea54e98994a99edc"
+  },
+  "scope": "Independent completed saved-inference audit and anonymous numeric replay; no model execution"
+}

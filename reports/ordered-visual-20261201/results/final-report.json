@@ -1,0 +1,204 @@
+{
+  "complete": true,
+  "anonymous": true,
+  "release_id": "c2559e24575e1d622b9927a4e026388da72442e9be4d45c1575ac5b747ca1669",
+  "script_sha256": "b3c113ca06ebf25e0bf0a1fd81b7a94e01714ff8fce84903816864988e32c5c4",
+  "protocol_sha256": "e239d80c265b23ea3507d82a8cf5080d3eb7c613093d9fb04893a799ae369f84",
+  "all_six_complete_before_quality": true,
+  "private_artifact_hashes": {
+    "nextqa/F": {
+      "run.json": "b643b67843b20af907614c15c1b0b6e7761e5c5588a2ccb7ced2b4ef494b56e4",
+      "report.json": "e35fcf14d83649c038a6be93f67ba66649ab11d5b1a400db43543dbdfa3dd690",
+      "predictions.jsonl": "5b5c68a8cf7b35c116bab04bbe1b3f975b1eac24456f03957e5e18be2d39a2cf"
+    },
+    "nextqa/T": {
+      "run.json": "eba6b68ac0790dad5c326fe11df2a38043b05a50d320ef2304fe3ec9ddc1b52d",
+      "report.json": "f66a4d5d88c7a7dba0e3b9df15bc5e118077185fc77da5f95e156ea44ee4b229",
+      "predictions.jsonl": "ed7cf7e2ac2a2fc83e7f857da16bc1c91866b4f71010d7e8c87092c67cf83629"
+    },
+    "nextqa/S": {
+      "run.json": "01e22b9a27284f2224522c5edd2781b962762aa312b8a2285a762c8020a49dea",
+      "report.json": "dbd8606ba2fe33ba3de2c2d195354ae6496d20bf54967c490043f037fa726ae5",
+      "predictions.jsonl": "44afa8fe7f2a0af5dbf13975afa86e47cca19165f2582255d8fda55f06964727"
+    },
+    "ovo/F": {
+      "run.json": "65e550d59e443e1001a25b5faed7c60e12504818fc989768d2ce2958bfa66c74",
+      "report.json": "b985343b8ed5cd7bc1d4fccf979a8fb54788a10bb0bc2a1af8a04790846e5046",
+      "predictions.jsonl": "53c108ed74bd2e84ae51f4855311f1a83c84173cde45917c3fbedd9e7f7f1e54"
+    },
+    "ovo/T": {
+      "run.json": "3dd16e21a12850851b93eba94e39beae87a9df61119332aa5039d5b5b4370adf",
+      "report.json": "ce68568c75cb4f3491615adc7c54062b61e35a3e530a47ca97c50c088d6bb79c",
+      "predictions.jsonl": "1753bc30d774a1989c8a90e8b9d7592636e6992537e08886c227c79d0e587a12"
+    },
+    "ovo/S": {
+      "run.json": "35b8b174aa2cdac2fbf01feee8ded52e908d549789d3bf4dfc94b47a11f2de68",
+      "report.json": "0874a1993b5c2b8227406f7cb9a0096be54fca98319a9fffda91090c736db8d3",
+      "predictions.jsonl": "1c44404846881087f4c858b73453fedbeec07adeeaf8ed5c408e36bbeb8e91ca"
+    }
+  },
+  "per_arm": {
+    "nextqa": {
+      "F": {
+        "questions": 1744,
+        "strict_accuracy_percent": 83.0848623853211,
+        "option_normalized_gold_NLL": 0.4792627092801956
+      },
+      "T": {
+        "questions": 1744,
+        "strict_accuracy_percent": 82.16743119266054,
+        "option_normalized_gold_NLL": 0.5061948159984538
+      },
+      "S": {
+        "questions": 1744,
+        "strict_accuracy_percent": 82.7408256880734,
+        "option_normalized_gold_NLL": 0.4770294787344455
+      }
+    },
+    "ovo": {
+      "F": {
+        "questions": 674,
+        "strict_accuracy_percent": 57.12166172106825,
+        "option_normalized_gold_NLL": 1.1224108606321719
+      },
+      "T": {
+        "questions": 674,
+        "strict_accuracy_percent": 55.637982195845694,
+        "option_normalized_gold_NLL": 1.0983688108913536
+      },
+      "S": {
+        "questions": 674,
+        "strict_accuracy_percent": 58.01186943620178,
+        "option_normalized_gold_NLL": 1.113835980751742
+      }
+    }
+  },
+  "NExT_paired": {
+    "T_minus_F": {
+      "established": true,
+      "questions": 1744,
+      "source_clusters": 200,
+      "tasks": [],
+      "bootstrap_draws": 4000,
+      "seed": 23,
+      "question_weighted_within_task": true,
+      "nll": {
+        "delta_T_minus_control": 0.026932106718258284,
+        "ci95": [
+          0.006064473190147055,
+          0.04886703551468437
+        ]
+      },
+      "accuracy": {
+        "delta_T_minus_control": -0.9174311926605505,
+        "ci95": [
+          -2.3509849087308696,
+          0.4624411260971955
+        ]
+      }
+    },
+    "T_minus_S": {
+      "established": true,
+      "questions": 1744,
+      "source_clusters": 200,
+      "tasks": [],
+      "bootstrap_draws": 4000,
+      "seed": 23,
+      "question_weighted_within_task": true,
+      "nll": {
+        "delta_T_minus_control": 0.029165337264008353,
+        "ci95": [
+          0.009074864263614065,
+          0.05052251693966633
+        ]
+      },
+      "accuracy": {
+        "delta_T_minus_control": -0.573394495412844,
+        "ci95": [
+          -1.9756530474760166,
+          0.8060455033166207
+        ]
+      }
+    }
+  },
+  "OVO_available_RT_task_macro_paired": {
+    "T_minus_F": {
+      "established": true,
+      "questions": 674,
+      "source_clusters": 260,
+      "tasks": [
+        "ACR",
+        "ATR",
+        "FPD",
+        "OCR",
+        "OJR",
+        "STU"
+      ],
+      "bootstrap_draws": 4000,
+      "seed": 23,
+      "question_weighted_within_task": true,
+      "nll": {
+        "delta_T_minus_control": -0.04787554788929412,
+        "ci95": [
+          -0.09261308085177708,
+          -0.004021712484501758
+        ]
+      },
+      "accuracy": {
+        "delta_T_minus_control": -0.5667753338560794,
+        "ci95": [
+          -4.018473268515635,
+          3.113353718307701
+        ]
+      }
+    },
+    "T_minus_S": {
+      "established": true,
+      "questions": 674,
+      "source_clusters": 260,
+      "tasks": [
+        "ACR",
+        "ATR",
+        "FPD",
+        "OCR",
+        "OJR",
+        "STU"
+      ],
+      "bootstrap_draws": 4000,
+      "seed": 23,
+      "question_weighted_within_task": true,
+      "nll": {
+        "delta_T_minus_control": -0.042343101736447675,
+        "ci95": [
+          -0.0875950757418679,
+          0.0008342054172645274
+        ]
+      },
+      "accuracy": {
+        "delta_T_minus_control": -1.512181435713605,
+        "ci95": [
+          -4.870564442144238,
+          1.9610481958264945
+        ]
+      }
+    }
+  },
+  "RT_tasks_present": [
+    "ACR",
+    "ATR",
+    "FPD",
+    "OCR",
+    "OJR",
+    "STU"
+  ],
+  "RT_tasks_absent": [],
+  "NLL_gate_passed": false,
+  "practical_T_minus_F_1pp_passed": false,
+  "RT_guardrail_established_and_passed": false,
+  "development_progression": "hold_no_scale_up",
+  "automatic_scale_up": false,
+  "method_benefit_or_novelty_established": false,
+  "scope": "Reused NExT1744/OVO674 development; not official scores; one paired training seed",
+  "official_primary_metric_frozen": false,
+  "source_ids_raw_QA_or_predictions_exported": false
+}

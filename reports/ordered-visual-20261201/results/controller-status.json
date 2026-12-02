@@ -1,0 +1,9 @@
+{
+  "phase": "complete",
+  "updated_unix": 1796153619.7745976,
+  "source_release": "c2559e24575e1d622b9927a4e026388da72442e9be4d45c1575ac5b747ca1669",
+  "partial_quality_read": false,
+  "all_three_CP256": true,
+  "all_six_full_development_populations": true,
+  "final_report_sha256": "93af868ea9dbdfad1a5a52efde0514929de7f06c1eb6018fb8b61e1dc6839fc6"
+}

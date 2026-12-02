@@ -1,6 +1,6 @@
 # TRACE-VL
 
-> **Training update (2026-12-01, 22:13 China time):** the new matched F/T/S visual-value pilot is running on four A100s. All real engineering checks passed; T has completed 2/256 full-training updates. S/F training and six complete reused-development evaluations follow automatically. There is no new quality score yet. See the [frozen comparison and execution evidence](reports/ordered-visual-20261201/STARTED_20261201.md).
+> **Completed result (2026-12-02):** all three F/T/S models reached final update 256 and all six development evaluations finished at 03:33 China time. F / difference-adapter T / same-capacity sum-adapter S score **83.08 / 82.17 / 82.74% NExT-QA** and **57.12 / 55.64 / 58.01% OVO**. Both primary NExT NLL intervals favor the controls; accuracy differences remain uncertain. The difference candidate fails the frozen progression rule and will not be scaled. See the [complete comparison and evidence](reports/ordered-visual-20261201/COMPLETED_20261202.md). These are one-seed reused-development results, not official overall scores.
 
 > **Current result (2026-12-01):** the balanced three-arm follow-up is complete.
 > Continued native F reaches **82.74% NExT-QA / 57.42% OVO development**;
@@ -14,8 +14,9 @@
 > contracts. The versioned wrapper preserves native prompts, actual frames,
 > embeddings, positions, raw generation and cache isolation. See the
 > [receipt and exact scope](benchmarks/official_native_runner_admission_20261201/README.md).
-> The full OVO source census is running separately on CPUs; official clips and
-> quality scores remain outstanding. Additional calibration training is stopped.
+> The separate CPU OVO source census has completed: 642/644 sources passed,
+> two require repair, and no source was dropped. Official clips and quality
+> scores remain outstanding. Additional calibration training is stopped.
 
 > **当前主线（2026-11-30）**：训练视频理解 VLM 与其核心视觉/时序/记忆模块，完成匹配训练和公开评测。
 > 冻结模型路由诊断不作为主方法；新增路由校准已撤下。已有模型资产与下一交付见

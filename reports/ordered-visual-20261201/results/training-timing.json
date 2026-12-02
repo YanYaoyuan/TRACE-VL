@@ -1,0 +1,51 @@
+{
+  "training": {
+    "T": {
+      "updates": 256,
+      "sum_update_seconds": 5080.769428754225,
+      "median_update_seconds": 19.533674479927868,
+      "status": {
+        "completed": true,
+        "run": "1871c4dde92ab3f2a8ec3409dba53758011ad198792690fa7870d3fabff7dedf",
+        "update": 256,
+        "target_updates": 256,
+        "checkpoint": "checkpoint-000256",
+        "world_size": 4,
+        "trainable_parameters": 6356992,
+        "adapter_sha256": "a7e23fac4c72bf05db46c4e29cc4f6b71b3111c6e02f723b82ef4297f598d208"
+      }
+    },
+    "S": {
+      "updates": 256,
+      "sum_update_seconds": 3309.8988203518093,
+      "median_update_seconds": 12.72301209019497,
+      "status": {
+        "completed": true,
+        "run": "5bba62c3a58069226fa1173bcf9134a10facc1a35b41770161dce6103928581c",
+        "update": 256,
+        "target_updates": 256,
+        "checkpoint": "checkpoint-000256",
+        "world_size": 4,
+        "trainable_parameters": 6356992,
+        "adapter_sha256": "e8a3e6d9afa59bf0687f54037bd70122c1cc3b663091dc5fd1eeb40fe5dd2915"
+      }
+    },
+    "F": {
+      "updates": 256,
+      "sum_update_seconds": 3144.165064867586,
+      "median_update_seconds": 11.737106855493039,
+      "status": {
+        "completed": true,
+        "run": "8dcddd43802d63366e5e8ef8572871c57c1d8d4471430908d742df1b03efde80",
+        "update": 256,
+        "target_updates": 256,
+        "checkpoint": "checkpoint-000256",
+        "world_size": 4,
+        "trainable_parameters": 6193152,
+        "adapter_sha256": "d5992f31936c5c8e9b05c52578f5439f048736a9664991b6fb35fd8a53b20878"
+      }
+    }
+  },
+  "completed_china": "2026-12-02T03:33:39.774598+08:00",
+  "scope": "Timing and completed training metadata only; update-time sums exclude startup/checkpoint/evaluation overhead; T ran first with cold cache so T/S timing difference does not isolate adapter cost."
+}
