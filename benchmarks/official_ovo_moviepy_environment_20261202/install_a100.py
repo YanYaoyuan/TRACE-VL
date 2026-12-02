@@ -11,8 +11,9 @@ import time
 
 REPO = Path('/data/yyy/TRACE-VL')
 SOURCE = 'benchmarks/official_ovo_moviepy_environment_20261202'
-ROOT = Path('/data/yyy/tracevl-ovo-moviepy-environment-20261202-001')
+ROOT = Path('/data/yyy/tracevl-ovo-moviepy-environment-20261202-002')
 BASE = '/data/yyy/TRACE-VL/.venv/bin/python'
+UV = '/root/.local/bin/uv'
 
 
 def write(path, value):
@@ -57,8 +58,8 @@ def main():
         write(ROOT / 'status.json', {'phase': phase, 'updated_unix': time.time(), 'models_or_GPUs_used': False})
         subprocess.run(command, stdin=subprocess.DEVNULL, env=env, check=True, timeout=900)
     try:
-        run('creating-isolated-CPU-venv', [BASE, '-m', 'venv', str(target)])
-        run('installing-pinned-build-tools', [python, '-m', 'pip', 'install', '--disable-pip-version-check',
+        run('creating-isolated-CPU-venv', [UV, 'venv', '--python', BASE, str(target)])
+        run('installing-pinned-build-tools', [UV, 'pip', 'install', '--python', python,
             'pip==24.3.1', 'setuptools==70.3.0'])
         run('installing-pinned-MoviePy-runtime', [python, '-m', 'pip', 'install', '--use-pep517',
             '--no-build-isolation', '--report', str(ROOT / 'install-report.private.json'),

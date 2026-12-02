@@ -5,6 +5,11 @@ This installer creates a separate CPU venv under `/data/yyy`; it neither
 installs into the model venv nor imports/executes a model. Source is authored
 only until an A100 execution receipt says otherwise.
 
+The initial A100 attempt found that the system Python lacks `ensurepip`.
+The revised installer uses the already installed `uv` to create and bootstrap
+the separate venv, without changing system packages. The failed `001` output
+is retained; the revised environment uses a fresh `002` directory.
+
 MoviePy1.0.3's setup imports `setuptools.command.test`; setuptools70.3 retains
 that command and includes its wheel builder. The pinned runtime is proposed
 compatibility configuration, not a passed clock admission. Save the resolved
