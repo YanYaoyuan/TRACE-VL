@@ -61,14 +61,30 @@ development data, not a project-wide untouched or official final score.
 
 ## Execution and current readiness
 
-**Initial A100 admission passed; revised scope awaiting execution.** Four
-real TRAIN geometries passed exact native/checkpoint checks in the initial
-package, including the256-frame full case. Its global NAS archive audit then
-held on malformed legacy metadata. No development question was scored. The
-scope revision above was fixed before scoring; it does not waive an unknown
-archive or call it unexposed. The new metadata contract receives fresh A100
-checks in isolated output directories. Original proofs and failed runs remain.
-Only source/JSON/AST operations ran on the authoring PC.
+**The scoped A100 queue started at 10:55:29 China time on 2 December.** The
+isolated stage003 launch is pinned to commit
+`aa51036b827e2e8eb4287825e5852c64c1fd319a`. All 10 data CPU contracts,
+8 runtime CPU contracts and Ruff passed on A100. Fresh real TRAIN admission
+for all four input geometries completed at 10:56:42, including 256-frame native
+dense input. These are engineering checks of the frozen checkpoint, not new
+model training or development quality results. The
+[A100 admission receipt](../../reports/f-input-budget-20261202/a100-train-admission.json)
+records the checks.
+
+At 10:59:24, all 370 candidates were eligible and the fixed 300-source/600-question
+population completed full decoding with no failures or replacements. Source
+and exact-byte overlap with both declared exclusion categories is zero.
+The four-GPU controller entered A128_grid4 evaluation at 10:59:28. The 11:00:24
+snapshot confirms four active GPU workers; partial quality is not read.
+The separate official-OVO MoviePy environment and six synthetic CFR/VFR clock
+checks passed; an eight-real-clip cost sample is pending. No official quality
+score is available. See the [anonymous data receipt](../../reports/f-input-budget-20261202/a100-data-qualification.json).
+
+The documented-lineage scope above was fixed before scoring. The earlier
+global NAS archive audit held on malformed legacy metadata; those unknown
+records remain unresolved and are not certified unexposed. Original proofs
+and failed runs remain. Only source/JSON/AST operations ran on the authoring
+PC. See the [dated execution record](../../reports/f-input-budget-20261202/STARTED_20261202.md).
 
 `stage_a100.py --commit EXACT_SHA` fetches only source bytes from the authorized
 research checkout into an isolated directory and verifies the bundle hashes.
@@ -90,7 +106,7 @@ Background tasks use detached owned process groups, resumable fixed outputs
 and private logs. Existing launches are not automatically restarted; unrelated
 processes are never stopped.
 
-The intended quality root is
+The active quality root is
 `/data/yyy/tracevl-runs/f-input-budget-20261202-002`; the data root is
 `/data/yyy/tracevl-data/f-bottleneck-nextqa-dev-20261202-002`.
 Raw questions, media mappings and predictions stay on A100.

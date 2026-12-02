@@ -1,0 +1,71 @@
+{
+  "snapshot_unix": 1796180424.6388912,
+  "source_commit": "aa51036b827e2e8eb4287825e5852c64c1fd319a",
+  "A100_original_receipt_sha256": "a0b999a7b47f36557d8be66020905f48b96b3f59c31713f1ab17b5ad1e133e1e",
+  "receipt": {
+    "anonymous": true,
+    "complete": true,
+    "csv_sha256": "43198bdef8436b8d64a9b75d846b0987c10cbf94ebf4be325c4a4e54634d66b8",
+    "discovery_helper_sha256": "57bd2a431c20b1baf114ef959dc5670db9d0b20111e135aceb2a61edfb2ac243",
+    "distinct_media_sha256": 300,
+    "documented_development_exact_byte_overlap": 0,
+    "documented_development_source_overlap": 0,
+    "documented_training_exact_byte_overlap": 0,
+    "documented_training_source_overlap": 0,
+    "duration_seconds": 234.64799523353577,
+    "eligible_sources_before_selection": 370,
+    "exposure_scope": "documented-current-F-lineage-plus-documented-mainline-development-v1",
+    "exposure_snapshot_sha256": "3f3b9a8e0696675436f9e8d089afc7c9904b8a63ca9a3239a67df1e8b1b71c1a",
+    "independent_from_current_F_training_and_documented_development": true,
+    "limits": [
+      "Source disjointness covers the documented current-F training lineage, registered mainline development and discovered local run manifests only",
+      "The project-wide NAS legacy-archive exposure audit remains incomplete; no project-wide untouched-source claim is made",
+      "Known explicit aliases/canonical NExT IDs and exact-byte exclusion only; no foundation-pretraining or perceptual-near-duplicate purity claim",
+      "Validation sources disjoint from the documented registry are now development data; this is not an untouched final benchmark score",
+      "Fresh-state bounded-prefix QA; denser/full interfaces differ from F training distribution"
+    ],
+    "manifest_sha256": "e62487166adf4d1924644c16dbc137c266ea36ed3dbb13613395ae813b102895",
+    "media_index_sha256": "4bd8c19b23b538fcbf879f424242c9c4257bc55c3224c2a238f209c7c5e8219a",
+    "minimum_actual_frames": 300,
+    "minimum_merged_grid": [
+      6,
+      6
+    ],
+    "models_or_gpus_used": false,
+    "no_selected_row_dropped": true,
+    "passed": true,
+    "preparer_sha256": "9f76fc9434fa397fb14b2f63d5e94ddb28883a2756e42646a29da7bf726bab88",
+    "preselection_exclusion_counts": {
+      "exact_duplicate_candidate_source": 0,
+      "prior_source_alias_exposure": 200
+    },
+    "preselection_technical_errors": 0,
+    "project_alias_helper_imported_on_A100_CPU": true,
+    "project_unknown_legacy_archive_audit_pending": true,
+    "project_wide_exposure_audit_complete": false,
+    "purpose": "documented-lineage-disjoint-development",
+    "questions": 600,
+    "run_discovery": {
+      "arguments": [
+        "-P",
+        "RESOLVED_ROOT",
+        "-name",
+        "run.json",
+        "-print0"
+      ],
+      "directory_pruning": false,
+      "executable": "/usr/bin/find",
+      "executable_sha256": "791b89c8bffb8101fd7d4d212b80af66a2332834b05a42721104eb47e8fa2eb1",
+      "filesystem_boundary_pruning": false,
+      "matching_path_exists_filter": true,
+      "policy": "GNU-find-P-all-real-directories-name-run.json-matched-exists-v2",
+      "type_filter": false,
+      "version_first_line": "find (GNU findutils) 4.8.0",
+      "version_stdout_sha256": "58806b4ae3e7dace9977d420a0a325fdd1c31b5326f52366498f57e53e00eae2"
+    },
+    "selection_sha256": "6bf3a12de139c668270f8a946811fb7c4418a73dff13635e2292c8d2c7f3d2e5",
+    "source_clusters": 300,
+    "source_ids_QA_or_answers_exported": false
+  },
+  "raw_questions_media_source_ids_and_predictions_exported": false
+}

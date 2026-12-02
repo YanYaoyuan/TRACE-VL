@@ -1,0 +1,177 @@
+{
+  "snapshot_unix": 1796180309.4396205,
+  "A100_only": true,
+  "source_commit": "aa51036b827e2e8eb4287825e5852c64c1fd319a",
+  "original_A100_receipt_sha256": "1f9b4bc0d685d9b516dc062f8f250bbfa478c4e0a03c719287af18a8465d555a",
+  "receipt": {
+    "complete": true,
+    "passed": true,
+    "engineering_only": true,
+    "package_sha256": "61402fe9281e8917a0530d17fc9b5013545507eefb0f2132a26e48b7458e322c",
+    "arms": {
+      "A128_grid4": {
+        "passed": true,
+        "complete": true,
+        "engineering_only": true,
+        "quality_summary_emitted": false,
+        "run": "fe595ba494d9be5e6c95207551b4d509351c67f80bede624c5e5845e403a37f1",
+        "arm": "A128_grid4",
+        "package_sha256": "61402fe9281e8917a0530d17fc9b5013545507eefb0f2132a26e48b7458e322c",
+        "actual_frames": 128,
+        "prefix_tokens": 1768,
+        "parity": {
+          "passed": true,
+          "protocol": "native-prefix-matched-parity-v1",
+          "native_prefix": "all",
+          "dtype": "torch.bfloat16",
+          "tolerance": 0.05,
+          "teacher_forced_max_all_vocab_logit_gap": 0,
+          "cached_max_all_vocab_logit_gap": 0,
+          "observed_blocks": 64,
+          "prefix_tokens": 1768,
+          "prefix_visual_tokens": 1124,
+          "added_parameters": 0,
+          "side_readers": false,
+          "carried_lm_state": false,
+          "exact_F_checkpoint_load": true,
+          "additional_parameters": 0,
+          "exact_standard_F_prefix_positions": true,
+          "exact_standard_F_raw8_all_vocab": true
+        },
+        "memory": {
+          "peak_allocated_bytes": 10658539520,
+          "peak_reserved_bytes": 11016339456
+        },
+        "timing": {
+          "sample_preparation_seconds": 9.398633393459022,
+          "generation_seconds": 1.503622648306191,
+          "total_seconds": 10.902256041765213,
+          "vision_cache_hit": 0,
+          "vision_cache_write": 1
+        },
+        "model_rerun_is_TRAIN_only": true
+      },
+      "B128_full": {
+        "passed": true,
+        "complete": true,
+        "engineering_only": true,
+        "quality_summary_emitted": false,
+        "run": "c501b7d24f7fffe33f11f3f72694d1d8cf5b8638a2b87205576b95f045fe5c3c",
+        "arm": "B128_full",
+        "package_sha256": "61402fe9281e8917a0530d17fc9b5013545507eefb0f2132a26e48b7458e322c",
+        "actual_frames": 128,
+        "prefix_tokens": 4868,
+        "parity": {
+          "passed": true,
+          "protocol": "native-prefix-matched-parity-v1",
+          "native_prefix": "all",
+          "dtype": "torch.bfloat16",
+          "tolerance": 0.05,
+          "teacher_forced_max_all_vocab_logit_gap": 0,
+          "cached_max_all_vocab_logit_gap": 0,
+          "observed_blocks": 64,
+          "prefix_tokens": 4868,
+          "prefix_visual_tokens": 4224,
+          "added_parameters": 0,
+          "side_readers": false,
+          "carried_lm_state": false,
+          "exact_F_checkpoint_load": true,
+          "additional_parameters": 0
+        },
+        "memory": {
+          "peak_allocated_bytes": 10728224256,
+          "peak_reserved_bytes": 11016339456
+        },
+        "timing": {
+          "sample_preparation_seconds": 17.813887073658407,
+          "generation_seconds": 1.3584238877519965,
+          "total_seconds": 19.172310961410403,
+          "vision_cache_hit": 1,
+          "vision_cache_write": 0
+        },
+        "model_rerun_is_TRAIN_only": true
+      },
+      "C256_grid4": {
+        "passed": true,
+        "complete": true,
+        "engineering_only": true,
+        "quality_summary_emitted": false,
+        "run": "9a9554cdc07f6341222c4db059775386cc6450ff962e11623d3b1c13e49b216b",
+        "arm": "C256_grid4",
+        "package_sha256": "61402fe9281e8917a0530d17fc9b5013545507eefb0f2132a26e48b7458e322c",
+        "actual_frames": 256,
+        "prefix_tokens": 3357,
+        "parity": {
+          "passed": true,
+          "protocol": "native-prefix-matched-parity-v1",
+          "native_prefix": "all",
+          "dtype": "torch.bfloat16",
+          "tolerance": 0.05,
+          "teacher_forced_max_all_vocab_logit_gap": 0,
+          "cached_max_all_vocab_logit_gap": 0,
+          "observed_blocks": 128,
+          "prefix_tokens": 3357,
+          "prefix_visual_tokens": 2148,
+          "added_parameters": 0,
+          "side_readers": false,
+          "carried_lm_state": false,
+          "exact_F_checkpoint_load": true,
+          "additional_parameters": 0
+        },
+        "memory": {
+          "peak_allocated_bytes": 12028705792,
+          "peak_reserved_bytes": 12710838272
+        },
+        "timing": {
+          "sample_preparation_seconds": 14.11741194780916,
+          "generation_seconds": 1.123570354655385,
+          "total_seconds": 15.240982302464545,
+          "vision_cache_hit": 0,
+          "vision_cache_write": 1
+        },
+        "model_rerun_is_TRAIN_only": true
+      },
+      "D256_full": {
+        "passed": true,
+        "complete": true,
+        "engineering_only": true,
+        "quality_summary_emitted": false,
+        "run": "3aa018833d122cdb921c8ddf552ecd1278ef1023f1cb162035da1a2b76b76db3",
+        "arm": "D256_full",
+        "package_sha256": "61402fe9281e8917a0530d17fc9b5013545507eefb0f2132a26e48b7458e322c",
+        "actual_frames": 256,
+        "prefix_tokens": 9657,
+        "parity": {
+          "passed": true,
+          "protocol": "native-prefix-matched-parity-v1",
+          "native_prefix": "all",
+          "dtype": "torch.bfloat16",
+          "tolerance": 0.05,
+          "teacher_forced_max_all_vocab_logit_gap": 0,
+          "cached_max_all_vocab_logit_gap": 0,
+          "observed_blocks": 128,
+          "prefix_tokens": 9657,
+          "prefix_visual_tokens": 8448,
+          "added_parameters": 0,
+          "side_readers": false,
+          "carried_lm_state": false,
+          "exact_F_checkpoint_load": true,
+          "additional_parameters": 0
+        },
+        "memory": {
+          "peak_allocated_bytes": 12104348672,
+          "peak_reserved_bytes": 12790530048
+        },
+        "timing": {
+          "sample_preparation_seconds": 27.779846197925508,
+          "generation_seconds": 2.3470724327489734,
+          "total_seconds": 30.12691863067448,
+          "vision_cache_hit": 1,
+          "vision_cache_write": 0
+        },
+        "model_rerun_is_TRAIN_only": true
+      }
+    }
+  },
+  "development_quality_read": false
+}

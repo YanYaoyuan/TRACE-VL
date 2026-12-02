@@ -1,0 +1,15 @@
+{
+  "source_only": true,
+  "files": {
+    "README.md": "54fdde1b7cbf92c89b3466079d9071102055668ca4e7f65ee3d3a83d570fc568",
+    "admit_moviepy_clocks_a100.py": "6e1430b97e2de1eca5e75d18ac3f02644f2dde6e6b6e3f8a0b73185c1abb0572",
+    "held_input_policy.py": "839c8f8ff70294ee4b657dd2c7ef1849aac7c950bfa80d515eacde89bc332abe",
+    "moviepy_clip_core.py": "d718df29864cd5f43883fde76cfcf0907213e2d9cbbfda19989074fee3fb958c",
+    "produce_official_moviepy_a100.py": "bd39e4f97fffda8461a653575fec82df82fb08a179dc53c7615764cb2d1271c8",
+    "test_held_input_policy.py": "12ab7fd56580669f7d608d9eccabc1c7bfd8a1af11a46f0e5da589e5e8db3ab5"
+  },
+  "authoring_validation": "Source/AST/hash inspection only; no package imports, CPU contracts, media or models executed",
+  "policy": "ovo-exact-two-held-literal-MoviePy-input-attempt-v2",
+  "original_census_unchanged": true,
+  "model_or_media_bytes_included": false
+}

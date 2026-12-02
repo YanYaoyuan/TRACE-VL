@@ -1,0 +1,12 @@
+{
+  "snapshot_unix": 1796180424.6388912,
+  "source_commit": "aa51036b827e2e8eb4287825e5852c64c1fd319a",
+  "A100_original_receipt_sha256": "48a3d4009b880a735365777f57899003e5d7249e134b8d88739c71514a4de73c",
+  "receipt": {
+    "passed": true,
+    "package_sha256": "61402fe9281e8917a0530d17fc9b5013545507eefb0f2132a26e48b7458e322c",
+    "contracts": 8,
+    "project_or_model_imported": false
+  },
+  "raw_questions_media_source_ids_and_predictions_exported": false
+}

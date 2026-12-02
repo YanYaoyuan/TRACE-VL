@@ -1,0 +1,26 @@
+{
+  "snapshot_unix": 1796180424.6388912,
+  "source_commit": "aa51036b827e2e8eb4287825e5852c64c1fd319a",
+  "A100_original_receipt_sha256": "c39954ea31cac5060668653d6d8685d67b311c52fa0d8ee013cc59b961606506",
+  "receipt": {
+    "passed": true,
+    "git_commit": "aa51036b827e2e8eb4287825e5852c64c1fd319a",
+    "bundle_manifest_sha256": "8063122687f8b105cd74e8a4eac9555f2b1d8c8e342951578d9b3008d1b09227",
+    "checks": {
+      "data_contracts": {
+        "passed": true,
+        "exit_code": 0,
+        "log_sha256": "4f63bff8600a9477f8f7ee172753965df2f3288ea6cbdf4faf8bdc44c5662033"
+      },
+      "static_F_E9": {
+        "passed": true,
+        "exit_code": 0,
+        "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      }
+    },
+    "runtime_contracts": "Controller runs its bound contracts once before any model admission",
+    "models_executed": false,
+    "A100_only": true
+  },
+  "raw_questions_media_source_ids_and_predictions_exported": false
+}
