@@ -1,0 +1,176 @@
+{
+  "complete": true,
+  "passed": true,
+  "independent_numeric_replay": true,
+  "statistics_sha256": "697e1bc364b8fc3abe643f849b82219f0b3836acad710fc66be6345b391578e9",
+  "report_sha256": "93af868ea9dbdfad1a5a52efde0514929de7f06c1eb6018fb8b61e1dc6839fc6",
+  "replay_sha256": "420cf242bf6e1a19d4c3ef2bf181d96b9f969ab792b5fef1ea54e98994a99edc",
+  "absolute_tolerance": 1e-10,
+  "relative_tolerance": 1e-10,
+  "max_absolute_difference": 8.881784197001252e-16,
+  "numeric_values_compared": 58,
+  "recomputed": {
+    "per_arm": {
+      "nextqa": {
+        "F": {
+          "questions": 1744,
+          "strict_accuracy_percent": 83.0848623853211,
+          "option_normalized_gold_NLL": 0.4792627092801956
+        },
+        "T": {
+          "questions": 1744,
+          "strict_accuracy_percent": 82.16743119266054,
+          "option_normalized_gold_NLL": 0.5061948159984538
+        },
+        "S": {
+          "questions": 1744,
+          "strict_accuracy_percent": 82.7408256880734,
+          "option_normalized_gold_NLL": 0.4770294787344455
+        }
+      },
+      "ovo": {
+        "F": {
+          "questions": 674,
+          "strict_accuracy_percent": 57.12166172106825,
+          "option_normalized_gold_NLL": 1.1224108606321719
+        },
+        "T": {
+          "questions": 674,
+          "strict_accuracy_percent": 55.637982195845694,
+          "option_normalized_gold_NLL": 1.0983688108913536
+        },
+        "S": {
+          "questions": 674,
+          "strict_accuracy_percent": 58.01186943620178,
+          "option_normalized_gold_NLL": 1.113835980751742
+        }
+      }
+    },
+    "NExT_paired": {
+      "T_minus_F": {
+        "established": true,
+        "questions": 1744,
+        "source_clusters": 200,
+        "tasks": [],
+        "bootstrap_draws": 4000,
+        "seed": 23,
+        "question_weighted_within_task": true,
+        "nll": {
+          "delta_T_minus_control": 0.026932106718258294,
+          "ci95": [
+            0.006064473190147062,
+            0.04886703551468441
+          ]
+        },
+        "accuracy": {
+          "delta_T_minus_control": -0.9174311926605505,
+          "ci95": [
+            -2.3509849087308696,
+            0.4624411260971955
+          ]
+        }
+      },
+      "T_minus_S": {
+        "established": true,
+        "questions": 1744,
+        "source_clusters": 200,
+        "tasks": [],
+        "bootstrap_draws": 4000,
+        "seed": 23,
+        "question_weighted_within_task": true,
+        "nll": {
+          "delta_T_minus_control": 0.029165337264008363,
+          "ci95": [
+            0.0090748642636141,
+            0.05052251693966631
+          ]
+        },
+        "accuracy": {
+          "delta_T_minus_control": -0.573394495412844,
+          "ci95": [
+            -1.9756530474760166,
+            0.8060455033166207
+          ]
+        }
+      }
+    },
+    "OVO_available_RT_task_macro_paired": {
+      "T_minus_F": {
+        "established": true,
+        "questions": 674,
+        "source_clusters": 260,
+        "tasks": [
+          "ACR",
+          "ATR",
+          "FPD",
+          "OCR",
+          "OJR",
+          "STU"
+        ],
+        "bootstrap_draws": 4000,
+        "seed": 23,
+        "question_weighted_within_task": true,
+        "nll": {
+          "delta_T_minus_control": -0.04787554788929412,
+          "ci95": [
+            -0.09261308085177705,
+            -0.004021712484501749
+          ]
+        },
+        "accuracy": {
+          "delta_T_minus_control": -0.5667753338560793,
+          "ci95": [
+            -4.018473268515635,
+            3.1133537183077005
+          ]
+        }
+      },
+      "T_minus_S": {
+        "established": true,
+        "questions": 674,
+        "source_clusters": 260,
+        "tasks": [
+          "ACR",
+          "ATR",
+          "FPD",
+          "OCR",
+          "OJR",
+          "STU"
+        ],
+        "bootstrap_draws": 4000,
+        "seed": 23,
+        "question_weighted_within_task": true,
+        "nll": {
+          "delta_T_minus_control": -0.04234310173644768,
+          "ci95": [
+            -0.0875950757418679,
+            0.0008342054172645114
+          ]
+        },
+        "accuracy": {
+          "delta_T_minus_control": -1.512181435713605,
+          "ci95": [
+            -4.870564442144237,
+            1.9610481958264945
+          ]
+        }
+      }
+    },
+    "RT_tasks_present": [
+      "ACR",
+      "ATR",
+      "FPD",
+      "OCR",
+      "OJR",
+      "STU"
+    ],
+    "RT_tasks_absent": [],
+    "NLL_gate_passed": false,
+    "practical_T_minus_F_1pp_passed": false,
+    "RT_guardrail_established_and_passed": false,
+    "development_progression": "hold_no_scale_up",
+    "automatic_scale_up": false,
+    "method_benefit_or_novelty_established": false
+  },
+  "scope": "Anonymous sufficient-statistic replay; raw-inference validation belongs to A100 auditor"
+}

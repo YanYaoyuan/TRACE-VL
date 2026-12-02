@@ -1,0 +1,17 @@
+{
+  "complete": true,
+  "anonymous": true,
+  "files": {
+    "final-report.json": "93af868ea9dbdfad1a5a52efde0514929de7f06c1eb6018fb8b61e1dc6839fc6",
+    "controller-status.json": "36feec25358b991f23c2721553ca08c1679830a3a42864d0925d658a9a48156f",
+    "training-audit-000256.json": "a32426c97e6a6f74cd44b0c32e75efb8cd504d2efe50b2a7e86a99fb9ec541ad",
+    "training-timing.json": "3c931e0fc414550b31f719bbd0e0de98baf00fcefec9b64c07f9daaf9f20cf85",
+    "anonymous-statistics.json.gz": "eb802f24ff716c41baf4d24731290d9bb7d9a04dda5433f08ded587632cb1146",
+    "independent-numeric-replay.json": "fc11417f655d4e7c0f97c3b5b900a1861232f8ad72870c7db4ec984fa88637dc",
+    "independent-saved-inference-audit.json": "1eb579d8bbbbe3225f11cef418f33b57d28bb137c2f52cccd934657df4c07f4a"
+  },
+  "decompressed_statistics_sha256": "697e1bc364b8fc3abe643f849b82219f0b3836acad710fc66be6345b391578e9",
+  "decompressed_statistics_bytes": 230786,
+  "raw_QA_source_ids_or_predictions_exported": false,
+  "scope": "Completed development pilot and independently verified anonymous source/task sufficient statistics"
+}

@@ -1,0 +1,64 @@
+{
+  "complete": true,
+  "passed": true,
+  "anonymous": true,
+  "protocol": "ordered-independent-sufficient-statistics-v1",
+  "release_id": "c2559e24575e1d622b9927a4e026388da72442e9be4d45c1575ac5b747ca1669",
+  "final_report_sha256": "93af868ea9dbdfad1a5a52efde0514929de7f06c1eb6018fb8b61e1dc6839fc6",
+  "frozen_protocol_sha256": "e239d80c265b23ea3507d82a8cf5080d3eb7c613093d9fb04893a799ae369f84",
+  "training_audit_sha256": "a32426c97e6a6f74cd44b0c32e75efb8cd504d2efe50b2a7e86a99fb9ec541ad",
+  "auditor_sha256": "ab33dc916fa377efff42dc4349731670f590ea05fe006abc70f1f1e5a2b03124",
+  "private_artifact_hashes": {
+    "nextqa/F": {
+      "run.json": "b643b67843b20af907614c15c1b0b6e7761e5c5588a2ccb7ced2b4ef494b56e4",
+      "report.json": "e35fcf14d83649c038a6be93f67ba66649ab11d5b1a400db43543dbdfa3dd690",
+      "predictions.jsonl": "5b5c68a8cf7b35c116bab04bbe1b3f975b1eac24456f03957e5e18be2d39a2cf"
+    },
+    "nextqa/T": {
+      "run.json": "eba6b68ac0790dad5c326fe11df2a38043b05a50d320ef2304fe3ec9ddc1b52d",
+      "report.json": "f66a4d5d88c7a7dba0e3b9df15bc5e118077185fc77da5f95e156ea44ee4b229",
+      "predictions.jsonl": "ed7cf7e2ac2a2fc83e7f857da16bc1c91866b4f71010d7e8c87092c67cf83629"
+    },
+    "nextqa/S": {
+      "run.json": "01e22b9a27284f2224522c5edd2781b962762aa312b8a2285a762c8020a49dea",
+      "report.json": "dbd8606ba2fe33ba3de2c2d195354ae6496d20bf54967c490043f037fa726ae5",
+      "predictions.jsonl": "44afa8fe7f2a0af5dbf13975afa86e47cca19165f2582255d8fda55f06964727"
+    },
+    "ovo/F": {
+      "run.json": "65e550d59e443e1001a25b5faed7c60e12504818fc989768d2ce2958bfa66c74",
+      "report.json": "b985343b8ed5cd7bc1d4fccf979a8fb54788a10bb0bc2a1af8a04790846e5046",
+      "predictions.jsonl": "53c108ed74bd2e84ae51f4855311f1a83c84173cde45917c3fbedd9e7f7f1e54"
+    },
+    "ovo/T": {
+      "run.json": "3dd16e21a12850851b93eba94e39beae87a9df61119332aa5039d5b5b4370adf",
+      "report.json": "ce68568c75cb4f3491615adc7c54062b61e35a3e530a47ca97c50c088d6bb79c",
+      "predictions.jsonl": "1753bc30d774a1989c8a90e8b9d7592636e6992537e08886c227c79d0e587a12"
+    },
+    "ovo/S": {
+      "run.json": "35b8b174aa2cdac2fbf01feee8ded52e908d549789d3bf4dfc94b47a11f2de68",
+      "report.json": "0874a1993b5c2b8227406f7cb9a0096be54fca98319a9fffda91090c736db8d3",
+      "predictions.jsonl": "1c44404846881087f4c858b73453fedbeec07adeeaf8ed5c408e36bbeb8e91ca"
+    }
+  },
+  "raw_prediction_records_recomputed": 7254,
+  "saved_FP32_NLL_vs_recomputed_FP64_tolerance": {
+    "relative": 1e-06,
+    "absolute": 1e-06
+  },
+  "source_ids_raw_QA_paths_or_predictions_exported": false,
+  "scope": "Saved-inference and byte audit; no repeated model inference; reused development only",
+  "anonymous_statistics_sha256": "697e1bc364b8fc3abe643f849b82219f0b3836acad710fc66be6345b391578e9",
+  "anonymous_statistics_gzip_sha256": "eb802f24ff716c41baf4d24731290d9bb7d9a04dda5433f08ded587632cb1146",
+  "audit_location": "A100 CPU; no repeated model inference",
+  "audit_source_git_commit": "67a518365ce89c402f62d8b1258924cb7b7e56d2",
+  "population_counts": {
+    "nextqa": {
+      "questions": 1744,
+      "source_clusters": 200
+    },
+    "ovo": {
+      "questions": 674,
+      "source_clusters": 260
+    }
+  }
+}

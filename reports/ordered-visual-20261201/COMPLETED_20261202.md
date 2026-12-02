@@ -38,7 +38,7 @@ The four-A100 final-training audit passed for F/T/S: 256 updates and 4,096 QA pr
 
 This is **one paired training seed on repeatedly used development cohorts**, not untouched-test evidence or full official OVO/StreamingBench scores. T/S are capacity and operation matched; F is cheaper. The result argues against expanding this particular candidate under this recipe. It does not show that all temporal adapters or difference-based methods are impossible. The known operator overlaps and the limits of interpreting T−S as directional-order use remain in the prior-art note.
 
-This report checks the anonymous receipts and recomputes their reported progression booleans. **An additional independent audit of the private raw predictions is pending**; it is not claimed as completed here.
+An independent stdlib auditor ran on A100 and passed all 7,254 saved prediction records: pinned source and checkpoint bytes, training/evaluation identities and complete coverage, per-question saved/generated-answer agreement, matched observations, strict answer parsing, and option-logit NLL reconstruction. It exported source/task sufficient statistics without source identifiers or raw QA. A separate portable numeric replay reconstructed all reported aggregates, paired intervals and progression decisions: 58 numeric values matched with maximum absolute error 8.9e-16. This verifies saved inference and arithmetic; it does not repeat model inference or strengthen the statistical scope.
 
 Evidence and frozen context:
 
@@ -46,8 +46,22 @@ Evidence and frozen context:
 - [Final three-arm training audit](results/training-audit-000256.json)
 - [Controller completion status](results/controller-status.json)
 - [Completed training timing](results/training-timing.json); per-update time sums omit setup, checkpoint and evaluation overhead, and the first arm used a cold cache
+- [Independent A100 saved-inference audit](results/independent-saved-inference-audit.json) and [numeric replay receipt](results/independent-numeric-replay.json)
+- [Anonymous sufficient statistics](results/anonymous-statistics.json.gz) and [bundle hashes](results/bundle-manifest.json)
 - [Started execution record](STARTED_20261201.md)
 - [Frozen protocol](../../research_proposals/ordered_visual_adapter_20261201/integration/orchestration/protocol.json)
 - [Primary-source prior-art review](../../paper/notes/ordered_prior_art_20261201.md)
 
 Raw QA, identifiers, predictions, model checkpoints and detailed logs remain private on A100.
+
+To reproduce the anonymous numerical analysis with Python 3.10+ (no project or model dependencies):
+
+```bash
+gzip -dc results/anonymous-statistics.json.gz > /tmp/tracevl-ordered-statistics.json
+python3 audit/replay_anonymous.py \
+  --statistics /tmp/tracevl-ordered-statistics.json \
+  --report results/final-report.json \
+  --out /tmp/tracevl-ordered-replay.json
+```
+
+The replay requires a fresh output path. Saved FP32 NLL versus reconstructed FP64 NLL uses the original inference-validation tolerance of 1e-6; FP64 aggregate/replay comparisons use 1e-10. The frozen progression thresholds were unchanged. No project tests, lint or models ran on the authoring PC; only document/source operations and analysis of anonymous numeric data ran there.
