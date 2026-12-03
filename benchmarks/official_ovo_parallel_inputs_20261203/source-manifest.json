@@ -1,0 +1,18 @@
+{
+  "source_only": true,
+  "files": {
+    "README.md": "628f5894d45c06fbf522765c20b3999277a93e55c5c19f1220b550247f1cd109",
+    "admit_moviepy_clocks_a100.py": "6e1430b97e2de1eca5e75d18ac3f02644f2dde6e6b6e3f8a0b73185c1abb0572",
+    "moviepy_clip_core.py": "d718df29864cd5f43883fde76cfcf0907213e2d9cbbfda19989074fee3fb958c",
+    "produce_official_moviepy_a100.py": "fe2856170b0b56f0b09880e524c4c5649d95803529194bcb1d850c170a985e25",
+    "test_production_contract.py": "9d1b56a39a36b77bebfea7c2d157c880282aeae07e058bd271e2f244dcc53e76"
+  },
+  "resource_policy": "ovo-parallel-distinct-CPU-MoviePy-input-production-v1",
+  "ordinary_sources": 642,
+  "ordinary_decisions": 3033,
+  "full_decision_denominator": 3035,
+  "original_held_decisions_retained": 2,
+  "literal_core_and_clock_admission_unchanged": true,
+  "authoring_validation": "Source/AST/hash inspection only; no package imports, CPU contracts, media or models executed",
+  "models_or_media_bytes_included": false
+}

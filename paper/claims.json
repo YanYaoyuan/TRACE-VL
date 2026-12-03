@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-01",
+  "as_of": "2026-12-03",
   "manuscript_status": "working_draft_not_submission_ready",
   "claims": [
     {
@@ -41,7 +41,7 @@
       "claim": "Reservoir64 continuation improves OVO development under the same Reservoir40 read policy",
       "status": "not_supported_in_completed_generative_development_comparison",
       "evidence": "docs/complementary_memory/ovo_generative_results_20261130.md",
-      "limit": "674 questions/260 videos; backward\u22120.014pp and realtime\u22120.294pp vsPlain, intervals cross0; one seed and partial reused development protocol."
+      "limit": "674 questions/260 videos; backward−0.014pp and realtime−0.294pp vsPlain, intervals cross0; one seed and partial reused development protocol."
     },
     {
       "claim": "Answer-aware branch selection shows complementary successes",
@@ -58,19 +58,19 @@
       "claim": "The tested 4x4 spatial compression reduces realtime perception with the same recent frames",
       "status": "supported_in_completed_matched_development_control",
       "evidence": "docs/complementary_memory/ovo_spatial_results_20261130.md",
-      "limit": "Original4B, fresh state, reused 674-question OVO MC subset; \u22128.10pp [\u221212.17, \u22124.48], strict scoring agrees. Visual detail and token count change together; no generic memory-harm or trained-model-gain claim."
+      "limit": "Original4B, fresh state, reused 674-question OVO MC subset; −8.10pp [−12.17, −4.48], strict scoring agrees. Visual detail and token count change together; no generic memory-harm or trained-model-gain claim."
     },
     {
       "claim": "Protecting dense recent detail with separately enabled history improves the model",
       "status": "native_CE_gain_did_not_transfer_to_OVO_learned_gate_collapsed_to_history",
       "evidence": "docs/complementary_memory/ovo_protected_gate_results_20261130.md",
-      "limit": "674/674historychoices. Upstream RT58.7726vsdense70.0421,delta\u221211.2695pp97.5CI[\u221216.9882,\u22125.9235]. Backward43.4609vs44.4973uncertain. FixedOriginal4B; no publicaccuracygain. Closefailedgate, no blindscaling."
+      "limit": "674/674historychoices. Upstream RT58.7726vsdense70.0421,delta−11.2695pp97.5CI[−16.9882,−5.9235]. Backward43.4609vs44.4973uncertain. FixedOriginal4B; no publicaccuracygain. Closefailedgate, no blindscaling."
     },
     {
       "claim": "The predeclared entropy rule improves OVO backward development accuracy",
       "status": "upstream_backward_gain_observed_strict_scoring_uncertain_not_a_learned_method",
       "evidence": "docs/complementary_memory/ovo_protected_gate_results_20261130.md",
-      "limit": "Upstreamback+5.1056pp95CI[+.8663,+9.5313],RT+.5851CIcross0. Strictback+3.9847CIcross0,RT\u22121.5261CIcross0; reusedMC-onlydev,27malformedresponsesvsrecent2, no officialoverall/current-perceptionnoninferiorityclaim."
+      "limit": "Upstreamback+5.1056pp95CI[+.8663,+9.5313],RT+.5851CIcross0. Strictback+3.9847CIcross0,RT−1.5261CIcross0; reusedMC-onlydev,27malformedresponsesvsrecent2, no officialoverall/current-perceptionnoninferiorityclaim."
     },
     {
       "claim": "CCM T1 improves the matched Plain/T0 video-QA pilot",
@@ -107,10 +107,22 @@
       "status": "supported_on_both_reused_development_cohorts_continuation_and_curriculum_jointly",
       "evidence": "reports/native-calibration-20261201/COMPLETED_20261201.md",
       "limit": "NExT NLL-0.016593 CI[-0.025423,-0.007683], OVO-0.029340 CI[-0.045170,-0.014337]. Accuracy points82.7408/57.4184 with intervals vsinitialcross0; no isolated balancing or new-module attribution."
+    },
+    {
+      "claim": "Retaining full native historical detail improves the matched NExT-QA pipeline",
+      "status": "supported_on_reused_development_with_OVO_generalization_limit",
+      "evidence": "reports/full-history-training-20261202/COMPLETED_20261203.md",
+      "limit": "Full/full83.5 versus grid/grid80.1667, +3.333pp[1.000,5.667]; grid/full84.0. Same observations, greater visual tokens and compute; OVO accuracy contrast crosses zero. No new architecture or full official score."
+    },
+    {
+      "claim": "Additional full-history training improves accuracy at the same full inference interface",
+      "status": "not_established_accuracy_OVO_NLL_adaptation_supported",
+      "evidence": "reports/full-history-training-20261202/COMPLETED_20261203.md",
+      "limit": "Full/full minus grid/full NExT accuracy -0.500pp[-1.833,0.833], OVO +0.445pp[-0.963,1.864]. OVO gold-option NLL -0.059512[-0.078078,-0.040898]. Single training seed and exploratory development intervals."
     }
   ],
   "execution_alignment": {
-    "as_of": "2026-12-01",
+    "as_of": "2026-12-03",
     "goal": "Train the video-understanding VLM and its core architecture, then matched public evaluation and paper",
     "QA_updates_LM_adapters": true,
     "architecture_QA_updates_added_module_required": true,
@@ -119,22 +131,23 @@
     "frozen_router_mainline": false,
     "MC_router_calibration_scheduled": false,
     "training_launched_by_correction": true,
-    "contract": "reports/native-calibration-20261201/COMPLETED_20261201.md",
-    "current_model_experiment": "Completed three-arm calibration comparison; no expansion of this module recipe; advance existing native model public-protocol integration",
+    "contract": "reports/full-history-training-20261202/COMPLETED_20261203.md",
+    "current_model_experiment": "Completed matched native full-history/grid training; retain both final models and full128 inference while completing official input/runtime integration",
     "validated_new_architecture": false,
     "architecture_QA_requirement_scope": "Added-module architecture experiments must jointly train the module; native baseline controls intentionally allocate none.",
     "current_control_added_module_parameters": 0,
     "last_completed_control_added_parameters": 0,
-    "last_completed_control": "reports/native-path-20261201/COMPLETED_20261201.md",
-    "current_pilot_added_parameters": 65792,
-    "release_id": "9413fbae7eb67a9a76ba33e20e33fa84f5b4d1323c20db6a490f28d854e84d28",
+    "last_completed_control": "reports/full-history-training-20261202/COMPLETED_20261203.md",
+    "current_pilot_added_parameters": 0,
+    "release_id": "bdad40bea6c3a86033bee8c4a594a8549c0d89acda446dd55c62bdc0e6c97e25",
     "A100_engineering_admission_passed": true,
     "quality_comparison_complete": true,
     "all_final_checkpoints": 256,
-    "complete_evaluation_populations": 8,
+    "complete_evaluation_populations": 6,
     "independent_numeric_audit_passed": true,
     "public_cluster_replay_passed": true,
     "primary_module_progression_passed": false,
-    "public_protocol_model_reference": "continued native F; conserved retained as optional matched comparator"
+    "public_protocol_model_reference": "full-trained/full-read and grid-trained/full-read plus original4B same-input control; full official scores pending",
+    "official_model_runner_admission_passed": false
   }
 }

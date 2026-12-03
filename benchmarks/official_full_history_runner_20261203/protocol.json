@@ -1,0 +1,39 @@
+{
+  "policy": "official-full-history-encoded-prefix-native128-v1",
+  "subjects": ["full_full", "grid_full", "original4b_full"],
+  "source_root": "/data/yyy/tracevl-full-history-training-20261202-001/model",
+  "model": "/data/yyy/tracevl-data/core-pool-probe-2efc7cc/model",
+  "model_release_id": "bdad40bea6c3a86033bee8c4a594a8549c0d89acda446dd55c62bdc0e6c97e25",
+  "model_release_sha256": "6674a1f6a2013b02694e2fdd5e4e10db2f0222d2748b98da3ab8bf96dc50b7cf",
+  "training_audit": "/data/yyy/tracevl-runs/full-history-training-20261202-001/training-audit-000256.json",
+  "training_audit_sha256": "8db8cded5e3fc187db223339e811a97b7ade6d45a57c8ed6bcee826452dfa1bd",
+  "development_report": "/data/yyy/tracevl-runs/full-history-training-20261202-001/final-report.json",
+  "development_report_sha256": "06ffa5078d41c4023c0c8e07eabbead6dd3e10717d7c52e85200ed21c0436c3b",
+  "checkpoints": {
+    "full_full": {
+      "arm": "full",
+      "path": "/data/yyy/tracevl-runs/full-history-training-20261202-001/train/full/checkpoint-000256",
+      "complete_sha256": "9e7143872532e669f8d9cf7d752b367023eb4cd6fe8636f97a72d49ab0932bb7",
+      "parameter_sha256": "357f5a889fb8ac9e57b1541602268d1649b02dc4b48f5537e9a79cac994048b4"
+    },
+    "grid_full": {
+      "arm": "grid",
+      "path": "/data/yyy/tracevl-runs/full-history-training-20261202-001/train/grid/checkpoint-000256",
+      "complete_sha256": "f74c0d4f5fbcc5cf81a0c47327c2de833e2ec33bbdb10e668c1a290f9c30bbd9",
+      "parameter_sha256": "26929bda17061d8a9bdaad7784aadc5f1c5ad40e43087005d1fae76444321117"
+    }
+  },
+  "pixels": 65536,
+  "maximum_frames": 128,
+  "minimum_frames": 4,
+  "short_max_new_tokens": 8,
+  "free_max_new_tokens": 64,
+  "allowed_clock_admission_sha256": [],
+  "clock_admission_configuration": "Root must prospectively register actual passed six-case MoviePy admission SHA values before TRAIN admission or benchmark use.",
+  "annotation_sha256": "dc4a90daf26764dc8ab8b228ea4af864ba2ea50c2833ead8c9af6573f78ccf97",
+  "ovo_upstream_revision": "c34093f9a072d93f9e1c6b923446dfba71f4528e",
+  "ovo_prompt_constants_blob": "b9a03ca03b7e94a93b6fc8173e5b20a9638dbfc1",
+  "ovo_scorer_blob": "bc40620f343c27d7880c5831d4587b6c4c84c1ba",
+  "full_population_decisions": 3035,
+  "official_ready": false
+}

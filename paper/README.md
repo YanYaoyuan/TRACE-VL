@@ -1,5 +1,19 @@
 # TRACE-VL manuscript workspace
 
+## Latest evidence — 3 December 2026
+
+The [paired full-history experiment](../reports/full-history-training-20261202/COMPLETED_20261203.md)
+completed both final-256 models and all six development populations. Native
+full-history training/readout reaches NExT-QA83.5% versus matched grid80.1667%,
+delta+3.333pp[1.000,5.667]. Switching only the grid-trained model's inference
+layout reaches84.0%, so added full training has not established an additional
+accuracy gain. OVO accuracy remains uncertain, while full training improves
+OVO NLL at the same full inference interface. These are development results;
+the full official population is still pending. Preserve both trained models
+and the native128 route. See the [paper claim assessment](notes/claim_assessment_20261203.md)
+for the supported claim, closest prior art and remaining evidence. The older
+LaTeX draft contains historical studies and is not yet a submission narrative.
+
 ## Latest evidence - 1 December 2026
 
 The [complete native comparison](../reports/native-path-20261201/COMPLETED_20261201.md) finds F82.053% versus R71.789% on NExT-QA, +10.264pp [8.129,12.633], with favorable NLL. Both original and anonymous independent audits pass. OVO transfer remains weaker than the common initializer. Native history has clear development headroom, but a new architecture is not yet validated.

@@ -1,0 +1,14 @@
+{
+  "source_only": true,
+  "files": {
+    "README.md": "3fb281e62050267af7bec6c7cbbfdfc5e238d1f860614536bf271c2199e4afb4",
+    "controller_a100.py": "060af835e2388e0ee3b8f00026f245ea2fe06d401225292b5fb1340d776a3bd1",
+    "test_controller.py": "657bdbe4cf043865e4c8df9b51692b0f259454f70e9526b6e9f44de287eb1024"
+  },
+  "policy": "ovo-bounded-CPU-input-admission-control-v1",
+  "controller_contracts_authored": 7,
+  "producer_contracts_required_minimum": 12,
+  "sample_only_default": true,
+  "automatic_full_production": false,
+  "authoring_validation": "Source/AST/hash inspection only; no package imports, CPU contracts, media or models executed"
+}

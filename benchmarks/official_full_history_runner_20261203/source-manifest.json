@@ -1,0 +1,17 @@
+{
+  "source_only": true,
+  "files": {
+    "README.md": "ee9e6953ae1498c972a301d39a09e9c1f18c92d711863cff1019803bbd8797fc",
+    "admit.py": "9c717bfbee30d866c4dff3890ca14845d57a2967ea5b8fbd7932ca1157e52ffe",
+    "common.py": "b78fac202ad4582d23279ea240624d92df4dbd927bb8fcd9ca33de1856f0bbb7",
+    "descriptor.py": "e27c68d9be09afea03ab1b2d3655a8f2311c391d32d140d18a7223235b5bf44e",
+    "prepare_train_descriptor.py": "d8a79ffb6ba6513d45eda391d08d5a72f5728d9c4ff334093c5e10fdaea6001d",
+    "protocol.json": "e9ad8c86eea92e7bbf749c82137b922654eded896e69ef580722f55f31427b40",
+    "run_benchmark.py": "e50cea0d9115615d68be660ccf842f54fc4d6cba4f0b05e109f8f297182453c2",
+    "runtime.py": "3baff1deaa565baa0c16103e5ba3b9e9fa4ab0e73ed281fe7a632fa0cf811752",
+    "score_complete.py": "5fa9df7bc792c33f46107eb0b0059f8477dd01f22a1ffc7100793b13b721055a",
+    "test_contract.py": "09eea7ffa69acf2d0f446c642b307a8783b8a01b60869303d2f23b0a23b52987"
+  },
+  "authoring_validation": "Source/AST/JSON/hash inspection only; no contracts/package imports/project models/media/A100/remotes executed",
+  "purpose": "New exact181 full-history model runtime and whole encoded MoviePy prefix clock; TRAIN admission required before complete3035 benchmark use"
+}

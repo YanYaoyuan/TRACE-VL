@@ -1,0 +1,14 @@
+{
+  "observed_unix": 1796271011.2176695,
+  "A100_tracked_request": "trace-official-resource-20261203-b1",
+  "tracked_operation_status": "completed",
+  "exit_code": 0,
+  "cpu_affinity_count": 82,
+  "data_free_bytes": 285402480640,
+  "NAS_free_bytes": 3001849741312,
+  "GPU_count": 4,
+  "all_GPUs_idle_and_no_allocated_memory": true,
+  "existing_isolated_MoviePy_environment_available": true,
+  "models_or_media_processed_in_this_preflight": false,
+  "official_quality_result": false
+}
