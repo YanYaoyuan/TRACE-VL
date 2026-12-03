@@ -1,0 +1,113 @@
+{
+  "anonymous": true,
+  "source_commit": "deb1a5086d2d42c868cd6b900394985161c591d8",
+  "tracked_launch_request": "trace-official-full-pipeline-launch-20261203-c6",
+  "tracked_status_request": "trace-official-full-pipeline-status-20261203-c7",
+  "launch": {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/data/yyy/tracevl-official-full-evaluation-20261203-001/benchmarks/official_full_eval_pipeline_20261203/pipeline.py",
+      "--stage-root",
+      "/data/yyy/tracevl-official-full-evaluation-20261203-001",
+      "--out",
+      "/data/yyy/tracevl-runs/official-full-evaluation-20261203-001"
+    ],
+    "existing_GPU_jobs_stopped": 0,
+    "git_commit": "deb1a5086d2d42c868cd6b900394985161c591d8",
+    "new_training_started": false,
+    "out": "/data/yyy/tracevl-runs/official-full-evaluation-20261203-001",
+    "package_manifests_sha256": {
+      "official_full_eval_pipeline_20261203": "d58168e5ae25f3125dc5369c9df130071e0384b685772fb9453b8a0014fbdad0",
+      "official_full_history_runner_20261203": "c2cd5de64bdb9e55091f890877e98110d5633b28c5077a5c8a4d0ec2175a0bde",
+      "official_ovo_input_composition_20261203": "8d198c55c764371f26970f9edc86f9a2b7db24b40422d47fd06095cbecf4a743"
+    },
+    "pid": 3812039,
+    "stage": "/data/yyy/tracevl-official-full-evaluation-20261203-001",
+    "started_unix": 1796297743.5513515,
+    "status": "finite_worker_started_dependencies_and_all_GPU_idle_still_required"
+  },
+  "actual_status": {
+    "CPU_contracts": {
+      "A100_only": true,
+      "binding_sha256": "b3c107456548b786efac50b06acad7c7bd901872bc7b38548f02446a20da1d38",
+      "composer_tests": 7,
+      "composer_tests_log_sha256": "291e934c9a3c77cdf3b84fccc5362e4bf7aebf5fd98f3a7a7c263c54a2ac8bc0",
+      "passed": true,
+      "pipeline_tests": 6,
+      "pipeline_tests_log_sha256": "8b9f6a6a9b8f956c5122252a7e9d24a1bf0c50605b8845075c153901b0443a02"
+    },
+    "CPU_contracts_sha256": "36a97d58d28b3a3522c5edd059b4efd0716e429be811a9424f8165bef862aaa7",
+    "observed_unix": 1796297758.0984964,
+    "pipeline_status": {
+      "CPU_phase": "producer-full",
+      "git_commit": "deb1a5086d2d42c868cd6b900394985161c591d8",
+      "ordinary_status_counts": {
+        "pending_encoding_or_verification": 3018,
+        "pending_original_source_hold": 2,
+        "qualified": 15
+      },
+      "partial_quality_read": false,
+      "phase": "waiting-for-complete-bound-ordinary-inputs",
+      "pid": 3812039,
+      "policy": "official-complete-inputs-idle-four-GPU-full-evaluation-v1",
+      "unowned_processes_stopped": 0,
+      "updated_unix": 1796297743.5983052
+    },
+    "production_status": {
+      "full_decision_denominator": 3035,
+      "official_quality_result": false,
+      "phase": "producing-and-qualifying-input-clips",
+      "resource_policy": "ovo-parallel-distinct-CPU-MoviePy-input-production-v1",
+      "status_counts": {
+        "pending_encoding_or_verification": 3018,
+        "pending_original_source_hold": 2,
+        "qualified": 15
+      },
+      "updated_unix": 1796297485.7711082,
+      "workers_requested": 32
+    }
+  },
+  "earlier_full_production_resource_check": {
+    "CPU_status": {
+      "anonymous": true,
+      "binding_sha256": "512ed6bd99a88988619a43a2637fb1ba122b633dd29e7382785995de0cf5afc9",
+      "child_exit_code": null,
+      "child_pid": 3794700,
+      "control_manifest_sha256": "1ecf48e93f3475eca8e39957f5c67e7758a49c4418e795e2779dd8abe657b8bb",
+      "controller_pid": 3794699,
+      "full_decision_denominator": 3035,
+      "models_or_GPUs_used": false,
+      "official_quality_result": false,
+      "phase": "producer-full",
+      "producer_manifest_sha256": "51b55ef6078a8ef61168078a845f1cba5bdc1fc71b9ff80bc729a528b662cd0c",
+      "running": true,
+      "updated_unix": 1796297129.4246948
+    },
+    "MemAvailable": "447199312 kB",
+    "NAS_free_bytes": 2957087080448,
+    "available_CPUs": 82,
+    "live_encoder_workers": 32,
+    "loadavg": [
+      "42.39",
+      "21.09",
+      "10.54"
+    ],
+    "observed_unix": 1796297339.961249,
+    "production_status": {
+      "full_decision_denominator": 3035,
+      "official_quality_result": false,
+      "phase": "producing-and-qualifying-input-clips",
+      "resource_policy": "ovo-parallel-distinct-CPU-MoviePy-input-production-v1",
+      "status_counts": {
+        "pending_encoding_or_verification": 3021,
+        "pending_original_source_hold": 2,
+        "qualified": 12
+      },
+      "updated_unix": 1796297304.0289598,
+      "workers_requested": 32
+    },
+    "singleton_affinity_workers": 32
+  },
+  "benchmark_quality_result": false
+}
