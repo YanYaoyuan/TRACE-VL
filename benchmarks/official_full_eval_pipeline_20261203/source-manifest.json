@@ -1,0 +1,21 @@
+{
+  "source_only": true,
+  "policy": "official-complete-inputs-idle-four-GPU-full-evaluation-v1",
+  "files": {
+    "README.md": "9a69a9fe9db60357456432a895c481e827347a7599d473cd691dcfac25a689b2",
+    "pipeline.py": "3ed248460370a5ef86347fd41d8d343392c1467bf13afa93d183b8a22cbd73ab",
+    "stage_a100.py": "61160b3006a04c80476384dd935ce58afc9b12242f59f2015a5a6616ba80ede5",
+    "test_pipeline.py": "d9fc14ca59e264537e7f568b974488fe3637a2a359d5939da5138bc32d554cf5"
+  },
+  "authoring_validation": "Source/AST/hash inspection only; no package/project imports, tests, media, models, remotes or commits executed by the author.",
+  "A100_stdlib_contracts_authored_not_run": 6,
+  "composer_contracts_required": 7,
+  "all_original_decisions_per_subject": 3035,
+  "subjects": [
+    "full_full",
+    "grid_full",
+    "original4b_full"
+  ],
+  "existing_unowned_GPU_tasks_must_be_preserved": true,
+  "partial_quality_or_new_training": false
+}

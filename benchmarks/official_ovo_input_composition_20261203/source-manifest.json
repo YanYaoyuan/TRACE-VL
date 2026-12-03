@@ -1,0 +1,12 @@
+{
+  "source_only": true,
+  "files": {
+    "README.md": "ea847cbdc3f0451fc0988266885345924bd2062879cbfc9fdbd3ec8a22ab7abd",
+    "compose.py": "79a22f0d2063c963a8bb5096cc9867cc02ca3caa0dc2ce6d0fe519f2b02d60be",
+    "test_compose.py": "3ddb176c0824a98dd448d35716fe833a2365c944ad839c56b780684862997cf3"
+  },
+  "authoring_validation": "AST/source/hash inspection only; no tests/package imports/project/model/media/A100/remotes executed",
+  "purpose": "Immutable exact3033 ordinary plus2 held OVO encoded input composition; complete3035 manifest only after validation",
+  "runtime_manifest_sha256": "c2cd5de64bdb9e55091f890877e98110d5633b28c5077a5c8a4d0ec2175a0bde",
+  "protocol_sha256": "aaea8fa65b956f931d27608101fee6c49ee17182b6dce73c54e0547c750b1d98"
+}

@@ -148,6 +148,8 @@
     "public_cluster_replay_passed": true,
     "primary_module_progression_passed": false,
     "public_protocol_model_reference": "full-trained/full-read and grid-trained/full-read plus original4B same-input control; full official scores pending",
-    "official_model_runner_admission_passed": false
+    "official_model_runner_admission_passed": true,
+    "official_model_runner_admission_receipt_sha256": "61fd5aa5dc247051bd7c85b8a29b61338b6520fe01d7f14b4ba9b6381204a16d",
+    "official_full_input_production_status": "32-worker full ordinary-input production actually started 2026-12-03 19:25:29 China time; complete3035 composition and scores pending"
   }
 }

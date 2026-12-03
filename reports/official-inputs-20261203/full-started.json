@@ -1,0 +1,394 @@
+{
+  "anonymous": true,
+  "observed_unix": 1796297100.2805467,
+  "source_commits": {
+    "CPU": "a5ac4322fcb08c0253f6f8c4db295a17a03adb9a",
+    "runtime": "4856f806db581921bbd85ad6e4120e7078222772"
+  },
+  "tracked_current_request": "trace-official-current-20261203-c1",
+  "tracked_full_launch_request": "trace-official-full-input-launch-20261203-c2",
+  "tracked_full_status_request": "trace-official-full-input-status-20261203-c3",
+  "sample_admission": {
+    "sha256": "3a1232ab88cb3adedbb9e38ea15d80149397f0755f7658450f8db1cc240800cd",
+    "value": {
+      "anonymous": true,
+      "auto_full_phase": false,
+      "binding_sha256": "512ed6bd99a88988619a43a2637fb1ba122b633dd29e7382785995de0cf5afc9",
+      "child_exit_code": 0,
+      "child_pid": 3445585,
+      "clock_receipt_relative": "clock-admission-1796271401344451099/export/clock-admission.json",
+      "clock_receipt_sha256": "ab2d6888c2c235b3d97564b7ab762adb03a1ff3b18d4636f955bb89ceb7ec6f2",
+      "complete": true,
+      "control_manifest_sha256": "1ecf48e93f3475eca8e39957f5c67e7758a49c4418e795e2779dd8abe657b8bb",
+      "controller_pid": 3443290,
+      "full_decision_denominator": 3035,
+      "models_or_GPUs_used": false,
+      "official_quality_result": false,
+      "passed": true,
+      "phase": "sample",
+      "producer_manifest_sha256": "51b55ef6078a8ef61168078a845f1cba5bdc1fc71b9ff80bc729a528b662cd0c",
+      "production_receipt_filename": "production-receipt-7414041f0cf1848a5a5e55211f5f2c44617179e0c6308187ed91197e47ff1264.json",
+      "production_receipt_sha256": "6af361cb7675d14212ce9aa45e3e7b020860a5b9b0c21a410bed68db2d69a949",
+      "qualified_encoded_bytes": 1329756762,
+      "status_counts": {
+        "pending_not_run": 3025,
+        "pending_original_source_hold": 2,
+        "qualified": 8
+      },
+      "updated_unix": 1796274384.4329321,
+      "workers_requested": 16
+    }
+  },
+  "sample_production": {
+    "sha256": "6af361cb7675d14212ce9aa45e3e7b020860a5b9b0c21a410bed68db2d69a949",
+    "value": {
+      "actual_worker_CPU_affinity_verified_before_encoding": true,
+      "admission_sha256": "ab2d6888c2c235b3d97564b7ab762adb03a1ff3b18d4636f955bb89ceb7ec6f2",
+      "all_official_clips_qualified": false,
+      "all_ordinary_source_clips_qualified": false,
+      "anonymous": true,
+      "binding_sha256": "768a8f3e99f39c12f25c04a9f5c2ebb942b088df31e1e02ab238cce0cd598f6b",
+      "census_prefix_seconds_proxy": 640430.8398128462,
+      "complete_population_retained": true,
+      "distinct_worker_CPU_slots": 8,
+      "existing_outputs_verified_not_overwritten": true,
+      "invocation_wall_seconds": 2978.493259430863,
+      "models_or_GPUs_used": false,
+      "newly_qualified_this_invocation": 8,
+      "observed_rate_prorated_full_bytes_estimate_not_bound": 463087134222.11584,
+      "official_model_runner_admitted": false,
+      "official_quality_result": false,
+      "ordinary_source_decisions": 3033,
+      "original_source_holds_waived": false,
+      "policy": "ovo-literal-moviepy-prefix-encoded-clock-v1",
+      "population": {
+        "counts": {
+          "decisions": 3035,
+          "far_decisions": 1567,
+          "far_parents": 172,
+          "mc_decisions": 1468,
+          "parents": 1640,
+          "sources": 644
+        },
+        "decisions_per_task": {
+          "ACR": 109,
+          "ASI": 148,
+          "ATR": 116,
+          "CRR": 240,
+          "EPM": 297,
+          "FPD": 101,
+          "HLD": 186,
+          "OCR": 149,
+          "OJR": 184,
+          "REC": 698,
+          "SSR": 629,
+          "STU": 178
+        },
+        "ordered_decision_ids_sha256": "2654f00392935198e30cf81837abc0e220251e766840b463f71d823d3defeece",
+        "parents_per_task": {
+          "ACR": 109,
+          "ASI": 148,
+          "ATR": 116,
+          "CRR": 48,
+          "EPM": 297,
+          "FPD": 101,
+          "HLD": 186,
+          "OCR": 149,
+          "OJR": 184,
+          "REC": 82,
+          "SSR": 42,
+          "STU": 178
+        },
+        "zero_requested_clip_ends": 0
+      },
+      "private_decision_snapshot_sha256": "245db63263e05689d11775050b6c272c6f6d6d1a80a2b9944ac3d57ed388cf40",
+      "producer_sha256": "fe2856170b0b56f0b09880e524c4c5649d95803529194bcb1d850c170a985e25",
+      "qualified_encoded_bytes": 1329756762,
+      "qualified_encoded_seconds": 1839,
+      "qualified_output_frames": 55170,
+      "reason_counts": {
+        "decode_error_output": 1,
+        "nonincreasing_frame_pts": 1
+      },
+      "resource_limits": {
+        "clip_timeout_seconds": 21600,
+        "minimum_start_free_gib": 700,
+        "reserve_free_gib": 200
+      },
+      "resource_policy": "ovo-parallel-distinct-CPU-MoviePy-input-production-v1",
+      "runtime_id": "593ec742024ac70bbd9e6bbe2f08cb786ef1963ad43c02eb9054e36480038529",
+      "source_or_decision_exclusions": 0,
+      "status_counts": {
+        "pending_not_run": 3025,
+        "pending_original_source_hold": 2,
+        "qualified": 8
+      },
+      "storage_estimate_scope": "Early clip byte-rate extrapolation; source/content mixand encoded clocks vary; not an allocation bound.",
+      "strict_original_PTS_annotation_causality_claimed": false,
+      "upstream_MC_early_skip_corrected": true,
+      "worker_CPU_slots_used": 8,
+      "workers_requested": 16
+    }
+  },
+  "model_control_admission": {
+    "sha256": "e73490e99a63ad9871fc569605921de4914405d8dcf30446fca60a9359860e08",
+    "value": {
+      "CPU_contracts": {
+        "exit_code": 0,
+        "log_sha256": "3171e016dc5e3a55669c67aa4824a5ac8e6e96969dd0744ca7263f601dc92323",
+        "passed": true,
+        "pid": 3450442,
+        "wall_seconds": 1.0021156053990126
+      },
+      "TRAIN_descriptor_sha256": "a9b4c92c60fa64a31907f1cedcae71aef777fe609b81a5959d62b8f7306af5ad",
+      "automatic_benchmark_promotion": false,
+      "benchmark_inference_launched": false,
+      "benchmark_quality_scored": false,
+      "commit": "4856f806db581921bbd85ad6e4120e7078222772",
+      "complete": true,
+      "engineering_only": true,
+      "model_admission_receipt_sha256": "61fd5aa5dc247051bd7c85b8a29b61338b6520fe01d7f14b4ba9b6381204a16d",
+      "package_manifests_sha256": {
+        "official_full_history_admission_control_20261203": "724143f4d4f0492694ed80bed0120af5ec32ac271858a4cf533b6e23973ea842",
+        "official_full_history_runner_20261203": "c2cd5de64bdb9e55091f890877e98110d5633b28c5077a5c8a4d0ec2175a0bde",
+        "official_ovo_parallel_inputs_20261203": "51b55ef6078a8ef61168078a845f1cba5bdc1fc71b9ff80bc729a528b662cd0c"
+      },
+      "passed": true,
+      "policy": "official-full-history-TRAIN-only-admission-control-v1",
+      "registered_clock_sha256": [
+        "68bf8fa04c61f2dff904a1400122ced2cfbfd95235ec8475ab7b92782bca79b4",
+        "ab2d6888c2c235b3d97564b7ab762adb03a1ff3b18d4636f955bb89ceb7ec6f2"
+      ],
+      "runtime_config_sha256": "aaea8fa65b956f931d27608101fee6c49ee17182b6dce73c54e0547c750b1d98",
+      "subjects": [
+        "full_full",
+        "grid_full",
+        "original4b_full"
+      ]
+    }
+  },
+  "model_admission": {
+    "sha256": "61fd5aa5dc247051bd7c85b8a29b61338b6520fe01d7f14b4ba9b6381204a16d",
+    "value": {
+      "TRAIN_descriptor_sha256": "a9b4c92c60fa64a31907f1cedcae71aef777fe609b81a5959d62b8f7306af5ad",
+      "benchmark_questions_read": 0,
+      "complete": true,
+      "engineering_only": true,
+      "package_sha256": "c2cd5de64bdb9e55091f890877e98110d5633b28c5077a5c8a4d0ec2175a0bde",
+      "passed": true,
+      "protocol_sha256": "aaea8fa65b956f931d27608101fee6c49ee17182b6dce73c54e0547c750b1d98",
+      "quality_scored": false,
+      "scope": "One existing TRAIN-derived MoviePy prefix and three official synthetic prompt types plus neutral free64; actual full-population clips remain separately qualified",
+      "subjects": {
+        "full_full": {
+          "A_B_A_isolation_exact": true,
+          "cases": [
+            {
+              "MRoPE_exact": true,
+              "actual_frames_exact": true,
+              "case": "mc",
+              "cold_write_warm_hit": true,
+              "direct_cold_warm_first_all_vocab_exact": true,
+              "max_new_tokens": 8,
+              "native_inputs_exact": true,
+              "passed": true,
+              "prefix_embeddings_exact": true,
+              "raw_tokens_EOS_exact": true,
+              "visual_features_exact": true
+            },
+            {
+              "MRoPE_exact": true,
+              "actual_frames_exact": true,
+              "case": "number",
+              "cold_write_warm_hit": true,
+              "direct_cold_warm_first_all_vocab_exact": true,
+              "max_new_tokens": 8,
+              "native_inputs_exact": true,
+              "passed": true,
+              "prefix_embeddings_exact": true,
+              "raw_tokens_EOS_exact": true,
+              "visual_features_exact": true
+            },
+            {
+              "MRoPE_exact": true,
+              "actual_frames_exact": true,
+              "case": "yesno",
+              "cold_write_warm_hit": true,
+              "direct_cold_warm_first_all_vocab_exact": true,
+              "max_new_tokens": 8,
+              "native_inputs_exact": true,
+              "passed": true,
+              "prefix_embeddings_exact": true,
+              "raw_tokens_EOS_exact": true,
+              "visual_features_exact": true
+            },
+            {
+              "MRoPE_exact": true,
+              "actual_frames_exact": true,
+              "case": "free64",
+              "cold_write_warm_hit": true,
+              "direct_cold_warm_first_all_vocab_exact": true,
+              "max_new_tokens": 64,
+              "native_inputs_exact": true,
+              "passed": true,
+              "prefix_embeddings_exact": true,
+              "raw_tokens_EOS_exact": true,
+              "visual_features_exact": true
+            }
+          ],
+          "fresh_cache_events": 13,
+          "passed": true,
+          "runtime_proof_sha256": "45af54ab112ed42faf168b01d42a240ae917f86de51b71040567d1f43c66296d"
+        },
+        "grid_full": {
+          "A_B_A_isolation_exact": true,
+          "cases": [
+            {
+              "MRoPE_exact": true,
+              "actual_frames_exact": true,
+              "case": "mc",
+              "cold_write_warm_hit": true,
+              "direct_cold_warm_first_all_vocab_exact": true,
+              "max_new_tokens": 8,
+              "native_inputs_exact": true,
+              "passed": true,
+              "prefix_embeddings_exact": true,
+              "raw_tokens_EOS_exact": true,
+              "visual_features_exact": true
+            },
+            {
+              "MRoPE_exact": true,
+              "actual_frames_exact": true,
+              "case": "number",
+              "cold_write_warm_hit": true,
+              "direct_cold_warm_first_all_vocab_exact": true,
+              "max_new_tokens": 8,
+              "native_inputs_exact": true,
+              "passed": true,
+              "prefix_embeddings_exact": true,
+              "raw_tokens_EOS_exact": true,
+              "visual_features_exact": true
+            },
+            {
+              "MRoPE_exact": true,
+              "actual_frames_exact": true,
+              "case": "yesno",
+              "cold_write_warm_hit": true,
+              "direct_cold_warm_first_all_vocab_exact": true,
+              "max_new_tokens": 8,
+              "native_inputs_exact": true,
+              "passed": true,
+              "prefix_embeddings_exact": true,
+              "raw_tokens_EOS_exact": true,
+              "visual_features_exact": true
+            },
+            {
+              "MRoPE_exact": true,
+              "actual_frames_exact": true,
+              "case": "free64",
+              "cold_write_warm_hit": true,
+              "direct_cold_warm_first_all_vocab_exact": true,
+              "max_new_tokens": 64,
+              "native_inputs_exact": true,
+              "passed": true,
+              "prefix_embeddings_exact": true,
+              "raw_tokens_EOS_exact": true,
+              "visual_features_exact": true
+            }
+          ],
+          "fresh_cache_events": 13,
+          "passed": true,
+          "runtime_proof_sha256": "77ad109c9f86e9db93984458db06ed486c3035b46b31996265f3a59727898b63"
+        },
+        "original4b_full": {
+          "A_B_A_isolation_exact": true,
+          "cases": [
+            {
+              "MRoPE_exact": true,
+              "actual_frames_exact": true,
+              "case": "mc",
+              "cold_write_warm_hit": true,
+              "direct_cold_warm_first_all_vocab_exact": true,
+              "max_new_tokens": 8,
+              "native_inputs_exact": true,
+              "passed": true,
+              "prefix_embeddings_exact": true,
+              "raw_tokens_EOS_exact": true,
+              "visual_features_exact": true
+            },
+            {
+              "MRoPE_exact": true,
+              "actual_frames_exact": true,
+              "case": "number",
+              "cold_write_warm_hit": true,
+              "direct_cold_warm_first_all_vocab_exact": true,
+              "max_new_tokens": 8,
+              "native_inputs_exact": true,
+              "passed": true,
+              "prefix_embeddings_exact": true,
+              "raw_tokens_EOS_exact": true,
+              "visual_features_exact": true
+            },
+            {
+              "MRoPE_exact": true,
+              "actual_frames_exact": true,
+              "case": "yesno",
+              "cold_write_warm_hit": true,
+              "direct_cold_warm_first_all_vocab_exact": true,
+              "max_new_tokens": 8,
+              "native_inputs_exact": true,
+              "passed": true,
+              "prefix_embeddings_exact": true,
+              "raw_tokens_EOS_exact": true,
+              "visual_features_exact": true
+            },
+            {
+              "MRoPE_exact": true,
+              "actual_frames_exact": true,
+              "case": "free64",
+              "cold_write_warm_hit": true,
+              "direct_cold_warm_first_all_vocab_exact": true,
+              "max_new_tokens": 64,
+              "native_inputs_exact": true,
+              "passed": true,
+              "prefix_embeddings_exact": true,
+              "raw_tokens_EOS_exact": true,
+              "visual_features_exact": true
+            }
+          ],
+          "fresh_cache_events": 13,
+          "passed": true,
+          "runtime_proof_sha256": "d74e16fad95b64d0cbbbdc674eb4af6e3e7e8f9096329792e26106bd4ea77f24"
+        }
+      }
+    }
+  },
+  "full_launch": {
+    "started_unix": 1796297129.366063,
+    "controller_pid": 3794699,
+    "producer_pid": 3794700,
+    "workers_requested": 32,
+    "status_observed": {
+      "anonymous": true,
+      "binding_sha256": "512ed6bd99a88988619a43a2637fb1ba122b633dd29e7382785995de0cf5afc9",
+      "child_exit_code": null,
+      "child_pid": 3794700,
+      "control_manifest_sha256": "1ecf48e93f3475eca8e39957f5c67e7758a49c4418e795e2779dd8abe657b8bb",
+      "controller_pid": 3794699,
+      "full_decision_denominator": 3035,
+      "models_or_GPUs_used": false,
+      "official_quality_result": false,
+      "phase": "producer-full",
+      "producer_manifest_sha256": "51b55ef6078a8ef61168078a845f1cba5bdc1fc71b9ff80bc729a528b662cd0c",
+      "running": true,
+      "updated_unix": 1796297129.4246948
+    }
+  },
+  "existing_GPU_jobs": {
+    "compute_processes": 4,
+    "script_basename": "train_stage0_lora_sft.py",
+    "all_admission_subjects_complete_before_launch": true,
+    "will_not_be_stopped_for_evaluation": true
+  },
+  "official_quality_result": false
+}
