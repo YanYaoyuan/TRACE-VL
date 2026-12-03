@@ -27,7 +27,25 @@ prepared before live production status is first published. Root must review
 the actual8 completed clip receipts and resources before explicitly starting
 the separate32-worker full phase. This queue does not automatically expand.
 
-The new official model runtime is source-reviewed and committed, but its
-TRAIN-only actual model admission is pending. The full encoded-input
-composition and all official model scores are also pending. These engineering
-checks are not benchmark-quality results.
+## TRAIN-only model admission
+
+The finite model-admission queue actually launched at **12:20:08 China time**
+from `4856f806db581921bbd85ad6e4120e7078222772`, workerPID3450441.
+Tracked request `trace-official-model-admission-launch-20261203-b7` completed
+exit0. It authenticated the new and separately pinned held-source clock
+receipts, then froze an external runtime configuration without changing the
+source package.
+
+Four additional runtime CPU contracts passed. The existing TRAIN-derived
+eight-second MoviePy input and sealed encoded-clock descriptor passed in7.008s.
+At12:20:51, independent request `trace-official-model-admission-status-20261203-b8`
+verified GPU0 model admission active, childPID3450898; GPU0 was66% utilized with
+11,773MiB allocated, with the other three GPUs idle. The three frozen subjects
+are full-trained/full-read, grid-trained/full-read and original4B/full-read.
+Their direct/cold/warm generation, full-vocabulary first logits, raw tokens,
+EOS and fresh caches must pass before benchmark inference.
+
+See the [anonymous actual status](TRAIN-admission-started.json). At that
+observation, the final model-admission receipt was still pending. The full
+encoded-input composition and all official model scores also remain pending.
+These engineering checks are not benchmark-quality results.

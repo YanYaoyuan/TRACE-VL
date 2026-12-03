@@ -1,0 +1,42 @@
+{
+  "anonymous": true,
+  "source_commit": "4856f806db581921bbd85ad6e4120e7078222772",
+  "tracked_launch_request": "trace-official-model-admission-launch-20261203-b7",
+  "tracked_status_request": "trace-official-model-admission-status-20261203-b8",
+  "actual_A100_status": {
+    "GPU_summary": [
+      "0, 66, 11773",
+      "1, 0, 0",
+      "2, 0, 0",
+      "3, 0, 0"
+    ],
+    "completed_phases": {
+      "CPU-existing-TRAIN-MoviePy-prefix-complete.json": {
+        "exit_code": 0,
+        "log_sha256": "8bdfa3ed659881d837eeb973b262f2afe3174867aafda2c72af7b066d176a87d",
+        "passed": true,
+        "pid": 3450457,
+        "wall_seconds": 7.008085419423878
+      },
+      "CPU-four-contracts-complete.json": {
+        "exit_code": 0,
+        "log_sha256": "3171e016dc5e3a55669c67aa4824a5ac8e6e96969dd0744ca7263f601dc92323",
+        "passed": true,
+        "pid": 3450442,
+        "wall_seconds": 1.0021156053990126
+      }
+    },
+    "observed_unix": 1796271651.825135,
+    "status": {
+      "benchmark_inference_launched": false,
+      "benchmark_quality_scored": false,
+      "child_pid": 3450898,
+      "commit": "4856f806db581921bbd85ad6e4120e7078222772",
+      "phase": "GPU0-three-subject-TRAIN-admission",
+      "pid": 3450441,
+      "running": true,
+      "unix": 1796271616.4934738
+    }
+  },
+  "official_quality_result": false
+}
