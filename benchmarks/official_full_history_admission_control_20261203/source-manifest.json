@@ -1,0 +1,9 @@
+{
+  "source_only": true,
+  "files": {
+    "README.md": "db9320b7374b41e5384290a6e7cb8cce288e41120c053952d9cf4e3962835bd8",
+    "controller.py": "c76c457c5c69ac9c74218cedbe138f5882023954bfbb219091892ea78fe6dc56"
+  },
+  "authoring_validation": "AST/source/hash inspection only; no tests, imports, project/model/media/A100/remote execution",
+  "purpose": "Exact-commit detached finite TRAIN-only official-runner admission; no automatic benchmark execution"
+}

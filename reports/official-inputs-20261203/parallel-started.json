@@ -1,0 +1,228 @@
+{
+  "observed_unix": 1796271450.2803855,
+  "tracked_requests": {
+    "launch": "trace-official-cpu-launch-20261203-b3",
+    "status": "trace-official-cpu-status-20261203-b4",
+    "clock": "trace-official-input-progress-20261203-b5"
+  },
+  "source_commit": "a5ac4322fcb08c0253f6f8c4db295a17a03adb9a",
+  "controller_pid": 3443290,
+  "producer_pid": 3445585,
+  "phase": "producer-sample",
+  "sample_limit": 8,
+  "workers_requested": 16,
+  "automatic_full32_launch": false,
+  "CPU_admissions": {
+    "active_child": {
+      "active": true,
+      "exit_code": null,
+      "pgid": 3445585,
+      "phase": "producer-sample",
+      "pid": 3445585
+    },
+    "controller_CPU": {
+      "A100_only": true,
+      "exit_code": 0,
+      "git_commit": "a5ac4322fcb08c0253f6f8c4db295a17a03adb9a",
+      "log_sha256": "c9420289eba3c4c138c230b82b48957d35af62261bc5b2b1d8ac2c97305e4411",
+      "no_model_or_quality_execution": true,
+      "package_manifests_sha256": {
+        "official_eval_control_20261203": "1ecf48e93f3475eca8e39957f5c67e7758a49c4418e795e2779dd8abe657b8bb",
+        "official_ovo_parallel_inputs_20261203": "51b55ef6078a8ef61168078a845f1cba5bdc1fc71b9ff80bc729a528b662cd0c"
+      },
+      "passed": true,
+      "stager_sha256": "34f708d7427a88f563dc5818f8e79a640727c9be6eafd8d74434440b5402993b"
+    },
+    "controller_status": {
+      "anonymous": true,
+      "binding_sha256": "512ed6bd99a88988619a43a2637fb1ba122b633dd29e7382785995de0cf5afc9",
+      "child_exit_code": null,
+      "child_pid": 3445585,
+      "control_manifest_sha256": "1ecf48e93f3475eca8e39957f5c67e7758a49c4418e795e2779dd8abe657b8bb",
+      "controller_pid": 3443290,
+      "full_decision_denominator": 3035,
+      "models_or_GPUs_used": false,
+      "official_quality_result": false,
+      "phase": "producer-sample",
+      "producer_manifest_sha256": "51b55ef6078a8ef61168078a845f1cba5bdc1fc71b9ff80bc729a528b662cd0c",
+      "running": true,
+      "updated_unix": 1796271405.3536983
+    },
+    "producer_CPU": {
+      "anonymous": true,
+      "binding_sha256": "512ed6bd99a88988619a43a2637fb1ba122b633dd29e7382785995de0cf5afc9",
+      "child_exit_code": 0,
+      "child_pid": 3443295,
+      "control_manifest_sha256": "1ecf48e93f3475eca8e39957f5c67e7758a49c4418e795e2779dd8abe657b8bb",
+      "controller_pid": 3443290,
+      "full_decision_denominator": 3035,
+      "log_sha256": "32461401e4a9891d6a310563adc7925bc89f6dc2c076a4dc79cc4e6220163b98",
+      "models_or_GPUs_used": false,
+      "official_quality_result": false,
+      "passed": true,
+      "producer_manifest_sha256": "51b55ef6078a8ef61168078a845f1cba5bdc1fc71b9ff80bc729a528b662cd0c",
+      "tests_run": 12
+    },
+    "time_unix": 1796271416.4058964
+  },
+  "clocks": [
+    {
+      "path": "/data/yyy/tracevl-runs/official-eval-cpu-20261203-001/clock-admission-1796271401344451099/export/clock-admission.json",
+      "receipt": {
+        "actual_reader_iterator_and_decoded_output_compared": true,
+        "all_codecs_source_shapes_audio_and_rotation_admitted": false,
+        "benchmark_media_or_questions_read": 0,
+        "cases": [
+          {
+            "MoviePy_clamped_source_endpoint": 1,
+            "MoviePy_iterator_frame_count": 30,
+            "MoviePy_reader_FPS": 29.97002997002997,
+            "case": "CFR-0",
+            "encoded_duration_minus_reader_endpoint": 0.0010010010010010895,
+            "encoded_frame_count": 30,
+            "encoded_video_duration": "1000/999",
+            "engineering_reader_output_max_mean_absolute_RGB_error": 1.4153645833333333,
+            "independent_full_decode_passed": true,
+            "passed": true
+          },
+          {
+            "MoviePy_clamped_source_endpoint": 1.24,
+            "MoviePy_iterator_frame_count": 38,
+            "MoviePy_reader_FPS": 29.97002997002997,
+            "case": "CFR-1",
+            "encoded_duration_minus_reader_endpoint": 0.027934601267934678,
+            "encoded_frame_count": 38,
+            "encoded_video_duration": "3800/2997",
+            "engineering_reader_output_max_mean_absolute_RGB_error": 1.4189453125,
+            "independent_full_decode_passed": true,
+            "passed": true
+          },
+          {
+            "MoviePy_clamped_source_endpoint": 1.24,
+            "MoviePy_iterator_frame_count": 38,
+            "MoviePy_reader_FPS": 29.97002997002997,
+            "case": "CFR-2",
+            "encoded_duration_minus_reader_endpoint": 0.027934601267934678,
+            "encoded_frame_count": 38,
+            "encoded_video_duration": "3800/2997",
+            "engineering_reader_output_max_mean_absolute_RGB_error": 1.4189453125,
+            "independent_full_decode_passed": true,
+            "passed": true
+          },
+          {
+            "MoviePy_clamped_source_endpoint": 1,
+            "MoviePy_iterator_frame_count": 13,
+            "MoviePy_reader_FPS": 12.5,
+            "case": "VFR-0",
+            "encoded_duration_minus_reader_endpoint": 0.040000000000000036,
+            "encoded_frame_count": 13,
+            "encoded_video_duration": "26/25",
+            "engineering_reader_output_max_mean_absolute_RGB_error": 1.1927083333333333,
+            "independent_full_decode_passed": true,
+            "passed": true
+          },
+          {
+            "MoviePy_clamped_source_endpoint": 2,
+            "MoviePy_iterator_frame_count": 25,
+            "MoviePy_reader_FPS": 12.5,
+            "case": "VFR-1",
+            "encoded_duration_minus_reader_endpoint": 0,
+            "encoded_frame_count": 25,
+            "encoded_video_duration": "2",
+            "engineering_reader_output_max_mean_absolute_RGB_error": 1.3177083333333333,
+            "independent_full_decode_passed": true,
+            "passed": true
+          },
+          {
+            "MoviePy_clamped_source_endpoint": 2.68,
+            "MoviePy_iterator_frame_count": 34,
+            "MoviePy_reader_FPS": 12.5,
+            "case": "VFR-2",
+            "encoded_duration_minus_reader_endpoint": 0.040000000000000036,
+            "encoded_frame_count": 34,
+            "encoded_video_duration": "68/25",
+            "engineering_reader_output_max_mean_absolute_RGB_error": 1.3177083333333333,
+            "independent_full_decode_passed": true,
+            "passed": true
+          }
+        ],
+        "complete": true,
+        "each_production_clip_requires_own_PTS_count_decode_qualification": true,
+        "encoded_endpoint_rounding_observed": true,
+        "engineering_RGB_mean_absolute_error_limit": 6,
+        "engineering_only": true,
+        "models_or_GPUs_used": false,
+        "official_quality_result": false,
+        "original_to_encoded_affine_PTS_mapping_assumed": false,
+        "passed": true,
+        "policy": "ovo-literal-moviepy-prefix-encoded-clock-v1",
+        "runtime": {
+          "MoviePy_ffmpeg_path": "/usr/bin/ffmpeg",
+          "MoviePy_ffmpeg_sha256": "36d94a605d612e4090d1b8aec889d0c0801c6eafb1593c90f5c0dfd2e2966a45",
+          "id": "593ec742024ac70bbd9e6bbe2f08cb786ef1963ad43c02eb9054e36480038529",
+          "imageio_ffmpeg_selected_path": "/usr/bin/ffmpeg",
+          "iter_frames_source_sha256": "ea2ff5728befe45da81ffe378ad3ef3350fa24c05685f4b7c940f0396bff1340",
+          "policy": "ovo-literal-moviepy-prefix-encoded-clock-v1",
+          "python": "3.10.12 (main, Jan 26 2026, 14:55:28) [GCC 11.4.0]",
+          "source_files": {
+            "/data/yyy/tracevl-ovo-moviepy-environment-20261202-002/venv/lib/python3.10/site-packages/imageio_ffmpeg/__init__.py": "41afc231dfeca422c692f9a219b51778b7560c5c4dffa097bf92f80872d1fd8a",
+            "/data/yyy/tracevl-ovo-moviepy-environment-20261202-002/venv/lib/python3.10/site-packages/moviepy/Clip.py": "4f9278920713ace951b6944e1145ad3646667876a74ce1d67005ed68dd7527cf",
+            "/data/yyy/tracevl-ovo-moviepy-environment-20261202-002/venv/lib/python3.10/site-packages/moviepy/__init__.py": "2736ff45f82f5c2ae6fd243801f786562d4ddfa6326f19cce66a72c6b9e28602",
+            "/data/yyy/tracevl-ovo-moviepy-environment-20261202-002/venv/lib/python3.10/site-packages/moviepy/audio/io/ffmpeg_audiowriter.py": "b2c5420f1a11f59139a55ed9ae46031d59bbfc0d08e24d6cd24ff01a82f5ef17",
+            "/data/yyy/tracevl-ovo-moviepy-environment-20261202-002/venv/lib/python3.10/site-packages/moviepy/audio/io/readers.py": "60f7593a58695d47f2d7a48950a10cd495644a0486f1fc5b2ce9c6bc41f4da4f",
+            "/data/yyy/tracevl-ovo-moviepy-environment-20261202-002/venv/lib/python3.10/site-packages/moviepy/config.py": "1f04b5b90c62ae50ae0cec6e6972d80182262347e9b9b8a23e58a4aab846554e",
+            "/data/yyy/tracevl-ovo-moviepy-environment-20261202-002/venv/lib/python3.10/site-packages/moviepy/tools.py": "9940b9201be904d69c5d967a802d86efa0a787329ecb137a7d5f5549026882ef",
+            "/data/yyy/tracevl-ovo-moviepy-environment-20261202-002/venv/lib/python3.10/site-packages/moviepy/video/VideoClip.py": "9d4afb8c33fe7360a08d1170fc898316a5bc39b2441e176caded47950850eaf1",
+            "/data/yyy/tracevl-ovo-moviepy-environment-20261202-002/venv/lib/python3.10/site-packages/moviepy/video/io/VideoFileClip.py": "67642aecc3f3bbc360f19364930526ac1beb69b8d27efea720fad71d0b83bbf1",
+            "/data/yyy/tracevl-ovo-moviepy-environment-20261202-002/venv/lib/python3.10/site-packages/moviepy/video/io/ffmpeg_reader.py": "3222ea275dcc30a9a0427b96dd2f4d502301ce3296e1bc2e460145c34f12ea50",
+            "/data/yyy/tracevl-ovo-moviepy-environment-20261202-002/venv/lib/python3.10/site-packages/moviepy/video/io/ffmpeg_writer.py": "a25a5a2bc14777139fdf3224c7bdaf81eafd542b7217cd098abb453a6df2cf8c"
+          },
+          "upstream_bit_identity_claimed": false,
+          "versions": {
+            "imageio": "2.37.0",
+            "imageio-ffmpeg": "0.6.0",
+            "moviepy": "1.0.3",
+            "numpy": "1.26.4"
+          },
+          "write_signature": "(self, filename, fps=None, codec=None, bitrate=None, audio=True, audio_fps=44100, preset='medium', audio_nbytes=4, audio_codec=None, audio_bitrate=None, audio_bufsize=2000, temp_audiofile=None, rewrite_audio=True, remove_temp=True, write_logfile=False, verbose=True, threads=None, ffmpeg_params=None, logger='bar')",
+          "write_source_sha256": "e9e784179be0742d2ec289eb430935ffcc2752f32e22af03bc47b8223f4e6113",
+          "writer_arguments": {
+            "logger": null,
+            "temp_audiofile": "per-clip-private-work/audio.mp3; all codec/FPS/audio defaults retained",
+            "threads": 1
+          }
+        },
+        "source_conditions": {
+          "CFR": {
+            "different_PTS_intervals": 1,
+            "source_frames": 37,
+            "source_time_base": "1/30000"
+          },
+          "VFR": {
+            "different_PTS_intervals": 3,
+            "source_frames": 18,
+            "source_time_base": "1/12800"
+          }
+        },
+        "source_files": {
+          "admit_moviepy_clocks_a100.py": "6e1430b97e2de1eca5e75d18ac3f02644f2dde6e6b6e3f8a0b73185c1abb0572",
+          "moviepy_clip_core.py": "d718df29864cd5f43883fde76cfcf0907213e2d9cbbfda19989074fee3fb958c",
+          "produce_official_moviepy_a100.py": "fe2856170b0b56f0b09880e524c4c5649d95803529194bcb1d850c170a985e25"
+        },
+        "tools": {
+          "ffmpeg": {
+            "path": "/usr/bin/ffmpeg",
+            "sha256": "36d94a605d612e4090d1b8aec889d0c0801c6eafb1593c90f5c0dfd2e2966a45"
+          },
+          "ffprobe": {
+            "path": "/usr/bin/ffprobe",
+            "sha256": "d4f3ef9c12be756793cad83dd2004d89f49c1c4094053bfbbe7e28925c8fa4fd"
+          }
+        }
+      },
+      "sha256": "ab2d6888c2c235b3d97564b7ab762adb03a1ff3b18d4636f955bb89ceb7ec6f2"
+    }
+  ],
+  "production_status_at_observation": null,
+  "official_quality_result": false
+}
