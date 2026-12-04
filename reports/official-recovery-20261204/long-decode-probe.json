@@ -1,0 +1,33 @@
+{
+  "anonymous": true,
+  "tracked_probe_start": "trace-official-long-decode-probe-20261204-d3",
+  "tracked_probe_status": "trace-official-probe-status-20261204-d6",
+  "source_sha256": "0ccc54111197c8a1228e1693314f961e89d8447a86a26057c54a41f7e264701d",
+  "actual_A100_probe": {
+    "observed_unix": 1796355598.163135,
+    "probe": {
+      "actual_encoded_frame_audit_passed": true,
+      "decode_wall_seconds": 231.25873234588653,
+      "descriptor_sha256": "776c1ac259bc990d79d6ffa314806eeadec65b8afd9932defd9a6788b4d5c5e3",
+      "encoded_seconds": 1198,
+      "engineering_only": true,
+      "finished_unix": 1796355557.5348575,
+      "model_weights_loaded": false,
+      "original_deadline_seconds": 180,
+      "passed": true,
+      "phase": "complete",
+      "pixel_sha256": "5659b60da4bcdf3b5d8e0535d3cbee8ed02a0f0a081e60275ede864c72c86eea",
+      "probe_deadline_seconds": 1800,
+      "quality_read": false,
+      "selected_frames": 64
+    }
+  },
+  "interpretation": {
+    "actual_selected_frames": 128,
+    "returned_two_frame_blocks": 64,
+    "note": "The diagnostic raw field selected_frames records len(images), which is the number of two-frame blocks. The frozen runtime frame audit validated all 128 selected frame indices.",
+    "timeout_only_changed": true,
+    "model_weights_loaded": false,
+    "quality_read": false
+  }
+}

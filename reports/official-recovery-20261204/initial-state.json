@@ -1,0 +1,191 @@
+{
+  "observed_unix": 1796354977.4511774,
+  "tracked_state_request": "trace-official-current-20261204-d1",
+  "tracked_debug_request": "trace-official-failure-debug-20261204-d2",
+  "tracked_qualification_request": "trace-official-recovery-check-20261204-d4",
+  "full_CPU_completion": {
+    "sha256": "93e1dad18e510c83a99acff0dce52532fe05eb5535f727680857b8027e6218a3",
+    "value": {
+      "anonymous": true,
+      "auto_full_phase": false,
+      "binding_sha256": "512ed6bd99a88988619a43a2637fb1ba122b633dd29e7382785995de0cf5afc9",
+      "child_exit_code": 0,
+      "child_pid": 3794700,
+      "clock_receipt_relative": "clock-admission-1796271401344451099/export/clock-admission.json",
+      "clock_receipt_sha256": "ab2d6888c2c235b3d97564b7ab762adb03a1ff3b18d4636f955bb89ceb7ec6f2",
+      "complete": true,
+      "control_manifest_sha256": "1ecf48e93f3475eca8e39957f5c67e7758a49c4418e795e2779dd8abe657b8bb",
+      "controller_pid": 3794699,
+      "full_decision_denominator": 3035,
+      "models_or_GPUs_used": false,
+      "official_quality_result": false,
+      "passed": true,
+      "phase": "full",
+      "producer_manifest_sha256": "51b55ef6078a8ef61168078a845f1cba5bdc1fc71b9ff80bc729a528b662cd0c",
+      "production_receipt_filename": "production-receipt-59d6a210aa61ae79d8dd1dd47b0707fd7f6bd09413d2c56d6de02dca9a5e5151.json",
+      "production_receipt_sha256": "580e12090c49f9b00a03b629b76630b9dc5869be5b2078b1fd030d39b993e2db",
+      "qualified_encoded_bytes": 149671505665,
+      "status_counts": {
+        "pending_original_source_hold": 2,
+        "qualified": 3033
+      },
+      "updated_unix": 1796351998.8122008,
+      "workers_requested": 32
+    }
+  },
+  "production_receipt": {
+    "sha256": "580e12090c49f9b00a03b629b76630b9dc5869be5b2078b1fd030d39b993e2db",
+    "value": {
+      "actual_worker_CPU_affinity_verified_before_encoding": true,
+      "admission_sha256": "ab2d6888c2c235b3d97564b7ab762adb03a1ff3b18d4636f955bb89ceb7ec6f2",
+      "all_official_clips_qualified": false,
+      "all_ordinary_source_clips_qualified": true,
+      "anonymous": true,
+      "binding_sha256": "768a8f3e99f39c12f25c04a9f5c2ebb942b088df31e1e02ab238cce0cd598f6b",
+      "census_prefix_seconds_proxy": 640430.8398128462,
+      "complete_population_retained": true,
+      "distinct_worker_CPU_slots": 32,
+      "existing_outputs_verified_not_overwritten": true,
+      "invocation_wall_seconds": 54868.78898856882,
+      "models_or_GPUs_used": false,
+      "newly_qualified_this_invocation": 3025,
+      "observed_rate_prorated_full_bytes_estimate_not_bound": 149674632754.17856,
+      "official_model_runner_admitted": false,
+      "official_quality_result": false,
+      "ordinary_source_decisions": 3033,
+      "original_source_holds_waived": false,
+      "policy": "ovo-literal-moviepy-prefix-encoded-clock-v1",
+      "population": {
+        "counts": {
+          "decisions": 3035,
+          "far_decisions": 1567,
+          "far_parents": 172,
+          "mc_decisions": 1468,
+          "parents": 1640,
+          "sources": 644
+        },
+        "decisions_per_task": {
+          "ACR": 109,
+          "ASI": 148,
+          "ATR": 116,
+          "CRR": 240,
+          "EPM": 297,
+          "FPD": 101,
+          "HLD": 186,
+          "OCR": 149,
+          "OJR": 184,
+          "REC": 698,
+          "SSR": 629,
+          "STU": 178
+        },
+        "ordered_decision_ids_sha256": "2654f00392935198e30cf81837abc0e220251e766840b463f71d823d3defeece",
+        "parents_per_task": {
+          "ACR": 109,
+          "ASI": 148,
+          "ATR": 116,
+          "CRR": 48,
+          "EPM": 297,
+          "FPD": 101,
+          "HLD": 186,
+          "OCR": 149,
+          "OJR": 184,
+          "REC": 82,
+          "SSR": 42,
+          "STU": 178
+        },
+        "zero_requested_clip_ends": 0
+      },
+      "private_decision_snapshot_sha256": "b3c977db0a9c8ad63c19c0e9c9644fa8c20340a40e7469921779b7fc6b1c4b6c",
+      "producer_sha256": "fe2856170b0b56f0b09880e524c4c5649d95803529194bcb1d850c170a985e25",
+      "qualified_encoded_bytes": 149671505665,
+      "qualified_encoded_seconds": 640417.4595605485,
+      "qualified_output_frames": 18578375,
+      "reason_counts": {
+        "decode_error_output": 1,
+        "nonincreasing_frame_pts": 1
+      },
+      "resource_limits": {
+        "clip_timeout_seconds": 21600,
+        "minimum_start_free_gib": 700,
+        "reserve_free_gib": 200
+      },
+      "resource_policy": "ovo-parallel-distinct-CPU-MoviePy-input-production-v1",
+      "runtime_id": "593ec742024ac70bbd9e6bbe2f08cb786ef1963ad43c02eb9054e36480038529",
+      "source_or_decision_exclusions": 0,
+      "status_counts": {
+        "pending_original_source_hold": 2,
+        "qualified": 3033
+      },
+      "storage_estimate_scope": "Early clip byte-rate extrapolation; source/content mix and encoded clocks vary; not an allocation bound.",
+      "strict_original_PTS_annotation_causality_claimed": false,
+      "upstream_MC_early_skip_corrected": true,
+      "worker_CPU_slots_used": 32,
+      "workers_requested": 32
+    }
+  },
+  "composition_receipt": {
+    "sha256": "e2869a65c538f24ea4471b8a0fe74a3da4b563a5276ba982d99c10974d329d12",
+    "value": {
+      "all_original_decisions_retained": 3035,
+      "benchmark_quality_scored": false,
+      "complete": true,
+      "composition_binding_sha256": "2169aa048c61edd458163bfe0367a5aa4e0814858f545c90ca6225086ddfb293",
+      "held_decisions": 2,
+      "input_manifest_sha256": "8329fb89bc6557deda64a620fd0a4a1c41c8a5540777387fb12dea8f6b4c7b75",
+      "media_or_timestamps_rewritten": false,
+      "models_or_GPUs_used": false,
+      "ordinary_decisions": 3033,
+      "original_source_holds_waived": false,
+      "passed": true,
+      "protocol_sha256": "aaea8fa65b956f931d27608101fee6c49ee17182b6dce73c54e0547c750b1d98",
+      "raw_QA_sourceIDs_paths_exported": false,
+      "runtime_manifest_sha256": "c2cd5de64bdb9e55091f890877e98110d5633b28c5077a5c8a4d0ec2175a0bde",
+      "source_or_decision_exclusions": 0,
+      "unit_provenance_sha256": "2e8171616731992ecba681aeffd44e50c478712ed6d05a6827558dfdeb096707"
+    }
+  },
+  "pipeline_status": {
+    "error_type": "ValueError",
+    "git_commit": "deb1a5086d2d42c868cd6b900394985161c591d8",
+    "hold_code": "owned_evaluation_child_failed_see_private_log",
+    "partial_quality_read": false,
+    "passed": false,
+    "phase": "held",
+    "pid": 3812039,
+    "policy": "official-complete-inputs-idle-four-GPU-full-evaluation-v1",
+    "unowned_processes_stopped": 0,
+    "updated_unix": 1796354703.0568407
+  },
+  "raw_output_counts": {
+    "full_full": {
+      "raw_output_files": 86,
+      "run_exists": true
+    },
+    "grid_full": {
+      "raw_output_files": 0,
+      "run_exists": false
+    },
+    "original4b_full": {
+      "raw_output_files": 0,
+      "run_exists": false
+    }
+  },
+  "failure": {
+    "type": "subprocess.TimeoutExpired",
+    "operation": "native FFmpeg selected-frame decode",
+    "timeout_seconds": 180,
+    "failed_shards": [
+      0,
+      2,
+      3
+    ],
+    "frame_selection_and_encoded_inputs_changed": false
+  },
+  "GPUs": [
+    "0, 0, 0, 40960",
+    "1, 0, 0, 40960",
+    "2, 0, 0, 40960",
+    "3, 0, 0, 40960"
+  ],
+  "official_quality_read": false
+}

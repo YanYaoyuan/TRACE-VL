@@ -1,0 +1,18 @@
+{
+  "source_only": true,
+  "policy": "official-native-decode-deadline1800-resource-only-v1",
+  "files": {
+    "README.md": "4d3c28d814876b8ce4c39843bc612a0f1746c7f89a23eb22833e70442e28963f",
+    "controller.py": "e86873a4624580e42b7a75e5fd18dc3e750973d967426fcaa2ec82bf5dae8bc4",
+    "deadline_adapter.py": "4ecdbbd3ed1e9e60fcd627499e26a2c5ded0b0be8e99cd2eb31e13d01209bb80",
+    "model_python.py": "5ba9fc8890d0523103bab41fcae20cdcbcafc5c120a141346df87f7335b3bdb2",
+    "test_resource.py": "dd7ee5df6d9e53aa9d7c39cc22af9b5dd8479902718a15a108d009b138fd2919"
+  },
+  "authoring_validation": "Source/AST/hash inspection only; no tests, package/project/model imports, media, remotes or commits executed by author.",
+  "A100_contracts_authored_not_run": 4,
+  "resource_timeout_seconds": 1800,
+  "original_timeout_seconds": 180,
+  "frozen_source_files_modified": false,
+  "previous_raw_responses_preserved": 86,
+  "new_training_or_quality_read": false
+}
