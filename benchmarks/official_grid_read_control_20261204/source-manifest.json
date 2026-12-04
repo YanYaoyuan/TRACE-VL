@@ -1,0 +1,19 @@
+{
+  "source_only": true,
+  "files": {
+    "README.md": "2130efeae17aee1c595b497d28fc4fee86d8eeab34550b994b5dbaa3cee7cd0e",
+    "admit.py": "bf493a08ddba5b95091581d5aa6beee6f1d6375b5a880587efb6ab290f570fda",
+    "controller.py": "8f97e8c96bc1e8c854cbcf3a55eec800b5a9fab84236c07bf933e48c64f75b60",
+    "grid_common.py": "25f523ee12a052a5b139ed3b80ae178bc3734b6863f1ee4d0f9c4ce0f86f1b58",
+    "grid_runtime.py": "74717f4563715096e20a0abfde5df7783a2de8fd5517991909a636f1806f0928",
+    "protocol.json": "50ae7854d9218b4c6658ca6b655cb9f2abd5a81ad9c8021d6a6082c3dcc26547",
+    "run_benchmark.py": "12534bd926ca650dbb546c61597369eb4fd68856693e0fc894a764cb0f3608e5",
+    "score_complete.py": "2e37b3a582bb6e5976cb743aeaa038ffec2597d7eb7b86b4ee6bb4d0aaffd850",
+    "test_controller.py": "e4d4457ccad020a4012e35576f8a5e2e6b0f68b8dd2ab4dbed8d843f85cb81f7",
+    "test_runtime.py": "83d5a9f019c0e4a624e7f843181e5a4df3151b8a79787719c1eed74c0dd0a7bf"
+  },
+  "authoring_validation": "AST/JSON/source/hash inspection only; no tests/package imports/project/model/media/A100/remotes executed",
+  "purpose": "Prospectively frozen posthoc supplemental grid-trained/grid-read3035 control; sameweights/inputs/prompt/cache/scorer; no newtraining",
+  "CPU_contracts_authored_not_executed": 11,
+  "baseline9105_preserved": true
+}
