@@ -1,5 +1,12 @@
 # Fixed-weight history triad: queue installed on A100
 
+**Update18:36 China:** GG completed all3035 decisions and integrity checks.
+The two new TRAIN admissions passed13 fresh-cache events each, including exact
+native-consumption/cache isolation checks. The four-GPU timed-full wave is now
+active with98/3035 units, each requiring exact saved-GF generation replay.
+Recent follows automatically. Quality remains unread until all three arms are
+complete. Actual model-admission hashes/PIDs:[running receipt](admitted-and-running.json).
+
 4 December 2026,18:28 China. The immutable source at`1cf06f84c02c7df06983bcd9978e64157a612104`
 was fetched and staged on A100. The tracked launch completed with exit0 and
 detached controller PID1448967. Actual A100 CPU contracts passed18/18; no

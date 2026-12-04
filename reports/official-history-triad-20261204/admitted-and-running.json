@@ -1,0 +1,77 @@
+{
+  "observed_unix": 1796380589.3759155,
+  "tracked_operation": {
+    "request_id": "trace-official-triad-status-20261204-h7",
+    "status": "completed",
+    "exit_code": 0
+  },
+  "source_commit": "1cf06f84c02c7df06983bcd9978e64157a612104",
+  "manifest_sha256": "e380d07a36a4db0ef2044ddbfadc800b12c8c343e48624dad68e46548dab5d02",
+  "CPU_contracts_passed": 18,
+  "GG_completed": 3035,
+  "GG_completion_receipt_sha256": "45945279ddf59aa80a72a0b5f92cbc4ac9161e3b8075399a588e948357d5148d",
+  "admissions": {
+    "full": {
+      "complete": true,
+      "passed": true,
+      "arm": "full",
+      "fresh_cache_events": 13,
+      "old9105_and_GG3035_unchanged": null,
+      "old9105_unchanged": null,
+      "package_sha256": "e380d07a36a4db0ef2044ddbfadc800b12c8c343e48624dad68e46548dab5d02",
+      "sha256": "a89a8b164ae29cd387a8e37a401af0fc354098f11f240ef5e3f6ba428f577485"
+    },
+    "recent": {
+      "complete": true,
+      "passed": true,
+      "arm": "recent",
+      "fresh_cache_events": 13,
+      "old9105_and_GG3035_unchanged": null,
+      "old9105_unchanged": null,
+      "package_sha256": "e380d07a36a4db0ef2044ddbfadc800b12c8c343e48624dad68e46548dab5d02",
+      "sha256": "14ee30f32e75911e5833e2525c8a4639a2b0a0aadb6d2adb477c76807c7372df"
+    }
+  },
+  "status": {
+    "phase": "triad3035-warm-full",
+    "unix": 1796380585.287567,
+    "pid": 1448967,
+    "git_commit": "1cf06f84c02c7df06983bcd9978e64157a612104",
+    "posthoc_supplemental_control": true,
+    "partial_triad_quality_read": false,
+    "new_training": false,
+    "unowned_processes_stopped": 0,
+    "child_pids": [
+      1455729,
+      1455730,
+      1455731,
+      1455732
+    ],
+    "child_exit_codes": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "running": true,
+    "elapsed_seconds": 60.08512213546783,
+    "completed": {
+      "grid_full_timed": 88,
+      "grid_recent": 0
+    }
+  },
+  "raw_counts": {
+    "grid_grid": 0,
+    "grid_full_timed": 98,
+    "grid_recent": 0
+  },
+  "GPUs": [
+    "0, 12281, 33",
+    "1, 11831, 21",
+    "2, 11831, 0",
+    "3, 11831, 19"
+  ],
+  "partial_quality_read": false,
+  "new_training": false,
+  "interpretation": "Both new TRAIN admissions passed; four-GPU full-timed inference is active, recent follows automatically; no complete triad quality claim."
+}
