@@ -1,0 +1,66 @@
+{
+  "anonymous": true,
+  "source_commit": "7351cd09124238d1c04805aff161b012f0291a1c",
+  "tracked_launch_request": "trace-official-resource-launch-20261204-d7",
+  "tracked_status_request": "trace-official-resource-status-20261204-d8",
+  "launch": {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "/data/yyy/tracevl-official-decode-deadline-20261204-001/benchmarks/official_decode_deadline_20261204/controller.py",
+      "--worker",
+      "--stage",
+      "/data/yyy/tracevl-official-decode-deadline-20261204-001",
+      "--out",
+      "/data/yyy/tracevl-runs/official-decode-deadline-20261204-001"
+    ],
+    "git_commit": "7351cd09124238d1c04805aff161b012f0291a1c",
+    "old_pipeline_or_runtime_source_edited": false,
+    "original_stage_binding_sha256": "b3c107456548b786efac50b06acad7c7bd901872bc7b38548f02446a20da1d38",
+    "out": "/data/yyy/tracevl-runs/official-decode-deadline-20261204-001",
+    "pid": 1120298,
+    "resource_manifest_sha256": "add75af16a02a9942b13738ba3cffb1f2f972cf8edd81221f40b6168f91fbdf6",
+    "stage": "/data/yyy/tracevl-official-decode-deadline-20261204-001",
+    "started_unix": 1796355678.663035,
+    "status": "resource_TRAIN_admission_then_original_pipeline_resume_not_yet_admitted"
+  },
+  "actual_status": {
+    "CPU_contracts": {
+      "A100_only": true,
+      "binding_sha256": "901d49e21696d7c3ee7ae507435fd0a324d0961027b59d67988ba48ba2a379a6",
+      "log_sha256": "4288390f8a28d328a2e322229efab814c06fc314398fce4c0d23218c19c4a9ac",
+      "passed": true,
+      "tests_run": 4
+    },
+    "GPUs": [
+      "0, 66, 11773",
+      "1, 0, 0",
+      "2, 0, 0",
+      "3, 0, 0"
+    ],
+    "observed_unix": 1796355720.1069238,
+    "old_pipeline_status": {
+      "error_type": "ValueError",
+      "git_commit": "deb1a5086d2d42c868cd6b900394985161c591d8",
+      "hold_code": "owned_evaluation_child_failed_see_private_log",
+      "partial_quality_read": false,
+      "passed": false,
+      "phase": "held",
+      "pid": 3812039,
+      "policy": "official-complete-inputs-idle-four-GPU-full-evaluation-v1",
+      "unowned_processes_stopped": 0,
+      "updated_unix": 1796354703.0568407
+    },
+    "resource_admitted_subjects": [],
+    "resource_status": {
+      "child_pid": 1120311,
+      "partial_quality_read": false,
+      "phase": "resource-TRAIN-admission-running",
+      "pid": 1120298,
+      "policy": "official-native-decode-deadline1800-resource-only-v1",
+      "unowned_processes_stopped": 0,
+      "updated_unix": 1796355678.8289144
+    }
+  },
+  "quality_read": false
+}

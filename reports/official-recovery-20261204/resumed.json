@@ -1,0 +1,72 @@
+{
+  "anonymous": true,
+  "tracked_status_request": "trace-official-resource-progress-20261204-d11",
+  "actual_A100_status": {
+    "GPUs": [
+      "0, 0, 9341",
+      "1, 0, 9341",
+      "2, 0, 9341",
+      "3, 0, 9341"
+    ],
+    "continuation": {
+      "sha256": "5d849d45c16f297c355620acdc23687d3d9b617848bc82753dcd6d89de02f6ec",
+      "value": {
+        "changed_resource_only": "decode timeout180 to1800 seconds",
+        "executable_wrapper": "/data/yyy/tracevl-official-decode-deadline-20261204-001/benchmarks/official_decode_deadline_20261204/model_python.py",
+        "executable_wrapper_sha256": "5ba9fc8890d0523103bab41fcae20cdcbcafc5c120a141346df87f7335b3bdb2",
+        "model_run_cache_and_input_identities_unchanged": true,
+        "new_training": false,
+        "old_raw_hash_baseline_sha256": "598b8737b2243c1cdc7a7b286c57060cf09cd27bf03d0019b790af72de1686c5",
+        "original_input_manifest_sha256": "8329fb89bc6557deda64a620fd0a4a1c41c8a5540777387fb12dea8f6b4c7b75",
+        "original_model_admission_unchanged_sha256": "61fd5aa5dc247051bd7c85b8a29b61338b6520fe01d7f14b4ba9b6381204a16d",
+        "original_pipeline_manifest_sha256": "d58168e5ae25f3125dc5369c9df130071e0384b685772fb9453b8a0014fbdad0",
+        "original_runtime_manifest_sha256": "c2cd5de64bdb9e55091f890877e98110d5633b28c5077a5c8a4d0ec2175a0bde",
+        "original_stage": "/data/yyy/tracevl-official-full-evaluation-20261203-001",
+        "partial_quality_read": false,
+        "policy": "official-native-decode-deadline1800-resource-only-v1",
+        "preserved_initial_raw_response_counts": {
+          "full_full": 86,
+          "grid_full": 0,
+          "original4b_full": 0
+        },
+        "resource_admission_sha256": "68340384fb97f5e4fc41c512b73644e84d32a55fc45aa005c6aaa382fbcc3e0d",
+        "resource_git_commit": "7351cd09124238d1c04805aff161b012f0291a1c",
+        "resource_manifest_sha256": "add75af16a02a9942b13738ba3cffb1f2f972cf8edd81221f40b6168f91fbdf6",
+        "same_output": "/data/yyy/tracevl-runs/official-full-evaluation-20261203-001"
+      }
+    },
+    "observed_unix": 1796355962.797726,
+    "old_pipeline_status": {
+      "git_commit": "deb1a5086d2d42c868cd6b900394985161c591d8",
+      "owned_children": 4,
+      "partial_quality_read": false,
+      "phase": "full3035-raw-inference-full_full",
+      "pid": 1120298,
+      "policy": "official-complete-inputs-idle-four-GPU-full-evaluation-v1",
+      "running": true,
+      "unowned_processes_stopped": 0,
+      "updated_unix": 1796355940.118198
+    },
+    "raw_output_counts": {
+      "full_full": 86,
+      "grid_full": 0,
+      "original4b_full": 0
+    },
+    "resource_admission_sha256": "68340384fb97f5e4fc41c512b73644e84d32a55fc45aa005c6aaa382fbcc3e0d",
+    "resource_admitted_subjects": [
+      "full_full",
+      "grid_full",
+      "original4b_full"
+    ],
+    "resource_status": {
+      "partial_quality_read": false,
+      "phase": "resource-admitted-resuming-unchanged-original-pipeline",
+      "pid": 1120298,
+      "policy": "official-native-decode-deadline1800-resource-only-v1",
+      "resource_admission_sha256": "68340384fb97f5e4fc41c512b73644e84d32a55fc45aa005c6aaa382fbcc3e0d",
+      "unowned_processes_stopped": 0,
+      "updated_unix": 1796355939.8647268
+    }
+  },
+  "quality_read": false
+}
