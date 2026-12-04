@@ -1,0 +1,21 @@
+{
+  "source_only": true,
+  "files": {
+    "README.md": "15111f00d9005b3175662810c47af0d81c5dfe8e173dfb9ce00a5cbf2da0f0da",
+    "admit.py": "e2ea7eaea77a5010a02d9bdd9d8c36c5a5944be1e750afe354b28acdfcd0771b",
+    "controller.py": "680d02b80ac541549a73c4b3835bd9966ca03e3724bdf5c4e8156c2a8ef1f149",
+    "protocol.json": "7b9954702eb9a501fd824dfa2de56a503d770fd8a8acf5931fce93502fa42b97",
+    "run_benchmark.py": "d7dbcc61df607f7938eb9305445f03420831e0ac0ad100898b3c137a4f73187c",
+    "score_complete.py": "10c1d1057b84f600a8f23c06bbdd61ecdf7dda7bae99f1d59fa34c216beec1eb",
+    "test_controller.py": "b0daf1724f460c5bb2a5ba9bb51fb7e60655de82073e03a451877fd253a89522",
+    "test_runtime.py": "8390bb65c4b7a5de8675b567e2bd5f7feacddbb23b1eaf07f4c3c462e21a37e2",
+    "test_statistics.py": "7e20b5f6a5ae2754ef06344393837e83093b8eae73b946a00cc63a502d6838ae",
+    "triad_common.py": "0cf9105792b2629120bab823485b1a5e2515021636b89b1e16c8dfdb21b0e719",
+    "triad_runtime.py": "94fc08452cbab0590530f8e8189786a495d49746b661afefc75be2ed4f8e618c"
+  },
+  "authored_CPU_contracts": 18,
+  "authoring_validation": "AST/JSON/source/hash inspection only; no tests/package imports/project/model/media/A100/remotes executed",
+  "purpose": "Frozen exploratory same-grid256 full/compressed/recent3035 supplement; complete-only source-byte paired statistics and actual token/warm-request costs; no new training",
+  "old9105_and_complete_GG3035_preserved": true,
+  "quality_requires_all_three_complete3035_populations": true
+}
