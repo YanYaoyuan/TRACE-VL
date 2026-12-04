@@ -1,0 +1,34 @@
+{
+  "observed_unix": 1796380117.9349103,
+  "tracked_operation": {
+    "request_id": "trace-official-triad-status-20261204-h2",
+    "status": "completed",
+    "exit_code": 0
+  },
+  "source_commit": "1cf06f84c02c7df06983bcd9978e64157a612104",
+  "manifest_sha256": "e380d07a36a4db0ef2044ddbfadc800b12c8c343e48624dad68e46548dab5d02",
+  "protocol_sha256": "7b9954702eb9a501fd824dfa2de56a503d770fd8a8acf5931fce93502fa42b97",
+  "controller_pid": 1448967,
+  "started_unix": 1796380095.9863753,
+  "CPU_contracts": {
+    "passed": true,
+    "tests": 18,
+    "package_sha256": "e380d07a36a4db0ef2044ddbfadc800b12c8c343e48624dad68e46548dab5d02",
+    "log_sha256": "cf72ee2f60fcc3370a7b561907e148ab876e99f444283f4137515fdfbe71a328"
+  },
+  "phase": "waiting-complete-frozen-GG-no-partial-quality",
+  "GG_raw_completed": 2165,
+  "triad_new_raw_counts": {
+    "grid_grid": 0,
+    "grid_full_timed": 0,
+    "grid_recent": 0
+  },
+  "GPUs": [
+    "0, 10215, 25",
+    "1, 10411, 14",
+    "2, 10405, 51",
+    "3, 10245, 20"
+  ],
+  "partial_quality_read": false,
+  "new_training": false
+}
