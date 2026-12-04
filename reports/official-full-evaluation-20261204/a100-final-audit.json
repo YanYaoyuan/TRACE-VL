@@ -1,0 +1,275 @@
+{
+  "anonymous": true,
+  "tracked_request": "trace-official-final-audit-20261204-f2",
+  "original_A100_audit_sha256": "c73ac23cf51772633caabbc06cc0eb064515e95751153869df922afd0bdf6abe",
+  "audit": {
+    "all_9105_raw_bindings_and_generation_valid": true,
+    "audit_unix": 1796373749.2955875,
+    "complete": true,
+    "original86_hashes_preserved": 86,
+    "passed": true,
+    "pipeline_receipt_sha256": "dc53acc0536c96c59e8f9fb820cf1f10cb33ff6e23a5d106e44104644879beb7",
+    "score_report_sha256": "dab472b70e436a1a987aca1878cbf628fb494ae6324c05fd2d69e2bbfc65f44b",
+    "scores": {
+      "full_full": {
+        "annotation_sha256": "dc4a90daf26764dc8ab8b228ea4af864ba2ea50c2833ead8c9af6573f78ccf97",
+        "category_task_macro_percent": {
+          "backward": 47.99858509535929,
+          "forward": 48.12297317543399,
+          "realtime": 62.08861528668711
+        },
+        "missing_tasks": [],
+        "null_responses": 0,
+        "official_formula_overall_percent": 52.736724519160134,
+        "official_ready": false,
+        "per_task": {
+          "ACR": {
+            "correct": 57,
+            "decisions": 109,
+            "percent": 52.293577981651374
+          },
+          "ASI": {
+            "correct": 94,
+            "decisions": 148,
+            "percent": 63.513513513513516
+          },
+          "ATR": {
+            "correct": 81,
+            "decisions": 116,
+            "percent": 69.82758620689656
+          },
+          "CRR": {
+            "correct": 103,
+            "decisions": 240,
+            "percent": 42.916666666666664
+          },
+          "EPM": {
+            "correct": 156,
+            "decisions": 297,
+            "percent": 52.525252525252526
+          },
+          "FPD": {
+            "correct": 78,
+            "decisions": 101,
+            "percent": 77.22772277227723
+          },
+          "HLD": {
+            "correct": 52,
+            "decisions": 186,
+            "percent": 27.956989247311828
+          },
+          "OCR": {
+            "correct": 102,
+            "decisions": 149,
+            "percent": 68.45637583892618
+          },
+          "OJR": {
+            "correct": 110,
+            "decisions": 184,
+            "percent": 59.78260869565217
+          },
+          "REC": {
+            "correct": 292,
+            "decisions": 698,
+            "percent": 41.83381088825215
+          },
+          "SSR": {
+            "correct": 375,
+            "decisions": 629,
+            "percent": 59.61844197138315
+          },
+          "STU": {
+            "correct": 80,
+            "decisions": 178,
+            "percent": 44.943820224719104
+          }
+        },
+        "questions_or_poll_decisions": 3035,
+        "scope": "Exact pinned raw-response formula only; media/prompt/model protocol still requires admission"
+      },
+      "grid_full": {
+        "annotation_sha256": "dc4a90daf26764dc8ab8b228ea4af864ba2ea50c2833ead8c9af6573f78ccf97",
+        "category_task_macro_percent": {
+          "backward": 49.8812106338988,
+          "forward": 48.368385661913386,
+          "realtime": 61.98390455545307
+        },
+        "missing_tasks": [],
+        "null_responses": 0,
+        "official_formula_overall_percent": 53.41116695042175,
+        "official_ready": false,
+        "per_task": {
+          "ACR": {
+            "correct": 58,
+            "decisions": 109,
+            "percent": 53.211009174311926
+          },
+          "ASI": {
+            "correct": 94,
+            "decisions": 148,
+            "percent": 63.513513513513516
+          },
+          "ATR": {
+            "correct": 80,
+            "decisions": 116,
+            "percent": 68.96551724137932
+          },
+          "CRR": {
+            "correct": 110,
+            "decisions": 240,
+            "percent": 45.833333333333336
+          },
+          "EPM": {
+            "correct": 160,
+            "decisions": 297,
+            "percent": 53.872053872053876
+          },
+          "FPD": {
+            "correct": 77,
+            "decisions": 101,
+            "percent": 76.23762376237623
+          },
+          "HLD": {
+            "correct": 60,
+            "decisions": 186,
+            "percent": 32.25806451612903
+          },
+          "OCR": {
+            "correct": 100,
+            "decisions": 149,
+            "percent": 67.11409395973155
+          },
+          "OJR": {
+            "correct": 112,
+            "decisions": 184,
+            "percent": 60.869565217391305
+          },
+          "REC": {
+            "correct": 279,
+            "decisions": 698,
+            "percent": 39.97134670487106
+          },
+          "SSR": {
+            "correct": 373,
+            "decisions": 629,
+            "percent": 59.30047694753577
+          },
+          "STU": {
+            "correct": 81,
+            "decisions": 178,
+            "percent": 45.50561797752809
+          }
+        },
+        "questions_or_poll_decisions": 3035,
+        "scope": "Exact pinned raw-response formula only; media/prompt/model protocol still requires admission"
+      },
+      "original4b_full": {
+        "annotation_sha256": "dc4a90daf26764dc8ab8b228ea4af864ba2ea50c2833ead8c9af6573f78ccf97",
+        "category_task_macro_percent": {
+          "backward": 51.33995187758629,
+          "forward": 45.15383114447669,
+          "realtime": 61.76675557277705
+        },
+        "missing_tasks": [],
+        "null_responses": 0,
+        "official_formula_overall_percent": 52.75351286494668,
+        "official_ready": false,
+        "per_task": {
+          "ACR": {
+            "correct": 54,
+            "decisions": 109,
+            "percent": 49.54128440366973
+          },
+          "ASI": {
+            "correct": 96,
+            "decisions": 148,
+            "percent": 64.86486486486487
+          },
+          "ATR": {
+            "correct": 76,
+            "decisions": 116,
+            "percent": 65.51724137931035
+          },
+          "CRR": {
+            "correct": 102,
+            "decisions": 240,
+            "percent": 42.5
+          },
+          "EPM": {
+            "correct": 161,
+            "decisions": 297,
+            "percent": 54.20875420875421
+          },
+          "FPD": {
+            "correct": 77,
+            "decisions": 101,
+            "percent": 76.23762376237623
+          },
+          "HLD": {
+            "correct": 65,
+            "decisions": 186,
+            "percent": 34.946236559139784
+          },
+          "OCR": {
+            "correct": 97,
+            "decisions": 149,
+            "percent": 65.1006711409396
+          },
+          "OJR": {
+            "correct": 114,
+            "decisions": 184,
+            "percent": 61.95652173913044
+          },
+          "REC": {
+            "correct": 286,
+            "decisions": 698,
+            "percent": 40.97421203438395
+          },
+          "SSR": {
+            "correct": 327,
+            "decisions": 629,
+            "percent": 51.987281399046104
+          },
+          "STU": {
+            "correct": 93,
+            "decisions": 178,
+            "percent": 52.247191011235955
+          }
+        },
+        "questions_or_poll_decisions": 3035,
+        "scope": "Exact pinned raw-response formula only; media/prompt/model protocol still requires admission"
+      }
+    },
+    "source_or_predictions_exported": false,
+    "subjects": {
+      "full_full": {
+        "EOS": 3035,
+        "cache_hits": 0,
+        "cache_writes": 3035,
+        "deadline_resource_records": 2949,
+        "raw_count": 3035,
+        "run_id": "bc2dccedcb838ca04f37c7a13d3dd8407e8e7dd8405ff78f1873a6833c59972a",
+        "truncated": 0
+      },
+      "grid_full": {
+        "EOS": 3035,
+        "cache_hits": 3035,
+        "cache_writes": 0,
+        "deadline_resource_records": 3035,
+        "raw_count": 3035,
+        "run_id": "ca95b42abe1bf015867983efe253ab37bd05ce52340ff1485ed4b12fc58abd41",
+        "truncated": 0
+      },
+      "original4b_full": {
+        "EOS": 2952,
+        "cache_hits": 3035,
+        "cache_writes": 0,
+        "deadline_resource_records": 3035,
+        "raw_count": 3035,
+        "run_id": "4426dff3c11eb3ca13e0d03cce93d5f074ebeb646bf3441d875975f707fb1b28",
+        "truncated": 83
+      }
+    },
+    "unchanged_raw_scorer_replay_exact": true
+  }
+}

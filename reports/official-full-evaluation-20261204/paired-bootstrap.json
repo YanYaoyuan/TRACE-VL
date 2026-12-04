@@ -1,0 +1,112 @@
+{
+  "anonymous": true,
+  "tracked_request": "trace-official-paired-bootstrap-20261204-f3",
+  "original_A100_receipt_sha256": "c59cc4ce00fe885256cb38d1c10bf94058b9695e5c1e0681ca997b1c47775fed",
+  "receipt": {
+    "anonymous": true,
+    "complete": true,
+    "computed_unix": 1796374025.7973459,
+    "contrasts": {
+      "full_minus_grid": {
+        "backward": {
+          "delta_pp": -1.8826255385395143,
+          "source_cluster_95_interval_pp": [
+            -3.680944065805467,
+            -0.2298552208491026
+          ]
+        },
+        "forward": {
+          "delta_pp": -0.2454124864793954,
+          "source_cluster_95_interval_pp": [
+            -1.3580143543152143,
+            0.7749260084046027
+          ]
+        },
+        "overall": {
+          "delta_pp": -0.6744424312616175,
+          "source_cluster_95_interval_pp": [
+            -1.435374806648206,
+            0.025820498507355582
+          ]
+        },
+        "realtime": {
+          "delta_pp": 0.10471073123403585,
+          "source_cluster_95_interval_pp": [
+            -0.9018400581413699,
+            1.0687835016843963
+          ]
+        }
+      },
+      "full_minus_original": {
+        "backward": {
+          "delta_pp": -3.3413667822269986,
+          "source_cluster_95_interval_pp": [
+            -6.176962687872171,
+            -0.5883991297630642
+          ]
+        },
+        "forward": {
+          "delta_pp": 2.9691420309573004,
+          "source_cluster_95_interval_pp": [
+            1.35346398007696,
+            4.665718987219481
+          ]
+        },
+        "overall": {
+          "delta_pp": -0.016788345786544312,
+          "source_cluster_95_interval_pp": [
+            -1.340856280346204,
+            1.309903431905443
+          ]
+        },
+        "realtime": {
+          "delta_pp": 0.3218597139100581,
+          "source_cluster_95_interval_pp": [
+            -1.9484262772956074,
+            2.6855666802772498
+          ]
+        }
+      },
+      "grid_minus_original": {
+        "backward": {
+          "delta_pp": -1.4587412436874843,
+          "source_cluster_95_interval_pp": [
+            -4.510054033765944,
+            1.4395588422140977
+          ]
+        },
+        "forward": {
+          "delta_pp": 3.214554517436696,
+          "source_cluster_95_interval_pp": [
+            1.3842798530848026,
+            5.216430939882402
+          ]
+        },
+        "overall": {
+          "delta_pp": 0.6576540854750732,
+          "source_cluster_95_interval_pp": [
+            -0.748081899916192,
+            2.046813869876227
+          ]
+        },
+        "realtime": {
+          "delta_pp": 0.21714898267602223,
+          "source_cluster_95_interval_pp": [
+            -2.026074925788121,
+            2.596048221368597
+          ]
+        }
+      }
+    },
+    "decisions_per_subject": 3035,
+    "estimator": "Unchanged official formula: three equal category means, each an equal mean of its task percentages. Paired exact-source-byte-cluster percentile bootstrap.",
+    "exact_source_byte_clusters": 642,
+    "raw_scorer_audit_sha256": "c73ac23cf51772633caabbc06cc0eb064515e95751153869df922afd0bdf6abe",
+    "rejected_empty_task_resamples": 0,
+    "replicates": 4000,
+    "scope": "Exploratory unadjusted intervals after complete scoring; reused development and unknown broader common-origin/training overlap limit inference. No equivalence or new-architecture claim.",
+    "seed": 23,
+    "source_or_prediction_ids_exported": false,
+    "sources": 644
+  }
+}

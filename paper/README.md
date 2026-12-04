@@ -1,5 +1,18 @@
 # TRACE-VL manuscript workspace
 
+## Latest evidence — 4 December 2026
+
+The [complete local OVO evaluation](../reports/official-full-evaluation-20261204/COMPLETED_20261204.md)
+finished all three full-readout models and 9,105 raw answers. Under the pinned
+raw-response formula, overall scores are 52.7367% full-trained/full-read,
+53.4112% grid-trained/full-read and 52.7535% original4B/full-read. Independent
+raw-answer/scorer audit passes. Paired source-cluster intervals do not establish
+an overall gain; forward gains accompany backward-tracing losses. These are
+full-population local results, not an official submission or a new architecture
+claim. Training-overlap audit remains incomplete. All three use full readout,
+so a same-weight grid-read control is still needed to test the public
+full-versus-compressed input question. No new training was launched.
+
 ## Latest evidence — 3 December 2026
 
 The [paired full-history experiment](../reports/full-history-training-20261202/COMPLETED_20261203.md)

@@ -1,0 +1,71 @@
+{
+  "anonymous": true,
+  "tracked_request": "trace-official-stop-check-20261204-f1",
+  "observed_status": {
+    "GPUs": [
+      "0, 0, 0, 40960",
+      "1, 0, 0, 40960",
+      "2, 0, 0, 40960",
+      "3, 0, 0, 40960"
+    ],
+    "completion_receipt": {
+      "present": true,
+      "sha256": "dc53acc0536c96c59e8f9fb820cf1f10cb33ff6e23a5d106e44104644879beb7"
+    },
+    "controller_process_exists": false,
+    "disks": {
+      "/data/yyy": 214497923072,
+      "/nas-data/vlm/yyy": 2777205964800
+    },
+    "observed_unix": 1796373601.1143177,
+    "owned_children": [],
+    "pipeline_status": {
+      "decision_counts": {
+        "full_full": 3035,
+        "grid_full": 3035,
+        "original4b_full": 3035
+      },
+      "git_commit": "deb1a5086d2d42c868cd6b900394985161c591d8",
+      "partial_quality_read": false,
+      "passed": true,
+      "phase": "complete",
+      "pid": 1120298,
+      "policy": "official-complete-inputs-idle-four-GPU-full-evaluation-v1",
+      "receipt_sha256": "dc53acc0536c96c59e8f9fb820cf1f10cb33ff6e23a5d106e44104644879beb7",
+      "unowned_processes_stopped": 0,
+      "updated_unix": 1796371351.299825
+    },
+    "resource_status": {
+      "old_completion_sha256": "dc53acc0536c96c59e8f9fb820cf1f10cb33ff6e23a5d106e44104644879beb7",
+      "original86_hashes_preserved": true,
+      "partial_quality_read": false,
+      "passed": true,
+      "phase": "complete",
+      "pid": 1120298,
+      "policy": "official-native-decode-deadline1800-resource-only-v1",
+      "unowned_processes_stopped": 0,
+      "updated_unix": 1796371351.3051126
+    },
+    "subjects": {
+      "full_full": {
+        "completed": 3035,
+        "last30min": 0,
+        "last_output_mtime": 1796368922.92309,
+        "target": 3035
+      },
+      "grid_full": {
+        "completed": 3035,
+        "last30min": 0,
+        "last_output_mtime": 1796370168.9849544,
+        "target": 3035
+      },
+      "original4b_full": {
+        "completed": 3035,
+        "last30min": 0,
+        "last_output_mtime": 1796371345.562673,
+        "target": 3035
+      }
+    }
+  },
+  "meaning": "Normal completion, not an early stop. All three populations and the pinned scorer completed before any quality was read."
+}

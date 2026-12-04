@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-04",
   "manuscript_status": "working_draft_not_submission_ready",
   "claims": [
     {
@@ -51,8 +51,9 @@
     },
     {
       "claim": "TRACE-VL improves official benchmark scores",
-      "status": "partial_development_baselines_completed_full_official_results_pending",
-      "limit": "Complete674-question nine-MC-task OVO development results now available; full OVO/FAR, StreamingBench and untouched final protocols remain pending."
+      "status": "not_established_in_complete_local_OVO_full_readout_evaluation",
+      "limit": "All3x3035 complete, unchanged raw scorer replay exact. Full/full52.7367%, grid/full53.4112%, original4B/full52.7535%; overall paired intervals cross zero. Forward gains accompany backward losses. Same full inference in all3; not a full-versus-grid readout comparison, official submission or certified training-overlap purity.",
+      "evidence": "reports/official-full-evaluation-20261204/COMPLETED_20261204.md"
     },
     {
       "claim": "The tested 4x4 spatial compression reduces realtime perception with the same recent frames",
@@ -119,10 +120,16 @@
       "status": "not_established_accuracy_OVO_NLL_adaptation_supported",
       "evidence": "reports/full-history-training-20261202/COMPLETED_20261203.md",
       "limit": "Full/full minus grid/full NExT accuracy -0.500pp[-1.833,0.833], OVO +0.445pp[-0.963,1.864]. OVO gold-option NLL -0.059512[-0.078078,-0.040898]. Single training seed and exploratory development intervals."
+    },
+    {
+      "claim": "Full-history continuation improves overall OVO performance at matched full inference",
+      "status": "not_established_complete_local_primary_comparison",
+      "evidence": "reports/official-full-evaluation-20261204/COMPLETED_20261204.md",
+      "limit": "Full minus grid -0.6744pp[-1.4354,0.0258]; full minus original -0.0168pp[-1.3409,1.3099]. Exploratory paired642 exact-byte source clusters,4000draws/seed23. No equivalence claim."
     }
   ],
   "execution_alignment": {
-    "as_of": "2026-12-03",
+    "as_of": "2026-12-04",
     "goal": "Train the video-understanding VLM and its core architecture, then matched public evaluation and paper",
     "QA_updates_LM_adapters": true,
     "architecture_QA_updates_added_module_required": true,
@@ -132,7 +139,7 @@
     "MC_router_calibration_scheduled": false,
     "training_launched_by_correction": true,
     "contract": "reports/full-history-training-20261202/COMPLETED_20261203.md",
-    "current_model_experiment": "Completed matched native full-history/grid training; retain both final models and full128 inference while completing official input/runtime integration",
+    "current_model_experiment": "Completed all three full-readout OVO populations and scorer; no further training or model change automatically scheduled",
     "validated_new_architecture": false,
     "architecture_QA_requirement_scope": "Added-module architecture experiments must jointly train the module; native baseline controls intentionally allocate none.",
     "current_control_added_module_parameters": 0,
@@ -147,9 +154,16 @@
     "independent_numeric_audit_passed": true,
     "public_cluster_replay_passed": true,
     "primary_module_progression_passed": false,
-    "public_protocol_model_reference": "full-trained/full-read and grid-trained/full-read plus original4B same-input control; full official scores pending",
+    "public_protocol_model_reference": "Completed full-trained/full-read, grid-trained/full-read and original4B/full-read; point scores and source-cluster intervals in completion record",
     "official_model_runner_admission_passed": true,
     "official_model_runner_admission_receipt_sha256": "61fd5aa5dc247051bd7c85b8a29b61338b6520fe01d7f14b4ba9b6381204a16d",
-    "official_full_input_production_status": "32-worker full ordinary-input production actually started 2026-12-03 19:25:29 China time; complete3035 composition and scores pending"
+    "official_full_input_production_status": "Complete3033ordinary+2separatelyqualified held-policy descriptors; all3035retained",
+    "official_complete_populations": 3,
+    "official_decisions_per_population": 3035,
+    "official_raw_answers": 9105,
+    "official_local_full_evaluation_complete": true,
+    "official_scorer_replay_passed": true,
+    "official_paper_overlap_audit_complete": false,
+    "official_completion_record": "reports/official-full-evaluation-20261204/COMPLETED_20261204.md"
   }
 }
