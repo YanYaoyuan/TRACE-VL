@@ -89,7 +89,7 @@ not a newly established architecture. It does not
 demonstrate persistent carried-state streaming memory, a generic memory benefit,
 efficient superiority or official benchmark leadership.
 
-## Closest prior art and minimum next evidence
+## Closest prior art and next model deliverable
 
 [SimpleStream](https://arxiv.org/html/2604.02317v1) uses the most recent 2/4/8
 uncompressed frames sampled at 1 fps, with no separate memory. Its result makes
@@ -101,22 +101,25 @@ encoding with pretraining and streaming curricula.
 through gated cross-attention with temporal positions and real-time training.
 Those mechanisms differ from this bounded fresh-state historical prefill.
 
-1. Preserve completed full-population scores and both trained checkpoints.
-   Review both directions of full/compressed/recent answer flips using recorded
-   acquired/consumed blocks and native annotations. Keep HLD abstention separate;
-   supporting evidence intervals remain unknown until manually verified. Do not
-   derive an automatic oracle from this scorer. Any separately requested
-   privileged evidence-input diagnostic needs a frozen, explicitly labelled
-   oracle protocol and must stay separate from primary scores and training.
-2. Pair localized historical-evidence cases with current-perception controls.
-   Determine whether a required detail lies in a pooled old block, whether older
-   input is needed at all, and where history distracts from a current answer.
-   Architecture selection remains deferred until these mechanisms are supported.
-3. Any subsequent focused QA-trained method needs a matched fixed-checkpoint/
-   training comparison, preserved current-perception performance, explicit
-   token/compute costs and independent public confirmation. A second public
-   task or backbone would test generality. Full local OVO scores are available;
+1. Close the completed triad for new work and preserve its scores, checkpoints
+   and claim limits. Repeated old-evidence localization is not a prerequisite
+   for building or training the next model. Old localized-detail recovery
+   remains unproven.
+2. Implement one actual core operator and model factory under a new QA contract.
+   Connect the module to the native answer-loss path and jointly train it with
+   LM LoRA against a matched baseline, using the same initialization, data order
+   and training budget. Deliver two saved, reloadable checkpoints and evidence
+   that QA loss updates both the module and LM adapters. The candidate operator
+   is not selected or implemented by this assessment.
+3. Evaluate both checkpoints on matched public QA protocols, reporting overall,
+   history and current-perception outcomes with paired intervals and explicit
+   token/compute costs. Use those results for the method and paper claim. Full
+   local OVO controls are already available; a successful new method comparison,
    official submission and training-overlap certification remain unestablished.
+
+Do not derive an automatic oracle from the completed scorer. Any separately
+requested privileged evidence-input diagnostic needs a frozen, explicitly
+labelled oracle protocol and must stay separate from primary scores and training.
 
 A competitive conference paper needs a clear original result or method and
 convincing public evidence. The current effect size warrants finishing that

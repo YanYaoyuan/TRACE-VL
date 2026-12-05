@@ -153,7 +153,7 @@
     },
     {
       "claim": "The triad identifies specific old local visual details lost by spatial compression",
-      "status": "not_established_manual_bidirectional_evidence_review_required",
+      "status": "not_established_not_a_prerequisite_for_new_model_implementation",
       "evidence": "reports/official-history-triad-20261204/COMPLETED_20261205.md",
       "limit": "Compressed readout retains every acquired temporal block while pooling historical spatial tokens; recent-only removes old blocks and recomputes compact native MRoPE. The private table records actual acquired/consumed clocks and both directions of flips, but supporting intervals and local-detail necessity remain unknown. HLD gains are abstention, not recovered detail. This result adds no training or validated architecture and creates no gold-derived benchmark model input."
     },
@@ -175,7 +175,7 @@
     "MC_router_calibration_scheduled": false,
     "training_launched_by_correction": true,
     "contract": "reports/full-history-training-20261202/COMPLETED_20261203.md",
-    "current_model_experiment": "Completed same-grid256 full/compressed/recent OVO triad; overall effects unresolved, backward gains dominated by HLD abstention, realtime favors recent. Next localized bidirectional evidence review plus paired current-perception controls; no new architecture selected or training launched.",
+    "current_model_experiment": "New core-operator implementation pending: deliver one operator/model factory/new QA contract, then paired joint LM+module training, two reloadable checkpoints, matched public QA and paper. No new operator selected or implemented and no new training launched by this correction. Completed history triad is closed for new work; repeated old-evidence review is not a prerequisite.",
     "validated_new_architecture": false,
     "architecture_QA_requirement_scope": "Added-module architecture experiments must jointly train the module; native baseline controls intentionally allocate none.",
     "current_control_added_module_parameters": 0,
@@ -211,6 +211,17 @@
     "supplemental_history_triad_overall_gain_established": false,
     "old_local_detail_recovery_established": false,
     "HLD_all186_gold_unable_to_answer_confirmed": true,
-    "next_architecture_selection_deferred_for_evidence_review": true
+    "next_architecture_selection_deferred_for_evidence_review": false,
+    "supplemental_history_triad_closed_for_new_work": true,
+    "old_evidence_localization_required_before_model_implementation": false,
+    "next_core_operator_implementation_complete": false,
+    "next_core_joint_training_launched": false,
+    "next_deliverable_sequence": [
+      "one_core_operator_and_model_factory_with_new_QA_contract",
+      "matched_joint_LM_and_module_QA_training",
+      "two_reloadable_checkpoints",
+      "paired_public_QA_evaluation",
+      "paper"
+    ]
   }
 }

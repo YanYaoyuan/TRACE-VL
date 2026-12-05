@@ -15,9 +15,13 @@ All 186 HLD gold options normalize to “Unable to answer,” so this is improve
 correct abstention, not demonstrated recovery of old localized details. Dense
 history has no established advantage over compression on EPM or ASI. Both
 history arms beat recent-only on ASI and REC, supporting task-specific history
-utility without localizing the supporting evidence. The next decision requires
-bidirectional question-level evidence review and paired current-perception
-controls; this mixed result does not select a new architecture.
+utility without localizing the supporting evidence. This mixed result does not
+select a new architecture, and the triad is closed for new work. The next
+deliverable is one implemented core operator and model factory with a new QA
+training contract, followed by paired joint LM/module training, two checkpoints,
+matched public QA evaluation and the paper. Repeated old-evidence review is not
+a prerequisite for implementation or training; old-detail recovery remains an
+unproven claim.
 
 All arms use the same grid256 weights and acquired sampled frames. Recent-only
 consumes the last two sampled blocks/four frames, with compact native MRoPE;

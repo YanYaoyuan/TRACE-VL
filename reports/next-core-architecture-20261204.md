@@ -1,55 +1,45 @@
-# Architecture decision from the fixed-weight history triad
+# Current core-model implementation contract
 
-4 December 2026. The goal remains a trained video-understanding model and a
-paper supported by public QA results. No new core operator or checkpoint is
-selected before the following bounded experiment.
+Updated5 December2026 after the user's mainline correction. This supersedes
+the previous evidence-review-first schedule. The completed readout triad is a
+closed diagnostic, not a prerequisite for implementing or training a model.
 
-Use the **same grid256 weights and original sampled frames** for full history,
-grid4 compressed history with the last two blocks dense, and recent-only dense
-readout of those last two blocks. Recent means four frames selected from the
-existing observation, not a newly sampled1fps window. All3035 decisions remain.
-Keep prompts, raw greedy generation, scorer, dense cache, pixel budget and
-backend environment fixed. Re-run full readout with the same warm-request
-instrumentation as the other arms; preserve the earlier outputs.
+The deliverable is one QA-trained video-understanding architecture, its matched
+baseline checkpoints, public QA results and a paper. Current full/grid models
+are LM-LoRA native baselines with no active new core module. A new architecture
+has not yet been selected or implemented; this document does not claim otherwise.
 
-Report all three paired differences with source-video intervals. Keep all644
-source records and group exact duplicate source bytes into642 clusters.
-Separate backward, realtime and forward task results, while labelling these as
-task-category proxies rather than verified question-level evidence dependency.
-Report actual visual and prefix tokens plus warm-request latency, including
-median and tail behavior. This measures a history-read intervention with the
-same acquired feature cache, not the cost of a new four-frame acquisition
-pipeline.
+## Next implementation deliverable
 
-The private per-question table must expose answers, correctness, acquired and
-consumed frame times, token counts and latency for all three arms. Include
-both directions of answer flips. Preserve original temporal annotations with
-provenance; unsupported evidence locations stay unknown. A changed answer does
-not by itself identify a causal lost frame, and a native annotation timestamp
-is not automatically a certified original-source-to-encoded-frame mapping.
+1. Freeze one operator's input/output, forward computation, trainable parameters,
+   objective and matched control. Prior-art differentiation proceeds alongside
+   implementation. Do not rename archived CCM/T2 as a new contribution.
+2. Implement a model factory and recoverable training/evaluation loading path.
+   Reuse acquired VisualStep tokens/grid/frame_times and native answer CE. QA
+   gradients must update both the operator and LM LoRA. Frozen visual features
+   may be shared; learned outputs must stay on the training computation graph.
+3. Create an explicit new release/training contract. The existing full-history
+   helper intentionally permits LM LoRA only and must not silently authenticate
+   added-module training. Preserve the native generation and position contract.
+4. Run the necessary real-TRAIN short flow once, proving gradients, actual
+   parameter movement and checkpoint recovery, then launch the matched pilot.
+   Both arms share a compatible parent checkpoint, prepared TRAIN population,
+   realized order, budget and selection rule. Deliver two final checkpoints.
+5. Evaluate those models once under matched public QA protocols and record
+   current perception, historical tasks and measured resources. Prepare
+   independent transfer evaluation in parallel; write Methods and Results from
+   the actual implementation and completed model comparison.
 
-## Decision
+Existing qualified data, vision caches, DDP/checkpoint machinery and OVO adapters
+are reusable. No new old-evidence/table/oracle study blocks these steps. A bounded
+new diagnostic is appropriate only for a concrete implementation or model-choice
+question. No training has been launched by this document.
 
-1. **Full beats both compressed and recent.** Inspect whether full-correct,
-   compressed-wrong cases lose localized details in older frames, including
-   reverse-direction cases as controls. Only if that mechanism is supported,
-   pilot a persistent cheap summary plus selective high-resolution evidence
-   readback. Challenge existing compression under the same total token budget,
-   including summary, retrieval and readback overhead. Report extra computation
-   separately and train any added operator with QA loss.
-2. **Full and compressed are practically close; both beat recent.** History is
-   useful and the current compression may suffice. Quantify resource savings
-   at matched quality before adding complexity. A confidence interval crossing
-   zero alone is not equivalence; use the frozen exploratory practical margin
-   and report unresolved cases honestly.
-3. **The three arms cannot be distinguished.** First give annotated evidence
-   directly on a clearly old-evidence-dependent subset, with validated frame
-   locations and privileged-oracle labelling. If even that intervention gives
-   no useful improvement, pause this memory architecture route on the current
-   evidence. Do not spend the next training budget on a deeper Transformer.
+The completed triad remains a design constraint: task-specific historical utility
+and current-perception costs coexist, and HLD abstention is not localized-detail
+recovery. These findings do not certify an architecture or originality. Preserve
+all raw results and claim limits while moving the active work to model building.
 
-This public OVO population has informed development decisions. The comparison
-and intervals are exploratory, not an untouched confirmation of a new method.
-A selected model will still need a separate frozen public transfer evaluation
-and a defensible novelty comparison. No next-core training is scheduled by
-this document.
+Controlling scope: [model mainline](../docs/core_vlm/mainline.md) and
+[paper execution](../paper/execution.md).
+[Earlier triad decision brief](history-triad-decision-20261204.md) is archived.
