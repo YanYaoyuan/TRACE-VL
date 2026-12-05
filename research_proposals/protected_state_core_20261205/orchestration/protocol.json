@@ -1,9 +1,9 @@
 {
   "protocol": "protected-state-paired-joint-QA-v1",
-  "stage": "/data/yyy/tracevl-protected-state-core-20261205-002",
-  "training_root": "/data/yyy/tracevl-runs/protected-state-core-20261205-002",
-  "source_root": "/data/yyy/tracevl-protected-state-core-20261205-002/model",
-  "model_release": "/data/yyy/tracevl-protected-state-core-20261205-002/model/protected-state-release.json",
+  "stage": "/data/yyy/tracevl-protected-state-core-20261205-003",
+  "training_root": "/data/yyy/tracevl-runs/protected-state-core-20261205-003",
+  "source_root": "/data/yyy/tracevl-protected-state-core-20261205-003/model",
+  "model_release": "/data/yyy/tracevl-protected-state-core-20261205-003/model/protected-state-release.json",
   "model": "/data/yyy/tracevl-data/core-pool-probe-2efc7cc/model",
   "python": "/data/yyy/TRACE-VL/.venv/bin/python",
   "backend_contract": "/data/yyy/tracevl-protected-state-inspection-20261205/backend-contract.json",

@@ -14,14 +14,15 @@ import traceback
 
 REPO = Path('/data/yyy/TRACE-VL')
 REPO_PACKAGE = Path('research_proposals/protected_state_core_20261205')
-STAGE = Path('/data/yyy/tracevl-protected-state-core-20261205-002')
-OUT = Path('/data/yyy/tracevl-runs/protected-state-core-20261205-002')
+STAGE = Path('/data/yyy/tracevl-protected-state-core-20261205-003')
+OUT = Path('/data/yyy/tracevl-runs/protected-state-core-20261205-003')
 PYTHON = '/data/yyy/TRACE-VL/.venv/bin/python'
 ARMS = ('capacity', 'protected')
 ENV = {'USE_HUB_KERNELS': 'NO', 'HF_HUB_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1',
        'TOKENIZERS_PARALLELISM': 'false', 'OMP_NUM_THREADS': '1', 'MKL_NUM_THREADS': '1',
        'OPENBLAS_NUM_THREADS': '1', 'PYTHONDONTWRITEBYTECODE': '1', 'PYTHONUNBUFFERED': '1',
-       'WANDB_MODE': 'offline', 'TRACE_WANDB': '0', 'TRACE_SWANLAB': '0'}
+       'WANDB_MODE': 'offline', 'TRACE_WANDB': '0', 'TRACE_SWANLAB': '0',
+       'CUBLAS_WORKSPACE_CONFIG': ':4096:8'}
 
 
 def need(value, code):

@@ -89,9 +89,9 @@ git show "$TRACE_REV:research_proposals/protected_state_core_20261205/orchestrat
 ```
 
 Default stage:
-`/data/yyy/tracevl-protected-state-core-20261205-002`.
+`/data/yyy/tracevl-protected-state-core-20261205-003`.
 Default output:
-`/data/yyy/tracevl-runs/protected-state-core-20261205-002`.
+`/data/yyy/tracevl-runs/protected-state-core-20261205-003`.
 
 `status.json` contains the live phase and child PIDs. New checkpoints are in
 `train/{capacity,protected}/checkpoint-000256`, engineering evidence in

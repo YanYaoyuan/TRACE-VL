@@ -198,9 +198,9 @@
     "model/src/trace_vl/v3/train_stage2.py": "660a49ab8ec752dc821e080afb33512527ae29cf7dd550053f3286fcb97b680e",
     "model/src/trace_vl/v3/wandb_upload.py": "499b7cf12efa03539acf51068902410a155a126df2476d19d8532dc50ed8d051",
     "model/tests/test_protected_state.py": "596901cef08ff9b72e61e29a1288068ba9480b9390ca90ec0ba33bcd09c224e5",
-    "orchestration/README.md": "34fa90aa97ddf88d0fd58979f17956a2de8b415e864fc166c3db00477b55ac4e",
-    "orchestration/controller.py": "abba45f85cea25b94708d38e22ef2d63c54c49ce60ba0baddcdee379c3a67a4c",
-    "orchestration/protocol.json": "115e0e16bea041c68f786bead47b7ccafad0261e09055830d992d4ecb6defe2d"
+    "orchestration/README.md": "ebd9956dc41597eba70c9d9aaadbb398c49f363cb269b94c353229f6c4bdc19c",
+    "orchestration/controller.py": "694fb895242b92609c94827c10e3f38333295f3381567c8c6c94c8733695a85a",
+    "orchestration/protocol.json": "5ff3acba99fa7b27af521e2150308c897d7e76ee3dbf94ee688ed63aa3c966a8"
   },
   "purpose": "One new QA-trained core and equal-parameter capacity control; actual A100 admission required",
   "authoring_validation": "AST/JSON/hash only; no local project imports/tests/models/media",
