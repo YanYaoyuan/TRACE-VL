@@ -1,0 +1,210 @@
+{
+  "complete": true,
+  "passed": true,
+  "audit_source_sha256": "06151c43c736a5418fe4dd1ec997f377a31a4d8b2739f88c4317c684b77c8371",
+  "report_sha256": "bfaa93191124fa9059c6c39d5ba3e38c00b1f2d3a8c9256f2ccdf5fe32b2a655",
+  "completion_sha256": "c3c5b9e0455e0f194387a60d53979902e38fbcabf8054a9cc4007763650f6783",
+  "frozen_package_sha256": "e380d07a36a4db0ef2044ddbfadc800b12c8c343e48624dad68e46548dab5d02",
+  "baseline_snapshot_sha256": "5d4e83bc1c381e81386d7d0099f29b789dab174232b1dd390b3cf32b4fa93923",
+  "private_table_sha256": "36eaaee2accb2cae7dcad17ae12f18838182458f5cb1932e24eaedf823cb810a",
+  "original_parents": 1640,
+  "decisions_per_arm": 3035,
+  "raw_predictions_checked": 9105,
+  "preserved_baseline_predictions_hashed": 12140,
+  "sources": 644,
+  "exact_source_byte_clusters": 642,
+  "independent_ID_gold_score_macro_and_flip_recomputation": true,
+  "full_saved_GF_generation_exact": true,
+  "private_table3035_matches_raw_and_annotations": true,
+  "actual_tokens_and_frames_checked": true,
+  "independent_raw_cost_agrees": true,
+  "cost_float_abs_rel_tolerance": 1e-12,
+  "source_bound_paired4000_seed23_replay_exact": true,
+  "model_import_inference_or_media_decode_performed": false,
+  "media_binaries_rehashed": false,
+  "official_macro_percent": {
+    "full": 53.41116695042175,
+    "compressed": 52.65642724156899,
+    "recent": 51.385912724846854
+  },
+  "per_task_correct_and_decisions": {
+    "full": {
+      "EPM": [
+        160,
+        297
+      ],
+      "ASI": [
+        94,
+        148
+      ],
+      "HLD": [
+        60,
+        186
+      ],
+      "OCR": [
+        100,
+        149
+      ],
+      "ACR": [
+        58,
+        109
+      ],
+      "ATR": [
+        80,
+        116
+      ],
+      "STU": [
+        81,
+        178
+      ],
+      "FPD": [
+        77,
+        101
+      ],
+      "OJR": [
+        112,
+        184
+      ],
+      "REC": [
+        279,
+        698
+      ],
+      "SSR": [
+        373,
+        629
+      ],
+      "CRR": [
+        110,
+        240
+      ]
+    },
+    "compressed": {
+      "EPM": [
+        155,
+        297
+      ],
+      "ASI": [
+        93,
+        148
+      ],
+      "HLD": [
+        37,
+        186
+      ],
+      "OCR": [
+        104,
+        149
+      ],
+      "ACR": [
+        61,
+        109
+      ],
+      "ATR": [
+        83,
+        116
+      ],
+      "STU": [
+        84,
+        178
+      ],
+      "FPD": [
+        77,
+        101
+      ],
+      "OJR": [
+        122,
+        184
+      ],
+      "REC": [
+        247,
+        698
+      ],
+      "SSR": [
+        391,
+        629
+      ],
+      "CRR": [
+        115,
+        240
+      ]
+    },
+    "recent": {
+      "EPM": [
+        142,
+        297
+      ],
+      "ASI": [
+        75,
+        148
+      ],
+      "HLD": [
+        47,
+        186
+      ],
+      "OCR": [
+        115,
+        149
+      ],
+      "ACR": [
+        74,
+        109
+      ],
+      "ATR": [
+        83,
+        116
+      ],
+      "STU": [
+        108,
+        178
+      ],
+      "FPD": [
+        77,
+        101
+      ],
+      "OJR": [
+        124,
+        184
+      ],
+      "REC": [
+        108,
+        698
+      ],
+      "SSR": [
+        408,
+        629
+      ],
+      "CRR": [
+        115,
+        240
+      ]
+    }
+  },
+  "HLD_native_gold_option_census": {
+    "decisions": 186,
+    "distinct_exact_gold_option_texts": 1,
+    "unable_to_answer_normalized_count": 186,
+    "all_native_HLD_gold_options_are_unanswerable": true,
+    "exact_option_text_sha256_counts": {
+      "50427c88a20e792427465b84931be880e3ffd8f15cbb93d5213733d3e3d39996": 186
+    },
+    "raw_option_text_or_question_IDs_published": false,
+    "per_pair_correctness_flips": {
+      "full_minus_compressed": {
+        "wins": 30,
+        "ties": 149,
+        "losses": 7
+      },
+      "full_minus_recent": {
+        "wins": 32,
+        "ties": 135,
+        "losses": 19
+      },
+      "compressed_minus_recent": {
+        "ties": 152,
+        "losses": 22,
+        "wins": 12
+      }
+    },
+    "interpretation": "If all native gold options are unable-to-answer, HLD gains are correct abstention behavior; they do not demonstrate retrieval of older localized detail. Official scores are unchanged."
+  }
+}

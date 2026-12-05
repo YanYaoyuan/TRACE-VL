@@ -1,5 +1,34 @@
 # TRACE-VL manuscript workspace
 
+## Latest evidence — 5 December 2026
+
+The [same-weight history triad](../reports/official-history-triad-20261204/COMPLETED_20261205.md)
+completed all three 3,035-decision arms on 4 December at 19:04:40 China time.
+Full, compressed and recent-only readout score 53.4112%, 52.6564% and 51.3859%
+overall. All three overall paired intervals cross zero; this establishes
+neither superiority nor equivalence. Full beats compressed on the backward
+aggregate by +4.908pp [1.760, 8.059], but full loses to recent-only on realtime
+perception by −8.170pp [−11.485, −4.738].
+
+The backward full-versus-compressed gain is mostly HLD: 60 versus 37 correct.
+All 186 HLD gold options normalize to “Unable to answer,” so this is improved
+correct abstention, not demonstrated recovery of old localized details. Dense
+history has no established advantage over compression on EPM or ASI. Both
+history arms beat recent-only on ASI and REC, supporting task-specific history
+utility without localizing the supporting evidence. The next decision requires
+bidirectional question-level evidence review and paired current-perception
+controls; this mixed result does not select a new architecture.
+
+All arms use the same grid256 weights and acquired sampled frames. Recent-only
+consumes the last two sampled blocks/four frames, with compact native MRoPE;
+it is not a 1-fps recent-frame baseline. Mean prefix lengths are 4,734/1,767/258
+tokens and warm request times are 1.464/0.936/0.520 seconds respectively. These
+include hashing, metadata, cached feature loading and generation, and exclude
+initialization and queueing. Full timed outputs exactly replay saved GF
+generation. This completed diagnostic adds no training or validated method;
+intervals are exploratory and broader training-overlap audit remains incomplete.
+See [claims.json](claims.json) and the [claim assessment](notes/claim_assessment_20261203.md).
+
 ## Latest evidence — 4 December 2026
 
 The [complete local OVO evaluation](../reports/official-full-evaluation-20261204/COMPLETED_20261204.md)
@@ -9,9 +38,9 @@ raw-response formula, overall scores are 52.7367% full-trained/full-read,
 raw-answer/scorer audit passes. Paired source-cluster intervals do not establish
 an overall gain; forward gains accompany backward-tracing losses. These are
 full-population local results, not an official submission or a new architecture
-claim. Training-overlap audit remains incomplete. All three use full readout,
-so a same-weight grid-read control is still needed to test the public
-full-versus-compressed input question. No new training was launched.
+claim. Training-overlap audit remains incomplete. All three use full readout;
+the subsequent same-weight triad above addresses the readout comparison.
+No new training was launched.
 
 ## Latest evidence — 3 December 2026
 
@@ -22,7 +51,7 @@ delta+3.333pp[1.000,5.667]. Switching only the grid-trained model's inference
 layout reaches84.0%, so added full training has not established an additional
 accuracy gain. OVO accuracy remains uncertain, while full training improves
 OVO NLL at the same full inference interface. These are development results;
-the full official population is still pending. Preserve both trained models
+at that stage the full official population was pending. Preserve both trained models
 and the native128 route. See the [paper claim assessment](notes/claim_assessment_20261203.md)
 for the supported claim, closest prior art and remaining evidence. The older
 LaTeX draft contains historical studies and is not yet a submission narrative.
@@ -42,7 +71,7 @@ This is an English working manuscript, not a submission-ready paper. The user ha
 - `claims.json`: claim status and supporting artifacts.
 - `execution.md`: remaining model/data/evaluation work, in execution order.
 
-No paper template or venue deadline has been assumed. A six-page local PDF preview (`output/pdf/TRACE-VL_working_draft_20261129.pdf`) has been compiled from the LaTeX, rendered and visually checked. That preview predates the completed role, timed-supervision and OVO development experiments; the current LaTeX includes both completed results. Generated previews are local artifacts rather than tracked repository files. The manuscript records unselected memory hypotheses and completed diagnostics; its final method must follow an actual QA-trained architecture, not a frozen router. Official benchmark evaluation, a successful method comparison, and replication remain outstanding.
+No paper template or venue deadline has been assumed. A six-page local PDF preview (`output/pdf/TRACE-VL_working_draft_20261129.pdf`) has been compiled from the LaTeX, rendered and visually checked. That preview predates the completed role, timed-supervision and OVO development experiments; the current LaTeX includes both completed results. Generated previews are local artifacts rather than tracked repository files. The manuscript records unselected memory hypotheses and completed diagnostics; its final method must follow an actual QA-trained architecture, not a frozen router. Official submission, a successful method comparison, and replication remain outstanding.
 
 The existing result records under `docs/complementary_memory/results/` are the source of completed numeric observations. Cross-role intervention launch and CPU/data audit receipts are retained separately under the workspace's `DOC/experiment-reviews/independent-model-20261129/`. No benchmark test labels are used to create training supervision.
 

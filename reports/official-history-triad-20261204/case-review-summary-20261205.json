@@ -1,0 +1,209 @@
+{
+  "table_rows": 3035,
+  "flip_queue_rows": 988,
+  "selected_metadata_cases": 20,
+  "selection_method": "Deterministic bidirectional cases for all three readout pairs, backward/realtime task proxies, plus HLD/REC/SSR; prioritize distinct source bytes. Posthoc mechanism review only.",
+  "per_task_flip_counts": {
+    "full_minus_compressed": {
+      "EPM": {
+        "wins": 23,
+        "losses": 18,
+        "ties": 256
+      },
+      "HLD": {
+        "wins": 30,
+        "losses": 7,
+        "ties": 149
+      },
+      "ASI": {
+        "wins": 9,
+        "losses": 8,
+        "ties": 131
+      },
+      "STU": {
+        "wins": 10,
+        "losses": 13,
+        "ties": 155
+      },
+      "OJR": {
+        "wins": 8,
+        "losses": 18,
+        "ties": 158
+      },
+      "ATR": {
+        "wins": 7,
+        "losses": 10,
+        "ties": 99
+      },
+      "FPD": {
+        "wins": 2,
+        "losses": 2,
+        "ties": 97
+      },
+      "ACR": {
+        "wins": 5,
+        "losses": 8,
+        "ties": 96
+      },
+      "OCR": {
+        "wins": 11,
+        "losses": 15,
+        "ties": 123
+      },
+      "CRR": {
+        "wins": 7,
+        "losses": 12,
+        "ties": 221
+      },
+      "SSR": {
+        "wins": 43,
+        "losses": 61,
+        "ties": 525
+      },
+      "REC": {
+        "wins": 86,
+        "losses": 54,
+        "ties": 558
+      }
+    },
+    "full_minus_recent": {
+      "EPM": {
+        "wins": 48,
+        "losses": 30,
+        "ties": 219
+      },
+      "HLD": {
+        "wins": 32,
+        "losses": 19,
+        "ties": 135
+      },
+      "ASI": {
+        "wins": 31,
+        "losses": 12,
+        "ties": 105
+      },
+      "STU": {
+        "wins": 11,
+        "losses": 38,
+        "ties": 129
+      },
+      "OJR": {
+        "wins": 17,
+        "losses": 29,
+        "ties": 138
+      },
+      "ATR": {
+        "wins": 15,
+        "losses": 18,
+        "ties": 83
+      },
+      "FPD": {
+        "wins": 10,
+        "losses": 10,
+        "ties": 81
+      },
+      "ACR": {
+        "wins": 6,
+        "losses": 22,
+        "ties": 81
+      },
+      "OCR": {
+        "wins": 12,
+        "losses": 27,
+        "ties": 110
+      },
+      "CRR": {
+        "wins": 17,
+        "losses": 22,
+        "ties": 201
+      },
+      "SSR": {
+        "wins": 69,
+        "losses": 104,
+        "ties": 456
+      },
+      "REC": {
+        "wins": 200,
+        "losses": 29,
+        "ties": 469
+      }
+    },
+    "compressed_minus_recent": {
+      "EPM": {
+        "wins": 42,
+        "losses": 29,
+        "ties": 226
+      },
+      "HLD": {
+        "wins": 12,
+        "losses": 22,
+        "ties": 152
+      },
+      "ASI": {
+        "wins": 27,
+        "losses": 9,
+        "ties": 112
+      },
+      "STU": {
+        "wins": 11,
+        "losses": 35,
+        "ties": 132
+      },
+      "OJR": {
+        "wins": 19,
+        "losses": 21,
+        "ties": 144
+      },
+      "ATR": {
+        "wins": 11,
+        "losses": 11,
+        "ties": 94
+      },
+      "FPD": {
+        "wins": 10,
+        "losses": 10,
+        "ties": 81
+      },
+      "ACR": {
+        "wins": 3,
+        "losses": 16,
+        "ties": 90
+      },
+      "OCR": {
+        "wins": 7,
+        "losses": 18,
+        "ties": 124
+      },
+      "CRR": {
+        "wins": 14,
+        "losses": 14,
+        "ties": 212
+      },
+      "SSR": {
+        "wins": 67,
+        "losses": 84,
+        "ties": 478
+      },
+      "REC": {
+        "wins": 164,
+        "losses": 25,
+        "ties": 509
+      }
+    }
+  },
+  "private_case_artifact": {
+    "bytes": 918634,
+    "sha256": "b1a5f45166a83c85babf1707e23678528f948d9a6aff5027294126ba72cade29"
+  },
+  "HLD_native_semantic_census": {
+    "gold_unable_to_answer": 186,
+    "total": 186,
+    "full_correct": 60,
+    "compressed_correct": 37,
+    "recent_correct": 47
+  },
+  "manual_frame_evidence_intervals_verified": false,
+  "images_inspected": false,
+  "new_model_inference_performed": false,
+  "interpretation": "HLD gains are correct abstention. ASI/REC history utility and realtime losses remain task-level outcomes; spatial-detail localization is pending."
+}

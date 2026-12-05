@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-04",
+  "as_of": "2026-12-05",
   "manuscript_status": "working_draft_not_submission_ready",
   "claims": [
     {
@@ -51,9 +51,9 @@
     },
     {
       "claim": "TRACE-VL improves official benchmark scores",
-      "status": "not_established_in_complete_local_OVO_full_readout_evaluation",
-      "limit": "All3x3035 complete, unchanged raw scorer replay exact. Full/full52.7367%, grid/full53.4112%, original4B/full52.7535%; overall paired intervals cross zero. Forward gains accompany backward losses. Same full inference in all3; not a full-versus-grid readout comparison, official submission or certified training-overlap purity.",
-      "evidence": "reports/official-full-evaluation-20261204/COMPLETED_20261204.md"
+      "status": "not_established_in_complete_local_OVO_overall_comparisons",
+      "limit": "Original three full-readout populations and subsequent fixed-grid256 triad are complete. Full/compressed/recent overall53.4112/52.6564/51.3859%; all overall paired intervals cross zero, without establishing equivalence. Earlier full-trained/full-read52.7367% does not establish an overall gain over original4B/full52.7535%. Local pinned scorer, not official submission or certified training-overlap purity.",
+      "evidence": "reports/official-history-triad-20261204/COMPLETED_20261205.md"
     },
     {
       "claim": "The tested 4x4 spatial compression reduces realtime perception with the same recent frames",
@@ -113,7 +113,7 @@
       "claim": "Retaining full native historical detail improves the matched NExT-QA pipeline",
       "status": "supported_on_reused_development_with_OVO_generalization_limit",
       "evidence": "reports/full-history-training-20261202/COMPLETED_20261203.md",
-      "limit": "Full/full83.5 versus grid/grid80.1667, +3.333pp[1.000,5.667]; grid/full84.0. Same observations, greater visual tokens and compute; OVO accuracy contrast crosses zero. No new architecture or full official score."
+      "limit": "Full/full83.5 versus grid/grid80.1667, +3.333pp[1.000,5.667]; grid/full84.0. Same observations, greater visual tokens and compute; OVO development accuracy contrast crosses zero. Subsequent complete local OVO fixed-weight triad has unresolved overall differences and a task tradeoff. No new architecture or general old-detail-recovery claim."
     },
     {
       "claim": "Additional full-history training improves accuracy at the same full inference interface",
@@ -126,10 +126,46 @@
       "status": "not_established_complete_local_primary_comparison",
       "evidence": "reports/official-full-evaluation-20261204/COMPLETED_20261204.md",
       "limit": "Full minus grid -0.6744pp[-1.4354,0.0258]; full minus original -0.0168pp[-1.3409,1.3099]. Exploratory paired642 exact-byte source clusters,4000draws/seed23. No equivalence claim."
+    },
+    {
+      "claim": "Full native readout improves overall OVO versus compressed or recent readout at the same grid256 checkpoint",
+      "status": "not_established_complete_fixed_weight_triad",
+      "evidence": "reports/official-history-triad-20261204/COMPLETED_20261205.md",
+      "limit": "All3x3035 complete. Full-compressed+0.7547pp[-0.7220,2.2329], full-recent+2.0253pp[-0.0171,4.1954], compressed-recent+1.2705pp[-0.5880,3.2323]. Exploratory joint paired642 exact-byte source clusters/4000draws/seed23; zero-crossing is not equivalence and none of these intervals is wholly within the frozen+/-2pp margin."
+    },
+    {
+      "claim": "Dense history improves the backward-task aggregate over compressed history",
+      "status": "supported_aggregate_gain_mostly_correct_HLD_abstention_not_detail_recovery",
+      "evidence": "reports/official-history-triad-20261204/COMPLETED_20261205.md",
+      "limit": "Full-compressed+4.9083pp[1.7599,8.0593]. HLD60 versus37 correct supplies most of the gain; all186 native HLD gold options normalize to Unable to answer. This is correct-abstention accuracy. EPM+1.6835pp[-3.1549,6.3762] and ASI+0.6757pp[-4.6996,6.0815] do not establish dense-over-compressed historical detail benefit. All public tasks and scores remain unchanged."
+    },
+    {
+      "claim": "A history-inclusive interface is useful on ASI and REC relative to same-observation recent-only readout",
+      "status": "supported_task_level_outcomes_supporting_evidence_not_localized",
+      "evidence": "reports/official-history-triad-20261204/COMPLETED_20261205.md",
+      "limit": "ASI full94/148, compressed93/148, recent75/148; full-recent+12.8378pp[4.4574,21.4824], compressed-recent+12.1622pp[4.8951,20.0000]. REC279/698,247/698,108/698; full-recent+24.4986pp[18.6985,31.0888], compressed-recent+19.9140pp[14.7134,25.6845]. Task labels and answer flips are not per-question evidence dependency or causal localization; recent compacts native MRoPE as well as dropping old blocks."
+    },
+    {
+      "claim": "Historical readout preserves realtime perception relative to recent-only",
+      "status": "not_supported_significant_realtime_task_macro_regression",
+      "evidence": "reports/official-history-triad-20261204/COMPLETED_20261205.md",
+      "limit": "Full-recent-8.1704pp[-11.4848,-4.7379]; compressed-recent-5.6465pp[-8.5064,-2.7871]. Same checkpoint/acquired sampled frames/prompts; category is a task proxy, not a proven question-level dependency label. Do not infer one universal architecture branch from this mixed profile."
+    },
+    {
+      "claim": "The triad identifies specific old local visual details lost by spatial compression",
+      "status": "not_established_manual_bidirectional_evidence_review_required",
+      "evidence": "reports/official-history-triad-20261204/COMPLETED_20261205.md",
+      "limit": "Compressed readout retains every acquired temporal block while pooling historical spatial tokens; recent-only removes old blocks and recomputes compact native MRoPE. The private table records actual acquired/consumed clocks and both directions of flips, but supporting intervals and local-detail necessity remain unknown. HLD gains are abstention, not recovered detail. This result adds no training or validated architecture and creates no gold-derived benchmark model input."
+    },
+    {
+      "claim": "Full history is a cost-free or efficiency-superior replacement for compressed and recent readout",
+      "status": "not_supported_costs_explicitly_higher",
+      "evidence": "reports/official-history-triad-20261204/COMPLETED_20261205.md",
+      "limit": "Mean prefix tokens full4734.49/compressed1766.97/recent258.21; warm synchronized request mean seconds1.4644/0.9362/0.5195. All3035 cache hits per arm, zero writes. Scope includes hashes/metadata/feature load/prefix/generation, excludes initialization/queue/acquisition; sequential warm waves are not an isolated hardware benchmark. User accepts added cost, but it must be reported."
     }
   ],
   "execution_alignment": {
-    "as_of": "2026-12-04",
+    "as_of": "2026-12-05",
     "goal": "Train the video-understanding VLM and its core architecture, then matched public evaluation and paper",
     "QA_updates_LM_adapters": true,
     "architecture_QA_updates_added_module_required": true,
@@ -139,12 +175,12 @@
     "MC_router_calibration_scheduled": false,
     "training_launched_by_correction": true,
     "contract": "reports/full-history-training-20261202/COMPLETED_20261203.md",
-    "current_model_experiment": "Completed all three full-readout OVO populations and scorer; no further training or model change automatically scheduled",
+    "current_model_experiment": "Completed same-grid256 full/compressed/recent OVO triad; overall effects unresolved, backward gains dominated by HLD abstention, realtime favors recent. Next localized bidirectional evidence review plus paired current-perception controls; no new architecture selected or training launched.",
     "validated_new_architecture": false,
     "architecture_QA_requirement_scope": "Added-module architecture experiments must jointly train the module; native baseline controls intentionally allocate none.",
     "current_control_added_module_parameters": 0,
     "last_completed_control_added_parameters": 0,
-    "last_completed_control": "reports/full-history-training-20261202/COMPLETED_20261203.md",
+    "last_completed_control": "reports/official-history-triad-20261204/COMPLETED_20261205.md",
     "current_pilot_added_parameters": 0,
     "release_id": "bdad40bea6c3a86033bee8c4a594a8549c0d89acda446dd55c62bdc0e6c97e25",
     "A100_engineering_admission_passed": true,
@@ -164,6 +200,17 @@
     "official_local_full_evaluation_complete": true,
     "official_scorer_replay_passed": true,
     "official_paper_overlap_audit_complete": false,
-    "official_completion_record": "reports/official-full-evaluation-20261204/COMPLETED_20261204.md"
+    "official_completion_record": "reports/official-full-evaluation-20261204/COMPLETED_20261204.md",
+    "supplemental_history_triad_complete": true,
+    "supplemental_history_triad_decisions_per_arm": 3035,
+    "supplemental_history_triad_arms": 3,
+    "supplemental_history_triad_exact_source_byte_clusters": 642,
+    "supplemental_history_triad_new_training": false,
+    "supplemental_history_triad_full_replay_exact": true,
+    "supplemental_history_triad_completed_china": "2026-12-04 19:04:40",
+    "supplemental_history_triad_overall_gain_established": false,
+    "old_local_detail_recovery_established": false,
+    "HLD_all186_gold_unable_to_answer_confirmed": true,
+    "next_architecture_selection_deferred_for_evidence_review": true
   }
 }
