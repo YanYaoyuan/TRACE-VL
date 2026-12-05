@@ -1,0 +1,177 @@
+{
+  "protocol": "protected-state-paired-joint-QA-v1",
+  "stage": "/data/yyy/tracevl-protected-state-core-20261205-001",
+  "training_root": "/data/yyy/tracevl-runs/protected-state-core-20261205-001",
+  "source_root": "/data/yyy/tracevl-protected-state-core-20261205-001/model",
+  "model_release": "/data/yyy/tracevl-protected-state-core-20261205-001/model/protected-state-release.json",
+  "model": "/data/yyy/tracevl-data/core-pool-probe-2efc7cc/model",
+  "python": "/data/yyy/TRACE-VL/.venv/bin/python",
+  "backend_contract": "/data/yyy/tracevl-protected-state-inspection-20261205/backend-contract.json",
+  "backend_contract_schema": "protected-state-backend-v1",
+  "selected_layers": [
+    24,
+    25,
+    26
+  ],
+  "reference_reader": 27,
+  "training": {
+    "manifest": "/data/yyy/tracevl-runs/native-calibration-20261201-001/train.jsonl",
+    "manifest_sha256": "242ac96bf380d9bbae31ce450691c3226012fc97da07be0ea27f687a84922fa4",
+    "media_index": "/data/yyy/tracevl-runs/native-calibration-20261201-001/train-media-index.json",
+    "media_index_sha256": "82ca359beadc901f6fa9510a9ec03a9e3bb98e78bb8841ccb64b6f05aa9c1eef",
+    "feature_cache": "/data/yyy/tracevl-runs/full-history-training-20261202-001/train-features",
+    "init_checkpoint": "/data/yyy/tracevl-runs/full-history-training-20261202-001/train/grid/checkpoint-000256",
+    "parent_complete_sha256": "f74c0d4f5fbcc5cf81a0c47327c2de833e2ec33bbdb10e668c1a290f9c30bbd9",
+    "parent_parameter_sha256": "26929bda17061d8a9bdaad7784aadc5f1c5ad40e43087005d1fae76444321117",
+    "updates": 256,
+    "global_batch": 16,
+    "accumulation": 4,
+    "microbatch_size": 1,
+    "seed": 17,
+    "lr": 2e-05,
+    "gate_lr": 0.0002,
+    "save_every": 32,
+    "memory_cap_gib": 13,
+    "activation_cpu_offload": false,
+    "gradient_checkpointing": true,
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "weight_decay": 0,
+    "fresh_optimizer": true,
+    "gate_initialization": "exact-zero",
+    "native_prefix": "all",
+    "mode": "grid",
+    "pool_grid": [
+      4,
+      4
+    ],
+    "recent_dense_steps": 2,
+    "steps": 64,
+    "pixels": 65536,
+    "timestamp_policy": "native-index-fps",
+    "observation_policy": "native-uniform-causal-cap128-min4-v1",
+    "qualified_TRAIN_examples": 4096,
+    "general_QA": 2048,
+    "temporal_QA": 2048,
+    "presentations": 4096,
+    "parent_run": "61a5e8756f6375915aae38efde1a73b05e9e5456faa64ccbda658baf024911b8"
+  },
+  "arms": [
+    "capacity",
+    "protected"
+  ],
+  "world_size": 4,
+  "operator": {
+    "scope": "QA tokens strictly after last vision_end; unchanged native visual prefix",
+    "insertion": "after per-value-head native RMSNormGated and before native out_proj",
+    "capacity": "n_base + tanh(head_gate(h_t)) * n_base",
+    "protected": "n_base + tanh(head_gate(h_t)) * (norm(Q_read + qE,z) - n_base)",
+    "shared_native_projections_and_convolution": true,
+    "E_autograd_connected": true,
+    "Q_zero_at_QA_boundary": true,
+    "per_fresh_cache_E_Q": true,
+    "gate_static_per_value_head": false,
+    "claimed_persistent_stream": false,
+    "layer_choice": "prospectively fixed heuristic; no causal localization claim",
+    "dynamic_linear_hidden_to_value_heads": true
+  },
+  "CPU_contracts": {
+    "directory": "model/tests",
+    "pattern": "test_protected_state.py",
+    "expected_tests": 7,
+    "reuse": {
+      "receipt": "/data/yyy/tracevl-protected-state-cpu-20261205-001/CPU-contracts.json",
+      "source_binding": "/data/yyy/tracevl-protected-state-cpu-20261205-001/source-binding.json",
+      "source_binding_sha256": "74b2e6e4dead84b8e89eda943d071f539dee3fce43767fb31a2910a6706e800a",
+      "source_commit": "36185fbde69d701338702af1341afd1ddef25e0c",
+      "log": "/data/yyy/tracevl-protected-state-cpu-20261205-001/CPU-contracts.log",
+      "log_sha256": "08a7824bdf9cd165184e49cbbf0106c6b18ffb3f3b03810fb433ccd8a39a0d2b"
+    }
+  },
+  "probe_data": {
+    "binding": "/data/yyy/tracevl-runs/f-input-budget-20261202-002/TRAIN-fixture/binding.json",
+    "manifest": "/data/yyy/tracevl-runs/f-input-budget-20261202-002/TRAIN-fixture/train.jsonl",
+    "media_index": "/data/yyy/tracevl-runs/f-input-budget-20261202-002/TRAIN-fixture/media-index.json"
+  },
+  "evaluation": {
+    "entry": "evaluation/evaluate_official.py",
+    "scorer": "evaluation/score_official.py",
+    "input_manifest": "/data/yyy/tracevl-runs/official-full-evaluation-20261203-001/input-composition/inputs.private.json",
+    "input_manifest_sha256": "8329fb89bc6557deda64a620fd0a4a1c41c8a5540777387fb12dea8f6b4c7b75",
+    "feature_cache": "/data/yyy/tracevl-runs/official-full-evaluation-20261203-001/features",
+    "old_runtime_config": "/data/yyy/tracevl-runs/official-full-history-admission-control-20261203-001/runtime-config.json",
+    "old_runtime_config_sha256": "aaea8fa65b956f931d27608101fee6c49ee17182b6dce73c54e0547c750b1d98",
+    "shards": 4,
+    "decisions_per_arm": 3035,
+    "raw_max_new_tokens": 8,
+    "pixels": 65536,
+    "maximum_frames": 128,
+    "minimum_frames": 4,
+    "official_TRAIN_descriptor": "/data/yyy/tracevl-runs/official-full-history-admission-control-20261203-001/TRAIN-input/descriptor.json",
+    "both_complete_before_quality": true,
+    "scores_scope": "development-exposed official OVO inputs/prompt/raw formula; not untouched confirmation",
+    "analysis": {
+      "paired_source_byte_clusters": 642,
+      "all_source_records": 644,
+      "bootstrap_draws": 4000,
+      "seed": 23,
+      "exploratory_unadjusted": true,
+      "overall_categories_and_tasks_co_reported": true,
+      "HLD_native_unanswerable_census_co_reported": true,
+      "automatic_model_selection": false
+    }
+  },
+  "resources": {
+    "devices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "shared_GPU": true,
+    "require_idle": false,
+    "stop_unrelated_processes": false,
+    "per_rank_torch_cap_GiB": 13,
+    "minimum_free_MiB_each_before_owned_phase": 13824,
+    "minimum_start_disk_GiB": 40
+  },
+  "timeouts": {
+    "CPU_seconds": 600,
+    "single_GPU_probe_seconds": 3600,
+    "DDP_CP2_arm_seconds": 3600,
+    "formal_arm_seconds": 28800,
+    "official_smoke_arm_seconds": 3600,
+    "official_arm_seconds": 14400,
+    "score_seconds": 1800
+  },
+  "privacy": {
+    "raw_QA_and_IDs_media_predictions_checkpoints": "A100 private",
+    "partial_quality_reads": false
+  },
+  "limitations": [
+    "MemJev overlaps visual recurrent memory and disposable question forks; no established novelty claim",
+    "B matches trainable gate parameters, not extra E/Q state or compute",
+    "No persistent-stream or new global exposure-audit claim",
+    "No automatic training expansion or architecture selection"
+  ],
+  "backend_contract_sha256": "fee1f268b876c10815ea302b32a7cd511f2e2404b88be16d55f6ceac280f57bd",
+  "official_evaluation": {
+    "old_runtime_dir": "/data/yyy/tracevl-official-full-evaluation-20261203-001/benchmarks/official_full_history_runner_20261203",
+    "old_runtime_manifest_sha256": "c2cd5de64bdb9e55091f890877e98110d5633b28c5077a5c8a4d0ec2175a0bde",
+    "old_runtime_config": "/data/yyy/tracevl-runs/official-full-history-admission-control-20261203-001/runtime-config.json",
+    "old_runtime_config_sha256": "aaea8fa65b956f931d27608101fee6c49ee17182b6dce73c54e0547c750b1d98",
+    "resource_adapter_dir": "/data/yyy/tracevl-official-decode-deadline-20261204-001/benchmarks/official_decode_deadline_20261204",
+    "resource_adapter_manifest_sha256": "add75af16a02a9942b13738ba3cffb1f2f972cf8edd81221f40b6168f91fbdf6",
+    "input_manifest": "/data/yyy/tracevl-runs/official-full-evaluation-20261203-001/input-composition/inputs.private.json",
+    "input_manifest_sha256": "8329fb89bc6557deda64a620fd0a4a1c41c8a5540777387fb12dea8f6b4c7b75",
+    "adapter_dir": "/data/yyy/tracevl-official-protocol-prep-20261201-001/source/ovo",
+    "annotation": "/nas-data/vlm/data/OVO_Bench/ovo_bench_new.json",
+    "annotation_sha256": "dc4a90daf26764dc8ab8b228ea4af864ba2ea50c2833ead8c9af6573f78ccf97",
+    "adapter_sha256": "3a5d0d6a3ec3a74a054873a3983bb94531fe2bc726e7ea27735cc43d1bae266f",
+    "feature_cache": "/data/yyy/tracevl-runs/official-full-evaluation-20261203-001/features",
+    "TRAIN_descriptor": "/data/yyy/tracevl-runs/official-full-history-admission-control-20261203-001/TRAIN-input/descriptor.json",
+    "TRAIN_descriptor_sha256": "a9b4c92c60fa64a31907f1cedcae71aef777fe609b81a5959d62b8f7306af5ad",
+    "constants": "/data/yyy/tracevl-official-protocol-prep-20261201-001/source/ovo/upstream/constant.py",
+    "constants_git_blob": "b9a03ca03b7e94a93b6fc8173e5b20a9638dbfc1"
+  }
+}

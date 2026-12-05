@@ -5,7 +5,6 @@ import math
 import unittest
 
 import torch
-import torch.nn.functional as F
 
 from trace_vl.core_vlm.protected_state_torchops import (
     ProtectedHeadGate, ProtectedLayerState, ProtectedStateContext,
@@ -13,12 +12,16 @@ from trace_vl.core_vlm.protected_state_torchops import (
 )
 
 
+def native_l2norm(value, dim=-1, eps=1e-6):
+    return value * torch.rsqrt(value.square().sum(dim=dim, keepdim=True) + eps)
+
+
 def reference_rule(q, k, v, *, g, beta, initial_state=None,
                    output_final_state=True, use_qk_l2norm_in_kernel=True):
     if not use_qk_l2norm_in_kernel or not output_final_state:
         raise ValueError("contract requires normalized rule with final state")
-    q = F.normalize(q.float(), p=2, dim=-1, eps=1e-6) / math.sqrt(q.shape[-1])
-    k = F.normalize(k.float(), p=2, dim=-1, eps=1e-6)
+    q = native_l2norm(q.float(), dim=-1, eps=1e-6) / math.sqrt(q.shape[-1])
+    k = native_l2norm(k.float(), dim=-1, eps=1e-6)
     state = (torch.zeros(q.shape[0], q.shape[2], q.shape[-1], v.shape[-1], device=q.device)
              if initial_state is None else initial_state)
     outputs = []
@@ -72,12 +75,12 @@ class ProtectedStateTensorContracts(unittest.TestCase):
         values = self.inputs()
         native, _ = reference_rule(*values[:3], g=values[3], beta=values[4])
         whole, state = protected_raw_readout(*values, native,
-            context=ProtectedStateContext(3), rule=reference_rule, normalizer=F.normalize)
+            context=ProtectedStateContext(3), rule=reference_rule, normalizer=native_l2norm)
         parts, slot = [], None
         for lo, hi in ((0, 2), (2, 5), (5, 7)):
             part, slot = protected_raw_readout(*(v[:, lo:hi] for v in values),
                 native[:, lo:hi], context=ProtectedStateContext(3, lo),
-                state=slot, rule=reference_rule, normalizer=F.normalize)
+                state=slot, rule=reference_rule, normalizer=native_l2norm)
             parts.append(part)
         self.assertTrue(torch.allclose(whole, torch.cat(parts, 1), atol=1e-6, rtol=1e-6))
         self.assertTrue(torch.allclose(state.evidence, slot.evidence))
@@ -88,7 +91,7 @@ class ProtectedStateTensorContracts(unittest.TestCase):
         v.requires_grad_(True)
         native, _ = reference_rule(q, k, v, g=g, beta=beta)
         out, state = protected_raw_readout(q, k, v, g, beta, native,
-            context=ProtectedStateContext(3), rule=reference_rule, normalizer=F.normalize)
+            context=ProtectedStateContext(3), rule=reference_rule, normalizer=native_l2norm)
         self.assertTrue(state.evidence.requires_grad)
         out[:, -1].square().sum().backward()
         self.assertGreater(float(v.grad[:, :3].norm()), 0.)
@@ -101,7 +104,7 @@ class ProtectedStateTensorContracts(unittest.TestCase):
         zero = torch.zeros_like(q)
         out, new = protected_raw_readout(q, zero, zero, torch.full((1, 1, 1), -100.),
             torch.ones(1, 1, 1), zero, context=ProtectedStateContext(1, 1),
-            state=slot, rule=reference_rule, normalizer=F.normalize)
+            state=slot, rule=reference_rule, normalizer=native_l2norm)
         self.assertTrue(torch.equal(evidence, saved))
         self.assertTrue(torch.equal(new.evidence, saved))
         self.assertGreater(float(out.norm()), .1)
@@ -113,7 +116,7 @@ class ProtectedStateTensorContracts(unittest.TestCase):
             (ProtectedLayerState(None, None, 1, 3), ProtectedStateContext(2, 1))):
             with self.assertRaises(ValueError):
                 protected_raw_readout(*values, native, context=context,
-                                      state=state, rule=reference_rule, normalizer=F.normalize)
+                                      state=state, rule=reference_rule, normalizer=native_l2norm)
 
 
 if __name__ == "__main__":
