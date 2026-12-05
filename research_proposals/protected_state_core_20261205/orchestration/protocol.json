@@ -1,9 +1,9 @@
 {
   "protocol": "protected-state-paired-joint-QA-v1",
-  "stage": "/data/yyy/tracevl-protected-state-core-20261205-001",
-  "training_root": "/data/yyy/tracevl-runs/protected-state-core-20261205-001",
-  "source_root": "/data/yyy/tracevl-protected-state-core-20261205-001/model",
-  "model_release": "/data/yyy/tracevl-protected-state-core-20261205-001/model/protected-state-release.json",
+  "stage": "/data/yyy/tracevl-protected-state-core-20261205-002",
+  "training_root": "/data/yyy/tracevl-runs/protected-state-core-20261205-002",
+  "source_root": "/data/yyy/tracevl-protected-state-core-20261205-002/model",
+  "model_release": "/data/yyy/tracevl-protected-state-core-20261205-002/model/protected-state-release.json",
   "model": "/data/yyy/tracevl-data/core-pool-probe-2efc7cc/model",
   "python": "/data/yyy/TRACE-VL/.venv/bin/python",
   "backend_contract": "/data/yyy/tracevl-protected-state-inspection-20261205/backend-contract.json",
@@ -82,7 +82,7 @@
     "reuse": {
       "receipt": "/data/yyy/tracevl-protected-state-cpu-20261205-001/CPU-contracts.json",
       "source_binding": "/data/yyy/tracevl-protected-state-cpu-20261205-001/source-binding.json",
-      "source_binding_sha256": "74b2e6e4dead84b8e89eda943d071f539dee3fce43767fb31a2910a6706e800a",
+      "source_binding_sha256": "057c223f1cf6bfdeb3cd7a65e3f2f3c0f39f3cae7f444e4d33803ceec9fd8fb9",
       "source_commit": "36185fbde69d701338702af1341afd1ddef25e0c",
       "log": "/data/yyy/tracevl-protected-state-cpu-20261205-001/CPU-contracts.log",
       "log_sha256": "08a7824bdf9cd165184e49cbbf0106c6b18ffb3f3b03810fb433ccd8a39a0d2b"
