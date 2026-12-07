@@ -1,7 +1,7 @@
 """CPU checks of the new rank directions and initial adapter function."""
 import unittest
 import torch
-from trace_vl.core_vlm.protected_state_migration import expand_pair
+from trace_vl.core_vlm.protected_state_migration import expand_pair, install_pair_forwards
 
 
 class MigrationContract(unittest.TestCase):
@@ -18,6 +18,15 @@ class MigrationContract(unittest.TestCase):
         (nb @ na @ x).square().mean().backward()
         self.assertGreater(float(nb.grad[:, 8:].abs().sum()), 0.)
         self.assertEqual(int(torch.count_nonzero(nb[:, 8:])), 0)
+        la, lb = torch.nn.Linear(7, 32, bias=False), torch.nn.Linear(32, 5, bias=False)
+        with torch.no_grad():
+            la.weight.copy_(na)
+            lb.weight.copy_(nb)
+        install_pair_forwards(la, lb)
+        self.assertTrue(torch.equal(lb(la(x)), torch.nn.functional.linear(
+            torch.nn.functional.linear(x, a), b)))
+        lb(la(x)).square().mean().backward()
+        self.assertGreater(float(lb.weight.grad[:, 8:].abs().sum()), 0.)
 
     def test_bad_old_rank_or_new_shape_is_rejected(self):
         with self.assertRaises(ValueError):

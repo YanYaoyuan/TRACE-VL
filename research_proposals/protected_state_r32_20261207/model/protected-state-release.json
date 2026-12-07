@@ -114,12 +114,12 @@
     "src/trace_vl/core_vlm/protected_state.py": "4c9a5f3978d713e6a1877367d9f69b52e1897306d43c7a4478cc44b6d6faa059",
     "src/trace_vl/core_vlm/protected_state_cache.py": "be15d13d57bc94908eb368f6bce407031d888402476459b88d3165b365bb78b3",
     "src/trace_vl/core_vlm/protected_state_cache_budget.py": "cfc8deba84bf04d06ead09d3f8bf303ce6154b9b18def727351320a5d87fae16",
-    "src/trace_vl/core_vlm/protected_state_migration.py": "8848008c93831517f5e731685893d53de95aebb444b8b471a2c93e4c15ef0c6b",
+    "src/trace_vl/core_vlm/protected_state_migration.py": "4e02e0b0a3ea035f755c320a09feb6f9d23371b9a442bbe27914af11ba9af300",
     "src/trace_vl/core_vlm/protected_state_native.py": "1520b37475438ba48e47d8a779312941c1b7d386e19a876060b9c9d739bad940",
     "src/trace_vl/core_vlm/protected_state_probe.py": "f2367fed521ba6944ce59882f4edc8130c061c7887a69f546dd553c4108a4dbb",
     "src/trace_vl/core_vlm/protected_state_torchops.py": "197bece19e7b3c5d1535e88347b9d6df7bd061c6070b1497e34891be5a3e0a8e",
     "src/trace_vl/core_vlm/protected_state_train.py": "fcdfc147fd98214701000e4d563d2ada6b88960a3582c79bb7e5831ee1768c81",
-    "src/trace_vl/core_vlm/protected_state_training.py": "4c7cf0cb6761622b22409a8eb19c50dcd63f174613d80302b6d59b578b0f80ac",
+    "src/trace_vl/core_vlm/protected_state_training.py": "239e35bc8d39aa4a176953ea5c0cd3cb99291736092024ef638ca4f0ed31f9bd",
     "src/trace_vl/core_vlm/protected_state_validation.py": "709ddab8c578be2ea9c594b71ba95972dff42995ea0921c8a6efe4f6831f7b69",
     "src/trace_vl/core_vlm/qa.py": "3ee22ce84ec050d8b8536e8459760171d9e711642887f8cf5cdaac241930ac58",
     "src/trace_vl/core_vlm/scale.py": "160d05a7b5425bbdf2775f2dad66a85b6f62961c68fd677892737449368db8fa",
@@ -233,5 +233,5 @@
     "src/trace_vl/v3/train_stage2.py": "660a49ab8ec752dc821e080afb33512527ae29cf7dd550053f3286fcb97b680e",
     "src/trace_vl/v3/wandb_upload.py": "499b7cf12efa03539acf51068902410a155a126df2476d19d8532dc50ed8d051"
   },
-  "id": "4a41947f3c9a4c0e192a5a858eae543362db56e27815489ed782a0b2035d9640"
+  "id": "52468d96eef3e82df87f0075561fc997093f498e72dbb92add1e48a36be91c8b"
 }

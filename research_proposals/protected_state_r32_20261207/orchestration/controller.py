@@ -15,8 +15,8 @@ import traceback
 
 REPO = Path('/data/yyy/TRACE-VL')
 REPO_PACKAGE = Path('research_proposals/protected_state_r32_20261207')
-STAGE = Path('/data/yyy/tracevl-protected-state-r32-20261207-002')
-OUT = Path('/data/yyy/tracevl-runs/protected-state-r32-20261207-002')
+STAGE = Path('/data/yyy/tracevl-protected-state-r32-20261207-003')
+OUT = Path('/data/yyy/tracevl-runs/protected-state-r32-20261207-003')
 PYTHON = '/data/yyy/TRACE-VL/.venv/bin/python'
 ARMS = ('capacity', 'protected')
 ENV = {'USE_HUB_KERNELS': 'NO', 'HF_HUB_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1',

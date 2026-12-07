@@ -60,7 +60,10 @@ def initialize_r32_lora(bb, parent_checkpoint):
             "explicit_r32_projection_and_MLP_lora_required")
     require(all(not bool(torch.count_nonzero(value)) for name, value in mlp.items() if ".lora_B." in name),
             "new_MLP_must_have_zero_initial_delta")
+    split_count = install_rank_preserving_forwards(bb)
     proof = {"passed": True, "old_rank": OLD_RANK, "new_rank": RANK,
+             "arithmetic_policy": "parent-rank8-plus-added-rank24-split-GEMM-v1",
+             "split_forward_modules": split_count,
              "old_alpha": OLD_ALPHA, "new_alpha": ALPHA, "scale": ALPHA / RANK,
              "parent_subblocks_exact": True, "new_A_nonzero": True, "new_B_zero": True,
              "new_MLP_B_zero": True, "initial_delta_preserved": True,
@@ -102,3 +105,46 @@ def expanded_capacity_statistics(lora, before=None):
     return {"new_rank_parameter_update_l2": norm(value[:, OLD_RANK:] - before[name][:, OLD_RANK:]
                                                 for name, value in rank),
             "mlp_parameter_update_l2": norm(value - before[name] for name, value in mlp.items())}
+
+
+def install_pair_forwards(a, b):
+    """Keep the parent rank8 GEMM shape/layout while learning all rank32 weights."""
+    from types import MethodType
+    from torch.nn import functional as F
+    if a.weight.shape[0] != RANK or b.weight.shape[1] != RANK:
+        raise ValueError("rank_preserving_forward_requires_rank32_pair")
+    if getattr(a, "_trace_split_rank", None) == OLD_RANK:
+        return
+
+    def a_forward(layer, value):
+        old_bias = None if layer.bias is None else layer.bias[:OLD_RANK]
+        new_bias = None if layer.bias is None else layer.bias[OLD_RANK:]
+        old = F.linear(value, layer.weight[:OLD_RANK].contiguous(), old_bias)
+        added = F.linear(value, layer.weight[OLD_RANK:].contiguous(), new_bias)
+        return torch.cat((old, added), dim=-1)
+
+    def b_forward(layer, value):
+        old = F.linear(value[..., :OLD_RANK].contiguous(),
+                       layer.weight[:, :OLD_RANK].contiguous(), layer.bias)
+        added = F.linear(value[..., OLD_RANK:].contiguous(),
+                         layer.weight[:, OLD_RANK:].contiguous(), None)
+        return old + added
+
+    a.forward, b.forward = MethodType(a_forward, a), MethodType(b_forward, b)
+    a._trace_split_rank = b._trace_split_rank = OLD_RANK
+
+
+def install_rank_preserving_forwards(bb):
+    """Install for both migration and checkpoint load; MLP adapters stay native."""
+    count = 0
+    for name, module in bb.model.named_modules():
+        if ("language_model" not in name or ".mlp." in name
+                or not hasattr(module, "lora_A") or not hasattr(module, "lora_B")
+                or "default" not in module.lora_A or "default" not in module.lora_B):
+            continue
+        install_pair_forwards(module.lora_A["default"], module.lora_B["default"])
+        count += 1
+    if count != 104:
+        raise ValueError("rank_preserving_projection_module_count_differs")
+    bb._r32_split_forward_modules = count
+    return count

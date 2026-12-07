@@ -1,8 +1,8 @@
 # Finite39GiB paired r32 execution
 
 Source package: `research_proposals/protected_state_r32_20261207`.
-Stage: `/data/yyy/tracevl-protected-state-r32-20261207-002`.
-Output: `/data/yyy/tracevl-runs/protected-state-r32-20261207-002`.
+Stage: `/data/yyy/tracevl-protected-state-r32-20261207-003`.
+Output: `/data/yyy/tracevl-runs/protected-state-r32-20261207-003`.
 
 ## Frozen choices
 

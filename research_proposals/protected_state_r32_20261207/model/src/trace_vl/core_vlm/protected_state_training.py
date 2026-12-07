@@ -332,6 +332,8 @@ def load_trained_model(checkpoint, backend_contract, device="cuda:0", expected_u
     bb = Backbone(BackboneConfig(name=run["config"]["model"], dtype="bfloat16", local_files_only=True),
                   StreamConfig(pixels_per_frame=65536), device=device)
     bb.add_lora(32, 64, dropout=0., adapter=str(Path(checkpoint) / "adapter"))
+    from .protected_state_migration import install_rank_preserving_forwards
+    install_rank_preserving_forwards(bb)
     net = make_protected_state_qa(bb, run["protected_state_arm"], actual_backend,
                                 answer_end_token_id=bb.tokenizer.eos_token_id)
     loaded = load_checkpoint_parameters(net, checkpoint, receipt)
