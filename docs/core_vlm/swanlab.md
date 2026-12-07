@@ -6,6 +6,27 @@ The owner selected SwanLab online on 2026-11-18. The current
 It keeps the prepared mixture, learning objective, two architecture arms, batch
 and evaluation populations unchanged. No training is needed just to upload logs.
 
+## Active16K paired run (7 December2026)
+
+The ongoing run now has an independent scalar-log sidecar at
+`research_tools/swanlab_sidecar_20261207`. It backfills existing updates and follows
+both arms in group `protected-state-16K-20261207`, using personal project
+`trace-vl-core`. The training source and running processes are unchanged.
+
+- [Capacity live dashboard](https://swanlab.cn/@YanYaoYuan/trace-vl-core/runs/365109ea9a79fe9660de8/chart).
+- Cloud readback confirmed228 points each for `train/update` and `train/loss`,
+  through step228. This is observed delivery, beyond the local SDK receipt.
+- Protected monitoring waits for its formal training run, then joins the same group.
+- Current numeric GPU samples are added only to new live updates; backfilled steps
+  retain their original training scalars.
+- A100 access now uses the owner's configured `ssh -n bgy2`; omniTerm is retired
+  for this workflow. Do not regenerate SSH keys or change the existing alias.
+
+Private state and logs live under
+`/data/yyy/tracevl-runs/protected-state-scale20k-20261207-001/monitoring/swanlab`.
+The detached sidecar PID is961483; source commit is `a78f932`. Do not start a second
+uploader without checking this owned launch and per-arm file locks.
+
 ## Setup on the existing A100 environment
 
 Install into the existing environment without rebuilding CUDA or model packages:
