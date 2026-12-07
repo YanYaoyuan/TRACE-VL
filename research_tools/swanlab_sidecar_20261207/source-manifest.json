@@ -1,0 +1,8 @@
+{
+  "source_only": true,
+  "project_or_SDK_execution": false,
+  "files": {
+    "README.md": "092ca5011bc2e50661218f5fca65144d25023fedc144f1b31c25d2d09f3658f8",
+    "monitoring/sidecar.py": "40f2b43bf15a036d2d0e7261be3d7a67fee33928dd5b56c63081c7099bd47730"
+  }
+}
