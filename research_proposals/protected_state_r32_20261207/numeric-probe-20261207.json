@@ -1,0 +1,40 @@
+{
+  "kind": "pretraining engineering diagnostic, no accuracy/model selection",
+  "host": "VM-96-2-ubuntu",
+  "source_commit": "299e84255cbbaac993f650913deaf459a79d02e5",
+  "arm": "capacity",
+  "gates": "zero",
+  "sequence_tokens": [
+    1730,
+    1751,
+    1768,
+    1768
+  ],
+  "BF16_B4_vs_independent_B1": {
+    "max_all_vocab_logit_gap": 0.328125,
+    "max_question_CE_gap": 0.06251668930053711,
+    "permutation_max_gap": 0.0,
+    "answer_and_EOS_argmax_equal": true
+  },
+  "BF16_B2_first_pair": {
+    "max_all_vocab_logit_gap": 0.328125,
+    "max_question_CE_gap": 0.0007774259429425001
+  },
+  "BF16_B2_second_pair": {
+    "max_all_vocab_logit_gap": 0.1875,
+    "max_question_CE_gap": 0.00014177989214658737
+  },
+  "FP32_B4_vs_independent_B1": {
+    "max_all_vocab_logit_gap": 9.632110595703125e-05,
+    "max_question_CE_gap": 4.76837158203125e-06,
+    "permutation_max_gap": 0.0,
+    "answer_and_EOS_argmax_equal": true,
+    "peak_allocated_GiB": 19.310950756072998
+  },
+  "interventions_without_resolution": [
+    "per-row vocabulary-head projection matching B1 shape",
+    "disable BF16 reduced-precision GEMM reduction"
+  ],
+  "contract_revision": "Cross-shape BF16/B1 gap remains descriptive; admission must prove exact zero-gate custom/native batch output and same-B/L independent-row isolation with unchanged 0.25/0.025 bounds. Original failed attempt retained.",
+  "project_code_executed_on_authoring_PC": false
+}

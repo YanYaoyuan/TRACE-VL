@@ -111,6 +111,9 @@ class ProtectedStateBatchContracts(unittest.TestCase):
                 return embeds.cumsum(1)
 
             def logits(self, hidden):
+                if not hasattr(self, "head_shapes"):
+                    self.head_shapes = []
+                self.head_shapes.append(tuple(hidden.shape))
                 return hidden @ (torch.arange(40).reshape(4, 10).float() / 40)
 
         class Harness(ProtectedNativeVideoQALoss):
@@ -132,6 +135,7 @@ class ProtectedStateBatchContracts(unittest.TestCase):
         net = Harness()
         actual, targets, metadata = net.answer_logits_batch([None, None], records)
         self.assertEqual(net.bb.calls, 1)
+        self.assertEqual(net.bb.head_shapes, [(1, 2, 4), (1, 3, 4)])
         self.assertEqual(tuple(net.bb.shape), (2, 10, 4))
         self.assertEqual(tuple(net.bb.positions.shape), (3, 2, 10))
         self.assertEqual(net.bb.context.boundary, (2, 5))

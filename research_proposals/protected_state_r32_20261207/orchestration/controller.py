@@ -15,8 +15,8 @@ import traceback
 
 REPO = Path('/data/yyy/TRACE-VL')
 REPO_PACKAGE = Path('research_proposals/protected_state_r32_20261207')
-STAGE = Path('/data/yyy/tracevl-protected-state-r32-20261207-003')
-OUT = Path('/data/yyy/tracevl-runs/protected-state-r32-20261207-003')
+STAGE = Path('/data/yyy/tracevl-protected-state-r32-20261207-004')
+OUT = Path('/data/yyy/tracevl-runs/protected-state-r32-20261207-004')
 PYTHON = '/data/yyy/TRACE-VL/.venv/bin/python'
 ARMS = ('capacity', 'protected')
 ENV = {'USE_HUB_KERNELS': 'NO', 'HF_HUB_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1',
@@ -208,13 +208,15 @@ def paired_audit(protocol, root, target, release_id):
             batched = read(folder / ('batch-parity-rank' + str(rank) + '.json'))
             need(batched.get('passed') is True and batched.get('batch_size') == protocol['training']['microbatch_size']
                  and all(batched.get(key) is True for key in ('targets_exact', 'native_prefix_MRoPE_exact',
-                     'padding_right_only', 'independent_row_parity', 'permutation_isolation', 'real_native_LM_batch')),
+                     'padding_right_only', 'independent_row_parity', 'permutation_isolation', 'real_native_LM_batch',
+                     'same_shape_independent_reference', 'zero_gate_native_batch_exact')),
                  'actual_independent_native_microbatch_parity_required')
             if target == 2:
                 trained = read(folder / ('trained-batch-parity-rank' + str(rank) + '.json'))
                 need(trained.get('passed') is True and trained.get('batch_size') == protocol['training']['microbatch_size']
                      and all(trained.get(key) is True for key in ('targets_exact', 'native_prefix_MRoPE_exact',
-                         'padding_right_only', 'independent_row_parity', 'permutation_isolation', 'real_native_LM_batch')),
+                         'padding_right_only', 'independent_row_parity', 'permutation_isolation', 'real_native_LM_batch',
+                         'same_shape_independent_reference')),
                      'nonzero_trained_gate_native_batch_isolation_required')
             parity = read(folder / ('native-parity-rank' + str(rank) + '.json'))
             need(parity.get('passed') is True and all(parity.get(key) is True for key in ('prefix_embeddings_exact',

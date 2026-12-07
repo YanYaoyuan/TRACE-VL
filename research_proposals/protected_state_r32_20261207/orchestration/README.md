@@ -1,8 +1,8 @@
 # Finite39GiB paired r32 execution
 
 Source package: `research_proposals/protected_state_r32_20261207`.
-Stage: `/data/yyy/tracevl-protected-state-r32-20261207-003`.
-Output: `/data/yyy/tracevl-runs/protected-state-r32-20261207-003`.
+Stage: `/data/yyy/tracevl-protected-state-r32-20261207-004`.
+Output: `/data/yyy/tracevl-runs/protected-state-r32-20261207-004`.
 
 ## Frozen choices
 
@@ -29,7 +29,8 @@ Output: `/data/yyy/tracevl-runs/protected-state-r32-20261207-003`.
 1. CPU operator7 + batched-native6 + rank-migration2 + loader/cache6 contracts.
 2. Frozen-data binding; common batch4 two-update four-rank Capacity/Protected
    admission. Check migration and native zero/B1 exactness, actual right-padding,
-   per-row targets/MRoPE, independent versus batched logits/CE, permutation isolation,
+   per-row targets/MRoPE, same-shape independent-row logits/CE, permutation isolation,
+   exact zero-gate versus native batched output,
    positive gradients/updates including new rank directions and MLP. Repeat batch
    parity after training makes the gates nonzero. Hash-check complete checkpoints.
 3. If batch4 fails only because of CUDA OOM, repeat both arms at batch2 in a fresh
@@ -67,3 +68,9 @@ symlinks/path escapes are rejected and deleted byte/file counts are recorded.
 The fresh shared `OUT/official-features` cache is used for final OVO, with80GiB
 free required before its first arm and20GiB before the second cached arm.
 Legacy numeric feature caches are not reused in training or final evaluation.
+
+The batch contract preserves the B/L matrix shape in each independent-row replay.
+Cross-shape BF16 batch-versus-unpadded-B1 gaps are retained as descriptive diagnostics,
+not attributed to the new operator. The same-shape logit/CE limits remain0.25/0.025;
+initial zero-gate custom/native batch outputs must be exactly equal. A finite FP32
+probe reduced the original BF16 gaps0.328125/0.0625167 to9.63e-5/4.77e-6.

@@ -1,7 +1,7 @@
 {
   "source_only": true,
   "files": {
-    "README.md": "f348120b28b8d56bd4d0f54ff59ca122688f9e52102719c5842d946fc7c98cad",
+    "README.md": "0a3d76ee3ab4620dd3fcac0d62fb4c14334d206338d7245986a357e348e496ef",
     "backend-contract.json": "28be965b90aa792050268bc02aac326c47a131ac05fae7c30b28fa711801a0fe",
     "data/README.md": "81a69e69d5adf0f963cf6bd00f76dc145e547864e40bc6d8d2209d7bb3339991",
     "data/config.json": "6ec3745f0be24fefb420d4f530175b63b8c1052ea6a4b0a80a3074f68b4eb358",
@@ -12,7 +12,7 @@
     "model/base-full-history-release.json": "6674a1f6a2013b02694e2fdd5e4e10db2f0222d2748b98da3ab8bf96dc50b7cf",
     "model/base-ordered-release.json": "6785668e815ed9e1c4294d122169cd2ed8744fb0301cb84539fd5a0404779742",
     "model/freeze_source.py": "ef765ef2ffcf0d0b66045ab5a094e4f8910f6dba9ef5e7171603a066567b0f9c",
-    "model/protected-state-release.json": "4923c195a3d479b3fe7faadb5483222878d2592a15c3ff8a798cfde8d0ede54d",
+    "model/protected-state-release.json": "c749b72b386c1f92beff1dddcff9837b0d59a12283e5561c7c833621ed49363f",
     "model/src/trace_vl/__init__.py": "96c142a476088383064b0f33a27b804abd82c06a3500d45d448101dfa8a8d67c",
     "model/src/trace_vl/__main__.py": "3129adff95e0f38b87ab34cddfc27082c7892bcaec267ff5d40f160fdf55b44a",
     "model/src/trace_vl/b0_window40/__init__.py": "087a59000bda9f63dca61333f29844667090f7700a872ccabd0e59b92d4718c3",
@@ -87,7 +87,7 @@
     "model/src/trace_vl/core_vlm/protected_state_cache.py": "be15d13d57bc94908eb368f6bce407031d888402476459b88d3165b365bb78b3",
     "model/src/trace_vl/core_vlm/protected_state_cache_budget.py": "cfc8deba84bf04d06ead09d3f8bf303ce6154b9b18def727351320a5d87fae16",
     "model/src/trace_vl/core_vlm/protected_state_migration.py": "4e02e0b0a3ea035f755c320a09feb6f9d23371b9a442bbe27914af11ba9af300",
-    "model/src/trace_vl/core_vlm/protected_state_native.py": "1520b37475438ba48e47d8a779312941c1b7d386e19a876060b9c9d739bad940",
+    "model/src/trace_vl/core_vlm/protected_state_native.py": "77be2bb16e2e46b9c9fd198b5d65b2c57efa2a48832c08fd138085220cb0ebc4",
     "model/src/trace_vl/core_vlm/protected_state_probe.py": "f2367fed521ba6944ce59882f4edc8130c061c7887a69f546dd553c4108a4dbb",
     "model/src/trace_vl/core_vlm/protected_state_torchops.py": "197bece19e7b3c5d1535e88347b9d6df7bd061c6070b1497e34891be5a3e0a8e",
     "model/src/trace_vl/core_vlm/protected_state_train.py": "fcdfc147fd98214701000e4d563d2ada6b88960a3582c79bb7e5831ee1768c81",
@@ -205,12 +205,13 @@
     "model/src/trace_vl/v3/train_stage2.py": "660a49ab8ec752dc821e080afb33512527ae29cf7dd550053f3286fcb97b680e",
     "model/src/trace_vl/v3/wandb_upload.py": "499b7cf12efa03539acf51068902410a155a126df2476d19d8532dc50ed8d051",
     "model/tests/test_protected_state.py": "596901cef08ff9b72e61e29a1288068ba9480b9390ca90ec0ba33bcd09c224e5",
-    "model/tests/test_protected_state_batch.py": "a829119920383b9b5f66820be6e64b9be94faccdcf365db3c251d671087a63fc",
+    "model/tests/test_protected_state_batch.py": "46df990eb72be0dd04fa03f08a2b2b05c29b43db62717f5d5487334cee8bbf22",
     "model/tests/test_protected_state_migration.py": "4e8f14abe28a2488ed33e18258a572ba4878e19e8a88247af251074f7e80b4cc",
     "model/tests/test_protected_state_scale.py": "83a52221b0a8e9e1bc39f1f84299b3e6212da7539d292c2e4b38ff1fabe4f60c",
     "monitoring/sidecar.py": "b11464685160515f96b92fa6560cdb4457bc0ad2543caac93a06ed2b18ecd5bc",
-    "orchestration/README.md": "2a385f9e6ad72f335eb723586341e1bd661c3824d440c4aaa30c0eaf3dafadf7",
-    "orchestration/controller.py": "7df8c390ad24ff7f6fdc812e9a883a426bd415cdfdfc091f1d4a6042ffa469ab",
-    "orchestration/protocol.json": "b23460b85b2be45115d3cc176723c294c78131f22de74b69885364a52b8b3cea"
+    "numeric-probe-20261207.json": "ab03935bba64e19331c80ec524e6d103d221d3e9fa46086e761ffe9cc4e8fc45",
+    "orchestration/README.md": "8075eba84a50a2362d818e3e6278d706ff3dc22b640f2de9ac5d3cfc627e1304",
+    "orchestration/controller.py": "46b59eec7645a872fa356f43bf599fdd21f0431b155af6de85b2e802e7fe409e",
+    "orchestration/protocol.json": "058e27b15b2cc92f36d9cbe93df81d13e86a4278a6a034e2a9131eff7f53aa1a"
   }
 }

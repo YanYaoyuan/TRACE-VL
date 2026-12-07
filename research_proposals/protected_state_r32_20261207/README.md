@@ -15,7 +15,8 @@ files are not reused after a direct cached-versus-fresh mismatch. The larger mem
 
 The finite controller runs21 CPU contracts, then two actual four-rank QA updates
 for each arm with microbatch4. It checks migration, native-zero parity, actual
-batch/permutation isolation before AND after nonzero gate updates, finite loss,
+same-shape batch/permutation isolation before AND after nonzero gate updates,
+exact zero-gate/custom native batch parity, finite loss,
 new-rank/MLP/gate gradients and parameter updates, checkpoint hashes and identical
 QA order. Only a measured CUDA OOM permits retrying both arms with microbatch2.
 Correctness failures stop for repair. The successful common recipe is frozen
@@ -35,3 +36,8 @@ trainer locks, exact-path/no-symlink checks and a byte/count receipt. Raw data, 
 caches and checkpoints are retained. Both OVO arms then share a fresh canonical
 `official-features` cache; its key uses the frozen vision producer/observation,
 not the trained LM checkpoint.
+
+Independent-row validation retains the same batch and padded length, avoiding
+conflating native BF16 kernel-shape rounding with cross-sample state access.
+Unpadded-B1 numerical gaps remain in the receipts as descriptive diagnostics;
+zero-gate custom/native batch equality and the same-shape numerical bounds are hard gates.
