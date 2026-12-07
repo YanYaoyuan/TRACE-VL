@@ -207,19 +207,19 @@ def worker(args):
                  and run.get("protocol") == "protected-state-r32-paired-joint-QA-v1"
                  and config.get("updates") == 1024 and config.get("qualified_TRAIN_examples") == 16384,
                  "expected_live_16K_1024_arm_required")
+            public_config = {key: value for key, value in config.items() if key in CONFIG and numeric(value)}
+            initial_path = folder / "initialization.json"
+            if initial_path.is_file():
+                initial = read(initial_path)
+                groups = initial.get("parameter_groups", {})
+                for group in ("lora", "protected_state"):
+                    count = groups.get(group, {}).get("parameters")
+                    if numeric(count):
+                        public_config["trainable_" + group + "_parameters"] = count
+                if all("trainable_" + group + "_parameters" in public_config for group in ("lora", "protected_state")):
+                    public_config["trainable_total_parameters"] = sum(public_config["trainable_" + group + "_parameters"]
+                                                                     for group in ("lora", "protected_state"))
             if state is None:
-                public_config = {key: value for key, value in config.items() if key in CONFIG and numeric(value)}
-                initial_path = folder / "initialization.json"
-                if initial_path.is_file():
-                    initial = read(initial_path)
-                    groups = initial.get("parameter_groups", {})
-                    for group in ("lora", "protected_state"):
-                        count = groups.get(group, {}).get("parameters")
-                        if numeric(count):
-                            public_config["trainable_" + group + "_parameters"] = count
-                    if all("trainable_" + group + "_parameters" in public_config for group in ("lora", "protected_state")):
-                        public_config["trainable_total_parameters"] = sum(public_config["trainable_" + group + "_parameters"]
-                                                                         for group in ("lora", "protected_state"))
                 binding = digest({"training_run": run["id"], "arm": args.arm, "project": args.project,
                                   "workspace": args.workspace, "group": args.group})
                 state = read(state_path) if state_path.is_file() else {

@@ -208,7 +208,7 @@
     "model/tests/test_protected_state_batch.py": "a829119920383b9b5f66820be6e64b9be94faccdcf365db3c251d671087a63fc",
     "model/tests/test_protected_state_migration.py": "61870852878c96b66640293d62d3a8e53ab15881a17d7d32728bbb9efc65a2aa",
     "model/tests/test_protected_state_scale.py": "ef7944a12f8e7ab3bfd21db8658118c8203190c896f3e5c0eb1241f98d43a0a4",
-    "monitoring/sidecar.py": "dee94174adcbdbb26fb70e2639663c48adbee22c7974e85ae67ce514dc7ddc5b",
+    "monitoring/sidecar.py": "b11464685160515f96b92fa6560cdb4457bc0ad2543caac93a06ed2b18ecd5bc",
     "orchestration/README.md": "b0f46d9c129780e4af3be7ba1e0dd24b41fd25b311c1eca0172f88ffffcf2990",
     "orchestration/controller.py": "907371abdf7259c1dd5b71b82a7d4aff758781a01fd6a3aa3d92bc63674cd4f2",
     "orchestration/protocol.json": "a472daf860f3f89241a917d8610b56d82d7bec4ec0f94778b03273f1547c0b37"
