@@ -1,5 +1,7 @@
 # TRACE-VL model and paper execution
 
+> 7 December2026: the owner requested stopping the13GiB/rank8 scale-up. The owned controller, four-rank trainer and SwanLab sidecar have stopped. Capacity logs reach278 updates; the last complete, hash-verified recovery checkpoint is256. Protected formal training and final evaluation did not start. No automatic restart or new training is authorized.
+
 7 December 2026. The active goal is a video-understanding model with a new core operator trained jointly by QA loss, evaluated through paired public QA, and described in a paper supported by those results.
 
 The full-history and fixed-grid native checkpoints remain **LM-LoRA-only baselines**. The new P0 implementation now exists in `research_proposals/protected_state_core_20261205`: native operator, model factory, joint QA trainer, generation path, checkpoint save/load and operator-aware OVO adapters. The implementation gap has been closed; real-QA engineering admission, formal paired training and the complete paired OVO evaluation are finished. Their small positive but unresolved effect defines the present evidence.
