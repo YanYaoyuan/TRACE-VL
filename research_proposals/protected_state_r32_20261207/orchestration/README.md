@@ -1,8 +1,8 @@
 # Finite39GiB paired r32 execution
 
 Source package: `research_proposals/protected_state_r32_20261207`.
-Stage: `/data/yyy/tracevl-protected-state-r32-20261207-001`.
-Output: `/data/yyy/tracevl-runs/protected-state-r32-20261207-001`.
+Stage: `/data/yyy/tracevl-protected-state-r32-20261207-002`.
+Output: `/data/yyy/tracevl-runs/protected-state-r32-20261207-002`.
 
 ## Frozen choices
 
@@ -19,8 +19,9 @@ Output: `/data/yyy/tracevl-runs/protected-state-r32-20261207-001`.
   to common microbatch2/accumulation2. Same QA IDs/order, seed17, single unique pass,
   1,024 updates, LR2e-5, gateLR2e-4, cosine schedule, save every64 updates.
 -39GiB per-rank allocator cap, no unrelated process termination. New frozen cache
-  max64GiB, filesystem reserve40GiB, formal start requires40GiB free. Old caches are
-  authenticated and reused read-only. The cap is not an instruction to pad work
+  max64GiB, filesystem reserve40GiB, formal start requires40GiB free. Legacy numeric feature reuse is explicitly disabled. Current-runtime features
+  are computed lazily under the bounded cache and shared by both arms; old files
+  remain untouched. The cap is not an instruction to pad work
   merely to consume memory.
 
 ## Automatic finite sequence
@@ -59,3 +60,10 @@ children and monitoring; it does not stop other users' jobs. Existing outputs
 are immutable when used as proof, and saved checkpoints support resume with the
 same source/data/recipe. No long training or remote test has run on the authoring
 PC; source AST/JSON/hash checks do not count as A100 validation.
+
+After both formal arms finish and the paired audit is saved, only the exact owned
+new `OUT/train-features` is retired. Both trainer locks must be exclusively held;
+symlinks/path escapes are rejected and deleted byte/file counts are recorded.
+The fresh shared `OUT/official-features` cache is used for final OVO, with80GiB
+free required before its first arm and20GiB before the second cached arm.
+Legacy numeric feature caches are not reused in training or final evaluation.

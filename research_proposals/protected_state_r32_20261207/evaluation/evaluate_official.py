@@ -472,9 +472,19 @@ def main():
                      "operator_public_encoded_decision_endpoint_differs")
                 request = {"request_id": decision.decision_id, "prompt": decision.prompt,
                            "qualified_clip": entry["path"], "role": "short"}
+                # Materialize current-runtime canonical vision features before
+                # the matched warm LM timing, shared by both trained arms.
+                prepared_at = time.monotonic()
+                with runtime.torch.no_grad():
+                    prepared_steps, prepared_record, prepared_cache = runtime.sample(request, descriptor, _metadata, _plan)
                 runtime.torch.cuda.synchronize()
+                preparation = {"seconds": time.monotonic() - prepared_at,
+                    "hit": prepared_cache.get("hit", 0), "write": prepared_cache.get("write", 0),
+                    "scope": "canonical frozen vision materialization outside matched warm LM timing"}
+                del prepared_steps, prepared_record
                 started = time.monotonic()
                 result = runtime.generate(request)
+                result["canonical_feature_preparation"] = preparation
                 runtime.torch.cuda.synchronize()
                 result["timing"] = {"warm_request_end_to_end_seconds": time.monotonic() - started,
                     "scope": TIMING_SCOPE, "shared_GPU": True, "dedicated_hardware_benchmark": False}

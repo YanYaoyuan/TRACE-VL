@@ -8,14 +8,15 @@ import os
 from pathlib import Path
 import re
 import signal
+import shutil
 import subprocess
 import time
 import traceback
 
 REPO = Path('/data/yyy/TRACE-VL')
 REPO_PACKAGE = Path('research_proposals/protected_state_r32_20261207')
-STAGE = Path('/data/yyy/tracevl-protected-state-r32-20261207-001')
-OUT = Path('/data/yyy/tracevl-runs/protected-state-r32-20261207-001')
+STAGE = Path('/data/yyy/tracevl-protected-state-r32-20261207-002')
+OUT = Path('/data/yyy/tracevl-runs/protected-state-r32-20261207-002')
 PYTHON = '/data/yyy/TRACE-VL/.venv/bin/python'
 ARMS = ('capacity', 'protected')
 ENV = {'USE_HUB_KERNELS': 'NO', 'HF_HUB_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1',
@@ -89,6 +90,7 @@ def verify_assets(protocol):
     need(training['updates'] == 1024 and training['qualified_TRAIN_examples'] == 16384 and training['global_batch'] == 16 and training['microbatch_size'] in (2, 4)
          and training['accumulation'] * training['microbatch_size'] == 4 and training['memory_cap_gib'] == 39
          and training['lora_rank'] == 32 and training['lora_alpha'] == 64
+         and training.get('legacy_feature_cache_reuse') is False
          and training['fresh_optimizer'] is True and training['gradient_checkpointing'] is True,
          'frozen_shared_GPU_recipe_required')
     return release
@@ -236,6 +238,51 @@ def formal_disk_capacity(protocol):
     return {'free_disk_GiB': free_gib, 'minimum_formal_start_disk_GiB': minimum,
             'new_feature_cache_max_GiB': 64, 'filesystem_reserve_GiB': 40,
             'legacy_cache_evicted': False}
+
+
+def retire_owned_training_cache(protocol, out):
+    receipt = Path(out) / 'engineering/retired-training-cache.json'
+    audit = Path(out) / 'paired-training-audit.json'
+    need(read(audit).get('passed') is True, 'both_final_trainings_must_finish_before_cache_retirement')
+    cache = Path(protocol['training']['feature_cache'])
+    expected = Path(out).resolve() / 'train-features'
+    need(not cache.is_symlink() and cache.resolve() == expected
+         and expected == OUT / 'train-features', 'only_exact_new_owned_training_cache_may_be_retired')
+    if receipt.exists():
+        value = read(receipt)
+        need(value.get('complete') is True and value.get('paired_training_audit_sha256') == sha(audit)
+             and not cache.exists(), 'training_cache_retirement_receipt_changed')
+        return
+    locks = []
+    try:
+        for arm in ARMS:
+            lock = (Path(out) / 'train' / arm / '.train.lock').open('a')
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB); locks.append(lock)
+        files = byte_count = 0
+        if cache.exists():
+            for base, directories, names in os.walk(cache, followlinks=False):
+                for name in directories + names:
+                    item = Path(base) / name
+                    need(not item.is_symlink() and item.resolve().is_relative_to(expected),
+                         'owned_cache_symlink_or_escape_forbidden')
+                    if item.is_file():
+                        files += 1; byte_count += item.stat().st_size
+            shutil.rmtree(cache)
+        need(not cache.exists(), 'owned_ephemeral_training_cache_retirement_failed')
+        write(receipt, {'complete': True, 'owned_path': str(cache), 'deleted_files': files,
+            'deleted_bytes': byte_count, 'paired_training_audit_sha256': sha(audit),
+            'both_trainer_locks_exclusive': True, 'old_cache_data_checkpoints_changed': False}, immutable=True)
+    finally:
+        for lock in locks:
+            lock.close()
+
+
+def official_disk_capacity(protocol, first):
+    stat = os.statvfs(protocol['training_root'])
+    free = stat.f_bavail * stat.f_frsize / 2**30
+    minimum = protocol['resources']['minimum_official_first_arm_disk_GiB' if first else 'minimum_official_second_arm_disk_GiB']
+    need(free >= minimum, 'fresh_official_cache_disk_capacity_insufficient')
+    return {'free_disk_GiB': free, 'required_disk_GiB': minimum, 'fresh_canonical_features': True}
 
 
 def train_command(protocol, protocol_path, out, arm, *, engineering=False):
@@ -400,9 +447,11 @@ def worker(args):
                  and value.get('fresh_cache_events') == 13 and value.get('A_B_A_isolation_exact') is True
                  and len(value.get('cases', [])) == 4 and all(case.get('passed') is True for case in value['cases']),
                  'new_operator_TRAIN_public_prompt_smoke_required')
+        retire_owned_training_cache(protocol, out)
         for arm in ARMS:
             base = [protocol['python'], '-B', str(evaluate), '--protocol', str(protocol_path), '--checkpoint',
                 str(out / 'train' / arm / f'checkpoint-{target:06d}'), '--arm', arm, '--out', str(out / 'official' / arm), '--shards', '4']
+            status('fresh-official-disk-preflight-' + arm, **official_disk_capacity(protocol, arm == ARMS[0]))
             run('publish-official-run-' + arm, [base + ['--publish-only', '--shard', '0']], 300, [''])
             status('shared-capacity-preflight', **shared_capacity(protocol))
             run('official3035-' + arm, [base + ['--shard', str(index), '--device', 'cuda:0'] for index in range(4)],

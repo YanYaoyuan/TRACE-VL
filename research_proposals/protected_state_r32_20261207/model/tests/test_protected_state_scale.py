@@ -23,6 +23,7 @@ def recipe():
             "seed": 17, "lr": 2e-5, "gate_lr": 2e-4, "save_every": 64,
             "memory_cap_gib": 39, "activation_cpu_offload": True,
             "feature_cache_max_gib": 64, "feature_cache_reserve_gib": 40,
+            "legacy_feature_cache_reuse": False,
             "init_checkpoint": PARENT_CHECKPOINT, "legacy_feature_cache": FEATURE_CACHE,
             "feature_cache": "/separate/new-cache", "manifest": "/frozen/train.jsonl",
             "media_index": "/frozen/train-media-index.json", "dev_manifest": "/frozen/dev.jsonl",

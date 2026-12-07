@@ -71,7 +71,8 @@ def authenticate_release():
 def validate_recipe(training):
     fixed = {"global_batch": 16, "lora_rank": 32, "lora_alpha": 64,
              "seed": 17, "lr": 2e-5, "gate_lr": 2e-4, "memory_cap_gib": 39,
-             "feature_cache_max_gib": 64, "feature_cache_reserve_gib": 40}
+             "feature_cache_max_gib": 64, "feature_cache_reserve_gib": 40,
+             "legacy_feature_cache_reuse": False}
     require(all(training.get(key) == value for key, value in fixed.items())
             and training.get("microbatch_size") in (2, 4)
             and training.get("accumulation") * training["microbatch_size"] == 4
@@ -165,6 +166,7 @@ def resolved_config(protocol, arm):
     return {"model": protocol["model"], "arm": arm, "manifest": t["manifest"],
             "training_media_index": t["media_index"], "feature_cache": t["feature_cache"],
             "legacy_feature_cache": t.get("legacy_feature_cache", FEATURE_CACHE),
+            "legacy_feature_cache_reuse": t["legacy_feature_cache_reuse"],
             "feature_cache_max_gib": t["feature_cache_max_gib"],
             "feature_cache_reserve_gib": t["feature_cache_reserve_gib"],
             "data_complete": t["data_complete"], "data_complete_sha256": t["data_complete_sha256"],
@@ -266,7 +268,9 @@ def observation_binding(run):
     for name, expected in old["frozen_visual_producers"].items():
         require(sha(Path(__file__).parent / name) == expected and run["code"].get(name) == expected,
                 "protected_state_visual_producer_must_remain_byte_unchanged")
-    return {"policy": "protected-state-consumes-authenticated-existing-dense-features-v1",
+    return {"policy": "protected-state-current-runtime-frozen-dense-features-v2",
+            "cache_numerical_policy": "fresh-current-runtime-no-legacy-numerics-v1",
+            "legacy_feature_cache_reuse": False,
             "sampling_policy": POLICY, "parent_visual_cache_binding": old,
             "parent_visual_cache_binding_sha256": digest(old), "trainable_outputs_cached": False,
             "frozen_visual_producer_bytes_unchanged": True, "consumer_release_id": run["protected_state_release"]["id"]}

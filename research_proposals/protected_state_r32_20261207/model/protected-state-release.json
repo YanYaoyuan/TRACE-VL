@@ -112,14 +112,14 @@
     "src/trace_vl/core_vlm/protected_gate.py": "0350d13386f97b70e74f506168fbe9f6836118d92a3fd41e91264ca9d20cc3d5",
     "src/trace_vl/core_vlm/protected_recent.py": "f474f9f8e81472c4290758fc3d2a3f5bf5a199dde9caf44c7d31b520a332f542",
     "src/trace_vl/core_vlm/protected_state.py": "4c9a5f3978d713e6a1877367d9f69b52e1897306d43c7a4478cc44b6d6faa059",
-    "src/trace_vl/core_vlm/protected_state_cache.py": "1687654e1ea089848702cc10934b841982acd33442a09f9a4acff35af7012565",
+    "src/trace_vl/core_vlm/protected_state_cache.py": "be15d13d57bc94908eb368f6bce407031d888402476459b88d3165b365bb78b3",
     "src/trace_vl/core_vlm/protected_state_cache_budget.py": "cfc8deba84bf04d06ead09d3f8bf303ce6154b9b18def727351320a5d87fae16",
     "src/trace_vl/core_vlm/protected_state_migration.py": "8848008c93831517f5e731685893d53de95aebb444b8b471a2c93e4c15ef0c6b",
     "src/trace_vl/core_vlm/protected_state_native.py": "1520b37475438ba48e47d8a779312941c1b7d386e19a876060b9c9d739bad940",
     "src/trace_vl/core_vlm/protected_state_probe.py": "f2367fed521ba6944ce59882f4edc8130c061c7887a69f546dd553c4108a4dbb",
     "src/trace_vl/core_vlm/protected_state_torchops.py": "197bece19e7b3c5d1535e88347b9d6df7bd061c6070b1497e34891be5a3e0a8e",
     "src/trace_vl/core_vlm/protected_state_train.py": "fcdfc147fd98214701000e4d563d2ada6b88960a3582c79bb7e5831ee1768c81",
-    "src/trace_vl/core_vlm/protected_state_training.py": "5bc03607a900b38c0c51157d814324dddf5c435fc6fb2dff0add977595306862",
+    "src/trace_vl/core_vlm/protected_state_training.py": "4c7cf0cb6761622b22409a8eb19c50dcd63f174613d80302b6d59b578b0f80ac",
     "src/trace_vl/core_vlm/protected_state_validation.py": "709ddab8c578be2ea9c594b71ba95972dff42995ea0921c8a6efe4f6831f7b69",
     "src/trace_vl/core_vlm/qa.py": "3ee22ce84ec050d8b8536e8459760171d9e711642887f8cf5cdaac241930ac58",
     "src/trace_vl/core_vlm/scale.py": "160d05a7b5425bbdf2775f2dad66a85b6f62961c68fd677892737449368db8fa",
@@ -233,5 +233,5 @@
     "src/trace_vl/v3/train_stage2.py": "660a49ab8ec752dc821e080afb33512527ae29cf7dd550053f3286fcb97b680e",
     "src/trace_vl/v3/wandb_upload.py": "499b7cf12efa03539acf51068902410a155a126df2476d19d8532dc50ed8d051"
   },
-  "id": "920fc4c33ed19a710cf1eef0e0153c7deb67d8775dfb5ae1ab232869ac26a3fd"
+  "id": "4a41947f3c9a4c0e192a5a858eae543362db56e27815489ed782a0b2035d9640"
 }

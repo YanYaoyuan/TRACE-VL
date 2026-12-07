@@ -142,7 +142,10 @@ def costs(values):
             "mean_seconds": statistics.mean(seconds), "p50_seconds": percentile(seconds, .5),
             "p95_seconds": percentile(seconds, .95), "sum_worker_request_seconds": sum(seconds),
             "scope": TIMING_SCOPE, "shared_GPU": True, "dedicated_hardware_benchmark": False,
-            "memory_cap_GiB": 39, "new_visual_tokens": 0}
+            "memory_cap_GiB": 39, "new_visual_tokens": 0,
+            "canonical_feature_preparation_seconds": sum(unit.get("canonical_feature_preparation", {}).get("seconds", 0) for unit in units),
+            "canonical_feature_preparation_writes": sum(unit.get("canonical_feature_preparation", {}).get("write", 0) for unit in units),
+            "canonical_feature_preparation_hits": sum(unit.get("canonical_feature_preparation", {}).get("hit", 0) for unit in units)}
     return result
 
 
