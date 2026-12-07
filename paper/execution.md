@@ -1,6 +1,6 @@
 # TRACE-VL model and paper execution
 
-> 7 December2026: the owner requested stopping the13GiB/rank8 scale-up. The owned controller, four-rank trainer and SwanLab sidecar have stopped. Capacity logs reach278 updates; the last complete, hash-verified recovery checkpoint is256. Protected formal training and final evaluation did not start. No automatic restart or new training is authorized.
+> 7 December2026: the owner requested stopping the13GiB/rank8 scale-up. The owned controller, four-rank trainer and SwanLab sidecar have stopped. Capacity logs reach278 updates; the last complete, hash-verified recovery checkpoint is256. Protected formal training and final evaluation did not start. The old run will not restart. The owner subsequently authorized the newr32/39GiB recipe to enter long training automatically after finite short validation; see docs/core_vlm/r32_20261207.md.
 
 7 December 2026. The active goal is a video-understanding model with a new core operator trained jointly by QA loss, evaluated through paired public QA, and described in a paper supported by those results.
 

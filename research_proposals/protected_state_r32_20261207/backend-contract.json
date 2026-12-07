@@ -1,0 +1,33 @@
+{
+  "schema": "protected-state-backend-v1",
+  "sources": {
+    "modeling_qwen3_5": {
+      "path": "/data/yyy/TRACE-VL/.venv/lib/python3.10/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py",
+      "sha256": "b4b17fe08d8d54da34a0fce78639666279ae7fd0a9e4ec06fce6602774707ca3"
+    },
+    "cache_utils": {
+      "path": "/data/yyy/TRACE-VL/.venv/lib/python3.10/site-packages/transformers/cache_utils.py",
+      "sha256": "17b4aff340ca287cd248d179819db77e775f857678f17088528f1e14227773c2"
+    },
+    "modeling_layers": {
+      "path": "/data/yyy/TRACE-VL/.venv/lib/python3.10/site-packages/transformers/modeling_layers.py",
+      "sha256": "30fb87c5ddbd6634fdd8cb483441d3a94cd9eafe223c45908e35254702516dc2"
+    }
+  },
+  "selected_layers": [
+    24,
+    25,
+    26
+  ],
+  "reference_reader_layer": 27,
+  "selection_is_prospective_heuristic": true,
+  "hidden_size": 2560,
+  "num_value_heads": 32,
+  "key_head_dim": 128,
+  "value_head_dim": 128,
+  "gate": "zero-init Linear(hidden,value_heads,bias=True); tanh; QA-only; after RMSNormGated before out_proj",
+  "normalization": "installed l2norm fp32 eps1e-6; query scale1/sqrt(key_head_dim)",
+  "shared_gpu_mode": false,
+  "per_rank_PyTorch_cap_GiB": 39.0,
+  "unowned_processes_untouched": true
+}
