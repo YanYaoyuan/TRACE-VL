@@ -1,0 +1,33 @@
+{
+  "original_source_commit": "edefa6fec54b8387e021b9aab1ef5db2734f3b5b",
+  "stage": "/data/yyy/tracevl-protected-state-r32-20261207-004",
+  "run_root": "/data/yyy/tracevl-runs/protected-state-r32-20261207-004",
+  "bundle_sha256": "947f2e3cc1f863363ec48f29ad7054d3ec293e3683081cb52a36ca09cd53069a",
+  "protocol_sha256": "4ec60f648ba1f629ce3d9fc8b0648586d1dcb7519ca64f79e6b9fca56d58d47e",
+  "paired_training_audit_sha256": "4140ab931dbe8e50a43d095b1b1fefe571498e7b7283df935e8d218962ca8af2",
+  "model_release_id": "44d5829bcd93dd78e5d7c5e2e52857f541e0263314d2a00df9afba6ca7497148",
+  "smoke_sha256": {
+    "capacity": "203e0cbbc1f3cbda431871436f2db12feb358777cbea8151c0a7276c013803e9",
+    "protected": "9b798c6c33291d1657f5d87a1a86ce8c2a9d4b3452ec26adf66d94b731d402cb"
+  },
+  "resume_supervisor_sha256": "07a924cd991a5f3615f0efea9be8dd688eba8dcbb6a35d138c6876d1944620af",
+  "resource_only": true,
+  "old_official_arm_timeout_seconds": 14400,
+  "resumed_official_arm_timeout_seconds": 172800,
+  "resumed_disk_floor_GiB": 20,
+  "disk_floor_reason": "Resume existing canonical feature cache; no fresh first-arm allocation reservation",
+  "prewarm_script": "/data/yyy/tracevl-dev/history-channel-20261208-e1e5ee2/scripts/prewarm_r32_official.py",
+  "prewarm_script_sha256": "c31a4da115a5f01d61840351122a7e6aa16dd9fa325a711e94d9eb2bab059549",
+  "prewarm_CPU_workers_per_GPU": 8,
+  "prewarm_cost_included_in_external_resource_ledger": true,
+  "public_QA_protocol_changed": false,
+  "model_or_training_changed": false,
+  "partial_quality_read": false,
+  "unrelated_processes_stopped": 0,
+  "GPU_cap_GiB": 39,
+  "complete": true,
+  "passed": true,
+  "official_report_sha256": "3c9bdacfd9b5e49ebe2736d84dfdb8cc905558a2bdd1157b03c57870bee7b111",
+  "decisions_per_arm": 3035,
+  "existing_question_units_preserved": true
+}

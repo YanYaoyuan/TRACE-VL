@@ -1,0 +1,18 @@
+{
+  "complete": true,
+  "resource_only": true,
+  "script_sha256": "c31a4da115a5f01d61840351122a7e6aa16dd9fa325a711e94d9eb2bab059549",
+  "started_unix": 1796694808.916234,
+  "finished_unix": 1796697323.8428197,
+  "GPUs": 4,
+  "CPU_workers_per_GPU": 8,
+  "GPU_cap_GiB": 39,
+  "per_shard_complete_sha256": {
+    "0": "618c2387310e3843f81afdb7451cd9d3825621fbc06b00783079d1dfc30d686e",
+    "1": "5f21923eb8150a42db059c9fb11114ac165c915d6e2ef0effc029b93a3dd0aae",
+    "2": "cc275caee404cb96286a84917133b0796d0e3575b017563186ff0c2c49b52bd1",
+    "3": "56ef0c699f4672b3a49c7519323e95d6cf5c46c332cc866a4cce457067f158cc"
+  },
+  "scope": "Separate canonical visual materialization before either official timed warm-request arm",
+  "public_QA_protocol_changed": false
+}
