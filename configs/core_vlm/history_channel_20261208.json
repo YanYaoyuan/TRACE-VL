@@ -1,0 +1,80 @@
+{
+  "schema": "trace-history-attention-2x2-dev-v1",
+  "original_training_source_commit": "edefa6fec54b8387e021b9aab1ef5db2734f3b5b",
+  "intervention_source_commit": "e1e5ee2e4e47d9eeaca4cc9d4f595a8cc2140ad4",
+  "core_module": "src/trace_vl/core_vlm/history_attention.py",
+  "core_sha256": "74ff92c6b006f267e8a456a96c85434c64c9fb1e73b9265871d4bc6aa2a326f5",
+  "original_stage": "/data/yyy/tracevl-protected-state-r32-20261207-004",
+  "training_root": "/data/yyy/tracevl-runs/protected-state-r32-20261207-004",
+  "final_checkpoints": {
+    "capacity": {
+      "path": "/data/yyy/tracevl-runs/protected-state-r32-20261207-004/train/capacity/checkpoint-001024",
+      "complete_sha256": "98f81cd5ce478a77bc7230fe982c6c57ea3dd14907017ebe410a4e00376a9c88"
+    },
+    "protected": {
+      "path": "/data/yyy/tracevl-runs/protected-state-r32-20261207-004/train/protected/checkpoint-001024",
+      "complete_sha256": "a6d7312eec78803733b4a428870df31020f850ca85434a8506fd731ca880c0c7"
+    }
+  },
+  "dev_manifest": "/data/yyy/tracevl-runs/protected-state-scale20k-20261207-001/data/dev.jsonl",
+  "dev_manifest_sha256": "cfdde6fa813abe6af8732d36bf938fade7894c4b146be130a341a219efe1dfdb",
+  "dev_media_index": "/data/yyy/tracevl-runs/protected-state-scale20k-20261207-001/data/dev-media-index.json",
+  "dev_media_index_sha256": "f2e8f957ff3e02185a6373cad74a4c7d958a34cee099116e3b0bc6b1a2d71a77",
+  "dev_count": 512,
+  "manifest_schema_observed_only": {
+    "all_multiple_choice": true,
+    "options_lengths": {
+      "4": 255,
+      "2": 1,
+      "5": 256
+    },
+    "labels_read_or_quality_scored": false
+  },
+  "attention_policies": [
+    "full",
+    "drop_old_visual"
+  ],
+  "recent_steps": 2,
+  "FA_layers": [
+    3,
+    7,
+    11,
+    15,
+    19,
+    23,
+    27,
+    31
+  ],
+  "prefill_split": "same final native vision_end boundary in all cells, before any question token",
+  "keep_historical_text_KV": true,
+  "fresh_cache_every_question_condition": true,
+  "same_native_MRoPE_absolute_offsets": true,
+  "primary": "per-question option-normalized gold-choice NLL at first answer token; verify distinct single-token choice IDs",
+  "secondary": [
+    "raw full-vocabulary greedy accuracy",
+    "answer-and-EOS teacher NLL",
+    "source/video paired 2x2 interaction",
+    "actual KV bytes and token count",
+    "latency and peak memory"
+  ],
+  "generation": {
+    "max_new_tokens": 8,
+    "forced_options": false,
+    "response_cleanup": false
+  },
+  "analysis": {
+    "cluster_key": "source_group",
+    "paired_resamples_all_cells": true,
+    "bootstrap_seed": 23,
+    "replicates": 4000,
+    "perception_working_noninferiority_margin_pp": 2.0,
+    "report_unknown_history_dependency_when_unannotated": true
+  },
+  "scope": {
+    "constant_memory_streaming_claim": false,
+    "E_only_history_channel_claim": false,
+    "benchmark_selection_or_tuning": false,
+    "new_long_training_started": false,
+    "smoke_is_quality_evidence": false
+  }
+}
