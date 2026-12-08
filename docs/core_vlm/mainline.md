@@ -43,7 +43,7 @@ Capacity 与 Protected 已各完成 1,024 步、16,384 条唯一 QA，最终 che
 
 ### 已有验证与资源
 
-12项CPU测试及两组真实旧checkpoint的TRAIN机制验证已通过。128帧样本提问前FA KV条目1,640→648；这是缓存删除证明，不是精度收益或总峰值显存节省。新训练还需实际可微QA短检查。
+12项CPU测试及两组真实旧checkpoint的TRAIN机制验证已通过。128帧样本提问前FA KV条目1,640→648；这是缓存删除证明，不是精度收益或总峰值显存节省。新训练两臂各2步真实QA反向传播检查已通过，原生GDN前缀与E梯度有效。
 
 新特征缓存上限12GiB、磁盘保留24GiB。保留CP2、256/512/768/1024里程碑及最新完整checkpoint；仅在后继完整性通过后清理本轮自身更旧的非里程碑checkpoint，并记下路径和哈希。旧实验不清理。
 
@@ -64,3 +64,7 @@ Capacity 与 Protected 已各完成 1,024 步、16,384 条唯一 QA，最终 che
 5. 论文依据已实现、已训练、已评测的模型收益；OVO 已用于开发，独立 StreamingBench 迁移评测仍需补齐。正常／异常／危险告警 head 本轮不实施。
 
 旧 rank8／13GiB 运行继续保持停止，与当前已完成的 r32 运行分开。旧实验与架构记录见 [历史归档](mainline_history_through_20261205.md) 及 [r32执行记录](r32_20261207.md)。
+
+## 实际启动记录：12月8日11:59
+
+执行训练源码`e410408`，两臂CP2已通过并原样续训；已实查Capacity7/1,024步、Protected2/1,024步。实际最大reserved约38.3GiB，未超过39GiB。中途/最终dev工具源码`98808a0`，10项统计CPU测试已在A100通过，128/512评测入口已固定并注册。训练不会等待512-dev初筛。[Capacity SwanLab](https://swanlab.cn/@YanYaoYuan/trace-vl-core/runs/5b7a706db6092b9d392fb) / [Protected SwanLab](https://swanlab.cn/@YanYaoYuan/trace-vl-core/runs/056c964d1612b13963af7)。新训练目录为`/data/yyy/tracevl-runs/history-channel-training-20261208-001/`。
