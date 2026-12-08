@@ -1,0 +1,157 @@
+{
+  "schema": "trace-history-channel-training-v1",
+  "protocol": "trace-history-channel-joint-QA-v1",
+  "original_stage": "/data/yyy/tracevl-protected-state-r32-20261207-004",
+  "stage": "/data/yyy/tracevl-protected-state-r32-20261207-004",
+  "original_stage_bundle_sha256": "947f2e3cc1f863363ec48f29ad7054d3ec293e3683081cb52a36ca09cd53069a",
+  "original_training_source_commit": "edefa6fec54b8387e021b9aab1ef5db2734f3b5b",
+  "source_root": "/data/yyy/tracevl-protected-state-r32-20261207-004/model",
+  "model": "/data/yyy/tracevl-data/core-pool-probe-2efc7cc/model",
+  "model_release": "/data/yyy/tracevl-protected-state-r32-20261207-004/model/protected-state-release.json",
+  "python": "/data/yyy/TRACE-VL/.venv/bin/python",
+  "backend_contract": "/data/yyy/tracevl-protected-state-r32-20261207-004/backend-contract.json",
+  "backend_contract_sha256": "28be965b90aa792050268bc02aac326c47a131ac05fae7c30b28fa711801a0fe",
+  "run_root": "/data/yyy/tracevl-runs/history-channel-training-20261208-001",
+  "arms": [
+    "capacity",
+    "protected"
+  ],
+  "world_size": 4,
+  "training": {
+    "manifest": "/data/yyy/tracevl-runs/protected-state-scale20k-20261207-001/data/train.jsonl",
+    "manifest_sha256": "d967548a43be53ab34e2aa59bebbb4f2b5a1458ab5525b23f5d0e8040fc89524",
+    "media_index": "/data/yyy/tracevl-runs/protected-state-scale20k-20261207-001/data/train-media-index.json",
+    "media_index_sha256": "4bb77dcc6b749be5bc4375465cd6737d17e0f993fd35479002358560f31a3a92",
+    "feature_cache": "/data/yyy/tracevl-runs/history-channel-training-20261208-001/train-features",
+    "init_checkpoint": "/data/yyy/tracevl-runs/full-history-training-20261202-001/train/grid/checkpoint-000256",
+    "parent_complete_sha256": "f74c0d4f5fbcc5cf81a0c47327c2de833e2ec33bbdb10e668c1a290f9c30bbd9",
+    "parent_parameter_sha256": "26929bda17061d8a9bdaad7784aadc5f1c5ad40e43087005d1fae76444321117",
+    "updates": 1024,
+    "global_batch": 16,
+    "accumulation": 4,
+    "microbatch_size": 1,
+    "seed": 17,
+    "lr": 2e-05,
+    "gate_lr": 0.0002,
+    "save_every": 64,
+    "memory_cap_gib": 39,
+    "activation_cpu_offload": false,
+    "gradient_checkpointing": false,
+    "lora_rank": 32,
+    "lora_alpha": 64,
+    "weight_decay": 0,
+    "fresh_optimizer": true,
+    "gate_initialization": "exact-zero",
+    "native_prefix": "all",
+    "mode": "grid",
+    "pool_grid": [
+      4,
+      4
+    ],
+    "recent_dense_steps": 2,
+    "steps": 64,
+    "pixels": 65536,
+    "timestamp_policy": "native-index-fps",
+    "observation_policy": "native-uniform-causal-cap128-min4-v1",
+    "qualified_TRAIN_examples": 16384,
+    "general_QA": 8192,
+    "temporal_QA": 8192,
+    "presentations": 16384,
+    "parent_run": "61a5e8756f6375915aae38efde1a73b05e9e5456faa64ccbda658baf024911b8",
+    "data_complete": "/data/yyy/tracevl-runs/protected-state-scale20k-20261207-001/data/complete.json",
+    "data_complete_sha256": "4c93ca5bef6c21454e140090a7d182174e9118638f7c6f4637489a260af0d806",
+    "legacy_feature_cache": "/data/yyy/tracevl-runs/full-history-training-20261202-001/train-features",
+    "dev_manifest": "/data/yyy/tracevl-runs/protected-state-scale20k-20261207-001/data/dev.jsonl",
+    "dev_manifest_sha256": "cfdde6fa813abe6af8732d36bf938fade7894c4b146be130a341a219efe1dfdb",
+    "dev_media_index": "/data/yyy/tracevl-runs/protected-state-scale20k-20261207-001/data/dev-media-index.json",
+    "dev_media_index_sha256": "f2e8f957ff3e02185a6373cad74a4c7d958a34cee099116e3b0bc6b1a2d71a77",
+    "feature_cache_max_gib": 12,
+    "feature_cache_reserve_gib": 24,
+    "legacy_feature_cache_reuse": false,
+    "max_updates": 1024
+  },
+  "max_updates": 1024,
+  "history_core": {
+    "path": "src/trace_vl/core_vlm/history_attention.py",
+    "sha256": "74ff92c6b006f267e8a456a96c85434c64c9fb1e73b9265871d4bc6aa2a326f5"
+  },
+  "attention_policy": "drop_old_visual",
+  "recent_steps": 2,
+  "interleave_updates": 256,
+  "max_new_tokens": 8,
+  "mid_evaluation": {
+    "updates": [
+      256,
+      512,
+      768
+    ],
+    "questions": 128,
+    "selection": "64 per general/temporal family; source_group sha256 seed23 order; round-robin groups; ID sha256 seed23 tie order; no labels/correctness",
+    "source_disjoint_from_TRAIN": true,
+    "no_automatic_quality_stop": true,
+    "no_checkpoint_selection": true,
+    "no_partial_OVO_read": true,
+    "entry": null,
+    "entry_status": "implement and pin before invocation; controller does not guess or run absent entry"
+  },
+  "final_evaluation": {
+    "dev_questions": 512,
+    "OVO_questions_per_arm": 3035,
+    "both_final_checkpoints_required": true,
+    "entry": null,
+    "entry_status": "implement and pin before invocation"
+  },
+  "resources": {
+    "devices": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "memory_cap_gib": 39,
+    "minimum_free_MiB_each_before_owned_phase": 39936,
+    "minimum_start_disk_GiB": 40,
+    "unrelated_processes_stopped": 0
+  },
+  "engineering": {
+    "updates": 2,
+    "quality_scored": false,
+    "accuracy_gate": false,
+    "required": [
+      "finite loss",
+      "nonzero LoRA and gate gradients and parameter changes",
+      "native GDN state gradient connection",
+      "fresh independent QA cache",
+      "complete checkpoint with optimizer and RNG"
+    ]
+  },
+  "scope": {
+    "user_authorized_direct_long_training": true,
+    "dev_pre_screen_required": false,
+    "automatically_start_long_after_CP2_engineering": true,
+    "original_stage_or_checkpoint_mutated": false,
+    "constant_memory_streaming_claim": false,
+    "E_only_history_channel_claim": false,
+    "native_rank32_GEMM_migration_postponed": true,
+    "no_full_source_copy": true
+  },
+  "timeouts": {
+    "CP2_arm_seconds": 7200,
+    "training_block_seconds": 172800,
+    "evaluation_seconds": 172800
+  },
+  "checkpoint_retention": {
+    "keep_updates": [
+      2,
+      256,
+      512,
+      768,
+      1024
+    ],
+    "keep_latest_verified": true,
+    "remove_only_owned_nonmilestones_after_verified_successor": true,
+    "exclusive_arm_train_lock_required": true,
+    "deletion_ledger_required": true,
+    "old_runs_untouched": true
+  }
+}

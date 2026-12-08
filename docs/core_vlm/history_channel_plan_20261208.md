@@ -1,6 +1,6 @@
 # Restricted history channels: prospective protocol
 
-8 December 2026. Design protocol only: no new training is launched by this document. The running r32 official evaluation, its checkpoints, runtime and prompt protocol stay pinned. The supplied `trace_vl_streaming_vlm_ideas.md` motivates this experiment; its explanation of the bottleneck is a hypothesis, not an established result.
+8 December 2026. Updated by the owner’s latest instruction: directly train the restricted-QA-FA pair and inspect effects at midpoints. The512-dev frozen-checkpoint pass is no longer a prerequisite. Existing r32 evaluation is complete; its source, checkpoints and results remain immutable. The supplied `trace_vl_streaming_vlm_ideas.md` motivates this experiment; its explanation of the bottleneck is a hypothesis, not an established result.
 
 ## Hypothesis and scope
 
@@ -46,7 +46,9 @@ For a higher-is-better score `s` (use `-NLL` for the primary outcome), report:
 
 A larger Protected-minus-Capacity gap caused only by collapsing Capacity is not a useful model improvement. Require absolute retained utility and co-report perception costs. The prospective working non-inferiority margin for current-perception accuracy is 2 percentage points; any revision must precede scoring. Report uncertainty instead of interpreting a small positive point estimate as success.
 
-The frozen pass is a headroom diagnostic, not a conclusive test of a reader trained to rely on a restricted channel. Advance to a **bounded matched QA adaptation pilot** only when engineering passes, old history has useful dev headroom, and the restriction leaves an interpretable task. A promising restricted Protected effect/interaction supports that pilot; a weak frozen effect alone does not prove the trainable design impossible. No large run follows automatically from a relative gap. Hold further scale-up if both readouts lose useful absolute performance, or the data cannot establish a history-useful regime.
+The owner has explicitly moved the development comparisons into the training schedule. Two actual TRAIN updates check autograd, finite optimization and checkpoint recovery, without reading dev quality. They count toward the formal1,024-update budget. Then train both arms in paired256-update blocks; evaluate a fixed128-dev subset at256/512/768 and full512-dev at final1,024. Public OVO uses the final checkpoints only. This replaces the earlier requirement to finish a frozen512-dev screening pass before training.
+
+Both arms use the same originalgrid256/r32+MLP common initialization, zero gates, optimizer/schedule/data order, restricted policy and resource budget. Existing compatible split arithmetic stays in this round; native-PEFT migration is a separate declared change. Default final update remains1,024. Midpoint metrics are observations, not automatic selection of a best public checkpoint. Engineering OOM/nonfinite/integrity failures require repair; a relative gap alone does not establish model usefulness.
 
 ## Masking, eviction and the eventual model
 
@@ -54,14 +56,14 @@ A dense QA attention mask still allocates historical K/V and may still compute t
 
 A genuinely bounded streaming model additionally needs windowing **during visual ingestion**, bounded text/cache buffers, continuously carried GDN states and disposable question forks. Recent K/V must be formed under that same streaming policy; deleting keys only after an unrestricted prefill is a different intervention. Test increasingly long streams and record actual FA K/V bytes, GDN state bytes, auxiliary buffers, peak allocator/device memory, throughput and P50/P95 latency. Training activations/BPTT are accounted separately. Fixed-size E/S matrices alone do not establish bounded end-to-end memory.
 
-If the pilot passes, jointly train **windowed-FA Capacity and windowed-FA Protected** from the same declared parent, with matched r32+MLP trainable scope, QA exposures, global batch, update budget and history-window curriculum. Include QA after relevant evidence has left the recent window. Keep the answer branch's state separate from the live video state and declare truncated-gradient boundaries if used. Freeze the resulting configuration before full dev and public evaluation; OVO remains development-exposed, and independent StreamingBench transfer is required before broad streaming claims.
+The directly authorized run now jointly trains **restricted-QA-FA Capacity and restricted-QA-FA Protected** from the same declared parent, with matched r32+MLP trainable scope, QA exposures, global batch, update budget and history-window curriculum. Include QA after relevant evidence has left the recent window. Keep the answer branch's state separate from the live video state and declare truncated-gradient boundaries if used. Freeze the resulting configuration before full dev and public evaluation; OVO remains development-exposed, and independent StreamingBench transfer is required before broad streaming claims.
 
 ## Removing the split-GEMM compatibility path
 
 The current 104-projection split path preserves historical rank8 arithmetic while training additional rank directions. Removing it changes floating-point execution even when the algebraic LoRA update is unchanged. Therefore:
 
 1. Keep the compatibility loader and source pins for the current checkpoints and their ongoing official evaluation.
-2. Use native PEFT rank32 GEMMs for a **new declared training round**, with a fixed common initialization and recorded numerical comparison; do not call that change an exact resume of the existing run.
+2. Keep the same compatibility arithmetic in the directly authorized restricted-QA run. Migrate to native PEFT rank32 only as a separate declared change with fixed common initialization and measured numerical comparison, not as an exact resume.
 3. Keep future controls on the same arithmetic path. Consolidate reusable implementation into main source and archive runs by Git commit, config and receipts. Preserve old experiment snapshots as provenance rather than editing them in place.
 
 ## Executed engineering admission
