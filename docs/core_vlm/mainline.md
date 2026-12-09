@@ -12,6 +12,14 @@ OVO完整宏平均：Capacity51.17%、Protected50.74%，P−C−0.436pp，来源
 
 决定：保留本轮权重、完整输出和强FullFA参照，不继续原样扩大这套E/Q训练。下一方法需针对信息读取提出具体变化与配对验证；此次状态核对未启动新训练。告警JEV head仍仅为汇报提案。详见[完成结果](../../reports/history-channel-training-20261209/summary.json)、[完整OVO聚合](../../reports/history-channel-training-20261209/official-report.json)、[512-dev四格](../../reports/history-channel-training-20261209/final-dev-report.json)。
 
+## 12月9日最新执行：空间压缩对照与writer预训练已完成
+
+11:34完整512题×5个policy/seed单元计分结束。404来源等权原始贪心QA：grid4 89.48%、随机细节88.57%、残差细节88.00%；相对grid4差值−0.91pp与−1.49pp，配对95%区间分别[−2.68,+0.91]与[−3.71,+0.87]。主选项NLL也未显示正向收益。这是冻结reader下的机械对照，不是两个学成writer的QA结果，也不能据此断言学习型压缩无效。
+
+自动队列已于12:30正常完成：32个TRAIN来源、32组完全相同观察、83条原始QA，两个固定旧step×16空间区域，生成2,656个区域删除NLL及83个full-native参考。mean与upper-tail writer各完成256步，参数333,313，同初始化、优化器配方和实际组顺序一致。原语言模型权重冻结，尚未进行新压缩器的QA联合训练；训练loss下降不作为QA提升。
+
+两份真实writer checkpoint已通过参数哈希、训练收据和实际装载检查；原生模型接线12项A100 CPU测试通过，累计86项。当前接着实现两组完整512题QA评测，使用空闲GPU2/3，复用已完成grid4逐题结果，保证相同父权重、观察帧、token预算和FullFA。尚无学成writer的QA结果。[完整对照与训练收据](../../reports/detail-budget-20261209/complete-screen-and-writer.json)。
+
 ## 下一候选：任务风险约束的历史空间压缩
 
 12月9日按用户“能否创新”的要求提出新研究候选，停止沿用E/Q。目标是在未知实际未来问题时，以相同旧块16token和同样采样画面，保住多个潜在问题的可回答性。研究差异拟落在同一视觉压缩的跨问题尾部答案损失约束，尚未证明新颖性或效果。重建误差分配、反事实选择监督、预期未来问题均已有直接近邻，不能单独包装成原创。
