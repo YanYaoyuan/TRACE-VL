@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "status": "actual_native_VLM_complete512_controls_running;49_A100_tests_and_real_TRAIN_smoke_passed",
+  "status": "real_VLM_complete512_running;64_A100_tests_and_real_TRAIN_smoke_passed",
   "candidate": "Task-risk-constrained query-blind historical visual compression",
   "problem": "Preserve answer-relevant old spatial details under the same token budget without knowing the actual future question; stop the unsuccessful E/Q recipe.",
   "hypothesis": "Training a single shared visual compression for multiple questions on an identical observed prefix against upper-tail excess answer NLL may retain rare detail better than average loss or reconstruction saliency.",
@@ -83,10 +83,12 @@
     "Original-coordinate reversible NativeVLM packing; exact grid4 identity",
     "QueryBlindDetailWriter and TRAIN-only signed mean/tail target losses",
     "Complete512 x5-unit source-paired scoring and strict raw parser",
-    "Real model evaluation controller;49 tests passed A100"
+    "Real model evaluation controller;49 tests passed A100",
+    "Full-native old-region teacher-ablation prefix and15additionalA100mechanics/trainer tests",
+    "Matched mean/tail explicit supervised writer trainer with full optimizer/RNG resume; real labels not yet generated"
   ],
   "not_implemented": [
-    "Complete real TRAIN counterfactual labels and learned writer optimization",
+    "Complete real TRAIN counterfactual labels and real learned-writer optimization",
     "Joint QA using shared multi-question compressed prefixes",
     "Public QA gains"
   ],
@@ -115,7 +117,7 @@
   "resources": {
     "SSH": "bgy2",
     "A100_stage": "/data/yyy/tracevl-dev/detail-budget-admission-20261209-001",
-    "CPU_tests_passed": 49,
+    "CPU_tests_passed": 64,
     "model_training_started": false,
     "existing_runs_modified": false,
     "do_not_stop_unrelated_jobs": true,
