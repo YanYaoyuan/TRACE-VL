@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "status": "real_VLM_screen_running;74_A100_tests_passed;real_TRAIN_label_writer256_queue_waiting",
+  "status": "mechanical_controls_and_real_writer256_COMPLETE;learned_QA_queued_waiting_for_free_GPU",
   "candidate": "Task-risk-constrained query-blind historical visual compression",
   "problem": "Preserve answer-relevant old spatial details under the same token budget without knowing the actual future question; stop the unsuccessful E/Q recipe.",
   "hypothesis": "Training a single shared visual compression for multiple questions on an identical observed prefix against upper-tail excess answer NLL may retain rare detail better than average loss or reconstruction saliency.",
@@ -87,11 +87,12 @@
     "Full-native old-region teacher-ablation prefix and15additionalA100mechanics/trainer tests",
     "Matched mean/tail explicit supervised writer trainer with full optimizer/RNG resume; real labels not yet generated",
     "TRAIN-only fixed32 natural repeated-observation full-native region-NLL label generator;8A100pytest checks including exact orphan-shard resume",
-    "Complete-only predecessor queue with2A100gate tests; actual queued label smoke→full labels→mean/tail supervised256each"
+    "Complete-only predecessor queue with2A100gate tests; actual queued label smoke→full labels→mean/tail supervised256each",
+    "Trained mean/tail writer checkpoints each256 complete with matched initialization/order; actual both checkpoint loads passed",
+    "Learned native16token packing +12A100mechanical checks, complete512QA evaluator22checks andownedprocesscleanup2checks"
   ],
   "not_implemented": [
-    "Actual completed TRAIN labels and real writer optimizer updates (queue awaiting controls)",
-    "Learned writer native inference wiring under implementation; not in the active queue",
+    "Completed QA evaluation of trained writers (tested evaluator queued; all4cards occupied)",
     "Matched QA adaptation/joint loss training with the new compressor",
     "Public QA gains or novelty proof"
   ],
@@ -103,12 +104,12 @@
     },
     {
       "stage": "first_actual_VLM_comparison",
-      "status": "running_GPU3;real_TRAIN_smoke_passed;5_policy_seed_cells",
+      "status": "COMPLETE512x5;grid4bestpointestimate;no_reliable_positive_heuristic_gain",
       "recipe": "Reuse existing TRAIN/dev/media and common FullFA parent. Pin observations and equivalent token counts. Implement actual native-coordinate prefix adapter and TRAIN smoke before any QA scoring. Compare controls on all fixed512dev; source-paired NLL and raw accuracy plus resources. Frozen-reader results are screening, not a verdict about trained compression."
     },
     {
       "stage": "learned_method_pilot",
-      "status": "queued utility-label generation and supervised writer only; joint QA not launched",
+      "status": "COMPLETErealTRAIN32sources83Qs_and256updates_each_mean_tail;learned_QA_next",
       "recipe": "32 prospective TRAIN metadata groups with all2–3questions, actual identical observed source/frame/features required; two fixed oldsteps x16cells, full-native reference. Mean vs upper-tail same writer/init/order/Adam256updates batch4observations. Labels are signed removal NLL and NOT a demonstrated global QA tail-risk constraint. After pinned writer checkpoints, learned native packing plus matched QA adaptation remains to implement/launch."
     },
     {
@@ -120,7 +121,7 @@
   "resources": {
     "SSH": "bgy2",
     "A100_stage": "/data/yyy/tracevl-dev/detail-budget-admission-20261209-001",
-    "CPU_tests_passed": 74,
+    "CPU_tests_passed": 112,
     "model_training_started": false,
     "existing_runs_modified": false,
     "do_not_stop_unrelated_jobs": true,
@@ -132,7 +133,18 @@
     "controller_pid": 2864927,
     "writer_queue_root": "/data/yyy/tracevl-runs/detail-writer-pilot-20261209-001",
     "writer_queue_pid": 2883841,
-    "writer_queue_started": true
+    "writer_queue_started": true,
+    "writer_training_complete": true,
+    "writer_training_updates_per_arm": 256,
+    "learned_QA_eval_root": "/data/yyy/tracevl-runs/learned-detail-eval-20261209-001",
+    "learned_QA_controller_pid": 3079026,
+    "learned_QA_resource_pool": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "learned_QA_forward_started": false
   },
   "failure_modes": [
     "Reconstruction error favors texture/noise over important small objects",

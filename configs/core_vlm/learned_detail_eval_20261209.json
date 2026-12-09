@@ -1,0 +1,40 @@
+{
+  "schema": "trace-learned-detail-evaluation-v1",
+  "screen_config": "/data/yyy/tracevl-dev/detail-budget-admission-20261209-001/configs/core_vlm/detail_budget_screen_20261209.json",
+  "screen_config_sha256": "551537ebe4a87b25ab34aa78d715b72c068417366c791d387e2b88b008b430cb",
+  "screen_evaluator": "/data/yyy/tracevl-dev/detail-budget-admission-20261209-001/scripts/evaluate_detail_budget.py",
+  "screen_evaluator_sha256": "a6216ea87324896509e2e572ac0a986e88e415e4af4c470a7b38d2e3c11ea2e6",
+  "baseline_root": "/data/yyy/tracevl-runs/detail-budget-screen-20261209-001",
+  "baseline_run_sha256": "a0b29d876abe4620f8d84bb94dbc6bfd4511219a58041d2452825966c71afced",
+  "baseline_report_sha256": "10304ccbc41f54d19a506caa74c71868f5674fa0c4afe828d3aa74c6d490c3aa",
+  "run_root": "/data/yyy/tracevl-runs/learned-detail-eval-20261209-001",
+  "writers": {
+    "mean": {
+      "checkpoint": "/data/yyy/tracevl-runs/detail-writer-pilot-20261209-001/train/mean/checkpoint-000256",
+      "complete_sha256": "01a82bfa02e6422f84ecc0c2ab9cd59f15f74591c0b3349190e4c4491f709876"
+    },
+    "upper_tail": {
+      "checkpoint": "/data/yyy/tracevl-runs/detail-writer-pilot-20261209-001/train/upper_tail/checkpoint-000256",
+      "complete_sha256": "df438d58f17fe1b1a8048085a9e48d33c887d1a11b40bc6e7d2d02fe0df499a6"
+    }
+  },
+  "source_sha256": {
+    "scripts/evaluate_learned_detail.py": "efec04abc1fa4f2b049d5bebf5cb8bf9fc98dfda882c1fc7eb24694d8ec2bf59",
+    "scripts/supervise_learned_detail.py": "b143c53ded552497ae7ada0e0979f52883cebb74dda1240edce0f11d121eeb30",
+    "scripts/train_detail_writer.py": "7479ba6375aaa2a21729f6fb1f18d371880fb0fa6b6c622183807594bfa9f5f2",
+    "src/trace_vl/core_vlm/learned_detail_budget.py": "c30faba3464383b64e6a66a04466ae74c797d277660fc2144399cd2c0a8af9e0",
+    "src/trace_vl/core_vlm/detail_writer.py": "6087a69cee39060e6f60339864e8931d8aa01d6e52404323639aba7181272d84"
+  },
+  "resource_policy": {
+    "GPU_pool": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "minimum_free_MiB": 16384,
+    "start_with_one_card": true,
+    "parallel_if_two_available": true,
+    "stop_unrelated_jobs": false
+  }
+}

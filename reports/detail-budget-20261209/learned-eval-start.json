@@ -1,0 +1,43 @@
+{
+  "captured_unix": 1796797697.0054107,
+  "status": {
+    "GPU_mapping": {},
+    "GPU_pool": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "config_sha256": "28e9521d1aa90bb3f4f25692449cfc579068c1ca317361e2db53158a4aaace80",
+    "new_training_started": false,
+    "pending_arms": [
+      "mean",
+      "upper_tail"
+    ],
+    "phase": "waiting-for-free-GPU",
+    "pid": 3079026,
+    "required_free_MiB": 16384,
+    "unix": 1796797678.8109214
+  },
+  "launch": {
+    "controller_pid": 3079026,
+    "launched_unix": 1796797618.5314822,
+    "config_sha256": "28e9521d1aa90bb3f4f25692449cfc579068c1ca317361e2db53158a4aaace80",
+    "source_root": "/data/yyy/tracevl-dev/learned-detail-admission-20261209-001",
+    "run_root": "/data/yyy/tracevl-runs/learned-detail-eval-20261209-001",
+    "GPU_pool": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "start_on_first_available_card": true,
+    "new_training_started": false,
+    "baseline_recomputed": false,
+    "fixed_development_QA_each": 512,
+    "prior_attempt": "held_before_any_QA_because_other_jobs_occupied_GPU"
+  },
+  "smoke": null,
+  "log_tail": "",
+  "GPU": "0, 39513 MiB, 928 MiB, 100 %\n1, 40213 MiB, 228 MiB, 100 %\n2, 39673 MiB, 768 MiB, 100 %\n3, 38751 MiB, 1690 MiB, 100 %"
+}

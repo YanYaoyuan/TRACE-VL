@@ -18,7 +18,7 @@ OVO完整宏平均：Capacity51.17%、Protected50.74%，P−C−0.436pp，来源
 
 自动队列已于12:30正常完成：32个TRAIN来源、32组完全相同观察、83条原始QA，两个固定旧step×16空间区域，生成2,656个区域删除NLL及83个full-native参考。mean与upper-tail writer各完成256步，参数333,313，同初始化、优化器配方和实际组顺序一致。原语言模型权重冻结，尚未进行新压缩器的QA联合训练；训练loss下降不作为QA提升。
 
-两份真实writer checkpoint已通过参数哈希、训练收据和实际装载检查；原生模型接线12项A100 CPU测试通过，累计86项。当前接着实现两组完整512题QA评测，使用空闲GPU2/3，复用已完成grid4逐题结果，保证相同父权重、观察帧、token预算和FullFA。尚无学成writer的QA结果。[完整对照与训练收据](../../reports/detail-budget-20261209/complete-screen-and-writer.json)。
+两份真实writer checkpoint已通过参数哈希、训练收据和实际装载检查；原生模型接线12项、完整评测22项、资源调度/自有进程清理4项A100测试均通过，累计112项。两组完整512题QA评测代码、冻结配置及自动控制器已部署，复用已完成grid4逐题结果，保证相同父权重、观察帧、token预算和FullFA。初次预检时GPU2/3已被外部任务占用，未运行任何QA；失败记录保留。现控制器PID3079026已实查处于waiting-for-free-GPU，监测四卡资源，有一张足够空闲即可开始，两张可并行，不停止其他任务。当前尚无学成writer的QA结果。配置见[完整QA配置](../../configs/core_vlm/learned_detail_eval_20261209.json)，启动与资源状态见[评测队列](../../reports/detail-budget-20261209/learned-eval-start.json)。[完整对照与训练收据](../../reports/detail-budget-20261209/complete-screen-and-writer.json)。
 
 ## 下一候选：任务风险约束的历史空间压缩
 
