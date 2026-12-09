@@ -18,7 +18,9 @@ OVO完整宏平均：Capacity51.17%、Protected50.74%，P−C−0.436pp，来源
 
 已实现4coverage+12native细节对照、原生MRoPE接线、query-blind writer及有符号任务价值监督损失、完整512题配对汇总，49项测试已在A100通过。GPU3的两条真实TRAIN端到端检查已通过，原始grid4逐位一致、三组token相同，单进程峰值reserved9.58GiB。控制器PID2864927已启动三个并发进程，完整评测grid4、随机细节（三个种子）、残差细节共2,560个QA单元；已见实际逐题输出，GPU3约30.2GiB、利用率100%。同一原grid256父权重、128采样帧、旧块16token、近期2块原生细节和FullFA固定；本阶段冻结reader，尚未启动新优化器训练。运行目录`/data/yyy/tracevl-runs/detail-budget-screen-20261209-001/`。并发运行的逐题wall time仅作运行成本记录，不能用来主张隔离条件下的延迟优势。首次启动缺失离线环境的失败日志已保留，未产生评测单元，补齐环境后重新启动。
 
-学习型writer监督训练驱动与full-native旧区域删除模块已实现，新增15项A100 CPU测试通过（总计64项），包括mean/tail同初始化/顺序和完整优化器/RNG精确续训；这些使用明确标注的合成测试夹具，未冒充真实训练。真实TRAIN标签生成驱动同步实现，尚未生成正式标签或启动writer训练。现有TRAIN元数据有2,904个重复来源/观察策略组、7,605条QA，每组仅2–3题；必须以实际源字节、cutoff、帧序列及特征生产器验证完全相同的观察前缀，不能按source_group直接合并。后续相同writer结构/初始权重/数据曝光比较平均与尾部任务价值，再进行QA联合训练。执行边界和直接近邻见[候选协议](../../configs/core_vlm/detail_budget_research_20261209.json)。尚无新增QA收益或新颖性结论。
+真实TRAIN标签生成器、writer监督训练驱动及自动续行队列已实现，累计74项A100测试通过，覆盖mean/tail同初始化/顺序、优化器/RNG精确恢复、区域删除和中断后的分片恢复。真实模型grid4对照已完成512/512题，另两组仍在运行，尚不读取局部质量分数。队列PID2883841已启动并实查处于等待完整对照状态，随后自动执行：真实TRAIN教师检查 → 固定32个观察组的完整标签 → mean/tail writer各256步。队列只按完成状态调度，不按dev分数挑选方案；当前尚无真实writer优化器更新或新QA收益。运行目录为/data/yyy/tracevl-runs/detail-writer-pilot-20261209-001/，配置见[writer队列](../../configs/core_vlm/detail_writer_pilot_20261209.json)，检查记录见[启动证据](../../reports/detail-budget-20261209/start-and-admission.json)。
+
+这一步是任务价值监督的writer预训练，不是已完成的QA联合训练。新writer的真实原生模型接线同步补齐，之后仍需固定writer权重和相同reader初始权重做匹配QA训练及评测。正常／异常／危险head继续仅为提案，不混入本轮。现有TRAIN元数据有2,904个重复来源/观察策略组、7,605条QA，每组仅2–3题；必须以实际源字节、cutoff、帧序列及特征生产器验证完全相同的观察前缀，不能按source_group直接合并。后续相同writer结构/初始权重/数据曝光比较平均与尾部任务价值，再进行QA联合训练。执行边界和直接近邻见[候选协议](../../configs/core_vlm/detail_budget_research_20261209.json)。尚无新增QA收益或新颖性结论。
 
 ## 已完成：r32 配对公开评测
 

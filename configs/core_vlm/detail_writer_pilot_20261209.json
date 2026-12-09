@@ -1,0 +1,115 @@
+{
+  "schema": "trace-detail-writer-pilot-queue-v1",
+  "run_root": "/data/yyy/tracevl-runs/detail-writer-pilot-20261209-001",
+  "predecessor_root": "/data/yyy/tracevl-runs/detail-budget-screen-20261209-001",
+  "predecessor_config": "/data/yyy/tracevl-dev/detail-budget-admission-20261209-001/configs/core_vlm/detail_budget_screen_20261209.json",
+  "predecessor_config_sha256": "551537ebe4a87b25ab34aa78d715b72c068417366c791d387e2b88b008b430cb",
+  "gpu": 3,
+  "minimum_free_MiB": 24576,
+  "schedule_uses_quality_scores": false,
+  "joint_QA_training": false,
+  "label_pilot_groups": 32,
+  "real_TRAIN_only": true,
+  "source_sha256": {
+    "/data/yyy/tracevl-dev/detail-writer-admission-20261209-001/scripts/queue_detail_writer_pilot.py": "614f93ed9060b606a59df28d86347a59e978c1c40758682bba8fdb896c402f56",
+    "/data/yyy/tracevl-dev/detail-writer-admission-20261209-001/scripts/generate_detail_writer_labels.py": "8670a59046f95ca9ed1588f7d64a04b411571e3fccd9d0a182eae4fd5a9a4de3",
+    "/data/yyy/tracevl-dev/detail-writer-admission-20261209-001/scripts/train_detail_writer.py": "7479ba6375aaa2a21729f6fb1f18d371880fb0fa6b6c622183807594bfa9f5f2",
+    "/data/yyy/tracevl-dev/detail-writer-admission-20261209-001/src/trace_vl/core_vlm/detail_counterfactual.py": "e267426b2a59f917799d9449973559ab36585ca97aaa8ae73fa6ed544d5c89fc",
+    "/data/yyy/tracevl-dev/detail-writer-admission-20261209-001/src/trace_vl/core_vlm/detail_writer.py": "6087a69cee39060e6f60339864e8931d8aa01d6e52404323639aba7181272d84",
+    "/data/yyy/tracevl-dev/detail-budget-admission-20261209-001/scripts/evaluate_detail_budget.py": "a6216ea87324896509e2e572ac0a986e88e415e4af4c470a7b38d2e3c11ea2e6",
+    "/data/yyy/tracevl-dev/history-channel-midpoint-20261208-98808a0/scripts/evaluate_history_training.py": "6903b1b654072bb0ce76f4af28ff0f0acf00c6166e0470716f66f379eb5270c8",
+    "/data/yyy/tracevl-dev/history-channel-training-20261208-e410408/scripts/train_history_channel.py": "c811b3ea177f36aa558a11a45c7930697a59a28142d1fc4d89cb98acd366fe0d",
+    "/data/yyy/tracevl-dev/history-channel-training-20261208-e410408/configs/core_vlm/history_channel_train_20261208.json": "8e789cb0f65ce16e6bf7d7460daf0a48170777569854020a9a962350f345eef4",
+    "/data/yyy/tracevl-runs/protected-state-scale20k-20261207-001/data/train.jsonl": "d967548a43be53ab34e2aa59bebbb4f2b5a1458ab5525b23f5d0e8040fc89524",
+    "/data/yyy/tracevl-runs/protected-state-scale20k-20261207-001/data/train-media-index.json": "4bb77dcc6b749be5bc4375465cd6737d17e0f993fd35479002358560f31a3a92",
+    "/data/yyy/tracevl-runs/protected-state-scale20k-20261207-001/data/dev.jsonl": "cfdde6fa813abe6af8732d36bf938fade7894c4b146be130a341a219efe1dfdb",
+    "/data/yyy/tracevl-runs/protected-state-scale20k-20261207-001/data/dev-media-index.json": "f2e8f957ff3e02185a6373cad74a4c7d958a34cee099116e3b0bc6b1a2d71a77"
+  },
+  "jobs": [
+    {
+      "phase": "real-TRAIN-teacher-smoke",
+      "argv": [
+        "/data/yyy/TRACE-VL/.venv/bin/python",
+        "-B",
+        "/data/yyy/tracevl-dev/detail-writer-admission-20261209-001/scripts/generate_detail_writer_labels.py",
+        "--config",
+        "/data/yyy/tracevl-dev/detail-budget-admission-20261209-001/configs/core_vlm/detail_budget_screen_20261209.json",
+        "--teacher-evaluator",
+        "/data/yyy/tracevl-dev/detail-budget-admission-20261209-001/scripts/evaluate_detail_budget.py",
+        "--out",
+        "/data/yyy/tracevl-runs/detail-writer-pilot-20261209-001/labels",
+        "--minimum-free-mib",
+        "24576",
+        "--smoke"
+      ]
+    },
+    {
+      "phase": "real-TRAIN-labels",
+      "argv": [
+        "/data/yyy/TRACE-VL/.venv/bin/python",
+        "-B",
+        "/data/yyy/tracevl-dev/detail-writer-admission-20261209-001/scripts/generate_detail_writer_labels.py",
+        "--config",
+        "/data/yyy/tracevl-dev/detail-budget-admission-20261209-001/configs/core_vlm/detail_budget_screen_20261209.json",
+        "--teacher-evaluator",
+        "/data/yyy/tracevl-dev/detail-budget-admission-20261209-001/scripts/evaluate_detail_budget.py",
+        "--out",
+        "/data/yyy/tracevl-runs/detail-writer-pilot-20261209-001/labels",
+        "--minimum-free-mib",
+        "24576"
+      ]
+    },
+    {
+      "phase": "writer-mean",
+      "argv": [
+        "/data/yyy/TRACE-VL/.venv/bin/python",
+        "-B",
+        "/data/yyy/tracevl-dev/detail-writer-admission-20261209-001/scripts/train_detail_writer.py",
+        "--manifest",
+        "/data/yyy/tracevl-runs/detail-writer-pilot-20261209-001/labels/manifest.json",
+        "--out",
+        "/data/yyy/tracevl-runs/detail-writer-pilot-20261209-001/train/mean",
+        "--arm",
+        "mean",
+        "--updates",
+        "256",
+        "--batch-size",
+        "4",
+        "--seed",
+        "17",
+        "--lr",
+        "0.001",
+        "--device",
+        "cuda:0",
+        "--save-every",
+        "16"
+      ]
+    },
+    {
+      "phase": "writer-upper-tail",
+      "argv": [
+        "/data/yyy/TRACE-VL/.venv/bin/python",
+        "-B",
+        "/data/yyy/tracevl-dev/detail-writer-admission-20261209-001/scripts/train_detail_writer.py",
+        "--manifest",
+        "/data/yyy/tracevl-runs/detail-writer-pilot-20261209-001/labels/manifest.json",
+        "--out",
+        "/data/yyy/tracevl-runs/detail-writer-pilot-20261209-001/train/upper_tail",
+        "--arm",
+        "upper_tail",
+        "--updates",
+        "256",
+        "--batch-size",
+        "4",
+        "--seed",
+        "17",
+        "--lr",
+        "0.001",
+        "--device",
+        "cuda:0",
+        "--save-every",
+        "16"
+      ]
+    }
+  ]
+}
