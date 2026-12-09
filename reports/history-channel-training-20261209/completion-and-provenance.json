@@ -1,0 +1,45 @@
+{
+  "observed_unix": 1796779701.0201237,
+  "private/official-pipeline/completion.json": {
+    "sha256": "7433df752cc2563eaee5f88aee058942fe324eb5d8b4d3d7482461a1efa080e9",
+    "data": {
+      "complete": true,
+      "new_history_training_consumer": true,
+      "both_complete3035": true,
+      "quality_scored": false,
+      "source_commit": "13e98f789ed8402550b77c8691b6ee87553aa15c",
+      "training_config_sha256": "8e789cb0f65ce16e6bf7d7460daf0a48170777569854020a9a962350f345eef4",
+      "scorer_runs_separately_after_both_populations": true
+    }
+  },
+  "evaluations/official/checkpoint-001024/supervisor-completion.json": {
+    "sha256": "185cd55910ca1d86b76b053580b291313c6c23c461b7c0add1a6da614be84e8c",
+    "data": {
+      "complete": true,
+      "paired_update": 1024,
+      "training_config_sha256": "8e789cb0f65ce16e6bf7d7460daf0a48170777569854020a9a962350f345eef4",
+      "evaluation_plan_sha256": "010b3f87322f2f66bbf5e4154e1121fe08db02fdfc762702aeca6e390cf7f815",
+      "quality_used_to_stop_or_select": false
+    }
+  },
+  "evaluations/final_dev/checkpoint-001024/supervisor-completion.json": {
+    "sha256": "b1721fa471ec2cbe7cee9c6c561e657c1e4185ee9c8c38d58b4d34c851621b31",
+    "data": {
+      "complete": true,
+      "paired_update": 1024,
+      "training_config_sha256": "8e789cb0f65ce16e6bf7d7460daf0a48170777569854020a9a962350f345eef4",
+      "evaluation_plan_sha256": "14f22660b7bb923942281415579bc6dc1c24c5a4643b919d8cbbc7260752a734",
+      "quality_used_to_stop_or_select": false
+    }
+  },
+  "root_files": [
+    "paired-update768-audit.json",
+    "paired-update512-audit.json",
+    "paired-update1024-audit.json",
+    "paired-update256-audit.json",
+    "paired-CP2-audit.json",
+    ".controller.lock",
+    "status.json",
+    "official-report.json"
+  ]
+}

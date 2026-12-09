@@ -1,0 +1,98 @@
+{
+  "status": "COMPLETE",
+  "completed_at": "2026-12-09T01:59:29.598212+08:00",
+  "verified_at": "2026-12-09T09:27:22.053841+08:00",
+  "checkpoint_updates": {
+    "capacity": 1024,
+    "protected": 1024
+  },
+  "unique_training_QA_per_arm": 16384,
+  "dev_questions_per_cell": 512,
+  "dev_source_groups": 404,
+  "final_dev_cells": {
+    "capacity/full": {
+      "option_normalized_gold_nll": 0.26595448381551245,
+      "raw_accuracy": 90.47029702970298,
+      "parser_valid": 100,
+      "teacher_answer_eos_nll": 0.13304323850373054
+    },
+    "protected/full": {
+      "option_normalized_gold_nll": 0.26153946400162487,
+      "raw_accuracy": 90.47029702970298,
+      "parser_valid": 100,
+      "teacher_answer_eos_nll": 0.13085374945113964
+    },
+    "capacity/drop_old_visual": {
+      "option_normalized_gold_nll": 0.3293415590125816,
+      "raw_accuracy": 87.5,
+      "parser_valid": 100,
+      "teacher_answer_eos_nll": 0.16465422867429538
+    },
+    "protected/drop_old_visual": {
+      "option_normalized_gold_nll": 0.33080363765510096,
+      "raw_accuracy": 87.62376237623762,
+      "parser_valid": 100,
+      "teacher_answer_eos_nll": 0.16552568490882497
+    }
+  },
+  "final_dev_restricted_P_minus_C": {
+    "option_normalized_gold_nll": {
+      "estimate": -0.0014620786425193488,
+      "source_paired95_interval": [
+        -0.01308708040359186,
+        0.010271982243939343
+      ],
+      "direction": "unresolved"
+    },
+    "raw_accuracy": {
+      "estimate": 0.12376237623762165,
+      "source_paired95_interval": [
+        -1.4851485148514882,
+        1.7326732673267315
+      ],
+      "direction": "unresolved"
+    },
+    "parser_valid": {
+      "estimate": 0,
+      "source_paired95_interval": [
+        0,
+        0
+      ],
+      "direction": "unresolved"
+    },
+    "teacher_answer_eos_nll": {
+      "estimate": -0.0008714562345295829,
+      "source_paired95_interval": [
+        -0.0066567764408733,
+        0.004965351981389853
+      ],
+      "direction": "unresolved"
+    }
+  },
+  "official_decisions_per_arm": 3035,
+  "official_overall_percent": {
+    "capacity": 51.17111394089405,
+    "protected": 50.73553212825026
+  },
+  "official_P_minus_C": {
+    "delta_pp": -0.4355818126437825,
+    "source_cluster95_interval_pp": [
+      -1.161435479805573,
+      0.301689855636022
+    ],
+    "direction": "unresolved",
+    "zero_crossing_is_not_equivalence": true
+  },
+  "remote_original_official_report_sha256": "8fa0404df7f9b96103a61aa80b0c425a580926ed518cc19165e83644bb85ca90",
+  "local_aggregate_reserialization_sha256": "02f0128fc526ad10a02ad9fdc37cb37cc53c33dd2a85c6a26f7ba77820fb599d",
+  "source_report_provenance": "Local JSON archives preserve parsed aggregate content; original remote report hash is listed separately.",
+  "conclusion": "Current E/Q recipe has not established a matched gain under restricted visual history. Both checkpoints lose roughly3pp from full to restrictedFA on source-weighted512dev; do not expand this recipe unchanged. No new training started.",
+  "new_training_started": false,
+  "limitations": [
+    "Single training seed",
+    "OVO development-exposed; not untouched confirmation or official leaderboard submission",
+    "Dev source-weighted; OVO task/category macro; not directly comparable",
+    "All task/category intervals exploratory and unadjusted",
+    "No persistent streaming/constant total-memory/alert-head claim"
+  ]
+}

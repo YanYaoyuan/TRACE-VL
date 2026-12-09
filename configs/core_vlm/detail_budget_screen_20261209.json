@@ -1,0 +1,49 @@
+{
+  "schema": "trace-detail-budget-native-controls-v1",
+  "run_root": "/data/yyy/tracevl-runs/detail-budget-screen-20261209-001",
+  "python": "/data/yyy/TRACE-VL/.venv/bin/python",
+  "gpu": 3,
+  "max_workers": 3,
+  "torch_threads": 4,
+  "policies": [
+    "grid4",
+    "random",
+    "residual"
+  ],
+  "random_seeds": [
+    17,
+    23,
+    41
+  ],
+  "questions": 512,
+  "history_FA_policy": "full",
+  "source_sha256": {
+    "scripts/evaluate_detail_budget.py": "a6216ea87324896509e2e572ac0a986e88e415e4af4c470a7b38d2e3c11ea2e6",
+    "scripts/score_detail_budget.py": "a54e9ac5987a7165e6ae20090eba9475192d2eeec71372bf10c32561cbb529fd",
+    "src/trace_vl/core_vlm/detail_budget.py": "af4c260bc4650657a3eb922fc8f4f904a136143ac0951a107b5b5d14c46a83c0",
+    "src/trace_vl/core_vlm/detail_budget_native.py": "3de58efe24ba4be4e2fb509db52fa0bde334362baa5534f05f97a4aefc0ddd1a",
+    "src/trace_vl/core_vlm/detail_writer.py": "6087a69cee39060e6f60339864e8931d8aa01d6e52404323639aba7181272d84"
+  },
+  "loader_repo": "/data/yyy/tracevl-dev/history-channel-training-20261208-e410408",
+  "loader_script": "/data/yyy/tracevl-dev/history-channel-training-20261208-e410408/scripts/train_history_channel.py",
+  "loader_script_sha256": "c811b3ea177f36aa558a11a45c7930697a59a28142d1fc4d89cb98acd366fe0d",
+  "loader_config": "/data/yyy/tracevl-dev/history-channel-training-20261208-e410408/configs/core_vlm/history_channel_train_20261208.json",
+  "loader_config_sha256": "8e789cb0f65ce16e6bf7d7460daf0a48170777569854020a9a962350f345eef4",
+  "cache_factory_script": "/data/yyy/tracevl-dev/history-channel-midpoint-20261208-98808a0/scripts/evaluate_history_training.py",
+  "cache_factory_script_sha256": "6903b1b654072bb0ce76f4af28ff0f0acf00c6166e0470716f66f379eb5270c8",
+  "cache_template_run": "/data/yyy/tracevl-runs/history-channel-training-20261208-001/train/capacity/run.json",
+  "model": "/data/yyy/tracevl-data/core-pool-probe-2efc7cc/model",
+  "parent_checkpoint": "/data/yyy/tracevl-runs/full-history-training-20261202-001/train/grid/checkpoint-000256",
+  "parent_complete_sha256": "f74c0d4f5fbcc5cf81a0c47327c2de833e2ec33bbdb10e668c1a290f9c30bbd9",
+  "parent_parameter_sha256": "26929bda17061d8a9bdaad7784aadc5f1c5ad40e43087005d1fae76444321117",
+  "dev_feature_cache": "/data/yyy/tracevl-runs/history-channel-training-20261208-001/development-evaluation-features",
+  "dev_manifest": "/data/yyy/tracevl-runs/protected-state-scale20k-20261207-001/data/dev.jsonl",
+  "dev_manifest_sha256": "cfdde6fa813abe6af8732d36bf938fade7894c4b146be130a341a219efe1dfdb",
+  "dev_media_index": "/data/yyy/tracevl-runs/protected-state-scale20k-20261207-001/data/dev-media-index.json",
+  "dev_media_index_sha256": "f2e8f957ff3e02185a6373cad74a4c7d958a34cee099116e3b0bc6b1a2d71a77",
+  "train_manifest": "/data/yyy/tracevl-runs/protected-state-scale20k-20261207-001/data/train.jsonl",
+  "train_manifest_sha256": "d967548a43be53ab34e2aa59bebbb4f2b5a1458ab5525b23f5d0e8040fc89524",
+  "train_media_index": "/data/yyy/tracevl-runs/protected-state-scale20k-20261207-001/data/train-media-index.json",
+  "train_media_index_sha256": "4bb77dcc6b749be5bc4375465cd6737d17e0f993fd35479002358560f31a3a92",
+  "cache_template_run_sha256": "496b27c852b8e0c80cf27e15119b25ce3c34bce9a8a5880305609759fd8726c4"
+}

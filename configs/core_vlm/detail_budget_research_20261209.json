@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-09",
+  "status": "actual_native_VLM_complete512_controls_running;49_A100_tests_and_real_TRAIN_smoke_passed",
+  "candidate": "Task-risk-constrained query-blind historical visual compression",
+  "problem": "Preserve answer-relevant old spatial details under the same token budget without knowing the actual future question; stop the unsuccessful E/Q recipe.",
+  "hypothesis": "Training a single shared visual compression for multiple questions on an identical observed prefix against upper-tail excess answer NLL may retain rare detail better than average loss or reconstruction saliency.",
+  "novelty_established": false,
+  "overlap_boundaries": [
+    {
+      "paper": "SERA",
+      "url": "https://arxiv.org/abs/2612.01812",
+      "overlap": "State/event reconstruction-driven representative selection and budget allocation already exist; residual allocation alone is NOT our novelty."
+    },
+    {
+      "paper": "MatryoVid",
+      "url": "https://arxiv.org/abs/2612.08420",
+      "overlap": "Counterfactual evidence supervision and query-aware pre-LLM selectors already exist; counterfactual supervision alone is NOT novel."
+    },
+    {
+      "paper": "PQ-MeM",
+      "url": "https://arxiv.org/abs/2611.36475",
+      "overlap": "Anticipating future information needs is already studied; unknown future questions alone is NOT novel."
+    },
+    {
+      "paper": "ReSQue",
+      "url": "https://arxiv.org/abs/2611.41446",
+      "overlap": "Averaging future-question attention for question-agnostic compression is already studied; need distinguish answer-loss tail risk from attention matching."
+    },
+    {
+      "paper": "CoverFold/TEC",
+      "url": "https://arxiv.org/abs/2611.41777",
+      "overlap": "Coverage, folding and using timestamps as evidence carriers already studied; do not relabel existing timestamp paths as an invention."
+    },
+    {
+      "paper": "Fre-Res",
+      "url": "https://arxiv.org/abs/2605.16366",
+      "overlap": "Spatial anchors and temporal residual features already exist."
+    }
+  ],
+  "architecture": {
+    "frozen_native_vision": true,
+    "base": "same original grid256 parent; no E/Q; preserve full attention in first spatial-compression pilot",
+    "recent_dense_steps": 2,
+    "old_step_tokens": 16,
+    "coverage_anchor_tokens": 4,
+    "native_detail_tokens": 12,
+    "detail_per_grid4_cell_max": 1,
+    "positions": "Original native MRoPE coordinates and ordering; keep all nonvisual tokens and counters. Anchor means use native bin centers.",
+    "writer_inputs": "Observed visual features and optional prior causal visual state only; no actual question, gold answer or future frames.",
+    "reader": "Existing QA language model, normal native features as evidence; no residual-vector tokens inserted directly.",
+    "learned_writer": "Implemented/tested normalized query-blind scorer plus signed utility supervision; label generation and training driver in progress. No hard-top-k QA gradient.",
+    "budget_sized_grid": "If the original merged grid already has16tokens, retain all16exactly; no unnecessary pooling."
+  },
+  "training_objective": {
+    "excess": "max(0, student compressed-answer NLL minus detached frozen Full teacher NLL)",
+    "proposed": "source/observation-balanced QA CE plus lambda times mean within-observation upper-tail excess NLL",
+    "tail_fraction": 0.5,
+    "teacher": "Common frozen Full parent; TRAIN only. Do not force wrong teacher answers; retain gold CE and report teacher failure strata.",
+    "observation_group": "Same source bytes, cutoff, frame selection, pixel policy and actual feature_cache.observation_id; not source_group alone. All group questions share the same compressed visual tokens.",
+    "must_compare": "Identical learned writer architecture with mean-risk versus tail-risk training; generic CVaR by itself is not a sufficient paper contribution."
+  },
+  "existing_TRAIN_metadata_audit": {
+    "records": 16384,
+    "source_and_observation_metadata_groups": 11683,
+    "groups_at_least2": 2904,
+    "groups_at_least3": 1797,
+    "questions_in_multi_groups": 7605,
+    "groups_at_least4": 0,
+    "observation_metadata": {
+      "start": 0.0,
+      "end": "video_end"
+    },
+    "actual_feature_observation_id_binding_verified": false,
+    "limitation": "Only2–3questions per repeated-source group. Upper-tail statistics are coarse and may emphasize label noise. Do not imply broad unknown-question coverage."
+  },
+  "minimal_controls": [
+    "grid4 mean16",
+    "coverage4+random native detail12",
+    "coverage4+spatial residual detail12"
+  ],
+  "what_is_implemented": [
+    "Fixed16-token coverage4+random/residual12 controls and tail excess loss",
+    "Original-coordinate reversible NativeVLM packing; exact grid4 identity",
+    "QueryBlindDetailWriter and TRAIN-only signed mean/tail target losses",
+    "Complete512 x5-unit source-paired scoring and strict raw parser",
+    "Real model evaluation controller;49 tests passed A100"
+  ],
+  "not_implemented": [
+    "Complete real TRAIN counterfactual labels and learned writer optimization",
+    "Joint QA using shared multi-question compressed prefixes",
+    "Public QA gains"
+  ],
+  "stages": [
+    {
+      "stage": "mechanical",
+      "status": "passed49_A100_tests",
+      "checks": "Exact16tokens, distinct original coordinates, spatial coverage/diversity, static detail retention, private random seed, feature gradients, loss teacher detach and source balancing; not an accuracy test."
+    },
+    {
+      "stage": "first_actual_VLM_comparison",
+      "status": "running_GPU3;real_TRAIN_smoke_passed;5_policy_seed_cells",
+      "recipe": "Reuse existing TRAIN/dev/media and common FullFA parent. Pin observations and equivalent token counts. Implement actual native-coordinate prefix adapter and TRAIN smoke before any QA scoring. Compare controls on all fixed512dev; source-paired NLL and raw accuracy plus resources. Frozen-reader results are screening, not a verdict about trained compression."
+    },
+    {
+      "stage": "learned_method_pilot",
+      "status": "not_launched",
+      "recipe": "Bind repeated TRAIN observations; create TRAIN-only task-value labels; learned writer and QA training versus matched mean-risk writer and grid control. Pin a bounded256-update pilot before scores; reuse the qualified data. Each comparison uses matching exposures, parameters, initialization and observations. Report4/16k exposure and test set power honestly."
+    },
+    {
+      "stage": "scale",
+      "status": "not_launched",
+      "rule": "Decide only after complete paired pilot and contribution review; no automatic1024-step expansion. Must beat matched random/residual controls and mean-risk training, preserve current-scene quality, and account for all labels/teacher/cache/latency costs. OVO already development-exposed; independent StreamingBench transfer required."
+    }
+  ],
+  "resources": {
+    "SSH": "bgy2",
+    "A100_stage": "/data/yyy/tracevl-dev/detail-budget-admission-20261209-001",
+    "CPU_tests_passed": 49,
+    "model_training_started": false,
+    "existing_runs_modified": false,
+    "do_not_stop_unrelated_jobs": true,
+    "run_root": "/data/yyy/tracevl-runs/detail-budget-screen-20261209-001",
+    "gpu": 3,
+    "smoke_passed": true,
+    "smoke_max_reserved_GiB": 9.583984375,
+    "concurrent_workers": 3,
+    "controller_pid": 2864927
+  },
+  "failure_modes": [
+    "Reconstruction error favors texture/noise over important small objects",
+    "Information absent from sampled pixels cannot be recovered",
+    "Native selected patches shift the distribution of a model trained on means",
+    "Anchor/detail overlap may duplicate evidence",
+    "Hard selector gradients must not be misrepresented",
+    "Multi-question tail risk may overfit2–3TRAIN questions or noise; held-out question-family and held-out source generalization must be tested",
+    "Novelty may still be insufficient despite a positive result"
+  ]
+}
