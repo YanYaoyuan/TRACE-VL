@@ -1,0 +1,19 @@
+{
+  "GPU_mapping": {
+    "mean": 2,
+    "upper_tail": 3
+  },
+  "GPU_pool": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "complete": true,
+  "config_sha256": "28e9521d1aa90bb3f4f25692449cfc579068c1ca317361e2db53158a4aaace80",
+  "new_training_started": false,
+  "passed": true,
+  "phase": "complete",
+  "pid": 3079026,
+  "unix": 1796823976.1250212
+}

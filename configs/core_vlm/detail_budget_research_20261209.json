@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "status": "mechanical_controls_and_real_writer256_COMPLETE;learned_QA_queued_waiting_for_free_GPU",
+  "status": "controls_writer_training_and_learned_QA_COMPLETE;no_demonstrated_QA_gain;research_review_pending",
   "candidate": "Task-risk-constrained query-blind historical visual compression",
   "problem": "Preserve answer-relevant old spatial details under the same token budget without knowing the actual future question; stop the unsuccessful E/Q recipe.",
   "hypothesis": "Training a single shared visual compression for multiple questions on an identical observed prefix against upper-tail excess answer NLL may retain rare detail better than average loss or reconstruction saliency.",
@@ -46,9 +46,9 @@
     "native_detail_tokens": 12,
     "detail_per_grid4_cell_max": 1,
     "positions": "Original native MRoPE coordinates and ordering; keep all nonvisual tokens and counters. Anchor means use native bin centers.",
-    "writer_inputs": "Observed visual features and optional prior causal visual state only; no actual question, gold answer or future frames.",
+    "writer_inputs": "Implemented scorer uses observed native visual tokens and grid geometry only; no actual question, gold, timestamp, age, recurrent state or future frames.",
     "reader": "Existing QA language model, normal native features as evidence; no residual-vector tokens inserted directly.",
-    "learned_writer": "Implemented/tested normalized query-blind scorer plus signed utility supervision; label generation and training driver in progress. No hard-top-k QA gradient.",
+    "learned_writer": "Two actual333313parameter mean/upper-tail writers completed256updates each and full512QA evaluation; reader frozen. Neither beatsgrid4. Hard top-k supplies no QA gradient.",
     "budget_sized_grid": "If the original merged grid already has16tokens, retain all16exactly; no unnecessary pooling."
   },
   "training_objective": {
@@ -57,7 +57,9 @@
     "tail_fraction": 0.5,
     "teacher": "Common frozen Full parent; TRAIN only. Do not force wrong teacher answers; retain gold CE and report teacher failure strata.",
     "observation_group": "Same source bytes, cutoff, frame selection, pixel policy and actual feature_cache.observation_id; not source_group alone. All group questions share the same compressed visual tokens.",
-    "must_compare": "Identical learned writer architecture with mean-risk versus tail-risk training; generic CVaR by itself is not a sufficient paper contribution."
+    "must_compare": "Identical learned writer architecture with mean-risk versus tail-risk training; generic CVaR by itself is not a sufficient paper contribution.",
+    "execution_status": "Prospective globalQAobjective below was NOT executed; completed pilot uses explicit TRAIN region-utility supervision.",
+    "executed_writer_objective": "Signed U=NLL(remove-region)-NLL(full-native reference), mean or exact fractional upper-half aggregation over the same observed prefix questions, fitted by source/observation-balanced Huber regression of region-mean visual scores."
   },
   "existing_TRAIN_metadata_audit": {
     "records": 16384,
@@ -71,7 +73,8 @@
       "end": "video_end"
     },
     "actual_feature_observation_id_binding_verified": false,
-    "limitation": "Only2–3questions per repeated-source group. Upper-tail statistics are coarse and may emphasize label noise. Do not imply broad unknown-question coverage."
+    "limitation": "Only2–3questions per repeated-source group. Upper-tail statistics are coarse and may emphasize label noise. Do not imply broad unknown-question coverage.",
+    "verification_scope": "Inventory-wide actual prefix binding remains unverified; the selected32observation pilot verified source/cutoff/frame/native-feature identities separately."
   },
   "minimal_controls": [
     "grid4 mean16",
@@ -79,22 +82,20 @@
     "coverage4+spatial residual detail12"
   ],
   "what_is_implemented": [
-    "Fixed16-token coverage4+random/residual12 controls and tail excess loss",
-    "Original-coordinate reversible NativeVLM packing; exact grid4 identity",
-    "QueryBlindDetailWriter and TRAIN-only signed mean/tail target losses",
-    "Complete512 x5-unit source-paired scoring and strict raw parser",
-    "Real model evaluation controller;49 tests passed A100",
-    "Full-native old-region teacher-ablation prefix and15additionalA100mechanics/trainer tests",
-    "Matched mean/tail explicit supervised writer trainer with full optimizer/RNG resume; real labels not yet generated",
-    "TRAIN-only fixed32 natural repeated-observation full-native region-NLL label generator;8A100pytest checks including exact orphan-shard resume",
-    "Complete-only predecessor queue with2A100gate tests; actual queued label smoke→full labels→mean/tail supervised256each",
-    "Trained mean/tail writer checkpoints each256 complete with matched initialization/order; actual both checkpoint loads passed",
-    "Learned native16token packing +12A100mechanical checks, complete512QA evaluator22checks andownedprocesscleanup2checks"
+    "Fixed16-token random/residual spatial controls and original-coordinate native packing",
+    "Full-native teacher region-removal intervention and complete TRAIN label generation for32sources83questions",
+    "Matched mean/tail supervised writers with full optimizer/RNG resume; actual256updates complete",
+    "Frozen external learned writer connected to native QA; actual trained checkpoint identity checks",
+    "Complete512QA on each learned arm plus unchanged grid4 baseline; source-paired4k bootstrap and strict raw greedy parsing",
+    "Resource-aware queue, deadlines and owned-process cleanup; tracked controller completed9Dec21:46Asia/Shanghai",
+    "Historical112targetedA100checks plus realTRAINQA smoke; not a freshfullsuite claim"
   ],
   "not_implemented": [
-    "Completed QA evaluation of trained writers (tested evaluator queued; all4cards occupied)",
     "Matched QA adaptation/joint loss training with the new compressor",
-    "Public QA gains or novelty proof"
+    "Executed global QA CE plus student/teacher tail-risk constraint",
+    "Independent StreamingBench/fullyadmittedofficialbenchmark result",
+    "Persistent constant-memory streaming and trainedJEVnormal/abnormal/dangerhead",
+    "Demonstrated writer superiority or novelty proof"
   ],
   "stages": [
     {
@@ -109,8 +110,8 @@
     },
     {
       "stage": "learned_method_pilot",
-      "status": "COMPLETErealTRAIN32sources83Qs_and256updates_each_mean_tail;learned_QA_next",
-      "recipe": "32 prospective TRAIN metadata groups with all2–3questions, actual identical observed source/frame/features required; two fixed oldsteps x16cells, full-native reference. Mean vs upper-tail same writer/init/order/Adam256updates batch4observations. Labels are signed removal NLL and NOT a demonstrated global QA tail-risk constraint. After pinned writer checkpoints, learned native packing plus matched QA adaptation remains to implement/launch."
+      "status": "COMPLETErealTRAIN32sources83Qs;mean_tail256each;bothfull512QA;no_demonstrated_gain",
+      "recipe": "32prospectiveTRAINgroups withall2–3questions, verified identicalobservations; twofixedoldstepsx16cells. Full-native signed region-removal labels; mean vsupper-half targets; matchedwriter/init/order/Adam256updates batch4. FrozenreaderQA complete. MatchedQAadaptation andglobaltailQAobjective notexecuted."
     },
     {
       "stage": "scale",
@@ -144,7 +145,12 @@
       2,
       3
     ],
-    "learned_QA_forward_started": false
+    "learned_QA_forward_started": true,
+    "learned_QA_complete": true,
+    "tracked_controllers_running": false,
+    "last_status_capture": "2026-12-14T13:59:50+08:00",
+    "learned_QA_completed": "2026-12-09T21:46:16+08:00",
+    "new_model_job_started_for_review": false
   },
   "failure_modes": [
     "Reconstruction error favors texture/noise over important small objects",
@@ -154,5 +160,26 @@
     "Hard selector gradients must not be misrepresented",
     "Multi-question tail risk may overfit2–3TRAIN questions or noise; held-out question-family and held-out source generalization must be tested",
     "Novelty may still be insufficient despite a positive result"
-  ]
+  ],
+  "last_reviewed": "2026-12-14",
+  "review_summary": "docs/core_vlm/research_review_20261214.md",
+  "verified_writer_pilot": {
+    "sources": 32,
+    "exact_observations": 32,
+    "questions": 83,
+    "labeled_old_steps": 64,
+    "unlabeled_old_steps": 1920,
+    "removal_NLLs": 2656,
+    "reference_NLLs": 83,
+    "writer_parameters": 333313,
+    "updates_each": 256,
+    "reader_frozen": true,
+    "actual_observation_binding_verified": true,
+    "QA_completed_each": 512,
+    "QA_source_groups": 404,
+    "QA_grid4_accuracy_percent": 89.48019801980197,
+    "QA_mean_accuracy_percent": 88.36633663366337,
+    "QA_upper_tail_accuracy_percent": 87.37623762376238,
+    "report": "reports/research-review-20261214/learned-qa-report.json"
+  }
 }

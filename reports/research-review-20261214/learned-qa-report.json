@@ -1,0 +1,356 @@
+{
+  "checkpoint_sha256": "f74c0d4f5fbcc5cf81a0c47327c2de833e2ec33bbdb10e668c1a290f9c30bbd9",
+  "complete": true,
+  "config_sha256": "28e9521d1aa90bb3f4f25692449cfc579068c1ca317361e2db53158a4aaace80",
+  "coverage": {
+    "all_complete_before_prediction_values_read": true,
+    "arms": [
+      "grid4",
+      "mean",
+      "upper_tail"
+    ],
+    "expected_questions": 512,
+    "new_learned_units": 1024,
+    "questions_per_arm": 512,
+    "total_units": 1536,
+    "unit_populations": 3
+  },
+  "interpretation": [
+    "Positive NLL contrasts mean lower candidate error; raw accuracy uses strict unforced greedy responses.",
+    "Option-normalized gold NLL and teacher-answer/EOS NLL are separate diagnostics, never greedy accuracy.",
+    "Both learned arms use public policy learned_utility but distinct authenticated writer checkpoints.",
+    "A single matched writer-training seed does not establish training-seed robustness.",
+    "Historical full-FA access and token equality do not establish constant-memory streaming or equal latency."
+  ],
+  "overall": {
+    "arm_order": [
+      "grid4",
+      "mean",
+      "upper_tail"
+    ],
+    "arm_source_means": {
+      "grid4": {
+        "option_normalized_gold_nll": 0.3139218749615478,
+        "parser_valid": 100.0,
+        "raw_accuracy": 89.48019801980197,
+        "teacher_answer_eos_nll": 0.1568528568129221
+      },
+      "mean": {
+        "option_normalized_gold_nll": 0.35693711728022703,
+        "parser_valid": 100.0,
+        "raw_accuracy": 88.36633663366337,
+        "teacher_answer_eos_nll": 0.17849796719791144
+      },
+      "upper_tail": {
+        "option_normalized_gold_nll": 0.35559858211409073,
+        "parser_valid": 100.0,
+        "raw_accuracy": 87.37623762376238,
+        "teacher_answer_eos_nll": 0.17783840971005005
+      }
+    },
+    "bootstrap": {
+      "generator": "numpy.default_rng/PCG64",
+      "interval": "paired source percentile95",
+      "multiplicity_adjusted": false,
+      "primary_metric": "option_normalized_gold_nll",
+      "replicates": 4000,
+      "seed": 23,
+      "shared_source_draws_all_arms_and_metrics": true
+    },
+    "estimand": "Questions averaged within each source, then equal source weights; one frozen writer per arm",
+    "higher_is_better_contrasts": {
+      "mean_minus_grid4": {
+        "option_normalized_gold_nll": {
+          "direction": "unresolved",
+          "estimate": -0.04301524231867926,
+          "source_paired95_interval": [
+            -0.09930518262832332,
+            0.011713673287809293
+          ]
+        },
+        "parser_valid": {
+          "direction": "unresolved",
+          "estimate": 0.0,
+          "source_paired95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "raw_accuracy": {
+          "direction": "unresolved",
+          "estimate": -1.113861386138609,
+          "source_paired95_interval": [
+            -3.21782178217822,
+            1.113861386138609
+          ]
+        },
+        "teacher_answer_eos_nll": {
+          "direction": "unresolved",
+          "estimate": -0.02164511038498934,
+          "source_paired95_interval": [
+            -0.0499919568205846,
+            0.005742135482868908
+          ]
+        }
+      },
+      "upper_tail_minus_grid4": {
+        "option_normalized_gold_nll": {
+          "direction": "unresolved",
+          "estimate": -0.04167670715254296,
+          "source_paired95_interval": [
+            -0.08673422234433334,
+            0.0012763682829269813
+          ]
+        },
+        "parser_valid": {
+          "direction": "unresolved",
+          "estimate": 0.0,
+          "source_paired95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "raw_accuracy": {
+          "direction": "negative",
+          "estimate": -2.1039603960395965,
+          "source_paired95_interval": [
+            -4.084158415841586,
+            -0.2475247524752433
+          ]
+        },
+        "teacher_answer_eos_nll": {
+          "direction": "unresolved",
+          "estimate": -0.020985552897127946,
+          "source_paired95_interval": [
+            -0.04353408090251868,
+            0.0005108969327249563
+          ]
+        }
+      },
+      "upper_tail_minus_mean": {
+        "option_normalized_gold_nll": {
+          "direction": "unresolved",
+          "estimate": 0.001338535166136301,
+          "source_paired95_interval": [
+            -0.04519320648647231,
+            0.045635528023737174
+          ]
+        },
+        "parser_valid": {
+          "direction": "unresolved",
+          "estimate": 0.0,
+          "source_paired95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "raw_accuracy": {
+          "direction": "unresolved",
+          "estimate": -0.9900990099009874,
+          "source_paired95_interval": [
+            -3.0971534653465373,
+            0.9900990099010016
+          ]
+        },
+        "teacher_answer_eos_nll": {
+          "direction": "unresolved",
+          "estimate": 0.0006595574878613952,
+          "source_paired95_interval": [
+            -0.022620056788265584,
+            0.022783336608462382
+          ]
+        }
+      }
+    },
+    "metric_units": {
+      "option_normalized_gold_nll": "nats",
+      "parser_valid": "percent",
+      "raw_accuracy": "percent",
+      "teacher_answer_eos_nll": "nats"
+    },
+    "questions": 512,
+    "source_groups": 404,
+    "zero_crossing_is_not_equivalence": true
+  },
+  "provenance": {
+    "baseline_recomputed": false,
+    "baseline_report_sha256": "10304ccbc41f54d19a506caa74c71868f5674fa0c4afe828d3aa74c6d490c3aa",
+    "baseline_run_sha256": "a0b29d876abe4620f8d84bb94dbc6bfd4511219a58041d2452825966c71afced",
+    "writers": {
+      "mean": {
+        "actual_order_sha256": "cb5ead6247a7776e7f03d62a7705cbb434eb5d1a122e37d163a5d7b87121db76",
+        "checkpoint": "/data/yyy/tracevl-runs/detail-writer-pilot-20261209-001/train/mean/checkpoint-000256",
+        "complete_sha256": "01a82bfa02e6422f84ecc0c2ab9cd59f15f74591c0b3349190e4c4491f709876",
+        "initial_parameter_sha256": "8a3752e67388be48c7401a3b34161096660c5f3120ed913cc7f46a55afe79492",
+        "label_manifest_sha256": "4b14e766b15a3fd85b6823f0221b8eed7e90935fe20e6338c240460b05a26cf9",
+        "matched_recipe_sha256": "07d56f28fc89a9dd188fbb67c53612977d83660086e8b3c45e974a5b7080d917",
+        "parameter_sha256": "1cc7122f52a1397e666aacb94871f6fea0d6e51795e1955c84579afa5c1f08e8",
+        "trainer_sha256": "7479ba6375aaa2a21729f6fb1f18d371880fb0fa6b6c622183807594bfa9f5f2",
+        "writer_arm": "mean",
+        "writer_run": "c1220961a616ef59d9645bfba8284d703b17299d35f2eb200bbc72aa96259b55",
+        "writer_source_sha256": "6087a69cee39060e6f60339864e8931d8aa01d6e52404323639aba7181272d84",
+        "writer_update": 256
+      },
+      "upper_tail": {
+        "actual_order_sha256": "cb5ead6247a7776e7f03d62a7705cbb434eb5d1a122e37d163a5d7b87121db76",
+        "checkpoint": "/data/yyy/tracevl-runs/detail-writer-pilot-20261209-001/train/upper_tail/checkpoint-000256",
+        "complete_sha256": "df438d58f17fe1b1a8048085a9e48d33c887d1a11b40bc6e7d2d02fe0df499a6",
+        "initial_parameter_sha256": "8a3752e67388be48c7401a3b34161096660c5f3120ed913cc7f46a55afe79492",
+        "label_manifest_sha256": "4b14e766b15a3fd85b6823f0221b8eed7e90935fe20e6338c240460b05a26cf9",
+        "matched_recipe_sha256": "07d56f28fc89a9dd188fbb67c53612977d83660086e8b3c45e974a5b7080d917",
+        "parameter_sha256": "8a9445f5df908a645c01d58b029443620361bd1da3a35d3b73da0b120714c348",
+        "trainer_sha256": "7479ba6375aaa2a21729f6fb1f18d371880fb0fa6b6c622183807594bfa9f5f2",
+        "writer_arm": "upper_tail",
+        "writer_run": "fa47ad3f9b14f972c2cbc3ca53170f375b001adf42a1c786649f697c546fdfcf",
+        "writer_source_sha256": "6087a69cee39060e6f60339864e8931d8aa01d6e52404323639aba7181272d84",
+        "writer_update": 256
+      }
+    }
+  },
+  "quality_scored": true,
+  "resources": {
+    "arms": {
+      "grid4": {
+        "baseline_compute_reused": true,
+        "timing": {
+          "cell_seconds": {
+            "equal_source_mean": 2.054274431591171,
+            "maximum_observed_unit": 2.4402391240000725,
+            "question_P50": 2.1027331398800015,
+            "question_P95": 2.373244199808687,
+            "sum_over_actual_units": 1052.5478932429105
+          },
+          "peak_allocated_GiB": {
+            "equal_source_mean": 9.288332256940333,
+            "maximum_observed_unit": 9.294474601745605,
+            "question_P50": 9.292315483093262,
+            "question_P95": 9.29439673423767
+          },
+          "peak_reserved_GiB": {
+            "equal_source_mean": 9.626281133972773,
+            "maximum_observed_unit": 9.626953125,
+            "question_P50": 9.626953125,
+            "question_P95": 9.626953125
+          },
+          "raw_greedy_seconds": {
+            "equal_source_mean": 1.1959794690293066,
+            "maximum_observed_unit": 1.6202129162847996,
+            "question_P50": 1.2156264567747712,
+            "question_P95": 1.556242932099849,
+            "sum_over_actual_units": 613.6695662047714
+          },
+          "teacher_answer_eos_seconds": {
+            "equal_source_mean": 0.8565795541335229,
+            "maximum_observed_unit": 1.1677370090037584,
+            "question_P50": 0.7691464023664594,
+            "question_P95": 1.1384162875823676,
+            "sum_over_actual_units": 438.004391182214
+          }
+        },
+        "units": 512,
+        "visual_tokens_total": {
+          "maximum": 1132,
+          "minimum": 1112,
+          "question_mean": 1122.375
+        }
+      },
+      "mean": {
+        "baseline_compute_reused": false,
+        "timing": {
+          "cell_seconds": {
+            "equal_source_mean": 1.8268398748281975,
+            "maximum_observed_unit": 2.4661160614341497,
+            "question_P50": 1.824921753257513,
+            "question_P95": 1.8400278497487306,
+            "sum_over_actual_units": 935.354393446818
+          },
+          "peak_allocated_GiB": {
+            "equal_source_mean": 9.293070424901376,
+            "maximum_observed_unit": 9.299503803253174,
+            "question_P50": 9.297660112380981,
+            "question_P95": 9.299502849578857
+          },
+          "peak_reserved_GiB": {
+            "equal_source_mean": 9.544786509900991,
+            "maximum_observed_unit": 9.546875,
+            "question_P50": 9.546875,
+            "question_P95": 9.546875
+          },
+          "raw_greedy_seconds": {
+            "equal_source_mean": 0.9634476070601198,
+            "maximum_observed_unit": 1.5861752219498158,
+            "question_P50": 0.9612348331138492,
+            "question_P95": 0.9693074812181294,
+            "sum_over_actual_units": 493.2570996079594
+          },
+          "teacher_answer_eos_seconds": {
+            "equal_source_mean": 0.8629031596534729,
+            "maximum_observed_unit": 0.8898380883038044,
+            "question_P50": 0.8628210620954633,
+            "question_P95": 0.8703436938114464,
+            "sum_over_actual_units": 441.84895346686244
+          }
+        },
+        "units": 512,
+        "visual_tokens_total": {
+          "maximum": 1132,
+          "minimum": 1112,
+          "question_mean": 1122.375
+        }
+      },
+      "upper_tail": {
+        "baseline_compute_reused": false,
+        "timing": {
+          "cell_seconds": {
+            "equal_source_mean": 1.8359212137592753,
+            "maximum_observed_unit": 2.4692627787590027,
+            "question_P50": 1.8343877959996462,
+            "question_P95": 1.8491950273513793,
+            "sum_over_actual_units": 940.1268371902406
+          },
+          "peak_allocated_GiB": {
+            "equal_source_mean": 9.293070424901376,
+            "maximum_observed_unit": 9.299503803253174,
+            "question_P50": 9.297660112380981,
+            "question_P95": 9.299502849578857
+          },
+          "peak_reserved_GiB": {
+            "equal_source_mean": 9.544786509900991,
+            "maximum_observed_unit": 9.546875,
+            "question_P50": 9.546875,
+            "question_P95": 9.546875
+          },
+          "raw_greedy_seconds": {
+            "equal_source_mean": 0.9687217471632406,
+            "maximum_observed_unit": 1.5823243018239737,
+            "question_P50": 0.9668305907398462,
+            "question_P95": 0.9749367585405707,
+            "sum_over_actual_units": 496.026119871065
+          },
+          "teacher_answer_eos_seconds": {
+            "equal_source_mean": 0.8667081583010051,
+            "maximum_observed_unit": 0.8840194344520569,
+            "question_P50": 0.8666674504056573,
+            "question_P95": 0.8742158559150994,
+            "sum_over_actual_units": 443.85061725974083
+          }
+        },
+        "units": 512,
+        "visual_tokens_total": {
+          "maximum": 1132,
+          "minimum": 1112,
+          "question_mean": 1122.375
+        }
+      }
+    },
+    "baseline_and_learned_timings_measured_in_separate_jobs": true,
+    "matched_token_counts_and_actual_prefixes_checked_per_question": true,
+    "sample_feature_preparation_not_summed_as_extra_compute": true
+  },
+  "run": "39fa288657a9134882ae1c9803458a6a50d2f0664b9abdd725472677b5072588",
+  "run_sha256": "0a6b2c522c5c3093e0c4c62a13fcdc00af1fce658cd4f762c69a33ca93157313",
+  "schema": "trace-learned-detail-complete512-report-v1",
+  "scope": "Reused frozen512 development screen of two frozen TRAIN-supervised spatial writers, not official benchmark or novelty evidence.",
+  "scorer_sha256": "efec04abc1fa4f2b049d5bebf5cb8bf9fc98dfda882c1fc7eb24694d8ec2bf59",
+  "units_sha256": "01c14cc58bebeba11eb39117f47ee528e925d8e1e8e95dd5f4bf6768aa7a5d83"
+}
