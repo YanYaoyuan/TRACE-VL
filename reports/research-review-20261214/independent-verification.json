@@ -1,0 +1,179 @@
+{
+  "absolute_tolerance": 1e-12,
+  "all_input_bytes_preserved": true,
+  "baseline_grid4_units_sha256": "55f614d914e2782202968783a60cc8c6da000e1d4381f820f7726358c09bb646",
+  "bootstrap_draws": 4000,
+  "bootstrap_seed": 23,
+  "complete_coverage_before_quality_read": true,
+  "max_absolute_error": 0.0,
+  "no_GPU_model_media_or_network_execution": true,
+  "no_Torch_or_project_imports": true,
+  "numeric_comparisons": 133,
+  "numpy_version": "2.2.6",
+  "paired_actual_prefix_budget_checks_passed": true,
+  "passed": true,
+  "prediction_units_checked": 1536,
+  "questions_per_arm": 512,
+  "reconstructed_overall": {
+    "arm_order": [
+      "grid4",
+      "mean",
+      "upper_tail"
+    ],
+    "arm_source_means": {
+      "grid4": {
+        "option_normalized_gold_nll": 0.3139218749615478,
+        "parser_valid": 100.0,
+        "raw_accuracy": 89.48019801980197,
+        "teacher_answer_eos_nll": 0.1568528568129221
+      },
+      "mean": {
+        "option_normalized_gold_nll": 0.35693711728022703,
+        "parser_valid": 100.0,
+        "raw_accuracy": 88.36633663366337,
+        "teacher_answer_eos_nll": 0.17849796719791144
+      },
+      "upper_tail": {
+        "option_normalized_gold_nll": 0.35559858211409073,
+        "parser_valid": 100.0,
+        "raw_accuracy": 87.37623762376238,
+        "teacher_answer_eos_nll": 0.17783840971005005
+      }
+    },
+    "bootstrap": {
+      "generator": "numpy.default_rng/PCG64",
+      "interval": "paired source percentile95",
+      "multiplicity_adjusted": false,
+      "primary_metric": "option_normalized_gold_nll",
+      "replicates": 4000,
+      "seed": 23,
+      "shared_source_draws_all_arms_and_metrics": true
+    },
+    "higher_is_better_contrasts": {
+      "mean_minus_grid4": {
+        "option_normalized_gold_nll": {
+          "direction": "unresolved",
+          "estimate": -0.04301524231867926,
+          "source_paired95_interval": [
+            -0.09930518262832332,
+            0.011713673287809293
+          ]
+        },
+        "parser_valid": {
+          "direction": "unresolved",
+          "estimate": 0.0,
+          "source_paired95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "raw_accuracy": {
+          "direction": "unresolved",
+          "estimate": -1.113861386138609,
+          "source_paired95_interval": [
+            -3.21782178217822,
+            1.113861386138609
+          ]
+        },
+        "teacher_answer_eos_nll": {
+          "direction": "unresolved",
+          "estimate": -0.02164511038498934,
+          "source_paired95_interval": [
+            -0.0499919568205846,
+            0.005742135482868908
+          ]
+        }
+      },
+      "upper_tail_minus_grid4": {
+        "option_normalized_gold_nll": {
+          "direction": "unresolved",
+          "estimate": -0.04167670715254296,
+          "source_paired95_interval": [
+            -0.08673422234433334,
+            0.0012763682829269813
+          ]
+        },
+        "parser_valid": {
+          "direction": "unresolved",
+          "estimate": 0.0,
+          "source_paired95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "raw_accuracy": {
+          "direction": "negative",
+          "estimate": -2.1039603960395965,
+          "source_paired95_interval": [
+            -4.084158415841586,
+            -0.2475247524752433
+          ]
+        },
+        "teacher_answer_eos_nll": {
+          "direction": "unresolved",
+          "estimate": -0.020985552897127946,
+          "source_paired95_interval": [
+            -0.04353408090251868,
+            0.0005108969327249563
+          ]
+        }
+      },
+      "upper_tail_minus_mean": {
+        "option_normalized_gold_nll": {
+          "direction": "unresolved",
+          "estimate": 0.001338535166136301,
+          "source_paired95_interval": [
+            -0.04519320648647231,
+            0.045635528023737174
+          ]
+        },
+        "parser_valid": {
+          "direction": "unresolved",
+          "estimate": 0.0,
+          "source_paired95_interval": [
+            0.0,
+            0.0
+          ]
+        },
+        "raw_accuracy": {
+          "direction": "unresolved",
+          "estimate": -0.9900990099009874,
+          "source_paired95_interval": [
+            -3.0971534653465373,
+            0.9900990099010016
+          ]
+        },
+        "teacher_answer_eos_nll": {
+          "direction": "unresolved",
+          "estimate": 0.0006595574878613952,
+          "source_paired95_interval": [
+            -0.022620056788265584,
+            0.022783336608462382
+          ]
+        }
+      }
+    },
+    "metric_units": {
+      "option_normalized_gold_nll": "nats",
+      "parser_valid": "percent",
+      "raw_accuracy": "percent",
+      "teacher_answer_eos_nll": "nats"
+    },
+    "questions": 512,
+    "source_groups": 404,
+    "zero_crossing_is_not_equivalence": true
+  },
+  "report_sha256": "487c3ea118585f65774121748d0bc9ad1d1c0ba6b27aecc9c54aa37a41e6391e",
+  "root": "/data/yyy/tracevl-runs/learned-detail-eval-20261209-001",
+  "run_id": "39fa288657a9134882ae1c9803458a6a50d2f0664b9abdd725472677b5072588",
+  "run_sha256": "0a6b2c522c5c3093e0c4c62a13fcdc00af1fce658cd4f762c69a33ca93157313",
+  "schema": "trace-independent-learned-QA-verification-v1",
+  "scope": "Independent saved-output arithmetic, identity, byte-hash and audit-metadata reconstruction; not re-execution of model, media, logits, or tensor parameter fingerprints.",
+  "shared_source_bootstrap_passed": true,
+  "source_groups": 404,
+  "strict_raw_reparser_passed": true,
+  "units_sha256": "01c14cc58bebeba11eb39117f47ee528e925d8e1e8e95dd5f4bf6768aa7a5d83",
+  "verified_at_UTC": "2026-12-14T06:04:59.637456+00:00",
+  "verifier_sha256": "2936d58f0d158256bd907bb97b3a0292cca69649546dbbc0aacbcb239fa075e9",
+  "writer_receipt_and_saved_state_file_hashes_passed": true
+}

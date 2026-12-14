@@ -1,6 +1,12 @@
 # TRACE-VL 核心模型主线
 
-更新：2026-12-09。主线是核心结构与视频 QA 联合训练、公开评测和论文。
+更新：2026-12-14。主线是核心结构与视频 QA 联合训练、公开评测和论文。
+
+## 当前已核实状态：12月14日
+
+[英文评审汇总：近期实验、完整结果与待讨论思路](research_review_20261214.md)。A100于12月14日13:59复核：两组学成writer的512题QA评测已于12月9日21:46正常完成，不再处于等待GPU状态。固定512题、404来源等权：grid4 89.480%、mean writer 88.366%、upper-tail writer 87.376%；两者相对grid4分别−1.114pp[−3.218,+1.114]和−2.104pp[−4.084,−0.248]。主选项NLL收益均未建立正向优势；tail的准确率下降是未多重校正的次指标回退信号。
+
+本轮真实writer预训练和冻结reader评测均已完成；尚未运行新压缩器的QA联合训练或全局尾部QA目标，也未形成公开榜单/独立StreamingBench/三档告警结果。本次只汇总、核对和提交评审材料，没有启动新模型作业。完成证据见[完整报告](../../reports/research-review-20261214/learned-qa-report.json)和[新状态快照](../../reports/research-review-20261214/a100-status-snapshot.json)。
 
 ## 最新完成结果：12月9日01:59
 
@@ -18,7 +24,7 @@ OVO完整宏平均：Capacity51.17%、Protected50.74%，P−C−0.436pp，来源
 
 自动队列已于12:30正常完成：32个TRAIN来源、32组完全相同观察、83条原始QA，两个固定旧step×16空间区域，生成2,656个区域删除NLL及83个full-native参考。mean与upper-tail writer各完成256步，参数333,313，同初始化、优化器配方和实际组顺序一致。原语言模型权重冻结，尚未进行新压缩器的QA联合训练；训练loss下降不作为QA提升。
 
-两份真实writer checkpoint已通过参数哈希、训练收据和实际装载检查；原生模型接线12项、完整评测22项、资源调度/自有进程清理4项A100测试均通过，累计112项。两组完整512题QA评测代码、冻结配置及自动控制器已部署，复用已完成grid4逐题结果，保证相同父权重、观察帧、token预算和FullFA。初次预检时GPU2/3已被外部任务占用，未运行任何QA；失败记录保留。现控制器PID3079026已实查处于waiting-for-free-GPU，监测四卡资源，有一张足够空闲即可开始，两张可并行，不停止其他任务。当前尚无学成writer的QA结果。配置见[完整QA配置](../../configs/core_vlm/learned_detail_eval_20261209.json)，启动与资源状态见[评测队列](../../reports/detail-budget-20261209/learned-eval-start.json)。[完整对照与训练收据](../../reports/detail-budget-20261209/complete-screen-and-writer.json)。
+两份真实writer checkpoint通过参数哈希、训练收据和实际装载检查，历史112项A100针对性检查通过。首次资源预检记录与GPU排队快照保持归档；后续两组完整512题QA现已完成，复用原grid4逐题结果，父权重、观察帧、token预算和FullFA保持一致。该时间线的最终结果以本页12月14日复核及[完整学成writer报告](../../reports/research-review-20261214/learned-qa-report.json)为准。[完整QA配置](../../configs/core_vlm/learned_detail_eval_20261209.json)与[历史启动快照](../../reports/detail-budget-20261209/learned-eval-start.json)保留不变。[完整对照与训练收据](../../reports/detail-budget-20261209/complete-screen-and-writer.json)。
 
 ## 下一候选：任务风险约束的历史空间压缩
 
@@ -26,7 +32,7 @@ OVO完整宏平均：Capacity51.17%、Protected50.74%，P−C−0.436pp，来源
 
 机械对照、真实TRAIN教师标签生成、mean/tail writer监督训练及原生模型接线均已实现。原始reader保持冻结，同一父权重、同样128采样帧、旧块16token、近期2块原生细节和FullFA保持一致。第一轮完整512题对照和两个writer各256步已完成，最新结果与收据见上节；不把机械选点、标签拟合loss下降当作视频QA收益。
 
-当前执行的是两个学成writer的完整512题QA比较，原grid4逐题结果直接复用。自动队列在四卡中寻找足够空闲的卡，一张即可启动，两张可并行。该步骤不创建新优化器；学成writer的QA结果尚未产生，后续匹配QA适配/联合训练仍待执行。正常／异常／危险告警head保持仅为提案，不混入本轮。
+两个学成writer的完整512题QA比较现已完成，原grid4逐题结果直接复用；未建立正向收益。冻结reader结果不能替代匹配QA训练的结论，但也不支持把同一writer配方直接原样放大。当前进入方法与监督/读取对齐的同行评审，后续匹配QA适配/联合训练仍待明确与执行。正常／异常／危险告警head保持仅为提案，不混入本轮。
 
 标签pilot使用32个实际源隔离的TRAIN观察组、83题，每组仅2–3个自然问题，两个固定旧step有区域监督。实际源字节、cutoff、帧序列与特征哈希已核对一致，不按source_group直接合并。现有完整TRAIN的重复观察潜力为2,904个metadata组、7,605条QA；本轮未宣称全部用来训练writer。研究差异仍需在同初始化/数据曝光的mean-risk与tail-risk模型之间、完成QA适配和独立评测后验证；当前没有新颖性或公开QA增益结论。执行边界及直接近邻见[候选协议](../../configs/core_vlm/detail_budget_research_20261209.json)。
 
